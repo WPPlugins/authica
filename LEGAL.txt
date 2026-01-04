@@ -1,0 +1,16 @@
+LEGAL NOTICE
+
+Authica™ is a trademark claimed by Emil Simunovic. Registration pending.
+
+This plugin’s source code is licensed under GPLv2 or later, in compliance with the WordPress plugin repository rules.
+
+You are free to:
+- Use, modify, and redistribute the code under GPLv2 terms.
+- Create your own forks or improvements.
+- Sell your own versions if you comply with GPLv2.
+
+You are NOT allowed to:
+- Use the Authica™ brand name, logos, or trademarks for your own product without permission.
+- Market a fork of this plugin using the Authica™ name.
+
+WordPress is a registered trademark of the WordPress Foundation.

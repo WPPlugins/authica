@@ -1,0 +1,1920 @@
+<?php
+
+/*
+Plugin Name: Authica
+Plugin URI: https://authica.net
+Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
+Version: 1.4.1
+Author: Emil Simunovic
+Author URI: https://www.authica.net
+Text Domain: authica
+Domain Path: /languages
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Trademark notice: Authica™ is a trademark claimed by Emil Simunovic. Registration pending.
+*/
+if ( !defined( 'ABSPATH' ) ) {
+    exit;
+}
+/**
+ * Freemius bootstrap for Authica.
+ * Function name from wizard: authica_fs
+ */
+if ( !function_exists( 'authica_fs' ) ) {
+    // Create a helper function for easy SDK access.
+    function authica_fs() {
+        global $authica_fs;
+        if ( !isset( $authica_fs ) ) {
+            // Include Freemius SDK.
+            require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
+            $authica_fs = fs_dynamic_init( array(
+                'id'             => '21026',
+                'slug'           => 'authica',
+                'premium_slug'   => 'authica-pro',
+                'type'           => 'plugin',
+                'public_key'     => 'pk_06e7aa6e09e0b260900cb71d05538',
+                'is_premium'     => false,
+                'has_addons'     => false,
+                'has_paid_plans' => true,
+                'menu'           => array(
+                    'slug'       => 'authica',
+                    'first-path' => 'admin.php?page=authica',
+                    'contact'    => false,
+                    'support'    => false,
+                ),
+                'is_live'        => true,
+            ) );
+        }
+        return $authica_fs;
+    }
+
+    // Init Freemius.
+    authica_fs();
+    // Signal that SDK was initiated.
+    do_action( 'authica_fs_loaded' );
+}
+/**
+ * Cleanup after uninstall via Freemius.
+ */
+if ( function_exists( 'authica_fs' ) ) {
+    authica_fs()->add_action( 'after_uninstall', 'authica_fs_uninstall_cleanup' );
+}
+if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
+    function authica_fs_uninstall_cleanup() : void {
+        $preview_opt = 'authica_preview_page_id';
+        // Delete ONLY the preview page + its option.
+        $preview_id = (int) get_option( $preview_opt );
+        if ( $preview_id > 0 && get_post_status( $preview_id ) ) {
+            // Force delete, skip trash.
+            wp_delete_post( $preview_id, true );
+        }
+        // Remove option (single + network just in case).
+        delete_option( $preview_opt );
+        if ( function_exists( 'is_multisite' ) && is_multisite() ) {
+            delete_site_option( $preview_opt );
+        }
+    }
+
+}
+define( 'AUTHICA_VERSION', '1.4.1' );
+define( 'AUTHICA_FILE', __FILE__ );
+define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
+define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
+//Store and upgrade the installed version
+register_activation_hook( AUTHICA_FILE, function () {
+    update_option( 'authica_version', AUTHICA_VERSION );
+} );
+add_action( 'plugins_loaded', function () {
+    $installed = get_option( 'authica_version' );
+    if ( $installed !== AUTHICA_VERSION ) {
+        update_option( 'authica_version', AUTHICA_VERSION );
+    }
+} );
+// ---- Authica sanitizers (define once globally) ----
+if ( !function_exists( 'authica_absfloat' ) ) {
+    function authica_absfloat(  $val  ) {
+        return max( 0, min( 1, floatval( $val ) ) );
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_integer' ) ) {
+    function authica_sanitize_integer(  $value  ) {
+        return intval( $value );
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_bool' ) ) {
+    function authica_sanitize_bool(  $v  ) {
+        return (int) (bool) $v;
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_text' ) ) {
+    function authica_sanitize_text(  $v  ) {
+        return sanitize_text_field( (string) $v );
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_uint_range' ) ) {
+    function authica_sanitize_uint_range(
+        $v,
+        $min,
+        $max,
+        $default = null
+    ) {
+        $i = absint( $v );
+        if ( 0 === $i && null !== $default ) {
+            $i = (int) $default;
+        }
+        if ( $i < $min ) {
+            $i = (int) $min;
+        }
+        if ( $i > $max ) {
+            $i = (int) $max;
+        }
+        return $i;
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_email_template' ) ) {
+    function authica_sanitize_email_template(  $v  ) {
+        $allowed = array(
+            'a'      => array(
+                'href'   => true,
+                'rel'    => true,
+                'target' => true,
+                'title'  => true,
+            ),
+            'strong' => array(),
+            'b'      => array(),
+            'em'     => array(),
+            'i'      => array(),
+            'br'     => array(),
+            'p'      => array(),
+            'ul'     => array(),
+            'ol'     => array(),
+            'li'     => array(),
+        );
+        return wp_kses( (string) $v, $allowed );
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_turnstile_theme' ) ) {
+    function authica_sanitize_turnstile_theme(  $v  ) {
+        $v = sanitize_key( $v );
+        $allowed = array('light', 'dark', 'auto');
+        return ( in_array( $v, $allowed, true ) ? $v : 'light' );
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_turnstile_size' ) ) {
+    function authica_sanitize_turnstile_size(  $v  ) {
+        $n = absint( $v );
+        // if you store a number (px/percent)
+        if ( $n < 20 ) {
+            $n = 20;
+        }
+        if ( $n > 200 ) {
+            $n = 200;
+        }
+        return $n;
+        // If you store strings instead, use:
+        // $v = sanitize_key( $v );
+        // return in_array( $v, array( 'normal','compact' ), true ) ? $v : 'normal';
+    }
+
+}
+if ( !function_exists( 'authica_hex2rgba' ) ) {
+    function authica_hex2rgba(  $hex, $opacity  ) {
+        // Only allow valid hex, otherwise fallback to black
+        $hex = trim( $hex );
+        if ( preg_match( '/^#?([a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $hex ) ) {
+            $hex = ltrim( $hex, '#' );
+            if ( strlen( $hex ) === 3 ) {
+                $r = hexdec( str_repeat( $hex[0], 2 ) );
+                $g = hexdec( str_repeat( $hex[1], 2 ) );
+                $b = hexdec( str_repeat( $hex[2], 2 ) );
+            } else {
+                $r = hexdec( substr( $hex, 0, 2 ) );
+                $g = hexdec( substr( $hex, 2, 2 ) );
+                $b = hexdec( substr( $hex, 4, 2 ) );
+            }
+            $opacity = floatval( $opacity );
+            if ( $opacity < 0 ) {
+                $opacity = 0;
+            }
+            if ( $opacity > 1 ) {
+                $opacity = 1;
+            }
+            return "rgba({$r}, {$g}, {$b}, {$opacity})";
+        }
+        // Not a valid hex, fallback to transparent black
+        return "rgba(0,0,0," . (( floatval( $opacity ) ?: 1 )) . ")";
+    }
+
+}
+// ---- /sanitizers ----
+// === Licence Helpers (production) =====================================
+if ( !function_exists( 'authica_is_pro_active' ) ) {
+    function authica_is_pro_active() : bool {
+        // Cache after plugins_loaded so Freemius state is reliable.
+        static $cached;
+        if ( isset( $cached ) && did_action( 'plugins_loaded' ) ) {
+            /** Allow overrides in tests/edge cases. */
+            return (bool) apply_filters( 'authica_is_pro_active', $cached );
+        }
+        // 1) Separate Pro add-on model.
+        if ( defined( 'AUTHICA_PRO_ACTIVE' ) && AUTHICA_PRO_ACTIVE ) {
+            $active = true;
+        } else {
+            // 2) Single-plugin + Freemius plans model.
+            $licensed = false;
+            if ( function_exists( 'authica_fs' ) ) {
+                $fs = authica_fs();
+                $licensed = method_exists( $fs, 'is_paying_or_trial' ) && $fs->is_paying_or_trial();
+            }
+            // Require the PRO payload to be present in this build.
+            $base = plugin_dir_path( __FILE__ );
+            $pro_dir = $base . 'includes/pro/';
+            $has_pro_files = is_dir( $pro_dir ) && file_exists( $pro_dir . 'authica-email-verification.php' ) && file_exists( $pro_dir . 'authica-bot-protection.php' );
+            $active = $licensed && $has_pro_files;
+        }
+        if ( did_action( 'plugins_loaded' ) ) {
+            $cached = $active;
+        }
+        /**
+         * Filter: authica_is_pro_active
+         *
+         * @param bool $active Computed active state.
+         */
+        return (bool) apply_filters( 'authica_is_pro_active', $active );
+    }
+
+}
+function authica_has_feature(  string $feature  ) : bool {
+    // If you model features in Freemius, prefer that:
+    if ( function_exists( 'authica_fs' ) && method_exists( authica_fs(), 'has_feature' ) ) {
+        return authica_fs()->has_feature( $feature );
+    }
+    // Back-compat: if Pro add-on is present, all features are available.
+    return defined( 'AUTHICA_PRO_ACTIVE' ) && AUTHICA_PRO_ACTIVE;
+}
+
+// Helper to require the right file depending on a feature flag
+function authica_require_feature(  string $feature, string $pro_path, string $demo_path  ) : void {
+    $base = plugin_dir_path( __FILE__ );
+    $file = ( authica_has_feature( $feature ) || authica_is_pro_active() ? $base . $pro_path : $base . $demo_path );
+    if ( file_exists( $file ) ) {
+        require_once $file;
+    }
+}
+
+function authica_get_license_plan() : string {
+    // 'free' | 'single' | '5-sites' | 'agency'
+    $plan = get_option( 'authica_license_plan', 'free' );
+    // normalize just in case
+    $allowed = [
+        'free',
+        'single',
+        '5-sites',
+        'agency'
+    ];
+    if ( !in_array( $plan, $allowed, true ) ) {
+        $plan = 'free';
+    }
+    // allow Pro to override without touching options
+    return (string) apply_filters( 'authica_license_plan', $plan );
+}
+
+function authica_whitelabel_enabled() : bool {
+    $wl = (bool) get_option( 'authica_whitelabel', false );
+    if ( !$wl && authica_is_pro_active() && authica_get_license_plan() === 'agency' ) {
+        $wl = true;
+        // auto-enable for Agency
+    }
+    return (bool) apply_filters( 'authica_whitelabel_enabled', $wl );
+}
+
+if ( !function_exists( 'authica_get_site_limit_for_plan' ) ) {
+    function authica_get_site_limit_for_plan(  string $plan  ) : int {
+        // Map plans → numeric limit (0 = Unlimited)
+        switch ( $plan ) {
+            case 'single':
+                return 1;
+            case '5-sites':
+            case '5_sites':
+            case '5':
+                return 5;
+            case 'agency':
+                return 0;
+            // unlimited
+            default:
+                return 0;
+        }
+    }
+
+}
+// === Licence Helpers (production) =====================================
+// === Bridge Licensing (production) ====================================
+function authica_provider_state() : ?array {
+    if ( function_exists( 'authica_fs' ) ) {
+        $fs = authica_fs();
+        $plan = 'free';
+        if ( method_exists( $fs, 'is_paying_or_trial' ) && $fs->is_paying_or_trial() ) {
+            $plan_obj = ( method_exists( $fs, 'get_plan' ) ? $fs->get_plan() : null );
+            // Prefer a slug-like source if available:
+            $raw = '';
+            if ( $plan_obj && isset( $plan_obj->name ) && is_string( $plan_obj->name ) ) {
+                $raw = strtolower( trim( $plan_obj->name ) );
+            }
+            // Map a few common variants to your internal slugs:
+            switch ( $raw ) {
+                case 'single':
+                case 'single site':
+                case 'single-site':
+                    $plan = 'single';
+                    break;
+                case '5 sites':
+                case '5-sites':
+                case '5_sites':
+                case '5':
+                    $plan = '5-sites';
+                    break;
+                case 'agency':
+                case 'unlimited':
+                    $plan = 'agency';
+                    break;
+                default:
+                    $plan = 'single';
+            }
+        }
+        $limit = authica_get_site_limit_for_plan( $plan );
+        $wl = 'agency' === $plan || method_exists( $fs, 'has_feature' ) && $fs->has_feature( 'white_label' );
+        $licensee = '';
+        if ( method_exists( $fs, 'is_paying' ) && $fs->is_paying() && method_exists( $fs, 'get_account' ) ) {
+            $acct = $fs->get_account();
+            if ( is_object( $acct ) && !empty( $acct->email ) ) {
+                $licensee = (string) $acct->email;
+            }
+        }
+        return array(
+            'plan'     => $plan,
+            'limit'    => $limit,
+            'used'     => 0,
+            'wl'       => (bool) $wl,
+            'licensee' => $licensee,
+        );
+    }
+    return null;
+}
+
+add_filter( 'authica_license_plan', function ( $plan ) {
+    $s = authica_provider_state();
+    return ( $s && !empty( $s['plan'] ) ? (string) $s['plan'] : $plan );
+} );
+add_filter(
+    'authica_site_limit',
+    function ( $limit, $plan ) {
+        $s = authica_provider_state();
+        return ( $s && isset( $s['limit'] ) ? (int) $s['limit'] : $limit );
+    },
+    10,
+    2
+);
+add_filter( 'authica_sites_used', function ( $used ) {
+    $s = authica_provider_state();
+    return ( $s && isset( $s['used'] ) ? (int) $s['used'] : $used );
+} );
+add_filter( 'authica_whitelabel_enabled', function ( $wl ) {
+    $s = authica_provider_state();
+    return ( $s && isset( $s['wl'] ) ? (bool) $s['wl'] : $wl );
+} );
+/** Keep licensee in one place */
+add_action( 'admin_init', function () {
+    $s = authica_provider_state();
+    if ( $s && !empty( $s['licensee'] ) ) {
+        $current = get_option( 'authica_license_customer' );
+        if ( $current !== (string) $s['licensee'] ) {
+            update_option( 'authica_license_customer', (string) $s['licensee'] );
+        }
+    }
+} );
+// === Bridge Licensing (production) ====================================
+// Load Customizer sections (inside this file, use `add_action('customize_register', ...)`)
+require_once plugin_dir_path( __FILE__ ) . 'includes/customize-login.php';
+/* ── Customizer CONTROLS (left panel) ─────────────────────────────── */
+add_action( 'customize_controls_enqueue_scripts', function () {
+    // CSS
+    $css_path = plugin_dir_path( __FILE__ ) . 'assets/css/customizer.css';
+    if ( file_exists( $css_path ) ) {
+        wp_enqueue_style(
+            'authica-customizer',
+            plugin_dir_url( __FILE__ ) . 'assets/css/customizer.css',
+            [],
+            filemtime( $css_path )
+        );
+    }
+    // JS (register → translations → enqueue)
+    $handle = 'authica-customizer-controls';
+    $js_path = plugin_dir_path( __FILE__ ) . 'assets/js/customizer-sidebar.js';
+    $js_url = plugin_dir_url( __FILE__ ) . 'assets/js/customizer-sidebar.js';
+    if ( file_exists( $js_path ) ) {
+        wp_register_script(
+            $handle,
+            $js_url,
+            ['customize-controls', 'wp-i18n'],
+            filemtime( $js_path ),
+            true
+        );
+        if ( function_exists( 'wp_set_script_translations' ) ) {
+            wp_set_script_translations( $handle, 'authica', plugin_dir_path( __FILE__ ) . 'languages' );
+        }
+        wp_enqueue_script( $handle );
+    }
+}, 1000 );
+/* ── Customizer PREVIEW (right iframe) ────────────────────────────── */
+add_action( 'customize_preview_init', function () {
+    $handle = 'authica-customizer-preview';
+    $js_path = plugin_dir_path( __FILE__ ) . 'assets/js/customizer-preview.js';
+    $js_url = plugin_dir_url( __FILE__ ) . 'assets/js/customizer-preview.js';
+    if ( file_exists( $js_path ) ) {
+        wp_register_script(
+            $handle,
+            $js_url,
+            ['customize-preview', 'wp-i18n', 'jquery'],
+            filemtime( $js_path ),
+            true
+        );
+        if ( function_exists( 'wp_set_script_translations' ) ) {
+            wp_set_script_translations( $handle, 'authica', plugin_dir_path( __FILE__ ) . 'languages' );
+        }
+        wp_enqueue_script( $handle );
+    }
+} );
+/* ── Front-end CSS (your public pages) ────────────────────────────── */
+add_action( 'wp_enqueue_scripts', function () {
+    $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica.css';
+    if ( file_exists( $path ) ) {
+        wp_enqueue_style(
+            'authica-style',
+            plugin_dir_url( __FILE__ ) . 'assets/css/authica.css',
+            [],
+            filemtime( $path )
+        );
+    }
+} );
+/* ── (Optional) WP Login screen CSS ───────────────────────────────── */
+add_action( 'login_enqueue_scripts', function () {
+    $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica.css';
+    if ( file_exists( $path ) ) {
+        wp_enqueue_style(
+            'authica-style',
+            plugin_dir_url( __FILE__ ) . 'assets/css/authica.css',
+            array(),
+            filemtime( $path )
+        );
+    }
+    authica_enqueue_google_fonts_style();
+} );
+// Load JS in Live Login Page
+add_action( 'wp_enqueue_scripts', function () {
+    if ( is_page( 'authica' ) || is_page_template( 'templates/login-form.php' ) ) {
+        wp_enqueue_script(
+            'authica-customizer',
+            plugin_dir_url( __FILE__ ) . 'assets/js/login.js',
+            ['jquery'],
+            filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/login.js' ),
+            true
+        );
+        wp_localize_script( 'authica-customizer', 'AuthicaInputVars', [
+            'borderWidth'  => absint( get_theme_mod( 'authica_input_border_width', 1 ) ),
+            'borderEmpty'  => get_theme_mod( 'authica_input_border_empty', '#1e73be' ),
+            'borderFilled' => get_theme_mod( 'authica_input_border_filled', '#59d600' ),
+        ] );
+        wp_localize_script( 'authica-customizer', 'AuthicaMessages', [
+            'welcome_enabled'            => (bool) get_theme_mod( 'authica_welcome_enable', true ),
+            'welcome_style'              => get_theme_mod( 'authica_welcome_style', 'card' ),
+            'welcome_anim'               => get_theme_mod( 'authica_welcome_animation', 'bounce' ),
+            'welcome_position'           => get_theme_mod( 'authica_welcome_position', 'top' ),
+            'welcome_login'              => get_theme_mod( 'authica_welcome_login', __( 'Welcome', 'authica' ) ),
+            'welcome_registration'       => get_theme_mod( 'authica_welcome_register', __( 'Register For This Site', 'authica' ) ),
+            'welcome_lost_password'      => get_theme_mod( 'authica_welcome_lostpass', __( 'Forgot password?', 'authica' ) ),
+            'welcome_logout'             => get_theme_mod( 'authica_welcome_logout', __( 'Logout', 'authica' ) ),
+            'success_registration'       => get_theme_mod( 'authica_success_registration', __( 'Registration successful!', 'authica' ) ),
+            'lost_password_sent'         => get_theme_mod( 'authica_welcome_lost_password_sent', __( 'Password reset link sent!', 'authica' ) ),
+            'welcome_resetpass'          => get_theme_mod( 'authica_welcome_resetpass', __( 'Please enter your new password', 'authica' ) ),
+            'success_reset_password'     => get_theme_mod( 'authica_success_reset_password', __( 'Your password has been reset successfully!', 'authica' ) ),
+            'error_enabled'              => (bool) get_theme_mod( 'authica_error_enable', true ),
+            'error_incorrect_username'   => get_theme_mod( 'authica_error_incorrect_username', __( 'Incorrect username', 'authica' ) ),
+            'error_incorrect_password'   => get_theme_mod( 'authica_error_incorrect_password', __( 'Incorrect password', 'authica' ) ),
+            'error_empty_username'       => get_theme_mod( 'authica_error_empty_username', __( 'Empty Username', 'authica' ) ),
+            'error_empty_password'       => get_theme_mod( 'authica_error_empty_password', __( 'Empty Password', 'authica' ) ),
+            'error_invalid_email'        => get_theme_mod( 'authica_error_invalid_email', __( 'Invalid Email', 'authica' ) ),
+            'error_empty_email'          => get_theme_mod( 'authica_error_empty_email', __( 'Empty Email', 'authica' ) ),
+            'error_username_exists'      => get_theme_mod( 'authica_error_username_exists', __( 'Username Already Exist', 'authica' ) ),
+            'error_email_exists'         => get_theme_mod( 'authica_error_email_exists', __( 'Email Already Exist', 'authica' ) ),
+            'error_forgot_password'      => get_theme_mod( 'authica_error_forgot_password', __( 'Forget Password', 'authica' ) ),
+            'error_login_with_email'     => get_theme_mod( 'authica_error_login_with_email', __( 'Login with Email', 'authica' ) ),
+            'error_passwords_dont_match' => get_theme_mod( 'authica_error_passwords_dont_match', __( 'Passwords Don\'t Match', 'authica' ) ),
+            'error_not_verified'         => get_theme_mod( 'authica_error_not_verified', __( 'Please verify your email', 'authica' ) ),
+            'error_email_not_found'      => get_theme_mod( 'authica_error_email_not_found', __( 'No user found with this email.', 'authica' ) ),
+            'error_verify_invalid'       => get_theme_mod( 'authica_verify_invalid', __( 'Verification link is invalid or already used.', 'authica' ) ),
+        ] );
+    }
+} );
+// Load Google Fonts on the Authica login preview page only
+add_action( 'wp_enqueue_scripts', function () {
+    if ( is_page_template( 'templates/login-form.php' ) || is_page( 'authica' ) ) {
+        authica_enqueue_google_fonts_style();
+    }
+}, 20 );
+// Load AJAX handlers
+require_once plugin_dir_path( __FILE__ ) . 'includes/ajax-handlers.php';
+// Load Authica login JS
+function authica_enqueue_login_js() {
+    wp_enqueue_script(
+        'authica-login',
+        plugin_dir_url( __FILE__ ) . 'assets/js/ajax-login.js',
+        array(),
+        filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/ajax-login.js' ),
+        true
+    );
+    wp_localize_script( 'authica-login', 'AuthicaLogin', array(
+        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+        'action'  => 'authica_ajax_login',
+        'nonce'   => wp_create_nonce( 'authica_ajax_login' ),
+    ) );
+    wp_localize_script( 'authica-login', 'AuthicaRegister', array(
+        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+        'action'  => 'authica_register',
+        'nonce'   => wp_create_nonce( 'authica_register' ),
+    ) );
+    wp_localize_script( 'authica-login', 'AuthicaLost', array(
+        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+        'action'  => 'authica_lostpass',
+        'nonce'   => wp_create_nonce( 'authica_lostpass' ),
+    ) );
+    wp_localize_script( 'authica-login', 'AuthicaReset', array(
+        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+        'action'  => 'authica_reset_password_ajax',
+        'nonce'   => wp_create_nonce( 'authica_reset_password_ajax' ),
+    ) );
+}
+
+add_action( 'login_enqueue_scripts', 'authica_enqueue_login_js' );
+add_action( 'wp_enqueue_scripts', 'authica_enqueue_login_js' );
+// Remove jquery-migrate from front-end only
+add_filter( 'wp_default_scripts', function ( $scripts ) {
+    if ( !is_admin() && isset( $scripts->registered['jquery'] ) ) {
+        $scripts->registered['jquery']->deps = array_diff( $scripts->registered['jquery']->deps, ['jquery-migrate'] );
+    }
+} );
+// Deregister if enqueued separately (front-end only)
+add_action( 'wp_enqueue_scripts', function () {
+    if ( !is_admin() && !is_customize_preview() ) {
+        wp_deregister_script( 'jquery-migrate' );
+    }
+}, 20 );
+add_filter( 'wp_font_face_headers', '__return_empty_array', 0 );
+ob_start();
+// Permalink-safe helpers
+function authica_get_preview_page_id() : int {
+    $id = (int) get_option( 'authica_preview_page_id', 0 );
+    return ( $id && get_post_status( $id ) ? $id : 0 );
+}
+
+function authica_get_preview_url(  array $args = []  ) : string {
+    $id = authica_get_preview_page_id();
+    $base = ( $id ? get_permalink( $id ) : wp_login_url() );
+    // works for Pretty or Plain
+    return ( $args ? add_query_arg( array_map( 'rawurlencode', $args ), $base ) : $base );
+}
+
+function authica_is_authica_screen() : bool {
+    $id = authica_get_preview_page_id();
+    return $id && is_page( $id ) || is_page_template( 'templates/login-form.php' );
+}
+
+// Activation hook: create preview page
+register_activation_hook( __FILE__, function () {
+    $page_id = get_option( 'authica_preview_page_id' );
+    // If page ID exists but page was deleted or trashed, remove the option
+    $page_status = ( $page_id ? get_post_status( $page_id ) : false );
+    if ( $page_id && ($page_status === false || $page_status === 'trash') ) {
+        delete_option( 'authica_preview_page_id' );
+        $page_id = false;
+    }
+    // Create new preview page if needed
+    if ( !$page_id ) {
+        $page_id = wp_insert_post( [
+            'post_title'   => 'Authica',
+            'post_name'    => 'authica',
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'post_content' => '[authica_preview_form]',
+        ] );
+        if ( $page_id && !is_wp_error( $page_id ) ) {
+            update_option( 'authica_preview_page_id', $page_id );
+            update_post_meta( $page_id, '_wp_page_template', 'templates/login-form.php' );
+            if ( empty( get_theme_mod( 'authica_bg_image' ) ) ) {
+                set_theme_mod( 'authica_bg_image', plugin_dir_url( __FILE__ ) . 'assets/images/authicabkg.jpg' );
+            }
+            if ( empty( get_theme_mod( 'authica_logo_image' ) ) ) {
+                set_theme_mod( 'authica_logo_image', plugin_dir_url( __FILE__ ) . 'assets/images/authicavertical.png' );
+            }
+            if ( empty( get_theme_mod( 'authica_site_icon' ) ) ) {
+                set_theme_mod( 'authica_site_icon', plugin_dir_url( __FILE__ ) . 'assets/images/authicashield.png' );
+            }
+        }
+        // --- FLUSH PERMALINKS ---
+        flush_rewrite_rules();
+    }
+} );
+// Hide from Pages list in admin for all users
+add_action( 'pre_get_posts', function ( $query ) {
+    if ( is_admin() && $query->is_main_query() && $query->get( 'post_type' ) === 'page' ) {
+        $preview_id = get_option( 'authica_preview_page_id' );
+        if ( $preview_id ) {
+            $query->set( 'post__not_in', [$preview_id] );
+        }
+    }
+} );
+// Prevent from appearing in Menus
+add_filter( 'get_pages', function ( $pages ) {
+    $authica_page_id = get_option( 'authica_preview_page_id' );
+    return array_filter( $pages, function ( $page ) use($authica_page_id) {
+        return (int) $page->ID !== (int) $authica_page_id;
+    } );
+} );
+// Exclude from WordPress search results
+add_action( 'pre_get_posts', function ( $query ) {
+    if ( !is_admin() && $query->is_search() && $query->is_main_query() ) {
+        $authica_page_id = get_option( 'authica_preview_page_id' );
+        if ( $authica_page_id ) {
+            $query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in', [] ), [$authica_page_id] ) );
+        }
+    }
+} );
+// Prevent indexing by Yoast SEO plugin
+add_filter( 'wpseo_robots', function ( $robots ) {
+    if ( is_page( get_option( 'authica_preview_page_id' ) ) ) {
+        return 'noindex, nofollow';
+    }
+    return $robots;
+} );
+// Prevent indexing by RankMath SEO plugin
+add_filter( 'rank_math/frontend/robots', function ( $robots ) {
+    if ( is_page( get_option( 'authica_preview_page_id' ) ) ) {
+        $robots['index'] = 'noindex';
+        $robots['follow'] = 'nofollow';
+    }
+    return $robots;
+} );
+// Authica preview page redirects
+add_action( 'template_redirect', function () {
+    if ( is_admin() || wp_doing_ajax() ) {
+        return;
+    }
+    $preview_id = (int) get_option( 'authica_preview_page_id', 0 );
+    if ( !$preview_id || !is_page( $preview_id ) ) {
+        return;
+    }
+    // If user is logged in (and not in Customizer), send them to the resolved post-login target
+    if ( is_user_logged_in() && !is_customize_preview() ) {
+        $user = wp_get_current_user();
+        // Read-only param; sanitized+validated below. Nonce is not applicable here.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only URL hint; no state change
+        $raw_req = filter_input(
+            INPUT_GET,
+            'redirect_to',
+            FILTER_UNSAFE_RAW,
+            FILTER_NULL_ON_FAILURE
+        );
+        $raw_req = ( is_string( $raw_req ) ? wp_unslash( $raw_req ) : '' );
+        $req = esc_url_raw( $raw_req );
+        // sanitize
+        $req = wp_validate_redirect( $req, '' );
+        // validate (same-origin default)
+        // Sanitize + validate (same-origin by default)
+        $req = esc_url_raw( $raw_req );
+        $req = wp_validate_redirect( $req, '' );
+        $dest = ( function_exists( 'authica_resolve_post_login_redirect' ) ? authica_resolve_post_login_redirect( $user, $req ) : admin_url() );
+        nocache_headers();
+        wp_safe_redirect( $dest, 302 );
+        exit;
+    }
+    // If registration is disabled, force login view when ?show=register is requested.
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+    $show = ( isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : '' );
+    if ( 'register' === $show && !get_option( 'users_can_register' ) ) {
+        $target = add_query_arg( 'show', 'login', get_permalink( $preview_id ) );
+        /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+        $current_show = ( isset( $_GET['show'] ) ? sanitize_key( wp_unslash( $_GET['show'] ) ) : '' );
+        if ( 'login' !== $current_show ) {
+            nocache_headers();
+            wp_safe_redirect( $target );
+            exit;
+        }
+    }
+} );
+// Favicon site-wide
+add_filter( 'get_site_icon_url', function ( $default_url ) {
+    $use_global = get_theme_mod( 'authica_favicon_global', false );
+    $custom_id = get_theme_mod( 'authica_site_icon' );
+    if ( $use_global && $custom_id ) {
+        $custom_url = wp_get_attachment_url( $custom_id );
+        if ( $custom_url ) {
+            return $custom_url;
+        }
+    }
+    return $default_url;
+} );
+// === Redirect helpers (prefixed) ===
+if ( !function_exists( 'authica_same_origin' ) ) {
+    function authica_same_origin(  string $url  ) : bool {
+        if ( $url === '' ) {
+            return false;
+        }
+        $home = wp_parse_url( home_url() );
+        $dst = wp_parse_url( $url );
+        // Relative URL → same origin
+        if ( empty( $dst['host'] ) ) {
+            return true;
+        }
+        // Normalize hosts (strip leading www.)
+        $home_host = ( isset( $home['host'] ) ? preg_replace( '/^www\\./i', '', $home['host'] ) : '' );
+        $dst_host = ( isset( $dst['host'] ) ? preg_replace( '/^www\\./i', '', $dst['host'] ) : '' );
+        // Compare hosts only; allow http↔https and ignore ports
+        return $home_host !== '' && $home_host === $dst_host;
+    }
+
+}
+if ( !function_exists( 'authica_safe_redirect' ) ) {
+    function authica_safe_redirect(  string $url, string $fallback  ) : string {
+        $fallback = ( $fallback ?: home_url( '/' ) );
+        // Same-origin only
+        if ( !authica_same_origin( $url ) ) {
+            $url = $fallback;
+        }
+        // Get current request path+query safely (fixes MissingUnslash/InputNotSanitized).
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only server param
+        $request_uri = filter_input(
+            INPUT_SERVER,
+            'REQUEST_URI',
+            FILTER_UNSAFE_RAW,
+            FILTER_NULL_ON_FAILURE
+        );
+        $request_uri = ( is_string( $request_uri ) ? wp_unslash( $request_uri ) : '' );
+        // Keep only path + query from the current request
+        $cur_path = (string) (wp_parse_url( $request_uri, PHP_URL_PATH ) ?? '');
+        $cur_query = (string) (wp_parse_url( $request_uri, PHP_URL_QUERY ) ?? '');
+        $cur_pathq = $cur_path . (( $cur_query !== '' ? '?' . $cur_query : '' ));
+        // Build absolute current URL (avoid passing a leading "/" into admin_url()).
+        $current = ( is_admin() ? admin_url( ltrim( $cur_pathq, '/' ) ) : home_url( $cur_pathq ) );
+        // Normalize destination to absolute for comparison
+        $url_abs = wp_validate_redirect( $url, $fallback );
+        // Prevent redirect loops: same path + same query => fall back
+        if ( $url_abs && $current && (wp_parse_url( $url_abs, PHP_URL_PATH ) ?? '') === (wp_parse_url( $current, PHP_URL_PATH ) ?? '') && (wp_parse_url( $url_abs, PHP_URL_QUERY ) ?? '') === (wp_parse_url( $current, PHP_URL_QUERY ) ?? '') ) {
+            return esc_url_raw( $fallback );
+        }
+        return esc_url_raw( wp_validate_redirect( $url, $fallback ) );
+    }
+
+}
+// --- Unified resolver used by AJAX ---
+if ( !function_exists( 'authica_resolve_post_login_redirect' ) ) {
+    /**
+     * Bridge so both Free and Pro use the same redirect rules.
+     * If the Pro resolver exists, delegate to it. Otherwise, fall back
+     * to the legacy/free options.
+     */
+    function authica_resolve_post_login_redirect(  WP_User $user, string $requested = ''  ) : string {
+        // Pro path (reads authica_redirect_rules[...])
+        if ( function_exists( 'authica_resolve_login_redirect_for_user' ) ) {
+            return authica_resolve_login_redirect_for_user( $user, $requested );
+        }
+        // Legacy/free path (kept for Free build)
+        $respect = (bool) get_option( 'authica_redirect_respect_param', true );
+        $fallback = (string) get_option( 'authica_redirect_fallback', home_url( '/' ) );
+        $role_map = (array) get_option( 'authica_redirect_roles', [] );
+        if ( $respect && $requested !== '' && authica_same_origin( $requested ) ) {
+            return authica_safe_redirect( $requested, $fallback );
+        }
+        foreach ( (array) $user->roles as $role ) {
+            if ( !empty( $role_map[$role] ) ) {
+                return authica_safe_redirect( (string) $role_map[$role], $fallback );
+            }
+        }
+        return authica_safe_redirect( $fallback, home_url( '/' ) );
+    }
+
+}
+// classic login redirect (run as late as possible)
+add_filter(
+    'login_redirect',
+    function ( $redirect_to, $requested, $user ) {
+        $fallback = esc_url_raw( (string) get_option( 'authica_redirect_fallback', home_url( '/' ) ) );
+        // Prefer the value WordPress already resolved/passed in.
+        $req = ( is_string( $requested ) ? $requested : '' );
+        if ( $req === '' ) {
+            // Read-only request param; sanitize + validate below.
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect hint; no state change
+            $req = (string) (filter_input(
+                INPUT_POST,
+                'redirect_to',
+                FILTER_UNSAFE_RAW,
+                FILTER_NULL_ON_FAILURE
+            ) ?? '');
+            if ( $req === '' ) {
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect hint; no state change
+                $req = (string) (filter_input(
+                    INPUT_GET,
+                    'redirect_to',
+                    FILTER_UNSAFE_RAW,
+                    FILTER_NULL_ON_FAILURE
+                ) ?? '');
+            }
+            $req = esc_url_raw( wp_unslash( $req ) );
+            // sanitize
+            $req = wp_validate_redirect( $req, '' );
+            // validate (same-origin default)
+        }
+        if ( $user instanceof WP_User ) {
+            // Your resolver should also sanitize internally, but we pass a validated $req.
+            return authica_resolve_post_login_redirect( $user, $req );
+        }
+        // Fall back to either WP's $redirect_to or our stored fallback, but make it safe.
+        $candidate = ( $redirect_to !== '' ? $redirect_to : $fallback );
+        return authica_safe_redirect( $candidate, $fallback );
+    },
+    999,
+    3
+);
+// logout redirect (late)
+add_filter(
+    'logout_redirect',
+    function ( $redirect_to, $requested, $user ) {
+        // Sanitize the saved option
+        $logout_fallback = esc_url_raw( (string) get_option( 'authica_redirect_logout', home_url( '/' ) ) );
+        // Prefer WP's provided requested redirect
+        $req = ( is_string( $requested ) ? $requested : '' );
+        if ( $req === '' ) {
+            // Read-only param; sanitize+validate below (no state change here).
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading a redirect hint only
+            $req = (string) (filter_input(
+                INPUT_POST,
+                'redirect_to',
+                FILTER_UNSAFE_RAW,
+                FILTER_NULL_ON_FAILURE
+            ) ?? '');
+            if ( $req === '' ) {
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading a redirect hint only
+                $req = (string) (filter_input(
+                    INPUT_GET,
+                    'redirect_to',
+                    FILTER_UNSAFE_RAW,
+                    FILTER_NULL_ON_FAILURE
+                ) ?? '');
+            }
+            $req = esc_url_raw( wp_unslash( $req ) );
+            // sanitize
+            $req = wp_validate_redirect( $req, '' );
+            // validate (same-origin default)
+        }
+        // If a valid requested redirect exists, use it; otherwise fall back to the saved logout URL
+        $target = ( $req !== '' ? $req : $logout_fallback );
+        // Final safety (prevents loops, enforces same-origin via your helper)
+        return authica_safe_redirect( $target, $logout_fallback );
+    },
+    999,
+    3
+);
+// (Optional) If you still link to the Customizer preview from here:
+if ( !function_exists( 'authica_redirect_to_customizer' ) ) {
+    function authica_redirect_to_customizer() {
+        $page_id = (int) get_option( 'authica_preview_page_id' );
+        if ( !$page_id ) {
+            wp_die( 'Preview page not found.' );
+        }
+        $page_url = add_query_arg( array(
+            'authica-preview' => '1',
+            'authica-initial' => 'login',
+        ), get_permalink( $page_id ) );
+        wp_safe_redirect( add_query_arg( array(
+            'url'              => esc_url_raw( $page_url ),
+            'return'           => admin_url( 'admin.php?page=authica' ),
+            'authica'          => '1',
+            'autofocus[panel]' => 'authica_panel',
+        ), admin_url( 'customize.php' ) ) );
+        exit;
+    }
+
+}
+// Shortcode for preview page
+add_shortcode( 'authica_preview_form', function () {
+    if ( !current_user_can( 'manage_options' ) ) {
+        return '';
+    }
+    ob_start();
+    ?>
+    <div class="authica-login-wrapper">
+        <form class="authica-login-box">
+            <h2>Authica Login</h2>
+            <input type="text" placeholder="Username" />
+            <input type="password" placeholder="Password" />
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    <?php 
+    return ob_get_clean();
+} );
+// Shortcode [authica_links]
+add_shortcode( 'authica_links', function () {
+    $register_enabled = get_option( 'users_can_register' );
+    // Detect Customizer preview
+    $is_preview = function_exists( 'is_customize_preview' ) && is_customize_preview();
+    $site_name = trim( get_bloginfo( 'name' ) );
+    if ( '' === $site_name ) {
+        $site_name = __( 'Home Page', 'authica' );
+    }
+    ob_start();
+    ?>
+    <div class="authica-links" style="text-align:center; margin:0; padding:0;">
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;line-height:1.5;margin:0;">
+            <?php 
+    if ( $register_enabled ) {
+        ?>
+                <a href="#" class="authica-show-register" style="margin:0 10px;">
+                    <?php 
+        esc_html_e( 'Register', 'authica' );
+        ?>
+                </a>
+            <?php 
+    }
+    ?>
+            <a href="#" class="authica-show-lostpass" style="margin:0 10px;">
+                <?php 
+    esc_html_e( 'Lost your password?', 'authica' );
+    ?>
+            </a>
+        </div>
+
+        <div style="margin-top:6px; margin-bottom:-2px;">
+          <?php 
+    if ( $is_preview ) {
+        ?>
+              <!-- In Customizer preview: show as disabled, not a link -->
+              <span class="authica-home-link is-disabled"
+                    role="link"
+                    aria-disabled="true"
+                    title="<?php 
+        echo esc_attr__( 'Disabled in Customizer preview', 'authica' );
+        ?>"
+                    style="margin-top:2px;">
+                  &larr; <?php 
+        /* translators: %s: Site name used in the "Go to %s" text when shown as disabled. */
+        printf( esc_html__( 'Go to %s', 'authica' ), esc_html( $site_name ) );
+        ?>
+              </span>
+          <?php 
+    } else {
+        ?>
+              <!-- Live site: normal link -->
+              <a class="authica-home-link"
+                 href="<?php 
+        echo esc_url( home_url( '/' ) );
+        ?>"
+                 style="margin-top:2px;">
+                  &larr; <?php 
+        /* translators: %s: Site name used in the "Go to %s" link text. */
+        printf( esc_html__( 'Go to %s', 'authica' ), esc_html( $site_name ) );
+        ?>
+              </a>
+          <?php 
+    }
+    ?>
+        </div>
+    </div>
+    <?php 
+    return ob_get_clean();
+} );
+// Shortcode [authica_home]
+add_shortcode( 'authica_home', function () {
+    $site_name = trim( get_bloginfo( 'name' ) );
+    if ( $site_name === '' ) {
+        $site_name = __( 'Home Page', 'authica' );
+    }
+    $is_preview = function_exists( 'is_customize_preview' ) && is_customize_preview();
+    // Build inline element (no block wrappers, no leading/trailing whitespace)
+    ob_start();
+    ?>
+<span class="authica-home-wrap" style="display:inline">
+<?php 
+    if ( $is_preview ) {
+        ?>
+  <span class="authica-home-link is-disabled"
+        role="link"
+        aria-disabled="true"
+        title="<?php 
+        echo esc_attr__( 'Disabled in Customizer preview', 'authica' );
+        ?>">
+    &larr; <?php 
+        /* translators: %s: Site name used in the "Go to %s" text when shown as disabled. */
+        printf( esc_html__( 'Go to %s', 'authica' ), esc_html( $site_name ) );
+        ?>
+  </span>
+<?php 
+    } else {
+        ?>
+  <a class="authica-home-link"
+     href="<?php 
+        echo esc_url( home_url( '/' ) );
+        ?>"
+     style="margin:0;">
+    &larr; <?php 
+        /* translators: %s: Site name used in the "Go to %s" link text. */
+        printf( esc_html__( 'Go to %s', 'authica' ), esc_html( $site_name ) );
+        ?>
+  </a>
+<?php 
+    }
+    ?>
+</span>
+    <?php 
+    // Trim to avoid wpautop adding stray whitespace lines
+    return trim( ob_get_clean() );
+} );
+// Shortcode [authica_forget_password]
+add_shortcode( 'authica_forget_password', function () {
+    return '<a href="#" class="authica-show-lostpass authica-forget-link">' . esc_html__( 'Lost your password?', 'authica' ) . '</a>';
+} );
+// Shortcode [authica_register]
+add_shortcode( 'authica_register', function () {
+    if ( get_option( 'users_can_register' ) ) {
+        return '<a href="#" class="authica-show-register authica-register-link">' . esc_html__( 'Register', 'authica' ) . '</a>';
+    }
+    return '';
+} );
+// Shortcode [authica]
+add_action( 'init', 'authica_register_shortcodes_and_filters' );
+function authica_register_shortcodes_and_filters() {
+    // [authica]
+    add_shortcode( 'authica', 'authica_shortcode_render' );
+    // Allow shortcodes inside these theme_mod fields.
+    $hooks = [
+        'theme_mod_authica_custom_html_1',
+        'theme_mod_authica_custom_html_2',
+        'theme_mod_authica_custom_html_3',
+        'theme_mod_authica_custom_html_4',
+        'theme_mod_authica_custom_html_5'
+    ];
+    foreach ( $hooks as $hook ) {
+        add_filter( $hook, 'authica_do_shortcodes_in_text', 9 );
+    }
+}
+
+// Shortcode callback: [authica]
+function authica_shortcode_render() {
+    return 'Authentication by <a href="https://authica.net" class="authica-link" target="_blank" rel="noopener">Authica™</a>';
+}
+
+// Run shortcodes if value is a string.
+function authica_do_shortcodes_in_text(  $value  ) {
+    return ( is_string( $value ) ? do_shortcode( $value ) : $value );
+}
+
+// Register custom page template inside the plugin
+add_filter( 'theme_page_templates', function ( $templates ) {
+    $templates['templates/login-form.php'] = 'Authica Login Preview';
+    return $templates;
+} );
+add_filter( 'template_include', function ( $template ) {
+    if ( is_page() && get_the_ID() === intval( get_option( 'authica_preview_page_id' ) ) ) {
+        $custom_template = plugin_dir_path( __FILE__ ) . 'templates/login-form.php';
+        if ( file_exists( $custom_template ) ) {
+            return $custom_template;
+        }
+    }
+    return $template;
+} );
+// Replace the default WordPress login/register/lost-password screens with your Authica page.
+add_action( 'login_init', function () {
+    // Don't interfere with AJAX, admin, or REST.
+    if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
+        return;
+    }
+    if ( is_admin() ) {
+        return;
+    }
+    if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+        return;
+    }
+    // Only handle GET requests (POST must reach core).
+    $method = ( isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET' );
+    if ( $method === 'POST' ) {
+        return;
+    }
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+    $action = ( isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '' );
+    // --- Let core handle these (no redirect) ---
+    // Password reset handlers fire via login_form_rp/resetpass; don't pre-empt here.
+    if ( $action === 'rp' || $action === 'resetpass' ) {
+        return;
+    }
+    // Core informational/flow states – allow.
+    if ( in_array( $action, [
+        'checkemail',
+        'confirm_admin_email',
+        'postpass',
+        'loggedout'
+    ], true ) ) {
+        return;
+    }
+    // --- Handle logout explicitly so cookies are cleared ---
+    if ( $action === 'logout' ) {
+        /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+        $nonce = ( isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '' );
+        if ( wp_verify_nonce( $nonce, 'log-out' ) ) {
+            wp_logout();
+            $to = add_query_arg( 'loggedout', 'true', authica_get_preview_url( [
+                'show' => 'login',
+            ] ) );
+            nocache_headers();
+            wp_safe_redirect( $to );
+            exit;
+        }
+        // Bad/missing nonce: let core render the error page.
+        return;
+    }
+    // --- Your redirects ---
+    if ( $action === 'register' ) {
+        wp_safe_redirect( authica_get_preview_url( [
+            'show' => 'register',
+        ] ) );
+        exit;
+    }
+    if ( $action === 'lostpassword' || $action === 'retrievepassword' ) {
+        wp_safe_redirect( authica_get_preview_url( [
+            'show' => 'lostpass',
+        ] ) );
+        exit;
+    }
+    // Bare /wp-login.php or 'login' → your login UI.
+    wp_safe_redirect( authica_get_preview_url( [
+        'show' => 'login',
+    ] ) );
+    exit;
+} );
+// Separate hook to redirect the reset password link
+add_action( 'login_init', 'authica_catch_reset_links', 0 );
+add_action( 'login_form_rp', 'authica_catch_reset_links', 0 );
+add_action( 'login_form_resetpass', 'authica_catch_reset_links', 0 );
+function authica_catch_reset_links() {
+    // Only act on GET
+    $method = ( isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '' );
+    if ( $method === 'POST' ) {
+        return;
+    }
+    // Only on rp/resetpass
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only query param used for routing; no data is modified here. */
+    $action = ( isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '' );
+    if ( $action !== 'rp' && $action !== 'resetpass' ) {
+        return;
+    }
+    // Read & sanitize args
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+    $login = ( isset( $_GET['login'] ) ? sanitize_user( wp_unslash( $_GET['login'] ), true ) : '' );
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+    $key = ( isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '' );
+    if ( $login === '' || $key === '' ) {
+        return;
+    }
+    // Validate token with Core; if bad, let Core handle its own error UI
+    $user = check_password_reset_key( $key, $login );
+    if ( is_wp_error( $user ) ) {
+        return;
+    }
+    // Set the cookie Core uses ("login:key"), session cookie
+    $cookie_name = 'wp-resetpass-' . COOKIEHASH;
+    $cookie_value = $login . ':' . $key;
+    $path = wp_parse_url( site_url( '/' ), PHP_URL_PATH );
+    if ( !$path ) {
+        $path = '/';
+    }
+    setcookie(
+        $cookie_name,
+        $cookie_value,
+        0,
+        $path,
+        COOKIE_DOMAIN,
+        is_ssl(),
+        true
+    );
+    // Build Authica reset page URL & preserve locale
+    $dest = authica_get_preview_url( [
+        'show' => 'resetpass',
+    ] );
+    $dest = add_query_arg( [
+        'login' => $login,
+        'key'   => $key,
+    ], $dest );
+    // Preserve wp_lang in the redirect (read-only param; no privileged action).
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only localization param propagated to redirect; no data is modified */
+    $wp_lang_raw = ( isset( $_GET['wp_lang'] ) ? sanitize_text_field( (string) wp_unslash( $_GET['wp_lang'] ) ) : '' );
+    if ( $wp_lang_raw !== '' ) {
+        // Allow only safe chars, then validate against installed locales.
+        $wp_lang = preg_replace( '/[^A-Za-z0-9_\\-]/', '', $wp_lang_raw );
+        $allowed_locales = get_available_languages();
+        if ( !in_array( 'en_US', $allowed_locales, true ) ) {
+            $allowed_locales[] = 'en_US';
+        }
+        if ( in_array( $wp_lang, $allowed_locales, true ) ) {
+            $dest = add_query_arg( 'wp_lang', $wp_lang, $dest );
+        }
+    }
+    // Allow host for safe redirect
+    add_filter( 'allowed_redirect_hosts', static function ( $hosts ) use($dest) {
+        $h = wp_parse_url( $dest, PHP_URL_HOST );
+        if ( $h ) {
+            $hosts[] = $h;
+            $hosts[] = ( strpos( $h, 'www.' ) === 0 ? substr( $h, 4 ) : 'www.' . $h );
+        }
+        return array_unique( $hosts );
+    } );
+    nocache_headers();
+    if ( !headers_sent() ) {
+        wp_safe_redirect( $dest, 302 );
+        exit;
+    }
+    // Fallback if some notice already sent headers
+    echo '<script>location.replace(' . wp_json_encode( $dest ) . ');</script>';
+    exit;
+}
+
+// Strength Meter Loads on Enter New Pass Form
+add_action( 'wp_enqueue_scripts', function () {
+    // Use your actual Authica page check here!
+    if ( authica_is_authica_screen() ) {
+        wp_enqueue_script( 'zxcvbn-async' );
+        wp_enqueue_script( 'password-strength-meter' );
+    }
+} );
+// Force HTTPS for All Media URLs
+add_filter( 'wp_get_attachment_url', function ( $url ) {
+    return preg_replace( '/^http:/i', 'https:', $url );
+} );
+add_filter( 'wp_get_attachment_url', function ( $url ) {
+    return preg_replace( '/^http:/i', 'https:', $url );
+} );
+// Force HTTPS for any media URL (used in Customizer preview)
+function authica_force_https_url(  $url  ) {
+    return preg_replace( '/^http:/i', 'https:', $url );
+}
+
+// Load System font stacks
+function authica_get_system_fonts() {
+    return array(
+        'Arial'           => 'Arial, "Noto Sans", Helvetica, sans-serif',
+        'Helvetica'       => '"Helvetica Neue", Helvetica, Arial, "Noto Sans", sans-serif',
+        'Georgia'         => 'Georgia, "Noto Serif", serif',
+        'Times New Roman' => '"Times New Roman", Times, "Noto Serif", "Droid Serif", serif',
+        'Courier New'     => '"Courier New", Courier, "Noto Sans Mono", monospace',
+        'Verdana'         => 'Verdana, "DejaVu Sans", "Noto Sans", sans-serif',
+        'Tahoma'          => 'Tahoma, Verdana, "Noto Sans", sans-serif',
+        'Trebuchet MS'    => '"Trebuchet MS", "Segoe UI", "Noto Sans", sans-serif',
+        'Impact'          => 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif',
+        'Comic Sans MS'   => '"Comic Sans MS", "Comic Neue", "Noto Sans", cursive, sans-serif',
+    );
+}
+
+// Load Google fonts: keep canonical keys/values
+function authica_get_google_fonts() {
+    return array(
+        'Roboto'                => 'Roboto',
+        'Open Sans'             => 'Open Sans',
+        'Lato'                  => 'Lato',
+        'Montserrat'            => 'Montserrat',
+        'Poppins'               => 'Poppins',
+        'Playfair Display'      => 'Playfair Display',
+        'Oswald'                => 'Oswald',
+        'Raleway'               => 'Raleway',
+        'Pacifico'              => 'Pacifico',
+        'Dancing Script'        => 'Dancing Script',
+        'Great Vibes'           => 'Great Vibes',
+        'Lobster'               => 'Lobster',
+        'Caveat'                => 'Caveat',
+        'Bangers'               => 'Bangers',
+        'Shadows Into Light'    => 'Shadows Into Light',
+        'Architects Daughter'   => 'Architects Daughter',
+        'Indie Flower'          => 'Indie Flower',
+        'Amatic SC'             => 'Amatic SC',
+        'Baloo 2'               => 'Baloo 2',
+        'Fredoka'               => 'Fredoka',
+        'Nunito'                => 'Nunito',
+        'Nunito Sans'           => 'Nunito Sans',
+        'Inter'                 => 'Inter',
+        'Work Sans'             => 'Work Sans',
+        'Source Sans Pro'       => 'Source Sans Pro',
+        'Noto Sans'             => 'Noto Sans',
+        'Mulish'                => 'Mulish',
+        'Rubik'                 => 'Rubik',
+        'IBM Plex Sans'         => 'IBM Plex Sans',
+        'DM Sans'               => 'DM Sans',
+        'Mukta'                 => 'Mukta',
+        'Fira Sans'             => 'Fira Sans',
+        'Hind'                  => 'Hind',
+        'Karla'                 => 'Karla',
+        'Asap'                  => 'Asap',
+        'Titillium Web'         => 'Titillium Web',
+        'Exo 2'                 => 'Exo 2',
+        'Barlow'                => 'Barlow',
+        'Quicksand'             => 'Quicksand',
+        'Maven Pro'             => 'Maven Pro',
+        'Varela Round'          => 'Varela Round',
+        'Jost'                  => 'Jost',
+        'Heebo'                 => 'Heebo',
+        'Prompt'                => 'Prompt',
+        'Kanit'                 => 'Kanit',
+        'Urbanist'              => 'Urbanist',
+        'Plus Jakarta Sans'     => 'Plus Jakarta Sans',
+        'Manrope'               => 'Manrope',
+        'Be Vietnam Pro'        => 'Be Vietnam Pro',
+        'Catamaran'             => 'Catamaran',
+        'Libre Franklin'        => 'Libre Franklin',
+        'Palanquin'             => 'Palanquin',
+        'Signika'               => 'Signika',
+        'Signika Negative'      => 'Signika Negative',
+        'Merriweather'          => 'Merriweather',
+        'Roboto Slab'           => 'Roboto Slab',
+        'Lora'                  => 'Lora',
+        'Crimson Text'          => 'Crimson Text',
+        'Cormorant Garamond'    => 'Cormorant Garamond',
+        'Bitter'                => 'Bitter',
+        'Spectral'              => 'Spectral',
+        'Domine'                => 'Domine',
+        'PT Serif'              => 'PT Serif',
+        'Noto Serif'            => 'Noto Serif',
+        'Cardo'                 => 'Cardo',
+        'Vollkorn'              => 'Vollkorn',
+        'Alegreya'              => 'Alegreya',
+        'Alegreya SC'           => 'Alegreya SC',
+        'Playfair Display SC'   => 'Playfair Display SC',
+        'Cormorant'             => 'Cormorant',
+        'Libre Baskerville'     => 'Libre Baskerville',
+        'Cinzel'                => 'Cinzel',
+        'Cinzel Decorative'     => 'Cinzel Decorative',
+        'Prata'                 => 'Prata',
+        'Old Standard TT'       => 'Old Standard TT',
+        'DM Serif Text'         => 'DM Serif Text',
+        'DM Serif Display'      => 'DM Serif Display',
+        'Abril Fatface'         => 'Abril Fatface',
+        'Alfa Slab One'         => 'Alfa Slab One',
+        'Arvo'                  => 'Arvo',
+        'Zilla Slab'            => 'Zilla Slab',
+        'Rokkitt'               => 'Rokkitt',
+        'Francois One'          => 'Francois One',
+        'Fjalla One'            => 'Fjalla One',
+        'Anton'                 => 'Anton',
+        'Bebas Neue'            => 'Bebas Neue',
+        'Staatliches'           => 'Staatliches',
+        'Righteous'             => 'Righteous',
+        'Russo One'             => 'Russo One',
+        'Yanone Kaffeesatz'     => 'Yanone Kaffeesatz',
+        'Exo'                   => 'Exo',
+        'Teko'                  => 'Teko',
+        'Comfortaa'             => 'Comfortaa',
+        'Baloo Bhai 2'          => 'Baloo Bhai 2',
+        'Baloo Tamma 2'         => 'Baloo Tamma 2',
+        'Fredoka One'           => 'Fredoka One',
+        'Kodchasan'             => 'Kodchasan',
+        'Sacramento'            => 'Sacramento',
+        'Satisfy'               => 'Satisfy',
+        'Courgette'             => 'Courgette',
+        'Kaushan Script'        => 'Kaushan Script',
+        'Alex Brush'            => 'Alex Brush',
+        'Allura'                => 'Allura',
+        'Parisienne'            => 'Parisienne',
+        'Herr Von Muellerhoff'  => 'Herr Von Muellerhoff',
+        'Tangerine'             => 'Tangerine',
+        'Marck Script'          => 'Marck Script',
+        'Yellowtail'            => 'Yellowtail',
+        'Pinyon Script'         => 'Pinyon Script',
+        'Handlee'               => 'Handlee',
+        'Gloria Hallelujah'     => 'Gloria Hallelujah',
+        'Patrick Hand'          => 'Patrick Hand',
+        'Patrick Hand SC'       => 'Patrick Hand SC',
+        'Covered By Your Grace' => 'Covered By Your Grace',
+        'Permanent Marker'      => 'Permanent Marker',
+        'Rock Salt'             => 'Rock Salt',
+        'Nothing You Could Do'  => 'Nothing You Could Do',
+        'Coming Soon'           => 'Coming Soon',
+        'Reenie Beanie'         => 'Reenie Beanie',
+        'Kalam'                 => 'Kalam',
+        'Gochi Hand'            => 'Gochi Hand',
+        'Short Stack'           => 'Short Stack',
+        'Chewy'                 => 'Chewy',
+        'Londrina Solid'        => 'Londrina Solid',
+        'Londrina Outline'      => 'Londrina Outline',
+        'Luckiest Guy'          => 'Luckiest Guy',
+        'Boogaloo'              => 'Boogaloo',
+        'Gluten'                => 'Gluten',
+        'Concert One'           => 'Concert One',
+        'Lilita One'            => 'Lilita One',
+        'Bungee'                => 'Bungee',
+        'Bungee Shade'          => 'Bungee Shade',
+        'Source Code Pro'       => 'Source Code Pro',
+        'JetBrains Mono'        => 'JetBrains Mono',
+        'Inconsolata'           => 'Inconsolata',
+        'Fira Code'             => 'Fira Code',
+        'Share Tech Mono'       => 'Share Tech Mono',
+        'Space Mono'            => 'Space Mono',
+        'Major Mono Display'    => 'Major Mono Display',
+    );
+}
+
+// Load Combined fonts for VALUE usage
+function authica_get_combined_fonts() {
+    $options = authica_get_system_fonts();
+    if ( get_theme_mod( 'authica_enable_google_fonts', false ) ) {
+        // Merge Google families as additional choices (value = canonical family name)
+        $options = $options + authica_get_google_fonts();
+    }
+    return $options;
+}
+
+// Collect selected Google fonts from Customizer
+function authica_get_selected_google_fonts() {
+    if ( !get_theme_mod( 'authica_enable_google_fonts', false ) ) {
+        return array();
+    }
+    // Fonts used by Authica (from theme_mods)
+    $candidates = array(
+        get_theme_mod( 'authica_title_font_family', '' ),
+        get_theme_mod( 'authica_form_text_font', '' ),
+        get_theme_mod( 'authica_input_font', '' ),
+        get_theme_mod( 'authica_button_font_family', '' )
+    );
+    $selected = array();
+    foreach ( $candidates as $font ) {
+        $font = trim( (string) $font );
+        if ( $font === '' ) {
+            continue;
+        }
+        // Strip " (Google)" suffix if it's ever stored that way
+        $clean = preg_replace( '/\\s*\\(Google\\)\\s*$/', '', $font );
+        if ( !in_array( $clean, $selected, true ) ) {
+            $selected[] = $clean;
+        }
+    }
+    return $selected;
+}
+
+function authica_get_google_fonts_url_from_settings() {
+    // Get the list of selected Google font families (e.g. [ 'Poppins', 'Oswald' ])
+    $fonts = authica_get_selected_google_fonts();
+    if ( empty( $fonts ) ) {
+        return '';
+    }
+    // Convert "Poppins" → "Poppins", "Playfair Display" → "Playfair+Display", etc.
+    $families = array_map( static function ( $font ) {
+        return str_replace( ' ', '+', trim( $font ) );
+    }, $fonts );
+    // Classic Google Fonts endpoint – very tolerant and reliable
+    $family_param = implode( '|', $families );
+    return 'https://fonts.googleapis.com/css?family=' . implode( '|', $families ) . '&display=swap';
+}
+
+function authica_enqueue_google_fonts_style() {
+    $url = authica_get_google_fonts_url_from_settings();
+    if ( $url ) {
+        // Use plugin version (or theme version) as a generic cache-buster.
+        $version = ( defined( 'AUTHICA_VERSION' ) ? AUTHICA_VERSION : wp_get_theme()->get( 'Version' ) );
+        wp_enqueue_style(
+            'authica-google-fonts',
+            $url,
+            array(),
+            $version
+        );
+    }
+}
+
+// Separate helper for UI LABELS ONLY
+function authica_get_combined_font_labels_for_control() {
+    $labels = authica_get_system_fonts();
+    // Convert stacks to clean labels for the dropdown
+    foreach ( $labels as $k => $stack ) {
+        $labels[$k] = $k;
+    }
+    if ( get_theme_mod( 'authica_enable_google_fonts', false ) ) {
+        foreach ( authica_get_google_fonts() as $k => $v ) {
+            $labels[$k] = $v . ' (Google)';
+            // label decoration ONLY
+        }
+    }
+    return $labels;
+}
+
+// Font localize to pass labels for the dropdown
+add_action( 'customize_controls_enqueue_scripts', function () {
+    wp_enqueue_script(
+        'authica-font-picker',
+        plugins_url( 'assets/js/font-picker.js', __FILE__ ),
+        array('jquery', 'customize-controls'),
+        '1.0',
+        true
+    );
+    wp_localize_script( 'authica-font-picker', 'AuthicaFonts', array(
+        'options'      => authica_get_combined_font_labels_for_control(),
+        'google_fonts' => authica_get_google_fonts(),
+        'system_fonts' => authica_get_system_fonts(),
+    ) );
+} );
+// Custom Query Vars
+add_filter( 'query_vars', function ( $vars ) {
+    $vars[] = 'authica_verify_result';
+    $vars[] = 'msg';
+    $vars[] = 'uid';
+    $vars[] = 'token';
+    return $vars;
+} );
+//Load Authica admin CSS on Authica pages only.
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+    // Covers top-level and Authica subpages
+    $is_authica = strpos( $hook, 'toplevel_page_authica' ) === 0 || strpos( $hook, 'authica_page_authica-' ) === 0 || $hook === 'authica_page_authica-about';
+    if ( !$is_authica ) {
+        return;
+    }
+    // Build URL RELATIVE TO THIS FILE (bullet-proof)
+    $css_rel_path = 'assets/css/admin.css';
+    $css_url = plugins_url( $css_rel_path, __FILE__ );
+    $css_file = plugin_dir_path( __FILE__ ) . $css_rel_path;
+    // Use filemtime for cache-busting while developing
+    $ver = ( file_exists( $css_file ) ? filemtime( $css_file ) : '1.0.0' );
+    wp_enqueue_style(
+        'authica-admin',
+        $css_url,
+        [],
+        $ver
+    );
+} );
+// Show notice only on Authica > About (PHPCS-safe)
+if ( !function_exists( 'authica_is_about_screen' ) ) {
+    function authica_is_about_screen() : bool {
+        if ( !is_admin() ) {
+            return false;
+        }
+        // Slugs you consider "about/welcome" pages.
+        $about_slugs = apply_filters( 'authica_about_slugs', array('authica-about', 'authica-welcome') );
+        // 1) Prefer current screen id (no nonce needed, read-only)
+        if ( function_exists( 'get_current_screen' ) ) {
+            $screen = get_current_screen();
+            if ( $screen ) {
+                $about_ids = apply_filters( 'authica_about_screen_ids', array(
+                    'toplevel_page_authica-about',
+                    'toplevel_page_authica-welcome',
+                    'authica_page_authica-about',
+                    'authica_page_authica-welcome'
+                ) );
+                if ( in_array( $screen->id, $about_ids, true ) ) {
+                    return true;
+                }
+            }
+        }
+        // 2) Fallback: read-only check of ?page= (no state change).
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only detection of current admin page.
+        $page = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+        return $page && in_array( $page, $about_slugs, true );
+    }
+
+}
+// AJAX: persist dismissal notice per user
+add_action( 'wp_ajax_authica_dismiss_notice', function () {
+    check_ajax_referer( 'authica_notice_nonce' );
+    $key = ( isset( $_POST['key'] ) ? sanitize_key( wp_unslash( $_POST['key'] ) ) : '' );
+    if ( $key === '' ) {
+        wp_send_json_error( 'bad_key' );
+    }
+    $uid = get_current_user_id();
+    if ( !$uid ) {
+        wp_send_json_error( 'no_user' );
+    }
+    $map = get_user_meta( $uid, 'authica_dismissed_notices', true );
+    if ( !is_array( $map ) ) {
+        $map = [];
+    }
+    $map[$key] = time();
+    update_user_meta( $uid, 'authica_dismissed_notices', $map );
+    wp_send_json_success();
+} );
+// Show the notice if not dismissed yet
+add_action( 'admin_notices', function () {
+    if ( !authica_is_about_screen() ) {
+        return;
+    }
+    // (optional) gate by Pro
+    $is_pro = defined( 'AUTHICA_PRO_ACTIVE' ) && AUTHICA_PRO_ACTIVE || (bool) get_option( 'authica_is_pro', false );
+    if ( !$is_pro ) {
+        return;
+    }
+    // already dismissed?
+    $key = 'pro_thanks_v1';
+    $map = get_user_meta( get_current_user_id(), 'authica_dismissed_notices', true );
+    if ( is_array( $map ) && isset( $map[$key] ) ) {
+        return;
+    }
+    $nonce = wp_create_nonce( 'authica_notice_nonce' );
+    echo '<div class="notice notice-success is-dismissible authica-pro-thanks" data-key="' . esc_attr( $key ) . '">
+		<p>🎉 <strong>' . esc_html__( 'Thank you for purchasing Authica™ Pro!', 'authica' ) . '</strong> ' . esc_html__( 'You now have access to Email Verification and Bot Protection, with more on the way.', 'authica' ) . '</p>
+	</div>
+	<script>
+	(function(){
+		document.addEventListener("click",function(e){
+			var btn = e.target.closest(".authica-pro-thanks .notice-dismiss");
+			if(!btn) return;
+			var box = btn.closest(".authica-pro-thanks");
+			var fd = new FormData();
+			fd.append("action","authica_dismiss_notice");
+			fd.append("key", box.getAttribute("data-key"));
+			fd.append("_ajax_nonce","' . esc_js( $nonce ) . '");
+			fetch(ajaxurl,{method:"POST",credentials:"same-origin",body:fd});
+		});
+	})();
+	</script>';
+} );
+// Temporary helper to reset notice (remove after use).
+// Visit any Authica admin page with a nonce-protected URL to re-enable notices.
+add_action( 'admin_init', function () {
+    if ( !is_admin() || !current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    // Read-only check of the query var (nonce verified below before any mutation).
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified with check_admin_referer() before mutating.
+    $reset_requested = isset( $_GET['authica_reset_notices'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['authica_reset_notices'] ) );
+    if ( !$reset_requested ) {
+        return;
+    }
+    // Verify nonce before doing anything that mutates state.
+    check_admin_referer( 'authica_reset_notices', '_authica_nonce' );
+    delete_user_meta( get_current_user_id(), 'authica_dismissed_notices' );
+    // Clean up the URL (remove query args & nonce) and redirect safely.
+    wp_safe_redirect( remove_query_arg( array('authica_reset_notices', '_authica_nonce') ) );
+    exit;
+} );
+// --- Helper for branding ---------------------------------------------------------------
+function authica_brand_from_header() : string {
+    $site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+    $host = preg_replace( '/^www\\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+    return 'From: ' . $site . ' <no-reply@' . $host . '>';
+}
+
+/** 1) User changes their email address */
+add_filter(
+    'email_change_email',
+    function ( $email, $user, $userdata ) {
+        $site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+        $email['subject'] = sprintf( 
+            /* translators: 1: Site name. */
+            __( 'Your email address was changed on %1$s', 'authica' ),
+            $site
+         );
+        $headers = ( isset( $email['headers'] ) ? (array) $email['headers'] : array() );
+        $headers[] = authica_brand_from_header();
+        $email['headers'] = $headers;
+        return $email;
+    },
+    10,
+    3
+);
+/** 2a) New user notification to the user */
+add_filter(
+    'wp_new_user_notification_email',
+    function ( $email, $user, $blogname ) {
+        $site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+        $email['subject'] = sprintf( 
+            /* translators: 1: Site name. */
+            __( 'Welcome to %1$s', 'authica' ),
+            $site
+         );
+        $headers = ( isset( $email['headers'] ) ? (array) $email['headers'] : array() );
+        $headers[] = authica_brand_from_header();
+        $email['headers'] = $headers;
+        return $email;
+    },
+    10,
+    3
+);
+/** 2b) New user notification to the admin */
+add_filter(
+    'wp_new_user_notification_email_admin',
+    function ( $email, $user, $blogname ) {
+        $site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+        $email['subject'] = sprintf( 
+            /* translators: 1: Site name. */
+            __( 'New user registered on %1$s', 'authica' ),
+            $site
+         );
+        $headers = ( isset( $email['headers'] ) ? (array) $email['headers'] : array() );
+        $headers[] = authica_brand_from_header();
+        $email['headers'] = $headers;
+        return $email;
+    },
+    10,
+    3
+);
+/** 3) Admin notification when a user’s password is changed (optional) */
+add_filter(
+    'wp_password_change_notification_email',
+    function ( $email, $user, $blogname ) {
+        $site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+        $email['subject'] = sprintf( 
+            /* translators: 1: Site name. */
+            __( 'A user’s password was changed on %1$s', 'authica' ),
+            $site
+         );
+        $headers = ( isset( $email['headers'] ) ? (array) $email['headers'] : array() );
+        $headers[] = authica_brand_from_header();
+        $email['headers'] = $headers;
+        return $email;
+    },
+    10,
+    3
+);
+// --- Helper for branding ---------------------------------------------------------------
+// --- Helpers for brute IPs -------------------------------------------------------------
+if ( !function_exists( 'authica_delete_transients_by_prefix' ) ) {
+    /**
+     * Delete transients (and their timeouts) that match one or more name prefixes.
+     *
+     * @param array $prefixes List of transient name prefixes, e.g. array( 'authica_brute_' ).
+     */
+    function authica_delete_transients_by_prefix(  $prefixes  ) {
+        if ( empty( $prefixes ) || !is_array( $prefixes ) ) {
+            return;
+        }
+        global $wpdb;
+        foreach ( $prefixes as $prefix ) {
+            $prefix = (string) $prefix;
+            if ( '' === $prefix ) {
+                continue;
+            }
+            $like_transient = $wpdb->esc_like( '_transient_' . $prefix ) . '%';
+            $like_timeout = $wpdb->esc_like( '_transient_timeout_' . $prefix ) . '%';
+            /* phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching */
+            $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $like_transient, $like_timeout ) );
+        }
+    }
+
+}
+if ( !function_exists( 'authica_demo_cleanup_pro_leftovers' ) ) {
+    /**
+     * When running the DEMO/Free build, clean up leftover Brute/Stealth state from Pro.
+     *
+     * - Removes brute-added IPs from the deny list (manual entries are preserved).
+     * - Clears brute/stealth meta + transients.
+     * - Clears the retention cron hook.
+     *
+     * Runs in admin only. Will re-run on the same version if leftovers exist
+     * (fixes PRO → DEMO switching without bumping AUTHICA_VERSION).
+     */
+    function authica_demo_cleanup_pro_leftovers() {
+        if ( !is_admin() || !current_user_can( 'manage_options' ) ) {
+            return;
+        }
+        $ver = ( defined( 'AUTHICA_VERSION' ) ? (string) AUTHICA_VERSION : 'unknown' );
+        $done = (string) get_option( 'authica_demo_cleanup_done', '' );
+        // Detect leftovers before deciding to skip.
+        $meta = get_option( 'authica_brute_deny_meta', array() );
+        $stealth_meta = get_option( 'authica_stealth_404_meta', array() );
+        $has_brute_leftovers = is_array( $meta ) && !empty( $meta );
+        $has_stealth_leftovers = is_array( $stealth_meta ) && !empty( $stealth_meta );
+        // If we've already run on this version AND there is nothing left to clean, bail out.
+        if ( $done === $ver && !$has_brute_leftovers && !$has_stealth_leftovers ) {
+            return;
+        }
+        // Remove brute-added IPs from the deny list (keep manual entries).
+        if ( $has_brute_leftovers ) {
+            $deny_raw = (string) get_option( 'authica_ip_deny_list', '' );
+            $lines = preg_split( '/\\r\\n|\\r|\\n/', $deny_raw );
+            if ( !is_array( $lines ) ) {
+                $lines = array();
+            }
+            $lines = array_values( array_filter( array_map( static function ( $line ) {
+                return trim( (string) $line );
+            }, $lines ), static function ( $line ) {
+                return '' !== $line;
+            } ) );
+            $remove = array_flip( array_map( 'strval', array_keys( $meta ) ) );
+            $new_lines = array_values( array_filter( $lines, static function ( $line ) use($remove) {
+                return !isset( $remove[$line] );
+            } ) );
+            if ( $new_lines !== $lines ) {
+                update_option( 'authica_ip_deny_list', implode( "\n", $new_lines ) );
+            }
+        }
+        // Clear stealth transients per-IP (more reliable than prefix-only).
+        if ( $has_stealth_leftovers ) {
+            foreach ( $stealth_meta as $ip => $row ) {
+                $ip = trim( (string) $ip );
+                if ( '' === $ip ) {
+                    continue;
+                }
+                $hash = md5( $ip );
+                delete_transient( 'authica_stealth_404_' . $hash );
+                delete_transient( 'authica_stealth_hits_' . $hash );
+            }
+        }
+        // Clear brute + stealth housekeeping and state.
+        if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
+            wp_clear_scheduled_hook( 'authica_brute_cleanup_event' );
+        }
+        delete_option( 'authica_brute_last_cleanup' );
+        delete_option( 'authica_brute_deny_meta' );
+        delete_option( 'authica_stealth_404_meta' );
+        // Optional: if your helper exists, still do a broad transient cleanup.
+        if ( function_exists( 'authica_delete_transients_by_prefix' ) ) {
+            authica_delete_transients_by_prefix( array('authica_brute_', 'authica_stealth_404_', 'authica_stealth_hits_') );
+        }
+        update_option( 'authica_demo_cleanup_done', $ver, false );
+    }
+
+}
+// --- Helpers for brute IPs -------------------------------------------------------------
+// Main admin menu and submenus
+add_action( 'admin_menu', function () {
+    add_theme_page(
+        __( 'Authica Settings', 'authica' ),
+        __( 'Authica', 'authica' ),
+        'manage_options',
+        'authica-form-appearance',
+        'authica_redirect_to_customizer'
+    );
+    add_menu_page(
+        'Authica',
+        'Authica',
+        'manage_options',
+        'authica',
+        'authica_about_page',
+        'dashicons-shield-alt',
+        58
+    );
+    remove_submenu_page( 'authica', 'authica' );
+} );
+// Load About
+if ( is_admin() ) {
+    require_once plugin_dir_path( __FILE__ ) . 'includes/authica.php';
+}
+// Load Customizer
+add_action( 'admin_menu', function () {
+    add_submenu_page(
+        'authica',
+        'Appearance',
+        'Appearance',
+        'manage_options',
+        'authica-customizer',
+        'authica_redirect_to_customizer'
+    );
+} );
+// Load Backup and Restore
+if ( is_admin() ) {
+    require_once plugin_dir_path( __FILE__ ) . 'includes/authica-backup.php';
+}
+// Load the others
+add_action( 'plugins_loaded', function () {
+    $base = plugin_dir_path( __FILE__ );
+    // Always load shared brute retention cleanup (cron + fallback).
+    $shared_cleanup = $base . 'includes/authica-brute-retention.php';
+    if ( file_exists( $shared_cleanup ) ) {
+        require_once $shared_cleanup;
+    }
+    // Always load shared allow-list retention cleanup (cron + fallback).
+    $allow_cleanup = $base . 'includes/authica-allow-retention.php';
+    if ( file_exists( $allow_cleanup ) ) {
+        require_once $allow_cleanup;
+    }
+    if ( authica_is_pro_active() ) {
+        require_once $base . 'includes/pro/authica-email-verification.php';
+        require_once $base . 'includes/pro/authica-bot-protection.php';
+        require_once $base . 'includes/pro/authica-hide-login.php';
+        require_once $base . 'includes/pro/authica-redirect.php';
+        require_once $base . 'includes/pro/authica-ip-restriction.php';
+        require_once $base . 'includes/pro/authica-user-ip-lock.php';
+        require_once $base . 'includes/pro/authica-brute.php';
+        require_once $base . 'includes/pro/authica-2fa.php';
+        require_once $base . 'includes/pro/authica-logging.php';
+        require_once $base . 'includes/pro/authica-emergency-lockout.php';
+    } else {
+        // DEMO / Free: clean up leftover Brute/Stealth state once (admin only).
+        add_action( 'admin_init', 'authica_demo_cleanup_pro_leftovers' );
+        require_once $base . 'includes/demo/authica-email-verification.php';
+        require_once $base . 'includes/demo/authica-bot-protection.php';
+        require_once $base . 'includes/demo/authica-hide-login.php';
+        require_once $base . 'includes/demo/authica-redirect.php';
+        require_once $base . 'includes/demo/authica-ip-restriction.php';
+        require_once $base . 'includes/demo/authica-brute.php';
+        require_once $base . 'includes/demo/authica-2fa.php';
+        require_once $base . 'includes/demo/authica-logging.php';
+        require_once $base . 'includes/demo/emergency-lockout.php';
+    }
+}, 20 );
