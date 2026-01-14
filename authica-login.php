@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 1.4.1
+Version: 1.5.0
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -78,13 +78,20 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '1.4.1' );
+define( 'AUTHICA_VERSION', '1.5.0' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
 //Store and upgrade the installed version
 register_activation_hook( AUTHICA_FILE, function () {
     update_option( 'authica_version', AUTHICA_VERSION );
+} );
+// Clear scheduled Turnstile Analytics auto-refresh when Authica is deactivated.
+// Note: “Real cron accuracy” is achieved by configuring a *server cron* to trigger wp-cron.php.
+register_deactivation_hook( AUTHICA_FILE, function () {
+    if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
+        wp_clear_scheduled_hook( 'authica_ts_analytics_cron' );
+    }
 } );
 add_action( 'plugins_loaded', function () {
     $installed = get_option( 'authica_version' );

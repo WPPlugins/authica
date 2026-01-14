@@ -1182,3 +1182,249 @@
 		grid-column: 1 / -1;
 	}
 }
+
+/* =========================
+ * Turnstile Analytics (Admin)
+ * ========================= */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-inner{
+	max-width: 1000px;
+	width: 100%;
+	text-align: left;
+	margin: 0 auto;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-head{
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-head h2{
+	margin: 0;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-head__desc{
+	margin: 6px 0 0;
+}
+
+/* Missing token/account notice spacing */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-notice-missing{
+	margin-top: 12px;
+}
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-notice-missing__p{
+	margin: 8px 0;
+}
+
+/* Meta row */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-meta{
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: baseline;
+	margin-top: 12px;
+}
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-meta .description{
+	margin: 0;
+}
+
+/* KPI grid */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-kpis{
+	display: flex;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-top: 12px;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-kpi{
+	flex: 1 1 160px;
+	min-width: 150px;
+	padding: 12px 14px;
+	border: 1px solid rgba(0,0,0,.08);
+	border-radius: 12px;
+	background: #fff;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-kpi__label{
+	font-size: 12px;
+	opacity: .75;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-kpi__value{
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.2;
+	margin-top: 4px;
+}
+
+/* Totals explanation */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-totals-desc{
+	margin: 10px 0 0;
+}
+
+/* Chart block */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-chart{
+	margin-top: 14px;
+	height: 260px;
+}
+.authica-admin-wrap #authica-turnstile-analytics #authica-turnstile-chart{
+	display: block;
+	width: 100% !important;
+	height: 260px !important;
+}
+
+/* Breakdown heading */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-breakdown-title{
+	margin: 16px 0 8px;
+	font-size: 14px;
+}
+
+/* Breakdown table wrapper */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-breakdown-wrap{
+	overflow: auto;
+	border: 1px solid rgba(0,0,0,.08);
+	border-radius: 12px;
+}
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-breakdown-table{
+	margin: 0;
+	border: 0;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-ta-right{
+	text-align: right;
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-loading{
+	opacity: .8;
+}
+
+/* Note under table */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-note{
+	margin: 8px 0 0;
+	opacity: .9;
+}
+
+/* Error notice */
+.authica-admin-wrap #authica-turnstile-analytics #authica-ts-error{
+	display: none;
+	margin-top: 12px;
+}
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-error__p{
+	margin: 8px 0;
+}
+
+/* Turnstile Analytics: LEFT alignment overrides */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-inner{
+	/* was: margin: 0 auto; */
+	margin: 0;                 /* left aligned */
+}
+
+/* Keep Refresh on the far right, but keep everything else left */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-head{
+	justify-content: flex-start;
+}
+.authica-admin-wrap #authica-turnstile-analytics #authica-turnstile-refresh{
+	margin-left: auto;         /* pushes button to the right */
+}
+
+/* Make the meta row (Range / Last updated) left-aligned instead of split */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-meta{
+	justify-content: flex-start; /* was space-between */
+	gap: 18px;
+}
+
+/* Turnstile Analytics: push "Last updated" to the right */
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-meta{
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: flex-start; /* keep Range on the left */
+}
+
+.authica-admin-wrap #authica-turnstile-analytics .authica-ts-meta .description:last-child{
+	margin-left: auto; /* pushes the last <p> (Last updated) to the right */
+	text-align: right;
+}
+
+/* Turnstile Analytics: keep KPI cards 2-per-row on small screens */
+@media (max-width: 520px){
+	.authica-admin-wrap #authica-turnstile-analytics .authica-ts-kpis{
+		display: grid; /* override flex */
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px; /* keep your existing spacing */
+	}
+
+	.authica-admin-wrap #authica-turnstile-analytics .authica-ts-kpi{
+		min-width: 0;   /* critical: allow cards to shrink */
+		width: auto;
+	}
+}
+
+/* =========================================================
+   Creator Program – SaaS banner (Admin)
+   ========================================================= */
+
+.authica-creator-callout.authica-creator-callout--admin{
+  margin-top: 24px;
+  margin-bottom: 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+
+  background: rgba(47, 73, 198, 0.06);
+  border: 1px solid rgba(47, 73, 198, 0.16);
+  box-shadow: inset 4px 0 0 rgba(47, 73, 198, 0.75);
+}
+
+.authica-creator-callout.authica-creator-callout--admin .authica-creator-callout__text{
+  margin: 0 !important;
+  line-height: 1.45;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.authica-creator-callout.authica-creator-callout--admin .authica-creator-badge{
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 12px;
+  border-radius: 999px;
+
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+
+  background: rgba(47, 73, 198, 0.12);
+  border: 1px solid rgba(47, 73, 198, 0.20);
+  color: #2f49c6;
+  white-space: nowrap;
+}
+
+.authica-creator-callout.authica-creator-callout--admin .authica-creator-callout__message{
+  color: inherit;
+}
+
+.authica-creator-callout.authica-creator-callout--admin .authica-creator-callout__link,
+.authica-creator-callout.authica-creator-callout--admin .authica-creator-callout__link:visited{
+  color: #2f49c6;
+  text-decoration: none !important;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.authica-creator-callout.authica-creator-callout--admin .authica-creator-callout__link:hover,
+.authica-creator-callout.authica-creator-callout--admin .authica-creator-callout__link:focus{
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px){
+  .authica-creator-callout.authica-creator-callout--admin{
+    padding: 12px 14px;
+  }
+}

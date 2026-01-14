@@ -424,7 +424,23 @@ function authica_about_page() {
                             <?php esc_html_e( 'Request a feature', 'authica' ); ?>
                           </a>
                         </span>
-                      </p>
+                      
+                        <?php if ( 'agency' !== $plan ) : ?>
+                            <?php $creator_url = (string) apply_filters( 'authica_creator_program_url', 'https://authica.net/creator-program/' ); ?>
+
+                            <div class="authica-creator-callout authica-creator-callout--admin" role="note" aria-label="<?php esc_attr_e( 'Creator Program', 'authica' ); ?>">
+                                <p class="authica-creator-callout__text">
+                                    <strong class="authica-creator-badge"><?php esc_html_e( 'Creator Program', 'authica' ); ?></strong>
+                                    <span class="authica-creator-callout__message">
+                                        <?php esc_html_e( 'We’re inviting WordPress creators to publish an honest Authica walkthrough on YouTube.', 'authica' ); ?>
+                                    </span>
+                                    <a class="authica-creator-callout__link" href="<?php echo esc_url( $creator_url ); ?>" target="_blank" rel="noopener">
+                                        <?php esc_html_e( 'Find out more →', 'authica' ); ?>
+                                    </a>
+                                </p>
+                            </div>
+                        <?php endif; ?>
+</p>
                     <?php endif; ?>
                     <!-- /FEEDBACK -->
                   
@@ -684,136 +700,141 @@ function authica_about_page() {
         </div>
 
 		
+        <!-- Turnstile Analytics -->
         <?php
-		$ts_analytics_on      = (bool) get_option( 'authica_turnstile_analytics_enabled', 0 );
-		$ts_analytics_token   = (string) get_option( 'authica_turnstile_analytics_api_token', '' );
-		$ts_analytics_account = (string) get_option( 'authica_turnstile_analytics_account_id', '' );
-		$ts_analytics_days    = (int) get_option( 'authica_turnstile_analytics_range_days', 7 );
-		$ts_analytics_days    = max( 1, min( 29, $ts_analytics_days ) );
+        $ts_analytics_on      = (bool) get_option( 'authica_turnstile_analytics_enabled', 0 );
+        $ts_analytics_token   = (string) get_option( 'authica_turnstile_analytics_api_token', '' );
+        $ts_analytics_account = (string) get_option( 'authica_turnstile_analytics_account_id', '' );
+        $ts_analytics_days    = (int) get_option( 'authica_turnstile_analytics_range_days', 7 );
+        $ts_analytics_days    = max( 1, min( 29, $ts_analytics_days ) );
         ?>
 
-		<?php if ( ! empty( $is_pro ) && $bp_on && $ts_analytics_on ) : ?>
-            <!-- Turnstile Analytics -->
+        <?php if ( ! empty( $is_pro ) && $bp_on && $ts_analytics_on ) : ?>
             <div class="authica-card authica-card--decor" id="authica-turnstile-analytics">
-				<div class="authica-ts-inner" style="max-width:1000px;width:100%;text-align:left;">
-                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-                    <div>
-                        <h2 style="margin:0;"><?php esc_html_e( 'Turnstile Analytics', 'authica' ); ?></h2>
-                        <p class="description" style="margin:6px 0 0;">
-                            <?php esc_html_e( 'Real Turnstile analytics pulled from Cloudflare (GraphQL).', 'authica' ); ?>
-                        </p>
+                <div class="authica-ts-inner">
+                    <div class="authica-ts-head">
+                        <div class="authica-ts-head__copy">
+                            <h2><?php esc_html_e( 'Turnstile Analytics', 'authica' ); ?></h2>
+                            <p class="description authica-ts-head__desc">
+                                <?php esc_html_e( 'Real Turnstile analytics pulled from Cloudflare (GraphQL).', 'authica' ); ?>
+                            </p>
+                        </div>
+
+                        <button type="button" class="button" id="authica-turnstile-refresh">
+                            <?php esc_html_e( 'Refresh', 'authica' ); ?>
+                        </button>
                     </div>
 
-                    <button type="button" class="button" id="authica-turnstile-refresh">
-                        <?php esc_html_e( 'Refresh', 'authica' ); ?>
-                    </button>
+                    <?php if ( '' === trim( $ts_analytics_token ) || '' === trim( $ts_analytics_account ) ) : ?>
+                        <div class="notice notice-warning inline authica-ts-notice-missing">
+                            <p class="authica-ts-notice-missing__p">
+                                <?php
+                                printf(
+                                    /* translators: %s: admin URL */
+                                    esc_html__( 'Analytics is enabled, but the Cloudflare API token or Account ID is missing. Configure Turnstile Analytics in %s.', 'authica' ),
+                                    '<a href="' . esc_url( admin_url( 'admin.php?page=authica-captcha' ) ) . '">' . esc_html__( 'Bot Protection', 'authica' ) . '</a>'
+                                );
+                                ?>
+                            </p>
+                        </div>
+                    <?php else : ?>
+                        <div class="authica-ts-meta">
+                            <p class="description">
+                                <?php esc_html_e( 'Range:', 'authica' ); ?>
+                                <strong id="authica-ts-range"><?php echo (int) $ts_analytics_days; ?></strong>
+                            </p>
+
+                            <p class="description">
+                                <?php esc_html_e( 'Last updated:', 'authica' ); ?>
+                                <span id="authica-ts-updated">—</span>
+                            </p>
+                        </div>
+
+                        <div class="authica-ts-kpis">
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'Issued', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-total">—</div>
+                            </div>
+
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'Visitor solved', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-solved">—</div>
+                            </div>
+
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'API solved', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-api-solved">—</div>
+                            </div>
+
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'Failures', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-failed">—</div>
+                            </div>
+
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'Siteverify failed', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-siteverify-failed">—</div>
+                            </div>
+
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'Unclassified', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-unclassified">—</div>
+                            </div>
+
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'Other', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-other">—</div>
+                            </div>
+
+                            <div class="authica-ts-kpi">
+                                <div class="authica-ts-kpi__label"><?php esc_html_e( 'Solve rate', 'authica' ); ?></div>
+                                <div class="authica-ts-kpi__value" id="authica-ts-solve-rate">—</div>
+                            </div>
+                        </div>
+
+                        <p class="description authica-ts-totals-desc">
+                            <?php esc_html_e( 'Totals are aggregated across the selected range. The chart below shows daily totals by event bucket.', 'authica' ); ?>
+                        </p>
+
+                        <div class="authica-ts-chart">
+                            <canvas id="authica-turnstile-chart" height="260"></canvas>
+                        </div>
+
+                        <h3 class="authica-ts-breakdown-title"><?php esc_html_e( 'Event breakdown', 'authica' ); ?></h3>
+
+                        <div class="authica-ts-breakdown-wrap">
+                            <table class="widefat striped authica-ts-breakdown-table">
+                                <thead>
+                                    <tr>
+                                        <th><?php esc_html_e( 'Event type', 'authica' ); ?></th>
+                                        <th class="authica-ts-ta-right"><?php esc_html_e( 'Count', 'authica' ); ?></th>
+                                        <th class="authica-ts-ta-right"><?php esc_html_e( '% of issued', 'authica' ); ?></th>
+                                        <th class="authica-ts-ta-right"><?php esc_html_e( '% of failures', 'authica' ); ?></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="authica-ts-events">
+                                    <tr>
+                                        <td colspan="4" class="authica-ts-loading"><?php esc_html_e( 'Loading…', 'authica' ); ?></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="description authica-ts-note">
+                            <?php esc_html_e( 'Note: Event types represent events (not unique challenges). A single Turnstile challenge can generate multiple events (issued, solved, siteverify), so percentages may overlap.', 'authica' ); ?>
+                        </p>
+
+                        <div class="notice notice-warning inline" id="authica-ts-error">
+                            <p class="authica-ts-error__p"></p>
+                        </div>
+                    <?php endif; ?>
                 </div>
-
-                <?php if ( '' === trim( $ts_analytics_token ) || '' === trim( $ts_analytics_account ) ) : ?>
-                    <div class="notice notice-warning inline" style="margin-top:12px;">
-                        <p style="margin:8px 0;">
-                            <?php
-                            printf(
-                                /* translators: %s: admin URL */
-                                esc_html__( 'Analytics is enabled, but the Cloudflare API token or Account ID is missing. Configure Turnstile Analytics in %s.', 'authica' ),
-                                '<a href="' . esc_url( admin_url( 'admin.php?page=authica-captcha' ) ) . '">' . esc_html__( 'Bot Protection', 'authica' ) . '</a>'
-                            );
-                            ?>
-                        </p>
-                    </div>
-                                <?php else : ?>
-                                    <div class="authica-ts-meta" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:12px;">
-                                        <p class="description" style="margin:0;">
-                                            <?php esc_html_e( 'Range:', 'authica' ); ?>
-                                            <strong id="authica-ts-range"><?php echo (int) $ts_analytics_days; ?></strong>
-                                        </p>
-
-                                        <p class="description" style="margin:0;">
-                                            <?php esc_html_e( 'Last updated:', 'authica' ); ?>
-                                            <span id="authica-ts-updated">—</span>
-                                        </p>
-                                    </div>
-
-                                    <div class="authica-ts-kpis" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;">
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'Issued', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-total">—</div>
-                                        </div>
-
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'Visitor solved', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-solved">—</div>
-                                        </div>
-
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'API solved', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-api-solved">—</div>
-                                        </div>
-
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'Failures', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-failed">—</div>
-                                        </div>
-
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'Siteverify failed', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-siteverify-failed">—</div>
-                                        </div>
-
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'Unclassified', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-unclassified">—</div>
-                                        </div>
-
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'Other', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-other">—</div>
-                                        </div>
-
-                                        <div class="authica-ts-kpi" style="flex:1 1 160px;min-width:150px;padding:12px 14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                            <div style="font-size:12px;opacity:.75;"><?php esc_html_e( 'Solve rate', 'authica' ); ?></div>
-                                            <div style="font-size:20px;font-weight:700;line-height:1.2;margin-top:4px;" id="authica-ts-solve-rate">—</div>
-                                        </div>
-                                    </div>
-
-                                    <p class="description" style="margin:10px 0 0;">
-                                        <?php esc_html_e( 'Totals are aggregated across the selected range. The chart below shows daily totals by event bucket.', 'authica' ); ?>
-                                    </p>
-
-                                    <div style="margin-top:14px;height:260px;">
-                                        <canvas id="authica-turnstile-chart" height="260"></canvas>
-                                    </div>
-
-                                    <h3 style="margin:16px 0 8px;font-size:14px;"><?php esc_html_e( 'Event breakdown', 'authica' ); ?></h3>
-                                    <div style="overflow:auto;border:1px solid rgba(0,0,0,.08);border-radius:12px;">
-                                        <table class="widefat striped" style="margin:0;border:0;">
-                                            <thead>
-                                                <tr>
-                                                    <th><?php esc_html_e( 'Event type', 'authica' ); ?></th>
-                                                    <th style="text-align:right;"><?php esc_html_e( 'Count', 'authica' ); ?></th>
-                                                    <th style="text-align:right;"><?php esc_html_e( '% of issued', 'authica' ); ?></th>
-                                                    <th style="text-align:right;"><?php esc_html_e( '% of failures', 'authica' ); ?></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="authica-ts-events">
-                                                <tr><td colspan="4" style="opacity:.8;"><?php esc_html_e( 'Loading…', 'authica' ); ?></td></tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <p class="description" style="margin:8px 0 0;opacity:.9;">
-                                        <?php esc_html_e( 'Note: Event types represent events (not unique challenges). A single Turnstile challenge can generate multiple events (issued, solved, siteverify), so percentages may overlap.', 'authica' ); ?>
-                                    </p>
-
-                                    <div class="notice notice-warning inline" id="authica-ts-error" style="display:none;margin-top:12px;">
-                                        <p style="margin:8px 0;"></p>
-                                    </div>
-                                <?php endif; ?>
-				</div>
-			</div>
-            <!-- /Turnstile Analytics -->
+            </div>
         <?php endif; ?>
+        <!-- /Turnstile Analytics -->
 
-<!-- Intro Card -->
+
+		<!-- Intro Card -->
 		<div class="authica-card authica-card--decor">
 			<h2><?php echo $wl ? esc_html__( 'Overview', 'authica' ) : esc_html__( 'Why Authica?', 'authica' ); ?></h2>
 			<p>
