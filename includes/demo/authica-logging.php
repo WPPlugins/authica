@@ -1,369 +1,453 @@
 <?php
 /**
- * Authica – Logging & Alerts (Free Placeholder)
+ * Authica – Logging & Alerts (Demo in Free)
  *
- * Visual-only page for WordPress.org build.
- * - No DB table creation
- * - No log writes
- * - No alerts
- * - No admin-post handlers
- * - All inputs disabled
- * - Upgrade CTA only
+ * File: includes/pro/authica-logging.php
+ *
+ * This file is intentionally converted into a visual-only demo for the Free build:
+ * - No DB tables
+ * - No direct queries
+ * - No event hooks
+ * - No settings registration or saving
+ * - No admin-post actions
+ *
+ * The UI remains as a preview, with controls disabled.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Admin menu: Logging & Alerts (Pro)
- */
-add_action(
-	'admin_menu',
-	function () {
-		add_submenu_page(
-			'authica',
-			__( 'Logging & Alerts', 'authica' ),
-			__( 'Logging & Alerts', 'authica' ) . ' ' . __( '(Pro)', 'authica' ),
-			'manage_options',
-			'authica-logging',
-			'authica_logging_demo_page'
-		);
+/* --------------------------------------------------------------
+ * Admin menu + settings page (kept)
+ * -------------------------------------------------------------- */
+
+// Register Logging & Alerts under Authica (keeps it accessible by direct URL).
+add_action( 'admin_menu', function () {
+
+	add_submenu_page(
+		'authica',
+		__( 'Logging & Alerts', 'authica' ),
+		__( 'Logging & Alerts', 'authica' ),
+		'manage_options',
+		'authica-logging',
+		'authica_logging_admin_page'
+	);
+
+}, 20 );
+
+// Hide the submenu link in the left menu UI (safe: does NOT break access).
+add_action( 'admin_head', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
 	}
-);
+
+	echo '<style>
+		#adminmenu a[href="admin.php?page=authica-logging"] { display:none !important; }
+	</style>';
+} );
+
 
 /**
- * Demo renderer – all controls disabled, static sample rows.
+ * Admin page renderer (demo only).
  */
-if ( ! function_exists( 'authica_logging_demo_page' ) ) {
-	function authica_logging_demo_page() {
+if ( ! function_exists( 'authica_logging_admin_page' ) ) {
+	function authica_logging_admin_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'authica' ) );
 		}
 
-		// Fake limits + sample events for preview.
-		$allowed_limits = array( 50, 100, 250, 500 );
-		$limit          = 50;
+		// ---- Active tab (query-based; persists across links) ----------------
+		$tab = 'logging';
+		if ( isset( $_GET['authica_tab'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$maybe_tab = sanitize_key( (string) wp_unslash( $_GET['authica_tab'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( in_array( $maybe_tab, array( 'logging', 'alerts', 'activity' ), true ) ) {
+				$tab = $maybe_tab;
+			}
+		}
 
-		$demo_events = array(
+		// ---- URLs -----------------------------------------------------------
+		$base_admin_url = admin_url( 'admin.php' );
+
+		$url_logging = add_query_arg(
 			array(
-				'created_at' => '2025-12-04 16:52:49',
-				'event_type' => 'ip_block',
-				'context'    => 'login',
-				'user_label' => '—',
-				'ip'         => '37.19.213.153',
-				'message'    => __( 'IP 37.19.213.153 was blocked in context "login" (reason: default).', 'authica' ),
+				'page'        => 'authica-logging',
+				'authica_tab' => 'logging',
 			),
+			$base_admin_url
+		);
+
+		$url_alerts = add_query_arg(
 			array(
-				'created_at' => '2025-12-03 10:15:12',
+				'page'        => 'authica-logging',
+				'authica_tab' => 'alerts',
+			),
+			$base_admin_url
+		);
+
+		$url_activity = add_query_arg(
+			array(
+				'page'        => 'authica-logging',
+				'authica_tab' => 'activity',
+			),
+			$base_admin_url
+		);
+
+		// Demo defaults (display only).
+		$logging_on       = true;
+		$log_ip_blocks    = true;
+		$log_login_ok     = false;
+		$log_login_fail   = true;
+		$retention_days   = 30;
+		$max_rows         = 5000;
+
+		$alerts_on        = false;
+		$alerts_email     = '';
+		$alerts_threshold = 10;
+		$admin_email      = (string) get_option( 'admin_email' );
+
+		// Demo activity rows (static preview).
+		$demo_events = array(
+			(object) array(
+				'created_at' => gmdate( 'Y-m-d H:i:s', time() - 60 ),
+				'event_type' => 'ip_block',
+				'context'    => 'ip_restriction',
+				'user_id'    => 0,
+				'ip'         => '203.0.113.10',
+				'message'    => __( 'IP 203.0.113.10 was blocked in context "login" (reason: deny_list).', 'authica' ),
+			),
+			(object) array(
+				'created_at' => gmdate( 'Y-m-d H:i:s', time() - 300 ),
 				'event_type' => 'login_failed',
 				'context'    => 'login',
-				'user_label' => '—',
-				'ip'         => '198.51.100.42',
-				'message'    => __( 'Failed login attempt for username "demo_user".', 'authica' ),
+				'user_id'    => 0,
+				'ip'         => '198.51.100.24',
+				'message'    => __( 'Failed login attempt for username "admin".', 'authica' ),
+			),
+			(object) array(
+				'created_at' => gmdate( 'Y-m-d H:i:s', time() - 900 ),
+				'event_type' => 'login_success',
+				'context'    => 'login',
+				'user_id'    => 1,
+				'ip'         => '192.0.2.55',
+				'message'    => __( 'User admin successfully logged in.', 'authica' ),
 			),
 		);
 
-		$admin_email = (string) get_option( 'admin_email' );
 		?>
-		<div class="wrap authica-admin-wrap is-free">
-			<h1 style="display:flex;align-items:center;gap:.4em;margin-bottom:.4em;">
-				<?php esc_html_e( 'Logging & Alerts', 'authica' ); ?>
-				<span class="dashicons dashicons-lock" aria-hidden="true"></span>
-			</h1>
+		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--logging is-free">
 
-			<!-- Intro card -->
-			<div class="authica-card authica-card--decor">
-				<p class="description authica-desc-wide">
-					<?php esc_html_e(
-						'Authica can record important security events (IP blocks, login attempts, verification flows) and send alerts when suspicious activity is detected.',
-						'authica'
-					); ?>
-					<br />
-					<strong>
-						<?php esc_html_e(
-							'This is a Pro feature. The UI below is a preview and disabled in the Free version.',
-							'authica'
-						); ?>
-					</strong>
-				</p>
+			<div class="authica-saas-header authica-saas-pagehead">
+				<div class="authica-saas-header__left authica-saas-pagehead__left">
+					<div class="authica-saas-pagehead__text">
+                        <h1 class="authica-saas-pagehead__title authica-saas-title--lock">
+                            <?php esc_html_e( 'Logging and Alerts', 'authica' ); ?>
+                            <span class="dashicons dashicons-lock authica-saas-title__lock" aria-hidden="true"></span>
+                        </h1>
+						<p class="authica-saas-pagehead__subtitle">
+							<?php esc_html_e( 'Record important security events (IP blocks and login activity) and optionally receive email alerts when suspicious behavior is detected. Retention and size limits help keep the log fast and tidy on busy sites.', 'authica' ); ?>
+							<br>
+							<strong><?php esc_html_e( 'This is a Pro feature. The UI below is a preview and disabled in the Free version.', 'authica' ); ?></strong>
+						</p>
+					</div>
+				</div>
+
+				<div class="authica-saas-header__actions">
+					<a class="authica-saas-iconbtn authica-saas-iconbtn--back"
+					   href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
+					   aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
+					   title="<?php echo esc_attr__( 'Back', 'authica' ); ?>">
+						<span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+					</a>
+				</div>
 			</div>
 
-			<!-- Settings form (visual only, disabled) -->
-			<form class="authica-settings-form authica-card--locked" action="#" method="post" onsubmit="return false;">
+			<nav class="authica-saas-tabs" aria-label="<?php echo esc_attr__( 'Logging & Alerts tabs', 'authica' ); ?>">
+				<a class="authica-saas-tab <?php echo ( 'logging' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_logging ); ?>">
+					<?php esc_html_e( 'Settings', 'authica' ); ?>
+				</a>
+				<a class="authica-saas-tab <?php echo ( 'alerts' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_alerts ); ?>">
+					<?php esc_html_e( 'Alerts', 'authica' ); ?>
+				</a>
+				<a class="authica-saas-tab <?php echo ( 'activity' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_activity ); ?>">
+					<?php esc_html_e( 'Recent Activity', 'authica' ); ?>
+				</a>
+			</nav>
 
-				<!-- Logging Settings card -->
-				<div class="authica-card authica-card--decor authica-card--locked">
-					<h2><?php esc_html_e( 'Logging Settings', 'authica' ); ?></h2>
+			<div class="authica-saas-stack">
 
-					<table class="form-table" role="presentation">
-						<tr>
-							<th scope="row">
-								<label for="authica_logging_enabled_demo">
-									<?php esc_html_e( 'Enable Logging', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="authica_logging_enabled_demo" checked disabled />
-									<?php esc_html_e( 'Record security-related events in the Authica log table.', 'authica' ); ?>
-								</label>
-							</td>
-						</tr>
+				<?php if ( 'logging' === $tab ) : ?>
 
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Events to Log', 'authica' ); ?></th>
-							<td>
-								<fieldset>
+					<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-saas-card--locked">
+						<h2 class="authica-saas-h2"><?php esc_html_e( 'Logging Settings', 'authica' ); ?></h2>
+						<p class="authica-saas-help">
+							<?php esc_html_e( 'Preview only. In Pro, enable logging to store security-related events in a dedicated Authica table. Use retention and maximum row limits to control database growth.', 'authica' ); ?>
+						</p>
+
+						<table class="form-table authica-saas-form-table" role="presentation">
+							<tr>
+								<th scope="row">
+									<label for="authica_logging_enabled"><?php esc_html_e( 'Enable Logging', 'authica' ); ?></label>
+								</th>
+								<td>
 									<label>
-										<input type="checkbox" checked disabled />
-										<?php esc_html_e( 'IP Restriction blocks', 'authica' ); ?>
+										<input type="checkbox" id="authica_logging_enabled" value="1" <?php checked( $logging_on ); ?> disabled />
+										<?php esc_html_e( 'Record security-related events in the Authica log table.', 'authica' ); ?>
 									</label>
-									<br />
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Events to Log', 'authica' ); ?></th>
+								<td>
+									<fieldset>
+										<label>
+											<input type="checkbox" value="1" <?php checked( $log_ip_blocks ); ?> disabled />
+											<?php esc_html_e( 'IP Restriction blocks', 'authica' ); ?>
+										</label>
+										<br />
+										<label>
+											<input type="checkbox" value="1" <?php checked( $log_login_fail ); ?> disabled />
+											<?php esc_html_e( 'Failed login attempts', 'authica' ); ?>
+										</label>
+										<br />
+										<label>
+											<input type="checkbox" value="1" <?php checked( $log_login_ok ); ?> disabled />
+											<?php esc_html_e( 'Successful logins', 'authica' ); ?>
+										</label>
+									</fieldset>
+									<p class="description authica-saas-help">
+										<?php esc_html_e( 'On very busy sites, you can keep successful login logging disabled to reduce noise.', 'authica' ); ?>
+									</p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row">
+									<label for="authica_logging_retention_days"><?php esc_html_e( 'Retention (days)', 'authica' ); ?></label>
+								</th>
+								<td>
+									<div class="authica-saas-inline">
+										<input type="number"
+											   min="1" max="365"
+											   id="authica_logging_retention_days"
+											   value="<?php echo esc_attr( $retention_days ); ?>"
+											   class="authica-saas-input authica-saas-input--num"
+											   disabled />
+										<span class="authica-saas-unit"><?php esc_html_e( 'days', 'authica' ); ?></span>
+									</div>
+									<p class="description authica-saas-help">
+										<?php esc_html_e( 'Events older than this period are removed automatically.', 'authica' ); ?>
+									</p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row">
+									<label for="authica_logging_max_rows"><?php esc_html_e( 'Max log entries', 'authica' ); ?></label>
+								</th>
+								<td>
+									<div class="authica-saas-inline">
+										<input type="number"
+											   min="100" max="50000"
+											   id="authica_logging_max_rows"
+											   value="<?php echo esc_attr( $max_rows ); ?>"
+											   class="authica-saas-input authica-saas-input--num"
+											   disabled />
+										<span class="authica-saas-unit"><?php esc_html_e( 'entries', 'authica' ); ?></span>
+									</div>
+									<p class="description authica-saas-help">
+										<?php esc_html_e( 'If the log grows beyond this limit, Authica keeps the newest events and removes the oldest.', 'authica' ); ?>
+									</p>
+								</td>
+							</tr>
+						</table>
+
+						<!-- No Save button in demo -->
+					</div>
+
+				<?php elseif ( 'alerts' === $tab ) : ?>
+
+					<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-saas-card--locked">
+						<h2 class="authica-saas-h2"><?php esc_html_e( 'Alerts', 'authica' ); ?></h2>
+						<p class="authica-saas-help">
+							<?php esc_html_e( 'Preview only. In Pro, email alerts help you react faster to repeated suspicious activity. Alerts are rate-limited per IP to avoid inbox spam.', 'authica' ); ?>
+						</p>
+
+						<table class="form-table authica-saas-form-table" role="presentation">
+							<tr>
+								<th scope="row">
+									<label for="authica_alerts_enabled"><?php esc_html_e( 'Enable Email Alerts', 'authica' ); ?></label>
+								</th>
+								<td>
 									<label>
-										<input type="checkbox" checked disabled />
-										<?php esc_html_e( 'Failed login attempts', 'authica' ); ?>
+										<input type="checkbox" id="authica_alerts_enabled" value="1" <?php checked( $alerts_on ); ?> disabled />
+										<?php esc_html_e( 'Send email alerts when suspicious activity is detected.', 'authica' ); ?>
 									</label>
-									<br />
-									<label>
-										<input type="checkbox" disabled />
-										<?php esc_html_e( 'Successful logins', 'authica' ); ?>
-									</label>
-								</fieldset>
-								<p class="description">
-									<?php esc_html_e( 'You can keep successful login logging disabled on busy sites to reduce noise.', 'authica' ); ?>
-								</p>
-							</td>
-						</tr>
+									<p class="description authica-saas-help">
+										<?php esc_html_e( 'Alerts are rate-limited per IP to reduce email noise.', 'authica' ); ?>
+									</p>
+								</td>
+							</tr>
 
-						<tr>
-							<th scope="row">
-								<label for="authica_logging_retention_days_demo">
-									<?php esc_html_e( 'Retention (days)', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<input type="number" min="1" max="365" id="authica_logging_retention_days_demo"
-									   value="30" style="width:80px;" disabled />
-								<p class="description">
-									<?php esc_html_e( 'Older events are automatically removed based on this retention period.', 'authica' ); ?>
-								</p>
-							</td>
-						</tr>
+							<tr>
+								<th scope="row">
+									<label for="authica_alerts_email"><?php esc_html_e( 'Alert Email Address', 'authica' ); ?></label>
+								</th>
+								<td>
+									<input type="email"
+										   id="authica_alerts_email"
+										   value="<?php echo esc_attr( $alerts_email ); ?>"
+										   class="authica-saas-input"
+										   disabled />
+									<p class="description authica-saas-help">
+										<?php
+										printf(
+											/* translators: 1: admin email fallback. */
+											esc_html__( 'Leave empty to use the site admin email: %1$s', 'authica' ),
+											'<code>' . esc_html( $admin_email ) . '</code>'
+										);
+										?>
+									</p>
+								</td>
+							</tr>
 
-						<tr>
-							<th scope="row">
-								<label for="authica_logging_max_rows_demo">
-									<?php esc_html_e( 'Max log entries', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<input type="number" min="100" max="50000" id="authica_logging_max_rows_demo"
-									   value="5000" style="width:100px;" disabled />
-								<p class="description">
-									<?php esc_html_e( 'Authica will keep the most recent events and delete older ones when this limit is reached.', 'authica' ); ?>
-								</p>
-							</td>
-						</tr>
-					</table>
-				</div>
+							<tr>
+								<th scope="row">
+									<label for="authica_alerts_ip_block_threshold"><?php esc_html_e( 'IP Block Alert Threshold', 'authica' ); ?></label>
+								</th>
+								<td>
+									<div class="authica-saas-inline">
+										<input type="number"
+											   min="3" max="1000"
+											   id="authica_alerts_ip_block_threshold"
+											   value="<?php echo esc_attr( $alerts_threshold ); ?>"
+											   class="authica-saas-input authica-saas-input--num"
+											   disabled />
+										<span class="authica-saas-unit"><?php esc_html_e( 'blocks / 10 minutes', 'authica' ); ?></span>
+									</div>
+									<p class="description authica-saas-help">
+										<?php esc_html_e( 'Send an alert if one IP is blocked this many times within 10 minutes.', 'authica' ); ?>
+									</p>
+								</td>
+							</tr>
+						</table>
 
-				<!-- Alerts card -->
-				<div class="authica-card authica-card--decor authica-card--locked">
-					<h2><?php esc_html_e( 'Alerts', 'authica' ); ?></h2>
+						<!-- No Save button in demo -->
+					</div>
 
-					<table class="form-table" role="presentation">
-						<tr>
-							<th scope="row">
-								<label for="authica_alerts_enabled_demo">
-									<?php esc_html_e( 'Enable Email Alerts', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox" id="authica_alerts_enabled_demo" disabled />
-									<?php esc_html_e( 'Send email alerts when suspicious activity is detected.', 'authica' ); ?>
-								</label>
-							</td>
-						</tr>
+				<?php else : // activity ?>
 
-						<tr>
-							<th scope="row">
-								<label for="authica_alerts_email_demo">
-									<?php esc_html_e( 'Alert Email Address', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<input type="email" id="authica_alerts_email_demo"
-									   value="<?php echo esc_attr( $admin_email ); ?>"
-									   class="regular-text" disabled />
-								<p class="description">
+					<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-saas-card--locked">
+						<h2 class="authica-saas-h2">
+							<?php esc_html_e( 'Recent Activity (preview)', 'authica' ); ?>
+						</h2>
+
+						<p class="description authica-saas-help">
+							<?php esc_html_e( 'Preview only. In Pro, events (IP blocks, login failures, etc.) will appear here in real time and can be cleared or acted on.', 'authica' ); ?>
+						</p>
+
+						<div class="authica-saas-logbar">
+							<div class="authica-saas-logbar__right">
+								<span class="authica-saas-logbar__meta">
 									<?php
-									printf(
-										/* translators: 1: admin email fallback. */
-										esc_html__( 'Leave empty to use the site admin email: %1$s', 'authica' ),
-										'<code>' . esc_html( $admin_email ) . '</code>'
+									echo esc_html(
+										sprintf(
+											/* translators: %d: number of preview rows. */
+											__( 'Showing %d preview events', 'authica' ),
+											(int) count( $demo_events )
+										)
 									);
 									?>
-								</p>
-							</td>
-						</tr>
+								</span>
 
-						<tr>
-							<th scope="row">
-								<label for="authica_alerts_ip_block_threshold_demo">
-									<?php esc_html_e( 'IP Block Alert Threshold', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<input type="number" min="3" max="1000" id="authica_alerts_ip_block_threshold_demo"
-									   value="10" style="width:80px;" disabled />
-								<p class="description">
-									<?php esc_html_e( 'Send an alert if one IP is blocked this many times within 10 minutes. Alerts per IP are rate-limited to avoid spam.', 'authica' ); ?>
-								</p>
-							</td>
-						</tr>
-					</table>
-				</div>
+								<span class="button button-table authica-saas-logbar__btn disabled" aria-disabled="true">
+									<?php esc_html_e( 'Clear Log', 'authica' ); ?>
+								</span>
+							</div>
+						</div>
 
-				<!-- No submit button in demo -->
-			</form>
+						<div class="authica-saas-tablewrap">
+							<table class="widefat fixed striped authica-saas-table authica-log-table">
+								<thead>
+									<tr>
+										<th class="column-date" scope="col"><?php esc_html_e( 'Date', 'authica' ); ?></th>
+										<th class="column-event" scope="col"><?php esc_html_e( 'Event', 'authica' ); ?></th>
+										<th class="column-context" scope="col"><?php esc_html_e( 'Context', 'authica' ); ?></th>
+										<th class="column-user" scope="col"><?php esc_html_e( 'User', 'authica' ); ?></th>
+										<th class="column-ip" scope="col"><?php esc_html_e( 'IP', 'authica' ); ?></th>
+										<th class="column-details" scope="col"><?php esc_html_e( 'Details', 'authica' ); ?></th>
+										<th class="column-actions" scope="col"><?php esc_html_e( 'Actions', 'authica' ); ?></th>
+									</tr>
+								</thead>
+								<tbody>
+								<?php foreach ( $demo_events as $row ) : ?>
+									<tr>
+										<td class="column-date" data-label="<?php esc_attr_e( 'Date', 'authica' ); ?>">
+											<?php
+											$created_gmt = (string) $row->created_at;
+											$created_ts  = $created_gmt ? strtotime( $created_gmt . ' UTC' ) : 0;
 
-			<!-- Activity Log (demo) -->
-			<div class="authica-card authica-card--decor authica-card--locked">
-				<h2>
-					<?php
-					printf(
-						/* translators: %d: number of events. */
-						esc_html__( 'Recent Activity (last %d events)', 'authica' ),
-						(int) $limit
-					);
-					?>
-				</h2>
+											echo $created_ts
+												? esc_html(
+													wp_date(
+														get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
+														$created_ts,
+														wp_timezone()
+													)
+												)
+												: '—';
+											?>
+										</td>
 
-				<p class="description" style="margin-top:-4px;">
-					<?php esc_html_e( 'Preview only. In Pro, this table shows recent security events stored in the Authica log.', 'authica' ); ?>
+										<td class="column-event" data-label="<?php esc_attr_e( 'Event', 'authica' ); ?>">
+											<code><?php echo esc_html( (string) $row->event_type ); ?></code>
+										</td>
+
+										<td class="column-context" data-label="<?php esc_attr_e( 'Context', 'authica' ); ?>">
+											<?php echo esc_html( (string) $row->context ); ?>
+										</td>
+
+										<td class="column-user" data-label="<?php esc_attr_e( 'User', 'authica' ); ?>">
+											<?php
+											if ( ! empty( $row->user_id ) ) {
+												echo esc_html( 'admin (#' . (int) $row->user_id . ')' );
+											} else {
+												echo '—';
+											}
+											?>
+										</td>
+
+										<td class="column-ip" data-label="<?php esc_attr_e( 'IP', 'authica' ); ?>">
+											<?php echo ! empty( $row->ip ) ? esc_html( (string) $row->ip ) : '—'; ?>
+										</td>
+
+										<td class="column-details" data-label="<?php esc_attr_e( 'Details', 'authica' ); ?>">
+											<?php echo ! empty( $row->message ) ? esc_html( (string) $row->message ) : '—'; ?>
+										</td>
+
+										<td class="column-actions" data-label="<?php esc_attr_e( 'Actions', 'authica' ); ?>">
+											<span class="authica-muted"><?php esc_html_e( 'Pro only', 'authica' ); ?></span>
+										</td>
+									</tr>
+								<?php endforeach; ?>
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+				<?php endif; ?>
+
+				<!-- CTA at the end -->
+				<p class="authica-cta authica-saas-demo-cta">
+					<a class="button button-primary button-hero"
+					   href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>">
+						<?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
+					</a>
 				</p>
 
-                <div class="authica-log-controls">
-
-                    <!-- Limit dropdown + Apply (demo, disabled) -->
-                    <form method="get"
-                          action="#"
-                          class="authica-log-controls__limit"
-                          onsubmit="return false;">
-                        <span class="authica-log-label">
-                            <?php esc_html_e( 'Show', 'authica' ); ?>
-                        </span>
-
-                        <select id="authica_log_limit_demo" name="authica_log_limit_demo" disabled>
-                            <?php foreach ( $allowed_limits as $l ) : ?>
-                                <option value="<?php echo esc_attr( $l ); ?>" <?php selected( $limit, $l ); ?>>
-                                    <?php echo esc_html( $l ); ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-
-                        <span class="authica-log-label authica-log-label--events">
-                            <?php esc_html_e( 'events', 'authica' ); ?>
-                        </span>
-
-                        <button class="button button-table authica-log-btn" type="button" disabled>
-                            <?php esc_html_e( 'Apply', 'authica' ); ?>
-                        </button>
-                    </form>
-
-                    <div class="authica-log-controls__pager">
-                        <span class="authica-log-pager__meta">
-                            <?php
-                            $from = ( $page - 1 ) * $limit + 1;
-                            $to   = min( $total, $page * $limit );
-
-                            if ( $total < 1 ) {
-                                $from = 0;
-                                $to   = 0;
-                            }
-
-                            $label = sprintf(
-                                /* translators: 1: first item number, 2: last item number, 3: total items. */
-                                __( 'Showing %1$s–%2$s of %3$s', 'authica' ),
-                                number_format_i18n( $from ),
-                                number_format_i18n( $to ),
-                                number_format_i18n( $total )
-                            );
-
-                            echo esc_html( $label );
-                            ?>
-                        </span>
-                        <div class="authica-log-pager__buttons">
-                            <span class="button button-table authica-log-btn disabled" aria-disabled="true"><?php esc_html_e( 'Previous', 'authica' ); ?></span>
-                            <span class="button button-table authica-log-btn disabled" aria-disabled="true"><?php esc_html_e( 'Next', 'authica' ); ?></span>
-                        </div>
-                    </div>
-
-
-
-                    <!-- Clear log button (demo, disabled) -->
-                    <form method="post"
-                          action="#"
-                          class="authica-log-controls__clear"
-                          onsubmit="return false;">
-                        <button type="button"
-                                class="button button-table authica-log-btn authica-log-btn--clear"
-                                disabled>
-                            <?php esc_html_e( 'Clear Log', 'authica' ); ?>
-                        </button>
-                    </form>
-                </div>
-
-                <div class="authica-log-table-wrap">
-                    <table class="widefat fixed striped authica-log-table">
-                        <thead>
-                            <tr>
-                                <th><?php esc_html_e( 'Date (UTC)', 'authica' ); ?></th>
-                                <th><?php esc_html_e( 'Event', 'authica' ); ?></th>
-                                <th><?php esc_html_e( 'Context', 'authica' ); ?></th>
-                                <th><?php esc_html_e( 'User', 'authica' ); ?></th>
-                                <th><?php esc_html_e( 'IP', 'authica' ); ?></th>
-                                <th><?php esc_html_e( 'Details', 'authica' ); ?></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php foreach ( $demo_events as $row ) : ?>
-                            <tr>
-                                <td data-label="<?php esc_attr_e( 'Date (UTC)', 'authica' ); ?>">
-                                    <?php echo esc_html( $row['created_at'] ); ?>
-                                </td>
-                                <td data-label="<?php esc_attr_e( 'Event', 'authica' ); ?>">
-                                    <code><?php echo esc_html( $row['event_type'] ); ?></code>
-                                </td>
-                                <td data-label="<?php esc_attr_e( 'Context', 'authica' ); ?>">
-                                    <?php echo esc_html( $row['context'] ); ?>
-                                </td>
-                                <td data-label="<?php esc_attr_e( 'User', 'authica' ); ?>">
-                                    <?php echo esc_html( $row['user_label'] ); ?>
-                                </td>
-                                <td data-label="<?php esc_attr_e( 'IP', 'authica' ); ?>">
-                                    <?php echo esc_html( $row['ip'] ); ?>
-                                </td>
-                                <td data-label="<?php esc_attr_e( 'Details', 'authica' ); ?>">
-                                    <?php echo esc_html( $row['message'] ); ?>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                </div>
-		</div>
-          
-			<p class="authica-cta" style="margin-top:16px;">
-				<a class="button button-primary button-hero"
-				   href="<?php echo esc_url( 'https://authica.net' ); ?>"
-				   target="_blank" rel="noopener">
-					<?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
-				</a>
-			</p>
-
+			</div><!-- /.authica-saas-stack -->
+		</div><!-- /.wrap -->
 		<?php
 	}
 }

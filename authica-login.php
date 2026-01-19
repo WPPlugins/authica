@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 1.5.0
+Version: 2.0.1
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -78,7 +78,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '1.5.0' );
+define( 'AUTHICA_VERSION', '2.0.1' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -901,24 +901,54 @@ add_filter(
 // (Optional) If you still link to the Customizer preview from here:
 if ( !function_exists( 'authica_redirect_to_customizer' ) ) {
     function authica_redirect_to_customizer() {
+        if ( !current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'You do not have permission to access this page.', 'authica' ) );
+        }
         $page_id = (int) get_option( 'authica_preview_page_id' );
         if ( !$page_id ) {
-            wp_die( 'Preview page not found.' );
+            wp_die( esc_html__( 'Preview page not found.', 'authica' ) );
         }
         $page_url = add_query_arg( array(
             'authica-preview' => '1',
             'authica-initial' => 'login',
         ), get_permalink( $page_id ) );
-        wp_safe_redirect( add_query_arg( array(
-            'url'              => esc_url_raw( $page_url ),
-            'return'           => admin_url( 'admin.php?page=authica' ),
+        // IMPORTANT: this controls where the Customizer "X / Close" returns.
+        // Change this slug if your dashboard page slug differs.
+        $return_url = admin_url( 'admin.php?page=authica-dashboard' );
+        $customizer_url = add_query_arg( array(
+            'url'              => rawurlencode( $page_url ),
+            'return'           => rawurlencode( $return_url ),
             'authica'          => '1',
             'autofocus[panel]' => 'authica_panel',
-        ), admin_url( 'customize.php' ) ) );
+        ), admin_url( 'customize.php' ) );
+        wp_safe_redirect( $customizer_url );
         exit;
     }
 
 }
+/**
+ * Ensure the Authica left menu highlights "Dashboard" when coming back
+ * from Customizer entry pages (or if a page is just a redirect stub).
+ */
+add_filter( 'parent_file', function ( $parent_file ) {
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+    $page = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+    if ( $page && 0 === strpos( $page, 'authica' ) ) {
+        return 'authica';
+    }
+    return $parent_file;
+}, 999 );
+add_filter( 'submenu_file', function ( $submenu_file ) {
+    /* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+    $page = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+    // If this is your Customizer entry page (or your theme-page redirect slug),
+    // keep Dashboard highlighted.
+    if ( in_array( $page, array('authica-customizer', 'authica-form-appearance'), true ) ) {
+        return 'authica-dashboard';
+        // change if your dashboard slug differs
+    }
+    return $submenu_file;
+}, 999 );
 // Shortcode for preview page
 add_shortcode( 'authica_preview_form', function () {
     if ( !current_user_can( 'manage_options' ) ) {
@@ -1872,16 +1902,25 @@ add_action( 'admin_menu', function () {
 if ( is_admin() ) {
     require_once plugin_dir_path( __FILE__ ) . 'includes/authica.php';
 }
-// Load Customizer
+// Load Customizer (keeps the page REGISTERED so direct access works)
 add_action( 'admin_menu', function () {
     add_submenu_page(
         'authica',
-        'Appearance',
-        'Appearance',
+        __( 'Appearance', 'authica' ),
+        __( 'Appearance', 'authica' ),
         'manage_options',
         'authica-customizer',
         'authica_redirect_to_customizer'
     );
+}, 20 );
+// Hide it from the left menu UI (safe: does NOT break access like remove_submenu_page does)
+add_action( 'admin_head', function () {
+    if ( !current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    echo '<style>
+		#adminmenu a[href="admin.php?page=authica-customizer"] { display:none !important; }
+	</style>';
 } );
 // Load Backup and Restore
 if ( is_admin() ) {
@@ -1922,6 +1961,6 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/demo/authica-brute.php';
         require_once $base . 'includes/demo/authica-2fa.php';
         require_once $base . 'includes/demo/authica-logging.php';
-        require_once $base . 'includes/demo/emergency-lockout.php';
+        require_once $base . 'includes/demo/authica-emergency-lockout.php';
     }
 }, 20 );

@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,8 +20,8 @@ emilsim (Emil Simunovic)
 
 Authica™ upgrades the default WordPress login into a polished, on-brand experience with practical, layered security. It is built for agencies, developers, and site owners who want professional design control without sacrificing protection.
 
-> **Creator Program:** We invite WordPress creators to publish an honest Authica walkthrough on YouTube (no positive review required).
-> Find out more: https://authica.net/creator-program/
+**Creator Program:** We invite WordPress creators to publish an honest Authica walkthrough on YouTube (no positive review required).
+Find out more: [authica.net/creator-program](https://authica.net/creator-program/)
 
 Highlights:
 
@@ -192,6 +192,17 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 2.0.1 =
+Released: 2026-01-14
+* Fixed tab links and back button on Brute Force page.
+
+= 2.0.0 =
+Released: 2026-01-14
+* New SaaS-style admin interface.
+* Functionality and behavior changes.
+* Fixed Brute Stealth 404 list cleaning time [PRO]. 
+* General improvements and bug fixes.
 
 = 1.5.0 =
 Released: 2026-01-04

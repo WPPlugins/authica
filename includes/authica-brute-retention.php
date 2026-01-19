@@ -4,6 +4,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * =========================================================
+ * Authica – Brute retention + Stealth 404 meta cleanup
+ * =========================================================
+ *
+ * 1) Fixed meta pruning bug: always unset by original array key (not trimmed value).
+ * 2) Avoid redundant cleanup calls: housekeeping only runs allow-list cleanup;
+ *    brute/stealth cleanup is already handled by the existing init/cron pipeline.
+ * 3) Keep housekeeping rate-limited to once every 5 minutes.
+ */
+
+// Run lightweight housekeeping inside normal requests (rate-limited).
+add_action( 'init', 'authica_housekeeping_tick', 3 );
+
+if ( ! function_exists( 'authica_housekeeping_tick' ) ) {
+	function authica_housekeeping_tick(): void {
+		// Avoid doing work on AJAX/cron requests.
+		if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+			return;
+		}
+		if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
+			return;
+		}
+		if ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) {
+			return;
+		}
+		if ( defined( 'DOING_CRON' ) && DOING_CRON ) {
+			return;
+		}
+
+		$now  = time();
+		$last = (int) get_option( 'authica_housekeeping_last', 0 );
+
+		// Run at most once every 5 minutes.
+		if ( ( $now - $last ) < 5 * MINUTE_IN_SECONDS ) {
+			return;
+		}
+
+		update_option( 'authica_housekeeping_last', $now, false );
+
+		// Allow list expiry cleanup (separate from brute/stealth pipeline).
+		if ( function_exists( 'authica_allow_cleanup_expired_allow_list' ) ) {
+			authica_allow_cleanup_expired_allow_list();
+		}
+	}
+}
+
+/**
  * Brute-force retention + Stealth 404 meta cleanup (shared).
  *
  * Goals:
@@ -15,7 +62,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Important reality check:
  * - WP-Cron only fires when wp-cron.php is hit (traffic or server cron).
  * - To GUARANTEE <=5 minutes on a low-traffic site, add a real server cron that
- *   hits wp-cron.php every 1–5 minutes. (See notes at end.)
+ *   hits wp-cron.php every 1–5 minutes.
  */
 
 if ( ! function_exists( 'authica_brute_cleanup_should_schedule' ) ) {
@@ -182,6 +229,8 @@ if ( ! function_exists( 'authica_stealth_prune_meta' ) ) {
 	 *
 	 * Enforcement is via transients (they expire automatically),
 	 * but the option-based "meta table" can go stale without pruning.
+	 *
+	 * Always unset by the original array key ($meta_key), not the trimmed value.
 	 */
 	function authica_stealth_prune_meta() {
 		$meta = get_option( 'authica_stealth_404_meta', array() );
@@ -189,16 +238,16 @@ if ( ! function_exists( 'authica_stealth_prune_meta' ) ) {
 			return;
 		}
 
-		$now          = time();
-		$default_h    = (int) get_option( 'authica_stealth_404_duration', 24 );
-		$default_h    = ( $default_h < 1 ) ? 24 : $default_h;
-		$dirty        = false;
+		$now       = time();
+		$default_h = (int) get_option( 'authica_stealth_404_duration', 24 );
+		$default_h = ( $default_h < 1 ) ? 24 : $default_h;
+		$dirty     = false;
 
-		foreach ( $meta as $ip => $row ) {
-			$ip = trim( (string) $ip );
+		foreach ( $meta as $meta_key => $row ) {
+			$ip = trim( (string) $meta_key );
 
 			if ( '' === $ip ) {
-				unset( $meta[ $ip ] );
+				unset( $meta[ $meta_key ] );
 				$dirty = true;
 				continue;
 			}
@@ -210,7 +259,7 @@ if ( ! function_exists( 'authica_stealth_prune_meta' ) ) {
 
 			// If meta is malformed, drop it.
 			if ( $added <= 0 ) {
-				unset( $meta[ $ip ] );
+				unset( $meta[ $meta_key ] );
 				$dirty = true;
 				continue;
 			}
@@ -219,7 +268,7 @@ if ( ! function_exists( 'authica_stealth_prune_meta' ) ) {
 
 			// If expired, remove meta row and proactively delete related transients.
 			if ( ( $added + $ttl ) <= $now ) {
-				unset( $meta[ $ip ] );
+				unset( $meta[ $meta_key ] );
 				$dirty = true;
 
 				$hash = md5( $ip );
@@ -299,9 +348,9 @@ if ( ! function_exists( 'authica_brute_cleanup_expired_blocks' ) ) {
 		$now = time();
 		$ttl = $retention_hours * HOUR_IN_SECONDS;
 
-		$meta_changed   = false;
-		$deny_changed   = false;
-		$remove_tokens  = array(); // tokens to remove from deny list.
+		$meta_changed  = false;
+		$deny_changed  = false;
+		$remove_tokens = array(); // tokens to remove from deny list.
 
 		foreach ( $meta as $meta_key => $row ) {
 			$ip = trim( (string) $meta_key );
@@ -366,6 +415,50 @@ if ( ! function_exists( 'authica_brute_cleanup_expired_blocks' ) ) {
 		}
 	}
 }
+
+add_action(
+	'current_screen',
+	function ( $screen ) {
+
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		// Optional hardening: only run for admins who can access Authica pages.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		if ( ! is_object( $screen ) || empty( $screen->id ) ) {
+			return;
+		}
+
+		$screen_id = (string) $screen->id;
+
+		// Authica screens are typically:
+		// - toplevel_page_authica
+		// - authica_page_authica-...
+		if ( 'toplevel_page_authica' !== $screen_id && 0 !== strpos( $screen_id, 'authica_page_' ) ) {
+			return;
+		}
+
+		if ( ! authica_brute_cleanup_should_schedule() ) {
+			return;
+		}
+
+		$now  = time();
+		$last = (int) get_option( 'authica_brute_last_cleanup', 0 );
+
+		// Throttle: at most once every 5 minutes.
+		if ( $last && ( $now - $last ) < 300 ) {
+			return;
+		}
+
+		authica_brute_run_cleanup();
+	},
+	20
+);
+
 
 // Hooks (shared)
 add_action( 'init', 'authica_brute_run_cleanup_when_doing_cron', 2 );

@@ -3,113 +3,176 @@
 if (!defined('ABSPATH')) exit;
 
 // Add Backup & Restore submenu
-add_action('admin_menu', function () {
-    add_submenu_page(
-        'authica',
-        'Backup & Restore',
-        'Backup & Restore',
-        'manage_options',
-        'authica-backup',
-        'authica_backup_page'
-    );
-});
+add_action( 'admin_menu', function () {
+
+	add_submenu_page(
+		'authica', // parent slug (your top-level Authica menu)
+		__( 'Backup & Restore', 'authica' ),
+		__( 'Backup & Restore', 'authica' ),
+		'manage_options',
+		'authica-backup',
+		'authica_backup_page'
+	);
+
+}, 20 );
+
+// Hide the submenu link from the left menu UI (WITHOUT unregistering it).
+add_action( 'admin_head', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	echo '<style>
+		#adminmenu a[href="admin.php?page=authica-backup"] { display:none !important; }
+	</style>';
+} );
 
 
 // Page render
 function authica_backup_page() {
-    if ( ! current_user_can('manage_options') ) return; ?>
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
 
-    <div class="wrap authica-admin-wrap <?php echo esc_attr( authica_is_pro_active() ? 'is-pro' : 'is-free' ); ?>">
-        <h1><?php esc_html_e( 'Authica Backup & Restore', 'authica' ); ?></h1>
+	// Basic state used by the shared header pattern.
+	$is_pro   = function_exists( 'authica_is_pro_active' ) ? (bool) authica_is_pro_active() : false;
+	$wl       = function_exists( 'authica_is_whitelabel' ) ? (bool) authica_is_whitelabel() : false; // optional helper if you have it
+	$version  = defined( 'AUTHICA_VERSION' ) ? AUTHICA_VERSION : '';
+	$logo_url = defined( 'AUTHICA_URL' ) ? AUTHICA_URL . 'assets/images/authicavertical.png' : '';
 
-        <!-- Card: Notices + Intro -->
-        <div class="authica-card authica-card--decor">
-            <?php
-            // Show signed admin notice from import/delete/export handlers.
-            if (
-                is_admin() &&
-                current_user_can( 'manage_options' ) &&
-                isset( $_GET['authica_msg'], $_GET['authica_msg_nonce'] ) &&
-                wp_verify_nonce(
-                    sanitize_text_field( wp_unslash( $_GET['authica_msg_nonce'] ) ),
-                    'authica_admin_msg'
-                )
-            ) :
-                $msg_key  = sanitize_key( wp_unslash( $_GET['authica_msg'] ) );
-                $messages = array(
-                    'export_ok'              => array( 'text' => __( 'Backup generated.', 'authica' ),                             'class' => 'notice-success' ),
-                    'import_ok'              => array( 'text' => __( 'Settings restored.', 'authica' ),                            'class' => 'notice-success' ),
-                    'deleted'                => array( 'text' => __( 'All Authica settings deleted.', 'authica' ),                 'class' => 'notice-success' ),
-                    'bad_json'               => array( 'text' => __( 'Invalid JSON file.', 'authica' ),                            'class' => 'notice-error' ),
-                    'no_file'                => array( 'text' => __( 'No file uploaded.', 'authica' ),                             'class' => 'notice-error' ),
-                    'deleted_but_no_preview' => array( 'text' => __( 'Settings deleted, but preview page could not be created.', 'authica' ), 'class' => 'notice-warning' ),
-                );
+	?>
+	<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--backup">
 
-                if ( isset( $messages[ $msg_key ] ) ) : ?>
-                    <div class="notice <?php echo esc_attr( $messages[ $msg_key ]['class'] ); ?> is-dismissible">
-                        <p><?php echo esc_html( $messages[ $msg_key ]['text'] ); ?></p>
-                    </div>
-                <?php endif;
-            endif;
-            ?>
+		<!-- SaaS subpage header (same pattern you provided) -->
+		<div class="authica-saas-header authica-saas-pagehead">
+			<div class="authica-saas-header__left authica-saas-pagehead__left">
+				<div class="authica-saas-pagehead__text">
+					<h1 class="authica-saas-pagehead__title"><?php esc_html_e( 'Backup & Restore', 'authica' ); ?></h1>
+					<p class="authica-saas-pagehead__subtitle">
+						<?php esc_html_e(
+							'Export a portable JSON snapshot of your Authica configuration (options and Customizer values), restore it later, or reset everything back to defaults. Backups are ideal before major changes, migrations, or testing new settings.',
+							'authica'
+						); ?>
+					</p>
+				</div>
+			</div>
 
-            <p class="description">
-                <?php esc_html_e( 'Create a portable JSON backup of all Authica options and Customizer values, restore from a backup, or delete all Authica settings.', 'authica' ); ?>
-            </p>
-        </div>
+			<div class="authica-saas-header__actions">
+				<a class="authica-saas-iconbtn authica-saas-iconbtn--back"
+					href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
+					aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
+					title="<?php echo esc_attr__( 'Back', 'authica' ); ?>">
+					<span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+				</a>
+			</div>
+		</div>
 
-        <!-- Card: Backup -->
-        <div class="authica-card authica-card--decor">
-            <h2><?php esc_html_e( 'Backup', 'authica' ); ?></h2>
-            <p class="description">
-                <?php esc_html_e( 'Download all', 'authica' ); ?> <code>authica_*</code> <?php esc_html_e( 'options and Customizer values as JSON.', 'authica' ); ?>
-            </p>
-            <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-                <?php wp_nonce_field( 'authica_export' ); ?>
-                <input type="hidden" name="action" value="authica_export">
-                <button type="submit" class="button button-primary">
-                    <?php esc_html_e( 'Download Backup', 'authica' ); ?>
-                </button>
-            </form>
-        </div>
+		<?php
+		// Signed admin notice (kept from your original page).
+		if (
+			is_admin()
+			&& current_user_can( 'manage_options' )
+			&& isset( $_GET['authica_msg'], $_GET['authica_msg_nonce'] )
+			&& wp_verify_nonce(
+				sanitize_text_field( wp_unslash( $_GET['authica_msg_nonce'] ) ),
+				'authica_admin_msg'
+			)
+		) :
+			$msg_key  = sanitize_key( wp_unslash( $_GET['authica_msg'] ) );
+			$messages = array(
+				'export_ok'              => array( 'text' => __( 'Backup generated.', 'authica' ),                              'class' => 'notice-success' ),
+				'import_ok'              => array( 'text' => __( 'Settings restored.', 'authica' ),                             'class' => 'notice-success' ),
+				'deleted'                => array( 'text' => __( 'All Authica settings deleted.', 'authica' ),                  'class' => 'notice-success' ),
+				'bad_json'               => array( 'text' => __( 'Invalid JSON file.', 'authica' ),                             'class' => 'notice-error' ),
+				'no_file'                => array( 'text' => __( 'No file uploaded.', 'authica' ),                              'class' => 'notice-error' ),
+				'deleted_but_no_preview' => array( 'text' => __( 'Settings deleted, but preview page could not be created.', 'authica' ), 'class' => 'notice-warning' ),
+			);
 
-        <!-- Card: Restore -->
-        <div class="authica-card authica-card--decor">
-            <h2><?php esc_html_e( 'Restore', 'authica' ); ?></h2>
-            <p class="description">
-                <?php esc_html_e( 'Upload a JSON backup previously exported from Authica.', 'authica' ); ?>
-            </p>
-            <form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-                <?php wp_nonce_field( 'authica_import' ); ?>
-                <input type="hidden" name="action" value="authica_import">
-                <input type="file" name="authica_file" accept="application/json" required>
-                <button type="submit" class="button">
-                    <?php esc_html_e( 'Restore', 'authica' ); ?>
-                </button>
-            </form>
-        </div>
+			if ( isset( $messages[ $msg_key ] ) ) :
+				?>
+				<div class="notice <?php echo esc_attr( $messages[ $msg_key ]['class'] ); ?> is-dismissible" style="margin: 0 0 14px 0;">
+					<p><?php echo esc_html( $messages[ $msg_key ]['text'] ); ?></p>
+				</div>
+				<?php
+			endif;
+		endif;
+		?>
 
-        <!-- Card: Danger Zone -->
-        <div class="authica-card authica-card--decor">
-            <h2><?php esc_html_e( 'Delete All Settings', 'authica' ); ?></h2>
-            <p class="description">
-                <?php esc_html_e( 'This removes every option/theme-mod starting with', 'authica' ); ?>
-                <code>authica_</code>.
-                <strong><?php esc_html_e( 'Cannot be undone.', 'authica' ); ?></strong>
-            </p>
-            <form method="post"
-                  action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
-                  onsubmit="return confirm('<?php echo esc_js( __( 'Delete ALL Authica settings? This cannot be undone.', 'authica' ) ); ?>');">
-                <?php wp_nonce_field( 'authica_delete_all' ); ?>
-                <input type="hidden" name="action" value="authica_delete_all">
-                <button type="submit" class="button authica-danger-button">
-                    <?php esc_html_e( 'Delete All Settings', 'authica' ); ?>
-                </button>
-            </form>
-        </div>
-    </div>
+		<!-- 3 cards, each 1/3 width, stacked vertically -->
+		<div class="authica-saas-stack authica-saas-stack--thirds">
 
-<?php }
+			<!-- Card: Backup -->
+			<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+				<h2 class="authica-saas-h2"><?php esc_html_e( 'Backup', 'authica' ); ?></h2>
+				<p class="authica-saas-help" style="margin-top:0;">
+					<?php esc_html_e( 'Download a JSON export of all Authica options and Customizer values (keys that begin with authica_).', 'authica' ); ?>
+				</p>
+
+				<div class="authica-saas-actions">
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<?php wp_nonce_field( 'authica_export' ); ?>
+						<input type="hidden" name="action" value="authica_export">
+						<button type="submit" class="button button-primary">
+							<?php esc_html_e( 'Download Backup', 'authica' ); ?>
+						</button>
+					</form>
+				</div>
+			</div>
+
+			<!-- Card: Restore -->
+			<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+				<h2 class="authica-saas-h2"><?php esc_html_e( 'Restore', 'authica' ); ?></h2>
+				<p class="authica-saas-help" style="margin-top:0;">
+					<?php esc_html_e( 'Upload a JSON backup previously exported from Authica. This will overwrite current Authica settings.', 'authica' ); ?>
+				</p>
+
+				<div class="authica-saas-actions">
+                    <form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+                        <?php wp_nonce_field( 'authica_import' ); ?>
+                        <input type="hidden" name="action" value="authica_import">
+
+                        <div class="authica-saas-restore-row">
+                            <input type="file" name="authica_file" accept="application/json" required>
+                            <button type="submit" class="button"><?php esc_html_e( 'Restore', 'authica' ); ?></button>
+                        </div>
+                    </form>
+				</div>
+			</div>
+
+			<!-- Card: Danger Zone -->
+			<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+				<h2 class="authica-saas-h2"><?php esc_html_e( 'Delete All Settings', 'authica' ); ?></h2>
+				<p class="authica-saas-help" style="margin-top:0;">
+					<?php
+					echo wp_kses_post(
+						sprintf(
+							/* translators: 1: option prefix code */
+							__( 'This permanently removes every option and Customizer value that starts with %1$s. This cannot be undone.', 'authica' ),
+							'<code>authica_</code>'
+						)
+					);
+					?>
+				</p>
+
+				<div class="authica-saas-actions">
+					<form method="post"
+						action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
+						onsubmit="return confirm('<?php echo esc_js( __( 'Delete ALL Authica settings? This cannot be undone.', 'authica' ) ); ?>');">
+						<?php wp_nonce_field( 'authica_delete_all' ); ?>
+						<input type="hidden" name="action" value="authica_delete_all">
+
+						<button type="submit" class="button button-secondary" style="border-color:#ff4d4f;color:#b42318;">
+							<?php esc_html_e( 'Delete All Settings', 'authica' ); ?>
+						</button>
+					</form>
+				</div>
+			</div>
+
+		</div><!-- /.authica-saas-stack -->
+
+	</div><!-- /.wrap -->
+	<?php
+}
 
 
 // === Handlers ===
