@@ -219,131 +219,6 @@ if ( ! function_exists( 'authica_saas_get_brute_auto_added_total' ) ) {
 	}
 }
 
-// Unique IPs auto-added by brute force (for the dashboard card).
-if ( ! function_exists( 'authica_saas_get_brute_auto_added_unique_ips_total' ) ) {
-	function authica_saas_get_brute_auto_added_unique_ips_total(): int {
-
-		// Allow other modules (Pro) to override cheaply.
-		$pre = apply_filters( 'authica_brute_auto_added_unique_ips_total', null );
-		if ( null !== $pre && is_numeric( $pre ) ) {
-			return max( 0, (int) $pre );
-		}
-
-		// Prefer the Brute module helper if present.
-		if ( function_exists( 'authica_brute_get_unique_auto_blocked_ips_total' ) ) {
-			return max( 0, (int) authica_brute_get_unique_auto_blocked_ips_total() );
-		}
-
-		// Source of truth: brute meta keyed by IP (or containing IP fields).
-		$meta = get_option( 'authica_brute_deny_meta', array() );
-		if ( ! is_array( $meta ) || empty( $meta ) ) {
-			return 0;
-		}
-
-		$ips = array();
-
-		foreach ( $meta as $k => $row ) {
-
-			// Common case: meta is keyed by IP.
-			if ( is_string( $k ) ) {
-				$maybe_ip = trim( $k );
-				if ( '' !== $maybe_ip && filter_var( $maybe_ip, FILTER_VALIDATE_IP ) ) {
-					$ips[ $maybe_ip ] = true;
-					continue;
-				}
-			}
-
-			// Fallback: meta entries store the IP inside the row.
-			if ( is_array( $row ) ) {
-				foreach ( array( 'ip', 'address', 'remote_ip', 'client_ip', 'src_ip' ) as $field ) {
-					if ( isset( $row[ $field ] ) ) {
-						$maybe_ip = trim( (string) $row[ $field ] );
-						if ( '' !== $maybe_ip && filter_var( $maybe_ip, FILTER_VALIDATE_IP ) ) {
-							$ips[ $maybe_ip ] = true;
-						}
-					}
-				}
-			}
-		}
-
-		return count( $ips );
-	}
-}
-
-
-// Total log entries for Logging & Alerts card.
-if ( ! function_exists( 'authica_saas_get_logging_total_entries' ) ) {
-	function authica_saas_get_logging_total_entries(): int {
-
-		// Optional override for caching/modules.
-		$pre = apply_filters( 'authica_logging_total_entries', null );
-		if ( null !== $pre && is_numeric( $pre ) ) {
-			return max( 0, (int) $pre );
-		}
-
-		// Cache (keeps Plugin Check happy about "NoCaching" while reducing load).
-		$cache_group = 'authica';
-		$cache_key   = 'logging_total_entries';
-		$cached      = wp_cache_get( $cache_key, $cache_group );
-		if ( false !== $cached && is_numeric( $cached ) ) {
-			return max( 0, (int) $cached );
-		}
-
-		global $wpdb;
-		if ( ! isset( $wpdb ) || ! ( $wpdb instanceof wpdb ) ) {
-			return 0;
-		}
-
-		// Prefer the Pro module helper when loaded.
-		if ( function_exists( 'authica_logging_get_table_name' ) ) {
-			$maybe_table = (string) authica_logging_get_table_name();
-		} else {
-			$maybe_table = defined( 'AUTHICA_LOG_TABLE' ) ? (string) AUTHICA_LOG_TABLE : '';
-			if ( '' === $maybe_table ) {
-				$maybe_table = (string) apply_filters( 'authica_logging_table', $wpdb->prefix . 'authica_log' );
-			}
-		}
-
-		// Hard whitelist: Plugin Check wants exact, known-safe identifiers (not regex “sanitizing”).
-		$allowed_tables = array(
-			$wpdb->prefix . 'authica_log',
-			$wpdb->prefix . 'authica_logs', // keep if you actually use this variant
-		);
-
-		$table = in_array( $maybe_table, $allowed_tables, true ) ? $maybe_table : ( $wpdb->prefix . 'authica_log' );
-
-		// Confirm the table exists.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$exists = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT TABLE_NAME
-				 FROM INFORMATION_SCHEMA.TABLES
-				 WHERE TABLE_SCHEMA = DATABASE()
-				   AND TABLE_NAME = %s
-				 LIMIT 1",
-				$table
-			)
-		);
-
-		if ( $exists !== $table ) {
-			return 0;
-		}
-
-        // Count rows (custom table read; identifier is whitelisted and escaped).
-        $count = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            'SELECT COUNT(*) FROM `' . esc_sql( $table ) . '`'
-        );
-
-		$count = max( 0, $count );
-
-		// Cache for 5 minutes.
-		wp_cache_set( $cache_key, $count, $cache_group, 300 );
-
-		return $count;
-	}
-}
-
-
 // Successful logins today
 if ( ! function_exists( 'authica_saas_get_successful_logins_today' ) ) {
 	/**
@@ -1184,6 +1059,8 @@ function authica_about_page() {
 		</div>
 		<!-- /SaaS Header -->
 
+		<?php settings_errors(); ?>
+
 		<div class="authica-saas-grid">
 
 			<!-- 9 FEATURE CARDS (with accent bar) -->
@@ -1581,27 +1458,16 @@ function authica_about_page() {
 
                 $events = authica_saas_get_brute_auto_added_total();
 
-                $unique_ips = function_exists( 'authica_saas_get_brute_auto_added_unique_ips_total' )
-                    ? authica_saas_get_brute_auto_added_unique_ips_total()
-                    : 0;
-
                 $events_text = sprintf(
                     /* translators: %s: number of auto-block events */
                     _n( '%s event', '%s events', $events, 'authica' ),
                     number_format_i18n( $events )
                 );
 
-                $ips_text = sprintf(
-                    /* translators: %s: number of unique IPs auto-blocked */
-                    _n( '%s IP', '%s IPs', $unique_ips, 'authica' ),
-                    number_format_i18n( $unique_ips )
-                );
-
                 $brute_lines[] = sprintf(
-                    /* translators: 1: auto-block events text (e.g. "3 events"), 2: unique IPs text (e.g. "2 IPs") */
-                    __( 'Auto-block: %1$s • %2$s', 'authica' ),
-                    $events_text,
-                    $ips_text
+                    /* translators: %s: auto-block events text (e.g. "3 events") */
+                    __( 'Auto-block: %s', 'authica' ),
+                    $events_text
                 );
 
             } elseif ( ! $is_pro ) {

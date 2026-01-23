@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,12 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 2.1.0 =
+Released: 2026-01-19
+* Improved logging table installation/repair logic [PRO].
+* Added Username Protection: decoy-username detection that sends the IP to Stealth 404 after a single failed login attempt [PRO].
+* General improvements and bug fixes.
 
 = 2.0.1 =
 Released: 2026-01-14
