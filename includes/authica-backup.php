@@ -294,20 +294,34 @@ add_action(
 			'authica_emergency_lockout',
 		);
 
-		// Username Protection (auto-include any related options).
-		if ( function_exists( 'authica_get_option_names_by_prefix' ) ) {
-			$option_keys = array_merge(
-				$option_keys,
-				authica_get_option_names_by_prefix( 'authica_username_protection_' ),
-				authica_get_option_names_by_prefix( 'authica_user_protection_' )
-			);
-			$option_keys = array_values( array_unique( $option_keys ) );
-		}
+        // Username Protection (auto-include any related options).
+        if ( function_exists( 'authica_get_option_names_by_prefix' ) ) {
+            $option_keys = array_merge(
+                $option_keys,
+                authica_get_option_names_by_prefix( 'authica_username_protection_' ),
+                authica_get_option_names_by_prefix( 'authica_user_protection_' )
+            );
+        }
 
+        // Geo Access Control (auto-include any related options).
+        if ( function_exists( 'authica_get_option_names_by_prefix' ) ) {
+            $option_keys = array_merge(
+                $option_keys,
+                authica_get_option_names_by_prefix( 'authica_geo_' ),
+                authica_get_option_names_by_prefix( 'authica_gac_' ),
+                authica_get_option_names_by_prefix( 'authica_geo_access_' ),
+                authica_get_option_names_by_prefix( 'authica_geo_access_control_' )
+            );
+        }
+
+        $option_keys = array_values( array_unique( $option_keys ) );
+
+        // NOW capture option values (after all merges).
 		$options = array();
 		foreach ( $option_keys as $k ) {
 			$options[ $k ] = get_option( $k );
 		}
+
 
 		// Customizer settings (mods).
 		$mods = array();
@@ -968,6 +982,86 @@ add_action(
 				return $sanitize_text( $v );
 			};
 		}
+      
+        // ---------------------------
+        // Geo Access Control dynamic allow + sanitize (OPTIONS)
+        // ---------------------------
+        $sanitize_country_codes = static function( $v ) {
+            $max = 300;
+
+            // Accept array OR string and normalize to a flat string for parsing.
+            if ( is_array( $v ) ) {
+                $s = implode( ' ', array_map( 'strval', $v ) );
+            } else {
+                $s = is_string( $v ) ? $v : '';
+            }
+
+            $parts = preg_split( '/[\s,;]+/', $s, -1, PREG_SPLIT_NO_EMPTY );
+
+            $out = array();
+            foreach ( (array) $parts as $p ) {
+                $code = strtoupper( trim( (string) $p ) );
+                if ( preg_match( '/^[A-Z]{2}$/', $code ) ) {
+                    $out[] = $code;
+                }
+                if ( count( $out ) >= $max ) {
+                    break;
+                }
+            }
+
+            $out = array_values( array_unique( $out ) );
+
+            // Store in the same style your UI suggests: "US, CA, GB"
+            return implode( ', ', $out );
+        };
+
+        foreach ( $options_in as $dyn_key => $_dyn_val ) {
+            $dyn_key = (string) $dyn_key;
+
+            $is_geo = (
+                0 === strpos( $dyn_key, 'authica_geo_' )
+                || 0 === strpos( $dyn_key, 'authica_gac_' )
+                || 0 === strpos( $dyn_key, 'authica_geo_access_' )
+                || 0 === strpos( $dyn_key, 'authica_geo_access_control_' )
+            );
+
+            if ( ! $is_geo ) {
+                continue;
+            }
+
+            // Respect explicit rules if already defined.
+            if ( isset( $allowed[ $dyn_key ] ) ) {
+                continue;
+            }
+
+            $allowed[ $dyn_key ] = static function( $v ) use ( $dyn_key, $sanitize_bool, $sanitize_text, $sanitize_deep_text, $sanitize_country_codes ) {
+
+                // Common boolean toggles.
+                if ( preg_match( '/(_enabled|_active|_on)$/', $dyn_key ) ) {
+                    return $sanitize_bool( $v );
+                }
+
+                // Country lists: be permissive (covers "country_codes", "countries", "country_list", etc.)
+                if ( preg_match( '/country|countries/i', $dyn_key ) ) {
+                    return $sanitize_country_codes( $v );
+                }
+
+                // Common numeric controls.
+                if ( preg_match( '/(_threshold|_window|_duration|_hours|_mins|_minutes|_days|_limit)$/', $dyn_key ) ) {
+                    $n = (int) absint( $v );
+                    return max( 0, min( 100000, $n ) );
+                }
+
+                // Arrays/meta blobs.
+                if ( is_array( $v ) ) {
+                    return $sanitize_deep_text( $v );
+                }
+
+                // Fallback: plain text.
+                return $sanitize_text( $v );
+            };
+        }
+
 
 		// 1) Apply options.
 		foreach ( $options_in as $key => $val ) {

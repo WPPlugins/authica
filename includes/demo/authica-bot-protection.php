@@ -9,7 +9,18 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-// Register Bot Protection under Authica (keeps it accessible by direct URL).
+/**
+ * Fallback (keeps this file drop-in safe).
+ */
+if ( ! function_exists( 'authica_is_pro_active' ) ) {
+	function authica_is_pro_active(): bool {
+		return defined( 'AUTHICA_PRO_ACTIVE' ) && AUTHICA_PRO_ACTIVE;
+	}
+}
+
+/**
+ * Register Bot Protection under Authica (keeps it accessible by direct URL).
+ */
 add_action( 'admin_menu', function () {
 
 	add_submenu_page(
@@ -23,7 +34,9 @@ add_action( 'admin_menu', function () {
 
 }, 20 );
 
-// Hide the submenu link in the left menu UI (do NOT remove_submenu_page).
+/**
+ * Hide the submenu link in the left menu UI (do NOT remove_submenu_page).
+ */
 add_action( 'admin_head', function () {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -36,20 +49,67 @@ add_action( 'admin_head', function () {
 
 function authica_captcha_page() {
 
-	// Always build links for the CURRENT site (never hardcode authica.net).
 	$page_base   = admin_url( 'admin.php?page=authica-captcha' );
 	$pricing_url = admin_url( 'admin.php?page=authica-pricing' );
 	$back_url    = admin_url( 'admin.php?page=authica-dashboard' );
 
 	/* phpcs:ignore WordPress.Security.NonceVerification.Recommended -- demo UI only */
-	$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'settings';
-	if ( ! in_array( $tab, array( 'settings', 'analytics' ), true ) ) {
-		$tab = 'settings';
+	$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'turnstile';
+
+	// Back-compat: old "settings" tab maps to "turnstile".
+	if ( 'settings' === $tab ) {
+		$tab = 'turnstile';
+	}
+	if ( ! in_array( $tab, array( 'turnstile', 'geo', 'analytics' ), true ) ) {
+		$tab = 'turnstile';
 	}
 
-	// Tabs remain functional via ?tab= on the current site.
-	$settings_url  = add_query_arg( 'tab', 'settings', $page_base );
+	$turnstile_url = add_query_arg( 'tab', 'turnstile', $page_base );
+	$geo_url       = add_query_arg( 'tab', 'geo', $page_base );
 	$analytics_url = add_query_arg( 'tab', 'analytics', $page_base );
+
+	// Demo placeholders (no reads/writes).
+	$demo_site_key   = '0x4AAAAAABxxxxxxxxxxxxxxxxxx';
+	$demo_secret_key = '••••••••••••••••••••••••••••••••';
+	$demo_geo_codes  = 'US, CA, GB';
+
+	// Build a *demo* Cloudflare expression (dynamic paths, but still demo).
+	$login_path = (string) wp_parse_url( site_url( 'wp-login.php', 'login' ), PHP_URL_PATH );
+	$login_path = $login_path !== '' ? ( '/' . ltrim( $login_path, '/' ) ) : '/wp-login.php';
+
+	$wpadmin_base = (string) wp_parse_url( admin_url( '/' ), PHP_URL_PATH ); // usually "/wp-admin/"
+	$wpadmin_base = $wpadmin_base !== '' ? ( '/' . ltrim( $wpadmin_base, '/' ) ) : '/wp-admin/';
+	$wpadmin_base = rtrim( $wpadmin_base, '/' );
+
+	// Demo choices shown in disabled selects.
+	$demo_mode   = 'allow';   // allow selected countries (block all others)
+	$demo_scope  = 'login';   // login
+	$demo_unknown = 'block';  // block unknown
+
+	$set = '{"US" "CA" "GB"}';
+
+	if ( 'login' === $demo_scope ) {
+		$scope_expr = '(http.request.uri.path eq "' . $login_path . '")';
+	} elseif ( 'wpadmin' === $demo_scope ) {
+		$scope_expr = '((http.request.uri.path eq "' . $wpadmin_base . '") or starts_with(http.request.uri.path, "' . $wpadmin_base . '/"))';
+	} else {
+		$scope_expr = ''; // whole site
+	}
+
+	if ( 'allow' === $demo_mode ) {
+		$cond = '(not (ip.src.country in ' . $set . '))';
+		if ( 'allow' === $demo_unknown ) {
+			$cond = '(' . $cond . ' and ip.src.country ne "XX")';
+		}
+	} else {
+		$cond = '(ip.src.country in ' . $set . ')';
+		if ( 'block' === $demo_unknown ) {
+			$cond = '(' . $cond . ' or ip.src.country eq "XX")';
+		}
+	}
+
+	$demo_cf_expr = ( '' !== $scope_expr ) ? ( $scope_expr . ' and ' . $cond ) : $cond;
+
 	?>
 	<div class="wrap authica-saas-admin authica-admin-wrap <?php echo esc_attr( authica_is_pro_active() ? 'is-pro' : 'is-free' ); ?> authica-saas-page authica-saas-page--bot-protection authica-saas-page--demo">
 
@@ -58,7 +118,7 @@ function authica_captcha_page() {
 			<div class="authica-saas-header__left authica-saas-pagehead__left">
 				<div class="authica-saas-pagehead__text">
 					<h1 class="authica-saas-pagehead__title authica-saas-title--lock">
-						<?php esc_html_e( 'Bot Protection', 'authica' ); ?>
+						<?php esc_html_e( 'Turnstile & Edge Security', 'authica' ); ?>
 						<span class="dashicons dashicons-lock authica-saas-title__lock" aria-hidden="true"></span>
 					</h1>
 
@@ -81,12 +141,19 @@ function authica_captcha_page() {
 		</div>
 
 		<!-- Tabs -->
-		<div class="authica-saas-tabs" role="tablist" aria-label="<?php echo esc_attr__( 'Bot Protection Tabs', 'authica' ); ?>">
-			<a href="<?php echo esc_url( $settings_url ); ?>"
-			   class="authica-saas-tab <?php echo ( 'settings' === $tab ) ? 'is-active' : ''; ?>"
+		<nav class="authica-saas-tabs" aria-label="<?php echo esc_attr__( 'Bot Protection Tabs', 'authica' ); ?>">
+			<a href="<?php echo esc_url( $turnstile_url ); ?>"
+			   class="authica-saas-tab <?php echo ( 'turnstile' === $tab ) ? 'is-active' : ''; ?>"
 			   role="tab"
-			   aria-selected="<?php echo ( 'settings' === $tab ) ? 'true' : 'false'; ?>">
-				<?php esc_html_e( 'Settings', 'authica' ); ?>
+			   aria-selected="<?php echo ( 'turnstile' === $tab ) ? 'true' : 'false'; ?>">
+				<?php esc_html_e( 'Turnstile', 'authica' ); ?>
+			</a>
+
+			<a href="<?php echo esc_url( $geo_url ); ?>"
+			   class="authica-saas-tab <?php echo ( 'geo' === $tab ) ? 'is-active' : ''; ?>"
+			   role="tab"
+			   aria-selected="<?php echo ( 'geo' === $tab ) ? 'true' : 'false'; ?>">
+				<?php esc_html_e( 'Geo Access', 'authica' ); ?>
 			</a>
 
 			<a href="<?php echo esc_url( $analytics_url ); ?>"
@@ -95,12 +162,13 @@ function authica_captcha_page() {
 			   aria-selected="<?php echo ( 'analytics' === $tab ) ? 'true' : 'false'; ?>">
 				<?php esc_html_e( 'Analytics', 'authica' ); ?>
 			</a>
-		</div>
+		</nav>
 
 		<div class="authica-saas-stack">
-			<?php if ( 'settings' === $tab ) : ?>
 
-				<!-- Settings Panel -->
+			<?php if ( 'turnstile' === $tab ) : ?>
+
+				<!-- Turnstile Panel -->
 				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
 					<h2 class="authica-saas-h2"><?php esc_html_e( 'Cloudflare Turnstile', 'authica' ); ?></h2>
 
@@ -113,6 +181,7 @@ function authica_captcha_page() {
 
 					<table class="form-table authica-saas-form-table" role="presentation">
 						<tbody>
+
 							<tr>
 								<th scope="row">
 									<label for="authica_bot_protection_enabled"><?php esc_html_e( 'Enable Bot Protection', 'authica' ); ?></label>
@@ -145,7 +214,7 @@ function authica_captcha_page() {
 									<input type="text"
 									       id="authica_turnstile_site_key"
 									       class="regular-text authica-saas-input"
-									       value="0x4AAAAAABxxxxxxxxxxxxxxxxxx"
+									       value="<?php echo esc_attr( $demo_site_key ); ?>"
 									       disabled aria-disabled="true">
 									<p class="description" style="margin:6px 0 0 0;">
 										<?php esc_html_e( 'Find your site key in your ', 'authica' ); ?>
@@ -162,7 +231,7 @@ function authica_captcha_page() {
 									<input type="password"
 									       id="authica_turnstile_secret_key"
 									       class="regular-text authica-saas-input"
-									       value="••••••••••••••••••••••••••••••••"
+									       value="<?php echo esc_attr( $demo_secret_key ); ?>"
 									       disabled aria-disabled="true">
 									<p class="description" style="margin:6px 0 0 0;">
 										<?php esc_html_e( 'Your secret key is used for server-side verification. Keep it safe!', 'authica' ); ?>
@@ -201,8 +270,164 @@ function authica_captcha_page() {
 									<p class="description" style="margin:6px 0 0 0;"><?php esc_html_e( 'Adjust widget scale (70%–120%).', 'authica' ); ?></p>
 								</td>
 							</tr>
+
 						</tbody>
 					</table>
+
+					<div class="authica-saas-actions">
+						<button type="button" class="button button-primary" disabled aria-disabled="true">
+							<?php esc_html_e( 'Save Changes', 'authica' ); ?>
+						</button>
+					</div>
+				</div>
+
+			<?php elseif ( 'geo' === $tab ) : ?>
+
+				<!-- Geo Panel -->
+				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+					<h2 class="authica-saas-h2"><?php esc_html_e( 'Geo Access Control', 'authica' ); ?></h2>
+
+					<p class="description authica-desc-wide" style="margin:0 0 12px 0;">
+						<?php esc_html_e( 'Limit access by visitor country (ISO codes like US, CA, GB).', 'authica' ); ?><br />
+						<?php esc_html_e( 'Authica can enforce these rules locally in WordPress (recommended when your site is behind Cloudflare so it can read the visitor country header).', 'authica' ); ?><br />
+						<?php esc_html_e( 'For best protection and to reduce server load, you can also deploy the generated expression as a Cloudflare WAF Custom Rule — Cloudflare will then stop traffic at the edge before it reaches WordPress.', 'authica' ); ?><br />
+						<a href="https://dash.cloudflare.com/?to=/%3Aaccount/%3Azone/security/security-rules" target="_blank" rel="noopener noreferrer">
+							<?php esc_html_e( 'Open Cloudflare → Security rules (Custom rules)', 'authica' ); ?>
+						</a>
+					</p>
+
+					<table class="form-table authica-saas-form-table" role="presentation">
+						<tbody>
+
+							<tr>
+								<th scope="row">
+									<label for="authica_geo_access_enabled"><?php esc_html_e( 'Enable Geo Access', 'authica' ); ?></label>
+								</th>
+								<td>
+									<label class="authica-saas-checkline">
+										<input type="checkbox" id="authica_geo_access_enabled" disabled aria-disabled="true">
+										<span class="description"><?php esc_html_e( 'When enabled, Authica enforces this locally in WordPress. Cloudflare rules (if you created them) are separate and will still run at the edge.', 'authica' ); ?></span>
+									</label>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><label for="authica_geo_access_mode"><?php esc_html_e( 'Mode', 'authica' ); ?></label></th>
+								<td>
+									<select id="authica_geo_access_mode" disabled aria-disabled="true">
+										<option selected><?php esc_html_e( 'Allow selected countries (block all others)', 'authica' ); ?></option>
+										<option><?php esc_html_e( 'Block selected countries (allow all others)', 'authica' ); ?></option>
+									</select>
+									<p class="description"><?php esc_html_e( 'Choose whether your list is an allow list or a block list.', 'authica' ); ?></p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><label for="authica_geo_access_scope"><?php esc_html_e( 'Apply to', 'authica' ); ?></label></th>
+								<td>
+									<select id="authica_geo_access_scope" disabled aria-disabled="true">
+										<option selected><?php esc_html_e( 'Login / Registration / Password reset', 'authica' ); ?></option>
+										<option><?php esc_html_e( 'WP Admin (/wp-admin)', 'authica' ); ?></option>
+										<option><?php esc_html_e( 'Whole site', 'authica' ); ?></option>
+									</select>
+									<p class="description"><?php esc_html_e( 'Controls which paths your Geo Access rule targets.', 'authica' ); ?></p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><label for="authica_geo_access_countries_text"><?php esc_html_e( 'Country codes', 'authica' ); ?></label></th>
+								<td>
+									<textarea id="authica_geo_access_countries_text"
+									          rows="3"
+									          class="large-text authica-saas-input"
+									          disabled aria-disabled="true"><?php echo esc_textarea( $demo_geo_codes ); ?></textarea>
+
+									<p class="description">
+										<?php
+										printf(
+											/* translators: 1: opening link tag, 2: closing link tag */
+											esc_html__( 'Use %1$sISO 3166-1 alpha-2 country codes%2$s, comma/space separated.', 'authica' ),
+											'<a href="https://developers.cloudflare.com/fundamentals/reference/http-request-headers/#cf-ipcountry" target="_blank" rel="noopener noreferrer">',
+											'</a>'
+										);
+										?>
+									</p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><label for="authica_geo_access_unknown"><?php esc_html_e( 'If country is unknown', 'authica' ); ?></label></th>
+								<td>
+									<select id="authica_geo_access_unknown" disabled aria-disabled="true">
+										<option><?php esc_html_e( 'Allow', 'authica' ); ?></option>
+										<option selected><?php esc_html_e( 'Block', 'authica' ); ?></option>
+									</select>
+									<p class="description"><?php esc_html_e( 'Cloudflare often reports unknown country as "XX". Authica treats missing/invalid country as unknown too.', 'authica' ); ?></p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><label for="authica_geo_access_response"><?php esc_html_e( 'Response', 'authica' ); ?></label></th>
+								<td>
+									<select id="authica_geo_access_response" disabled aria-disabled="true">
+										<option selected><?php esc_html_e( '403 Forbidden', 'authica' ); ?></option>
+										<option><?php esc_html_e( '404 Not Found (Stealth)', 'authica' ); ?></option>
+										<option><?php esc_html_e( 'Redirect to URL', 'authica' ); ?></option>
+									</select>
+									<p class="description"><?php esc_html_e( 'This controls Authica’s local (WordPress) response. In Cloudflare, the Action (Block/Challenge/Redirect/etc) is configured inside the Cloudflare rule.', 'authica' ); ?></p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><label for="authica_geo_access_redirect_url"><?php esc_html_e( 'Redirect URL', 'authica' ); ?></label></th>
+								<td>
+									<input type="url"
+									       id="authica_geo_access_redirect_url"
+									       class="regular-text authica-saas-input"
+									       value=""
+									       placeholder="https://example.com/"
+									       disabled aria-disabled="true" />
+									<p class="description"><?php esc_html_e( 'Used only if Response is set to Redirect (local enforcement). If you set a Redirect action in Cloudflare, enter the redirect target in Cloudflare.', 'authica' ); ?></p>
+								</td>
+							</tr>
+
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Cloudflare rule expression (optional)', 'authica' ); ?></th>
+								<td>
+									<textarea class="large-text authica-saas-input" rows="4" readonly><?php echo esc_textarea( $demo_cf_expr ); ?></textarea>
+
+									<p class="description"><?php esc_html_e( 'Paste this into Cloudflare WAF / Custom Rules as the expression, then deploy it as a Custom Rule.', 'authica' ); ?></p>
+
+									<ol class="description" style="margin:8px 0 0 18px;">
+										<li>
+											<a href="https://dash.cloudflare.com/?to=/%3Aaccount/%3Azone/security/security-rules"
+											   target="_blank" rel="noopener noreferrer">
+												<?php esc_html_e( 'Go to Security → WAF → Custom rules', 'authica' ); ?>
+											</a>
+											<?php esc_html_e( ' (sometimes shown as Security → Security rules).', 'authica' ); ?>
+										</li>
+										<li><?php esc_html_e( 'Select your website (zone) in Cloudflare (not just the account overview).', 'authica' ); ?></li>
+										<li><?php esc_html_e( 'Click Create rule / Create a custom rule.', 'authica' ); ?></li>
+										<li><?php esc_html_e( 'Open Edit expression / Expression Editor.', 'authica' ); ?></li>
+										<li><?php esc_html_e( 'Paste the expression, then choose an Action (Block / Managed Challenge / JS Challenge / Redirect / Skip).', 'authica' ); ?></li>
+										<li><?php esc_html_e( 'Deploy / Save the rule.', 'authica' ); ?></li>
+									</ol>
+								</td>
+							</tr>
+
+						</tbody>
+					</table>
+
+					<div class="authica-saas-actions">
+						<button type="button" class="button button-primary" disabled aria-disabled="true">
+							<?php esc_html_e( 'Save Changes', 'authica' ); ?>
+						</button>
+
+						<button type="button" class="button" disabled aria-disabled="true">
+							<?php esc_html_e( 'Check / Copy', 'authica' ); ?>
+						</button>
+						<span class="authica-check-result" style="margin-left:8px;color:#565656;"><?php esc_html_e( 'Demo only', 'authica' ); ?></span>
+					</div>
 				</div>
 
 			<?php else : ?>
@@ -221,6 +446,7 @@ function authica_captcha_page() {
 
 					<table class="form-table authica-saas-form-table" role="presentation">
 						<tbody>
+
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Enable', 'authica' ); ?></th>
 								<td>
@@ -293,8 +519,20 @@ function authica_captcha_page() {
 									</p>
 								</td>
 							</tr>
+
 						</tbody>
 					</table>
+
+					<div class="authica-saas-actions">
+						<button type="button" class="button button-primary" disabled aria-disabled="true">
+							<?php esc_html_e( 'Save Changes', 'authica' ); ?>
+						</button>
+
+						<button type="button" class="button" disabled aria-disabled="true">
+							<?php esc_html_e( 'Check', 'authica' ); ?>
+						</button>
+						<span class="authica-check-result" style="margin-left:8px;color:#565656;"><?php esc_html_e( 'Demo only', 'authica' ); ?></span>
+					</div>
 				</div>
 
 			<?php endif; ?>

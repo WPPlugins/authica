@@ -4,6 +4,43 @@
    DROP-IN (DEDUPED + GROUPED SECTIONS)
    ========================================================= */
 
+@font-face {
+  font-family: "AuthicaBrand";
+  src: url("../fonts/authica-brand.woff2") format("woff2"),
+       url("../fonts/authica-brand.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.authica-saas-admin .authica-saas-title .authica-brand-word,
+.authica-saas-admin .authica-saas-title .authica-tm {
+  font-family: "AuthicaBrand", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Only affects Authica™ in the dashboard header */
+.authica-saas-admin .authica-saas-title .authica-brand-word{
+  font-family: "AuthicaBrand", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 40px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+/* TM */
+.authica-saas-admin .authica-saas-title .authica-tm{
+  font-family: "AuthicaBrand", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.46em;
+  vertical-align: super;
+  margin-left: -0.15em;
+}
+
+.authica-saas-admin{--authica-brand-color: #001e59;}
+
+.authica-saas-admin .authica-saas-title .authica-brand-word,
+.authica-saas-admin .authica-saas-title .authica-tm{
+  color: var(--authica-brand-color);
+}
+
 /* =========================================================
    0) Global scope + variables
    ========================================================= */
@@ -53,14 +90,6 @@
 	color: #000;
 }
 
-.wrap.authica-saas-admin .authica-tm{
-	font-size: 0.55em;
-	vertical-align: super;
-	margin-left: 2px;
-	line-height: 1;
-	opacity: 0.9;
-}
-
 .wrap.authica-saas-admin a{
 	font-size: 13px;
 	text-decoration: none;
@@ -101,7 +130,7 @@
 	flex-direction: row;
 	flex-wrap: nowrap;
 	align-items: center;
-	gap: 10px;
+	gap: 6px;
 	flex: 1 1 auto;
 	min-width: 0;
 }
@@ -122,7 +151,7 @@
 	display: block;
 	flex: 0 0 auto;
 	align-self: flex-start;
-	margin-top: 2px;
+	margin-top: 4px;
 }
 
 /* Subtitle = full width */
@@ -665,7 +694,7 @@
 }
 
 .wrap.authica-saas-admin.authica-saas-page .authica-saas-pagehead__subtitle{
-	margin: 0 0 10px 0;
+	margin: 6px 0 10px 0;
 	font-size: 14px;
 	line-height: 1.40;
 	color: #565656;
@@ -2405,7 +2434,7 @@ body.user-edit-php .authica-deny-actions .dashicons{
 
 @media (max-width: 1200px){
 	.wrap.authica-saas-admin{
-		padding: 20px 14px 0 4px;
+		padding: 20px 20px 0 10px;
 	}
 
 	.authica-saas-analytics,
@@ -2485,4 +2514,22 @@ body.user-edit-php .authica-deny-actions .dashicons{
 .wrap.authica-saas-admin.authica-saas-page--demo textarea[disabled],
 .wrap.authica-saas-admin.authica-saas-page--demo button[disabled]{
 	cursor: not-allowed;
+}
+
+/* Align Save / Check-Copy / status message nicely */
+body.authica_page_authica-captcha p.submit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Make the inline result sit centered like a button label */
+body.authica_page_authica-captcha #authica-geo-copy-result.authica-check-result,
+body.authica_page_authica-captcha #authica-check-analytics-result.authica-check-result,
+body.authica_page_authica-captcha #authica-check-keys-result.authica-check-result {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-left: 10px;
 }

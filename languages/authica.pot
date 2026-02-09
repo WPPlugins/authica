@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 2.1.1\n"
+"Project-Id-Version: Authica 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-01-23T14:34:43+00:00\n"
+"POT-Creation-Date: 2026-02-09T03:24:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: authica-login.php
 #: authica-login.php:2010
-#: includes/authica-dashboard.php:997
+#: includes/authica-dashboard.php:1130
 #: includes/customize-login.php:30
 msgid "Authica"
 msgstr ""
@@ -257,7 +257,7 @@ msgstr ""
 
 #: authica-login.php:2032
 #: authica-login.php:2033
-#: includes/authica-dashboard.php:1688
+#: includes/authica-dashboard.php:1833
 msgid "Appearance"
 msgstr ""
 
@@ -340,7 +340,7 @@ msgstr ""
 #: includes/authica-backup.php:23
 #: includes/authica-backup.php:24
 #: includes/authica-backup.php:61
-#: includes/authica-dashboard.php:1700
+#: includes/authica-dashboard.php:1845
 msgid "Backup & Restore"
 msgstr ""
 
@@ -352,8 +352,8 @@ msgstr ""
 #: includes/authica-backup.php:77
 #: includes/demo/authica-2fa.php:91
 #: includes/demo/authica-2fa.php:92
-#: includes/demo/authica-bot-protection.php:76
-#: includes/demo/authica-bot-protection.php:77
+#: includes/demo/authica-bot-protection.php:136
+#: includes/demo/authica-bot-protection.php:137
 #: includes/demo/authica-brute.php:124
 #: includes/demo/authica-brute.php:125
 #: includes/demo/authica-email-verification.php:71
@@ -368,8 +368,8 @@ msgstr ""
 #: includes/demo/authica-redirect.php:127
 #: includes/pro/authica-2fa.php:800
 #: includes/pro/authica-2fa.php:801
-#: includes/pro/authica-bot-protection.php:216
-#: includes/pro/authica-bot-protection.php:217
+#: includes/pro/authica-bot-protection.php:362
+#: includes/pro/authica-bot-protection.php:363
 #: includes/pro/authica-brute.php:434
 #: includes/pro/authica-brute.php:435
 #: includes/pro/authica-email-verification.php:91
@@ -432,7 +432,7 @@ msgstr ""
 
 #: includes/authica-backup.php:156
 #: includes/authica-backup.php:177
-#: includes/authica-dashboard.php:1712
+#: includes/authica-dashboard.php:1857
 msgid "Delete All Settings"
 msgstr ""
 
@@ -447,12 +447,12 @@ msgid "Delete ALL Authica settings? This cannot be undone."
 msgstr ""
 
 #: includes/authica-backup.php:198
-#: includes/authica-backup.php:354
-#: includes/authica-backup.php:1073
+#: includes/authica-backup.php:368
+#: includes/authica-backup.php:1167
 msgid "Unauthorized"
 msgstr ""
 
-#: includes/authica-backup.php:335
+#: includes/authica-backup.php:349
 msgid "Failed to encode export JSON."
 msgstr ""
 
@@ -488,63 +488,85 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
+#: includes/authica-dashboard.php:637
+msgid "Geo access: Disabled."
+msgstr ""
+
+#: includes/authica-dashboard.php:723
+#: includes/demo/authica-bot-protection.php:363
+#: includes/pro/authica-bot-protection.php:662
+msgid "Block"
+msgstr ""
+
+#: includes/authica-dashboard.php:723
+#: includes/demo/authica-bot-protection.php:362
+#: includes/pro/authica-bot-protection.php:659
+msgid "Allow"
+msgstr ""
+
+#. translators: 1: mode label (Allow/Block), 2: country codes (e.g. "CA, US" or "CA, US +3")
+#: includes/authica-dashboard.php:726
+#, php-format
+msgid "Geo access: Enabled • %1$s: %2$s"
+msgstr ""
+
 #. translators: %s: page title or (none)
-#: includes/authica-dashboard.php:640
+#: includes/authica-dashboard.php:783
 #, php-format
 msgid "Custom page: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:641
+#: includes/authica-dashboard.php:784
 msgid "(none)"
 msgstr ""
 
-#: includes/authica-dashboard.php:643
-#: includes/authica-dashboard.php:950
+#: includes/authica-dashboard.php:786
+#: includes/authica-dashboard.php:1083
 msgid "404"
 msgstr ""
 
-#: includes/authica-dashboard.php:676
+#: includes/authica-dashboard.php:819
 msgid "Policy: Deny unknown IPs. • Allow only allow-listed IPs."
 msgstr ""
 
-#: includes/authica-dashboard.php:678
+#: includes/authica-dashboard.php:821
 msgid "Policy: Allow unknown IPs. • Block only deny-listed IPs."
 msgstr ""
 
 #. translators: 1: attempt count, 2: time window in minutes.
-#: includes/authica-dashboard.php:697
+#: includes/authica-dashboard.php:840
 #, php-format
 msgid "Brute: %1$d attempts in %2$d minutes."
 msgstr ""
 
 #. translators: 1: blocked-hit threshold, 2: duration in hours.
-#: includes/authica-dashboard.php:705
+#: includes/authica-dashboard.php:848
 #, php-format
 msgid "Stealth: %1$d attempts for %2$d hours."
 msgstr ""
 
-#: includes/authica-dashboard.php:710
+#: includes/authica-dashboard.php:853
 msgid "Stealth 404: Off."
 msgstr ""
 
-#: includes/authica-dashboard.php:726
+#: includes/authica-dashboard.php:869
 msgid "TOTP codes are required for users in the configured scope."
 msgstr ""
 
-#: includes/authica-dashboard.php:738
+#: includes/authica-dashboard.php:881
 msgid "Record important security events and send alerts."
 msgstr ""
 
-#: includes/authica-dashboard.php:748
+#: includes/authica-dashboard.php:891
 msgid "Logging is enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:749
+#: includes/authica-dashboard.php:892
 msgid "Logging is disabled."
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/authica-dashboard.php:760
+#: includes/authica-dashboard.php:903
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -552,7 +574,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: max number of log entries stored
-#: includes/authica-dashboard.php:766
+#: includes/authica-dashboard.php:909
 #, php-format
 msgid "%s entry"
 msgid_plural "%s entries"
@@ -560,64 +582,64 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: retention days (e.g. "30 days"), 2: max entries (e.g. "5,000 entries")
-#: includes/authica-dashboard.php:772
+#: includes/authica-dashboard.php:915
 #, php-format
 msgid "Retention: %1$s • %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:779
+#: includes/authica-dashboard.php:922
 msgid "Alerts are enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:780
+#: includes/authica-dashboard.php:923
 msgid "Alerts are disabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:798
+#: includes/authica-dashboard.php:941
 msgid "Apply to: Whole site"
 msgstr ""
 
-#: includes/authica-dashboard.php:806
+#: includes/authica-dashboard.php:949
 msgid "Apply to: Login + WP Admin"
 msgstr ""
 
-#: includes/authica-dashboard.php:812
+#: includes/authica-dashboard.php:955
 msgid "Apply to: Login only"
 msgstr ""
 
-#: includes/authica-dashboard.php:820
+#: includes/authica-dashboard.php:963
 msgid "Apply to: WP Admin only"
 msgstr ""
 
-#: includes/authica-dashboard.php:842
-#: includes/authica-dashboard.php:950
+#: includes/authica-dashboard.php:985
+#: includes/authica-dashboard.php:1083
 msgid "custom page"
 msgstr ""
 
 #. translators: 1: end date/time (e.g. "January 11 7:02 PM"), 2: timezone (e.g. "UTC")
-#: includes/authica-dashboard.php:875
+#: includes/authica-dashboard.php:1018
 #, php-format
 msgid "End: %1$s %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:877
+#: includes/authica-dashboard.php:1020
 msgid "End: Manual"
 msgstr ""
 
 #. translators: 1: scope label, 2: response label, 3: end label
-#: includes/authica-dashboard.php:883
+#: includes/authica-dashboard.php:1026
 #, php-format
 msgid "%1$s • Respond: %2$s • %3$s"
 msgstr ""
 
 #. translators: 1: scope label, 2: response label
-#: includes/authica-dashboard.php:886
+#: includes/authica-dashboard.php:1029
 #, php-format
 msgid "%1$s • Respond: %2$s"
 msgstr ""
 
 #. translators: %s: number of users
-#: includes/authica-dashboard.php:928
+#: includes/authica-dashboard.php:1071
 #, php-format
 msgid "%s unverified user."
 msgid_plural "%s unverified users."
@@ -625,28 +647,20 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of hours
-#: includes/authica-dashboard.php:934
+#: includes/authica-dashboard.php:1077
 #, php-format
 msgid "Verification Link Expiry %s hour."
 msgid_plural "Verification Link Expiry %s hours."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: number of days
-#: includes/authica-dashboard.php:944
-#, php-format
-msgid "Analytics: last %s day."
-msgid_plural "Analytics: last %s days."
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: %s: 404 or custom page
-#: includes/authica-dashboard.php:954
+#: includes/authica-dashboard.php:1087
 #, php-format
 msgid "Respond with %s."
 msgstr ""
 
-#: includes/authica-dashboard.php:986
+#: includes/authica-dashboard.php:1119
 #: templates/login-form.php:111
 #: templates/login-form.php:222
 #: templates/login-form.php:327
@@ -655,50 +669,50 @@ msgstr ""
 msgid "Authica logo"
 msgstr ""
 
-#: includes/authica-dashboard.php:995
+#: includes/authica-dashboard.php:1128
 msgid "Login Security"
 msgstr ""
 
-#: includes/authica-dashboard.php:1003
+#: includes/authica-dashboard.php:1136
 msgid "Secure, stylish, and smart login for WordPress, built for great UX and stronger protection."
 msgstr ""
 
-#: includes/authica-dashboard.php:1009
+#: includes/authica-dashboard.php:1142
 msgid "PRO"
 msgstr ""
 
-#: includes/authica-dashboard.php:1009
+#: includes/authica-dashboard.php:1142
 msgid "FREE"
 msgstr ""
 
 #. translators: %s: licensee/customer name
-#: includes/authica-dashboard.php:1029
+#: includes/authica-dashboard.php:1162
 #, php-format
 msgid "Licensed to: %s"
 msgstr ""
 
 #. translators: %s: plugin version number
-#: includes/authica-dashboard.php:1040
+#: includes/authica-dashboard.php:1173
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1048
+#: includes/authica-dashboard.php:1181
 msgid "Authica actions"
 msgstr ""
 
-#: includes/authica-dashboard.php:1052
-#: includes/authica-dashboard.php:1053
+#: includes/authica-dashboard.php:1185
+#: includes/authica-dashboard.php:1186
 msgid "Account"
 msgstr ""
 
-#: includes/authica-dashboard.php:1062
-#: includes/authica-dashboard.php:1063
+#: includes/authica-dashboard.php:1195
+#: includes/authica-dashboard.php:1196
 msgid "Pricing"
 msgstr ""
 
 #. translators: %s: number of minutes
-#: includes/authica-dashboard.php:1090
+#: includes/authica-dashboard.php:1223
 #, php-format
 msgid "Resend Cooldown %s minute."
 msgid_plural "Resend Cooldown %s minutes."
@@ -706,22 +720,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of unverified users
-#: includes/authica-dashboard.php:1095
+#: includes/authica-dashboard.php:1228
 #, php-format
 msgid "Unverified user: %s"
 msgid_plural "Unverified users: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/authica-dashboard.php:1104
+#: includes/authica-dashboard.php:1237
 msgid "Users have to confirm their email address before log in."
 msgstr ""
 
-#: includes/authica-dashboard.php:1107
+#: includes/authica-dashboard.php:1240
 msgid "Helps protect your site by requiring users to confirm their email address before log in."
 msgstr ""
 
-#: includes/authica-dashboard.php:1116
+#: includes/authica-dashboard.php:1249
 #: includes/demo/authica-email-verification.php:17
 #: includes/demo/authica-email-verification.php:18
 #: includes/demo/authica-email-verification.php:47
@@ -731,20 +745,20 @@ msgstr ""
 msgid "Email Verification"
 msgstr ""
 
-#: includes/authica-dashboard.php:1117
+#: includes/authica-dashboard.php:1250
 msgid "Open Email Verification"
 msgstr ""
 
-#: includes/authica-dashboard.php:1133
+#: includes/authica-dashboard.php:1267
 msgid "Helps protect your login, registration and password forms."
 msgstr ""
 
-#: includes/authica-dashboard.php:1137
+#: includes/authica-dashboard.php:1274
 msgid "Turnstile is enabled."
 msgstr ""
 
 #. translators: %s: number of logins today
-#: includes/authica-dashboard.php:1159
+#: includes/authica-dashboard.php:1297
 #, php-format
 msgid "Today: %s login"
 msgid_plural "Today: %s logins"
@@ -752,7 +766,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of attempts today
-#: includes/authica-dashboard.php:1165
+#: includes/authica-dashboard.php:1303
 #, php-format
 msgid "%s attempt"
 msgid_plural "%s attempts"
@@ -760,55 +774,50 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: logins today text, 2: attempts today text
-#: includes/authica-dashboard.php:1171
+#: includes/authica-dashboard.php:1309
 #, php-format
 msgid "%1$s • %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1176
+#: includes/authica-dashboard.php:1316
 msgid "Analytics not enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:1179
+#: includes/authica-dashboard.php:1322
 msgid "Helps protect your login, registration, and password reset forms from bots and abuse."
 msgstr ""
 
-#: includes/authica-dashboard.php:1189
-#: includes/authica-dashboard.php:1831
-#: includes/demo/authica-bot-protection.php:17
-#: includes/demo/authica-bot-protection.php:18
-#: includes/demo/authica-bot-protection.php:61
-#: includes/pro/authica-bot-protection.php:10
-#: includes/pro/authica-bot-protection.php:11
-#: includes/pro/authica-bot-protection.php:202
-msgid "Bot Protection"
+#: includes/authica-dashboard.php:1334
+#: includes/demo/authica-bot-protection.php:121
+#: includes/pro/authica-bot-protection.php:348
+msgid "Turnstile & Edge Security"
 msgstr ""
 
-#: includes/authica-dashboard.php:1190
-msgid "Open Bot Protection"
+#: includes/authica-dashboard.php:1335
+msgid "Open Turnstile & Edge Security"
 msgstr ""
 
 #. translators: %s: custom login slug
-#: includes/authica-dashboard.php:1210
+#: includes/authica-dashboard.php:1355
 #, php-format
 msgid "Custom slug: %s"
 msgstr ""
 
 #. translators: %s: public login path shown as domain/slug (no scheme)
-#: includes/authica-dashboard.php:1234
+#: includes/authica-dashboard.php:1379
 #, php-format
 msgid "Login URL: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1238
+#: includes/authica-dashboard.php:1383
 msgid "Block direct access to wp-login.php and logged-out wp-admin pages."
 msgstr ""
 
-#: includes/authica-dashboard.php:1241
+#: includes/authica-dashboard.php:1386
 msgid "Block direct access to wp-login.php and logged-out wp-admin pages and choose your custom slug."
 msgstr ""
 
-#: includes/authica-dashboard.php:1250
+#: includes/authica-dashboard.php:1395
 #: includes/demo/authica-hide-login.php:43
 #: includes/demo/authica-hide-login.php:44
 #: includes/pro/authica-hide-login.php:149
@@ -816,47 +825,47 @@ msgstr ""
 msgid "Hide WP Login"
 msgstr ""
 
-#: includes/authica-dashboard.php:1251
+#: includes/authica-dashboard.php:1396
 msgid "Open Hide WP Login"
 msgstr ""
 
 #. translators: %s: Login redirect URL.
-#: includes/authica-dashboard.php:1287
+#: includes/authica-dashboard.php:1432
 #, php-format
 msgid "Login URL: %1$s"
 msgstr ""
 
 #. translators: %s: Logout redirect URL.
-#: includes/authica-dashboard.php:1293
+#: includes/authica-dashboard.php:1438
 #, php-format
 msgid "Logout URL: %1$s"
 msgstr ""
 
 #. translators: %s: Number of role-based redirect rules.
-#: includes/authica-dashboard.php:1299
+#: includes/authica-dashboard.php:1444
 #, php-format
 msgid "Role-based redirection: %1$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1305
+#: includes/authica-dashboard.php:1450
 msgid "Redirect rules are not configured."
 msgstr ""
 
-#: includes/authica-dashboard.php:1306
+#: includes/authica-dashboard.php:1451
 msgid "Set a Fallback Login Redirect and a Logout Redirect."
 msgstr ""
 
 #. translators: %s: Number of role-based redirect rules.
-#: includes/authica-dashboard.php:1310
+#: includes/authica-dashboard.php:1455
 #, php-format
 msgid "Role-based rules set: %1$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1317
+#: includes/authica-dashboard.php:1462
 msgid "Control where users land after login or logout."
 msgstr ""
 
-#: includes/authica-dashboard.php:1329
+#: includes/authica-dashboard.php:1474
 #: includes/demo/authica-redirect.php:107
 #: includes/pro/authica-redirect.php:334
 #: includes/pro/authica-redirect.php:335
@@ -864,29 +873,29 @@ msgstr ""
 msgid "Redirect Rules"
 msgstr ""
 
-#: includes/authica-dashboard.php:1330
+#: includes/authica-dashboard.php:1475
 msgid "Open Redirect Rules"
 msgstr ""
 
-#: includes/authica-dashboard.php:1349
+#: includes/authica-dashboard.php:1494
 msgid "IP restriction is enabled."
 msgstr ""
 
 #. translators: 1: deny list count, 2: stealth list count
-#: includes/authica-dashboard.php:1439
+#: includes/authica-dashboard.php:1584
 #, php-format
 msgid "Deny List: %1$s • Stealth List: %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1445
+#: includes/authica-dashboard.php:1590
 msgid "Control who can access your login, admin area and API endpoints."
 msgstr ""
 
-#: includes/authica-dashboard.php:1448
+#: includes/authica-dashboard.php:1593
 msgid "Control who can access your login, admin area and API endpoints based on their IP address."
 msgstr ""
 
-#: includes/authica-dashboard.php:1457
+#: includes/authica-dashboard.php:1602
 #: includes/demo/authica-ip-restriction.php:28
 #: includes/demo/authica-ip-restriction.php:29
 #: includes/demo/authica-ip-restriction.php:261
@@ -896,16 +905,16 @@ msgstr ""
 msgid "IP Restriction"
 msgstr ""
 
-#: includes/authica-dashboard.php:1458
+#: includes/authica-dashboard.php:1603
 msgid "Open IP Restriction"
 msgstr ""
 
-#: includes/authica-dashboard.php:1477
+#: includes/authica-dashboard.php:1622
 msgid "Brute force protection is enabled."
 msgstr ""
 
 #. translators: %s: number of auto-block events
-#: includes/authica-dashboard.php:1487
+#: includes/authica-dashboard.php:1632
 #, php-format
 msgid "%s event"
 msgid_plural "%s events"
@@ -913,20 +922,20 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: auto-block events text (e.g. "3 events")
-#: includes/authica-dashboard.php:1493
+#: includes/authica-dashboard.php:1638
 #, php-format
 msgid "Auto-block: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1498
+#: includes/authica-dashboard.php:1643
 msgid "Monitors failed login attempts and blocks aggressive attackers."
 msgstr ""
 
-#: includes/authica-dashboard.php:1501
+#: includes/authica-dashboard.php:1646
 msgid "Monitors failed login attempts by IP and automatically blocks aggressive attackers."
 msgstr ""
 
-#: includes/authica-dashboard.php:1510
+#: includes/authica-dashboard.php:1655
 #: includes/demo/authica-brute.php:26
 #: includes/demo/authica-brute.php:101
 #: includes/demo/authica-brute.php:133
@@ -941,70 +950,70 @@ msgstr ""
 msgid "Brute Force Protection"
 msgstr ""
 
-#: includes/authica-dashboard.php:1511
+#: includes/authica-dashboard.php:1656
 msgid "Open Brute Force Protection"
 msgstr ""
 
-#: includes/authica-dashboard.php:1537
+#: includes/authica-dashboard.php:1682
 msgid "Required"
 msgstr ""
 
-#: includes/authica-dashboard.php:1541
+#: includes/authica-dashboard.php:1686
 msgid "Optional"
 msgstr ""
 
-#: includes/authica-dashboard.php:1547
+#: includes/authica-dashboard.php:1692
 msgid "All users"
 msgstr ""
 
-#: includes/authica-dashboard.php:1550
+#: includes/authica-dashboard.php:1695
 msgid "Editors and higher"
 msgstr ""
 
-#: includes/authica-dashboard.php:1554
+#: includes/authica-dashboard.php:1699
 #: includes/demo/authica-2fa.php:164
 #: includes/pro/authica-2fa.php:894
 msgid "Administrators only"
 msgstr ""
 
 #. translators: %s: enforcement mode label (Optional/Required)
-#: includes/authica-dashboard.php:1561
+#: includes/authica-dashboard.php:1706
 #, php-format
 msgid "Enforcement mode: %s"
 msgstr ""
 
 #. translators: %s: scope label (who is affected)
-#: includes/authica-dashboard.php:1567
+#: includes/authica-dashboard.php:1712
 #, php-format
 msgid "Who is affected: %s"
 msgstr ""
 
 #. translators: %s: number of users currently enrolled in TOTP 2FA
-#: includes/authica-dashboard.php:1580
+#: includes/authica-dashboard.php:1725
 #, php-format
 msgid "Currently enrolled in TOTP 2FA: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1586
-#: includes/authica-dashboard.php:1591
+#: includes/authica-dashboard.php:1731
+#: includes/authica-dashboard.php:1736
 msgid "Require one-time codes (TOTP) to log in for selected users or roles."
 msgstr ""
 
-#: includes/authica-dashboard.php:1595
+#: includes/authica-dashboard.php:1740
 msgid "Two-factor authentication is disabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:1605
+#: includes/authica-dashboard.php:1750
 #: includes/demo/authica-2fa.php:69
 #: includes/pro/authica-2fa.php:789
 msgid "Two-factor authentication"
 msgstr ""
 
-#: includes/authica-dashboard.php:1606
+#: includes/authica-dashboard.php:1751
 msgid "Open 2FA (TOTP)"
 msgstr ""
 
-#: includes/authica-dashboard.php:1638
+#: includes/authica-dashboard.php:1783
 #: includes/demo/authica-logging.php:30
 #: includes/demo/authica-logging.php:31
 #: includes/pro/authica-logging.php:453
@@ -1013,23 +1022,23 @@ msgstr ""
 msgid "Logging & Alerts"
 msgstr ""
 
-#: includes/authica-dashboard.php:1639
+#: includes/authica-dashboard.php:1784
 msgid "Open Logging & Alerts"
 msgstr ""
 
-#: includes/authica-dashboard.php:1657
+#: includes/authica-dashboard.php:1802
 msgid "Emergency lockout is enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:1660
+#: includes/authica-dashboard.php:1805
 msgid "Temporarily blocks logins during suspicious activity."
 msgstr ""
 
-#: includes/authica-dashboard.php:1663
+#: includes/authica-dashboard.php:1808
 msgid "Temporarily blocks logins if you suspect a breach, suspicious logins, malware or brute-force attacks."
 msgstr ""
 
-#: includes/authica-dashboard.php:1672
+#: includes/authica-dashboard.php:1817
 #: includes/demo/authica-emergency-lockout.php:24
 #: includes/demo/authica-emergency-lockout.php:25
 #: includes/demo/authica-emergency-lockout.php:206
@@ -1039,210 +1048,219 @@ msgstr ""
 msgid "Emergency Lockout"
 msgstr ""
 
-#: includes/authica-dashboard.php:1673
+#: includes/authica-dashboard.php:1818
 msgid "Open Emergency Lockout"
 msgstr ""
 
-#: includes/authica-dashboard.php:1689
+#: includes/authica-dashboard.php:1834
 msgid "Open Appearance"
 msgstr ""
 
-#: includes/authica-dashboard.php:1694
+#: includes/authica-dashboard.php:1839
 msgid "Style every part of the login page using WordPress Customizer with live preview and instant updates."
 msgstr ""
 
-#: includes/authica-dashboard.php:1701
+#: includes/authica-dashboard.php:1846
 msgid "Open Backup & Restore"
 msgstr ""
 
-#: includes/authica-dashboard.php:1706
+#: includes/authica-dashboard.php:1851
 msgid "Save a backup of your settings and restore them anytime. Perfect for testing, recovery or migrations."
 msgstr ""
 
-#: includes/authica-dashboard.php:1713
+#: includes/authica-dashboard.php:1858
 msgid "Open Delete All Settings"
 msgstr ""
 
-#: includes/authica-dashboard.php:1718
+#: includes/authica-dashboard.php:1863
 msgid "This removes every option and theme-mod for this plugin. Please backup your settings first."
 msgstr ""
 
-#: includes/authica-dashboard.php:1723
+#: includes/authica-dashboard.php:1868
 msgid "Authica sidebar"
 msgstr ""
 
-#: includes/authica-dashboard.php:1729
+#: includes/authica-dashboard.php:1874
 msgid "Creator Program"
 msgstr ""
 
-#: includes/authica-dashboard.php:1731
+#: includes/authica-dashboard.php:1876
 msgid "We’re inviting WordPress creators to publish an honest Authica walkthrough on YouTube."
 msgstr ""
 
-#: includes/authica-dashboard.php:1735
+#: includes/authica-dashboard.php:1880
 msgid "Find out more →"
 msgstr ""
 
-#: includes/authica-dashboard.php:1743
+#: includes/authica-dashboard.php:1888
 msgid "Help others discover Authica!"
 msgstr ""
 
-#: includes/authica-dashboard.php:1745
+#: includes/authica-dashboard.php:1890
 msgid "If Authica helps you, a quick note goes a long way:"
 msgstr ""
 
-#: includes/authica-dashboard.php:1749
+#: includes/authica-dashboard.php:1894
 msgid "Leave a five-star review on WordPress.org"
 msgstr ""
 
 #. translators: %s: five star rating (★★★★★).
-#: includes/authica-dashboard.php:1752
+#: includes/authica-dashboard.php:1897
 #, php-format
 msgid "Leave a %s review"
 msgstr ""
 
-#: includes/authica-dashboard.php:1756
+#: includes/authica-dashboard.php:1901
 msgid "Report an issue"
 msgstr ""
 
-#: includes/authica-dashboard.php:1759
+#: includes/authica-dashboard.php:1904
 msgid "Request a feature"
 msgstr ""
 
-#: includes/authica-dashboard.php:1766
+#: includes/authica-dashboard.php:1911
 msgid "Coming Soon"
 msgstr ""
 
-#: includes/authica-dashboard.php:1768
+#: includes/authica-dashboard.php:1913
 msgid "We’re actively building more security and control features."
 msgstr ""
 
-#: includes/authica-dashboard.php:1771
+#: includes/authica-dashboard.php:1916
 msgid "Have a request? We’d love to hear it!"
 msgstr ""
 
-#: includes/authica-dashboard.php:1773
+#: includes/authica-dashboard.php:1918
 msgid "Contact us."
 msgstr ""
 
-#: includes/authica-dashboard.php:1779
+#: includes/authica-dashboard.php:1924
 msgid "Resources"
 msgstr ""
 
-#: includes/authica-dashboard.php:1783
+#: includes/authica-dashboard.php:1928
 msgid "Website"
 msgstr ""
 
-#: includes/authica-dashboard.php:1784
+#: includes/authica-dashboard.php:1929
 msgid "Documentation"
 msgstr ""
 
-#: includes/authica-dashboard.php:1785
+#: includes/authica-dashboard.php:1930
 msgid "Support"
 msgstr ""
 
-#: includes/authica-dashboard.php:1786
+#: includes/authica-dashboard.php:1931
 msgid "Changelog"
 msgstr ""
 
-#: includes/authica-dashboard.php:1789
+#: includes/authica-dashboard.php:1934
 msgid "Contact your site provider for support."
 msgstr ""
 
-#: includes/authica-dashboard.php:1813
-#: includes/demo/authica-bot-protection.php:212
-#: includes/pro/authica-bot-protection.php:400
+#: includes/authica-dashboard.php:1958
+#: includes/demo/authica-bot-protection.php:437
+#: includes/pro/authica-bot-protection.php:810
 msgid "Turnstile Analytics"
 msgstr ""
 
-#: includes/authica-dashboard.php:1815
+#: includes/authica-dashboard.php:1960
 msgid "Real Turnstile analytics pulled from Cloudflare (GraphQL)."
 msgstr ""
 
-#: includes/authica-dashboard.php:1820
+#: includes/authica-dashboard.php:1965
 msgid "Refresh"
 msgstr ""
 
+#: includes/authica-dashboard.php:1976
+#: includes/demo/authica-bot-protection.php:28
+#: includes/demo/authica-bot-protection.php:29
+#: includes/pro/authica-bot-protection.php:41
+#: includes/pro/authica-bot-protection.php:42
+msgid "Bot Protection"
+msgstr ""
+
 #. translators: %s: link to the Bot Protection settings page
-#: includes/authica-dashboard.php:1844
+#: includes/authica-dashboard.php:1989
 #, php-format
 msgid "Analytics is enabled, but the Cloudflare API token or Account ID is missing. Configure Turnstile Analytics in %s."
 msgstr ""
 
-#: includes/authica-dashboard.php:1855
+#: includes/authica-dashboard.php:2000
 msgid "Range:"
 msgstr ""
 
-#: includes/authica-dashboard.php:1860
+#: includes/authica-dashboard.php:2005
 msgid "Last updated:"
 msgstr ""
 
-#: includes/authica-dashboard.php:1867
+#: includes/authica-dashboard.php:2012
 msgid "Issued"
 msgstr ""
 
-#: includes/authica-dashboard.php:1872
+#: includes/authica-dashboard.php:2017
 msgid "Visitor solved"
 msgstr ""
 
-#: includes/authica-dashboard.php:1877
+#: includes/authica-dashboard.php:2022
 msgid "API solved"
 msgstr ""
 
-#: includes/authica-dashboard.php:1882
+#: includes/authica-dashboard.php:2027
 msgid "Failures"
 msgstr ""
 
-#: includes/authica-dashboard.php:1887
+#: includes/authica-dashboard.php:2032
 msgid "Siteverify failed"
 msgstr ""
 
-#: includes/authica-dashboard.php:1892
+#: includes/authica-dashboard.php:2037
 msgid "Unclassified"
 msgstr ""
 
-#: includes/authica-dashboard.php:1897
+#: includes/authica-dashboard.php:2042
 msgid "Other"
 msgstr ""
 
-#: includes/authica-dashboard.php:1902
+#: includes/authica-dashboard.php:2047
 msgid "Solve rate"
 msgstr ""
 
-#: includes/authica-dashboard.php:1908
+#: includes/authica-dashboard.php:2053
 msgid "Totals are aggregated across the selected range. The chart below shows daily totals by event bucket."
 msgstr ""
 
-#: includes/authica-dashboard.php:1915
+#: includes/authica-dashboard.php:2060
 msgid "Event breakdown"
 msgstr ""
 
-#: includes/authica-dashboard.php:1921
+#: includes/authica-dashboard.php:2066
 msgid "Event type"
 msgstr ""
 
-#: includes/authica-dashboard.php:1922
+#: includes/authica-dashboard.php:2067
 msgid "Count"
 msgstr ""
 
-#: includes/authica-dashboard.php:1923
+#: includes/authica-dashboard.php:2068
 msgid "% of issued"
 msgstr ""
 
-#: includes/authica-dashboard.php:1924
+#: includes/authica-dashboard.php:2069
 msgid "% of failures"
 msgstr ""
 
-#: includes/authica-dashboard.php:1929
-#: includes/pro/authica-bot-protection.php:742
+#: includes/authica-dashboard.php:2074
+#: includes/pro/authica-bot-protection.php:958
+#: includes/pro/authica-bot-protection.php:1624
 msgid "Loading…"
 msgstr ""
 
-#: includes/authica-dashboard.php:1936
+#: includes/authica-dashboard.php:2081
 msgid "Note: Event types represent events (not unique challenges). A single Turnstile challenge can generate multiple events (issued, solved, siteverify), so percentages may overlap."
 msgstr ""
 
-#: includes/authica-dashboard.php:1952
+#: includes/authica-dashboard.php:2097
 msgid "Authica™ is a trademark claimed by Emil Simunovic"
 msgstr ""
 
@@ -1936,7 +1954,7 @@ msgid "Add a second step to WordPress logins using time-based one-time passwords
 msgstr ""
 
 #: includes/demo/authica-2fa.php:78
-#: includes/demo/authica-bot-protection.php:68
+#: includes/demo/authica-bot-protection.php:128
 #: includes/demo/authica-brute.php:108
 #: includes/demo/authica-email-verification.php:58
 #: includes/demo/authica-emergency-lockout.php:220
@@ -2076,7 +2094,7 @@ msgid "Reset all 2FA enrollments"
 msgstr ""
 
 #: includes/demo/authica-2fa.php:283
-#: includes/demo/authica-bot-protection.php:307
+#: includes/demo/authica-bot-protection.php:545
 #: includes/demo/authica-brute.php:593
 #: includes/demo/authica-email-verification.php:245
 #: includes/demo/authica-emergency-lockout.php:556
@@ -2087,225 +2105,437 @@ msgstr ""
 msgid "Get Authica™ Pro"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:66
-#: includes/pro/authica-bot-protection.php:204
+#: includes/demo/authica-bot-protection.php:126
+#: includes/pro/authica-bot-protection.php:350
 msgid "Cloudflare Turnstile helps protect your login, registration, and password reset forms from bots and automated abuse."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:84
-#: includes/pro/authica-bot-protection.php:224
+#: includes/demo/authica-bot-protection.php:144
+#: includes/pro/authica-bot-protection.php:370
 msgid "Bot Protection Tabs"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:89
-#: includes/demo/authica-emergency-lockout.php:244
-#: includes/demo/authica-ip-restriction.php:289
-#: includes/demo/authica-logging.php:167
-#: includes/pro/authica-bot-protection.php:227
-#: includes/pro/authica-emergency-lockout.php:609
-#: includes/pro/authica-ip-restriction.php:993
-#: includes/pro/authica-logging.php:981
-msgid "Settings"
+#: includes/demo/authica-bot-protection.php:149
+#: includes/pro/authica-bot-protection.php:373
+msgid "Turnstile"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:96
-#: includes/pro/authica-bot-protection.php:232
+#: includes/demo/authica-bot-protection.php:156
+#: includes/pro/authica-bot-protection.php:378
+msgid "Geo Access"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:163
+#: includes/pro/authica-bot-protection.php:383
 msgid "Analytics"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:105
-#: includes/pro/authica-bot-protection.php:243
+#: includes/demo/authica-bot-protection.php:173
+#: includes/pro/authica-bot-protection.php:393
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:108
-#: includes/pro/authica-bot-protection.php:246
+#: includes/demo/authica-bot-protection.php:176
+#: includes/pro/authica-bot-protection.php:396
 msgid "Enter your Turnstile site key and secret, then select appearance."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:110
-#: includes/pro/authica-bot-protection.php:248
+#: includes/demo/authica-bot-protection.php:178
+#: includes/pro/authica-bot-protection.php:397
 msgid "Learn more at"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:118
-#: includes/pro/authica-bot-protection.php:258
+#: includes/demo/authica-bot-protection.php:187
+#: includes/pro/authica-bot-protection.php:407
 msgid "Enable Bot Protection"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:123
-#: includes/pro/authica-bot-protection.php:268
+#: includes/demo/authica-bot-protection.php:192
+#: includes/pro/authica-bot-protection.php:417
 msgid "Require Turnstile verification for login, register, and lost password forms."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:129
-#: includes/pro/authica-bot-protection.php:275
+#: includes/demo/authica-bot-protection.php:198
+#: includes/pro/authica-bot-protection.php:424
 msgid "Turnstile Mode"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:132
-#: includes/pro/authica-bot-protection.php:278
+#: includes/demo/authica-bot-protection.php:201
+#: includes/pro/authica-bot-protection.php:427
 msgid "Important:"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:133
-#: includes/pro/authica-bot-protection.php:279
+#: includes/demo/authica-bot-protection.php:202
+#: includes/pro/authica-bot-protection.php:428
 msgid " In your Cloudflare Turnstile dashboard, set this site’s widget to "
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:134
-#: includes/pro/authica-bot-protection.php:280
+#: includes/demo/authica-bot-protection.php:203
+#: includes/pro/authica-bot-protection.php:429
 msgid "Non-interactive"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:135
-#: includes/pro/authica-bot-protection.php:281
+#: includes/demo/authica-bot-protection.php:204
+#: includes/pro/authica-bot-protection.php:430
 msgid " Authica uses non-interactive mode for consistent UX."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:142
-#: includes/pro/authica-bot-protection.php:288
+#: includes/demo/authica-bot-protection.php:211
+#: includes/pro/authica-bot-protection.php:437
 msgid "Turnstile Site Key"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:151
-#: includes/pro/authica-bot-protection.php:299
+#: includes/demo/authica-bot-protection.php:220
+#: includes/pro/authica-bot-protection.php:447
 msgid "Find your site key in your "
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:152
-#: includes/pro/authica-bot-protection.php:300
+#: includes/demo/authica-bot-protection.php:221
+#: includes/pro/authica-bot-protection.php:448
 msgid "Cloudflare dashboard"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:159
-#: includes/pro/authica-bot-protection.php:307
+#: includes/demo/authica-bot-protection.php:228
+#: includes/pro/authica-bot-protection.php:455
 msgid "Turnstile Secret Key"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:168
-#: includes/pro/authica-bot-protection.php:320
+#: includes/demo/authica-bot-protection.php:237
+#: includes/pro/authica-bot-protection.php:468
 msgid "Your secret key is used for server-side verification. Keep it safe!"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:172
-#: includes/pro/authica-bot-protection.php:325
+#: includes/demo/authica-bot-protection.php:241
+#: includes/pro/authica-bot-protection.php:473
 msgid "Check keys"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:173
+#: includes/demo/authica-bot-protection.php:242
+#: includes/demo/authica-bot-protection.php:429
+#: includes/demo/authica-bot-protection.php:534
 msgid "Demo only"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:177
-#: includes/pro/authica-bot-protection.php:331
+#: includes/demo/authica-bot-protection.php:246
+#: includes/pro/authica-bot-protection.php:479
 msgid "Press \"Check keys\" to render a non-interactive Turnstile widget and validate this Site Key + Secret Key pair."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:183
-#: includes/pro/authica-bot-protection.php:348
+#: includes/demo/authica-bot-protection.php:252
+#: includes/pro/authica-bot-protection.php:496
 msgid "Theme"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:186
-#: includes/pro/authica-bot-protection.php:352
+#: includes/demo/authica-bot-protection.php:255
+#: includes/pro/authica-bot-protection.php:500
 msgid "Light"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:187
-#: includes/pro/authica-bot-protection.php:353
+#: includes/demo/authica-bot-protection.php:256
+#: includes/pro/authica-bot-protection.php:501
 msgid "Dark"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:188
-#: includes/pro/authica-bot-protection.php:354
+#: includes/demo/authica-bot-protection.php:257
+#: includes/pro/authica-bot-protection.php:502
 msgid "Auto"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:190
-#: includes/pro/authica-bot-protection.php:358
+#: includes/demo/authica-bot-protection.php:259
+#: includes/pro/authica-bot-protection.php:505
 msgid "Choose widget color to match your site’s appearance."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:195
-#: includes/pro/authica-bot-protection.php:365
+#: includes/demo/authica-bot-protection.php:264
+#: includes/pro/authica-bot-protection.php:512
 msgid "Captcha Size"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:201
-#: includes/pro/authica-bot-protection.php:382
+#: includes/demo/authica-bot-protection.php:270
+#: includes/pro/authica-bot-protection.php:527
 msgid "Adjust widget scale (70%–120%)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:215
-#: includes/pro/authica-bot-protection.php:403
+#: includes/demo/authica-bot-protection.php:279
+#: includes/demo/authica-bot-protection.php:423
+#: includes/demo/authica-bot-protection.php:528
+#: includes/pro/authica-2fa.php:982
+#: includes/pro/authica-bot-protection.php:535
+#: includes/pro/authica-bot-protection.php:750
+#: includes/pro/authica-bot-protection.php:926
+#: includes/pro/authica-brute.php:570
+#: includes/pro/authica-brute.php:693
+#: includes/pro/authica-brute.php:889
+#: includes/pro/authica-ip-restriction.php:1141
+#: includes/pro/authica-ip-restriction.php:1248
+#: includes/pro/authica-ip-restriction.php:1342
+#: includes/pro/authica-ip-restriction.php:1461
+#: includes/pro/authica-redirect.php:588
+#: includes/pro/authica-redirect.php:629
+msgid "Save Changes"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:288
+#: includes/pro/authica-bot-protection.php:549
+msgid "Geo Access Control"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:291
+#: includes/pro/authica-bot-protection.php:552
+msgid "Limit access by visitor country (ISO codes like US, CA, GB)."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:292
+#: includes/pro/authica-bot-protection.php:553
+msgid "Authica can enforce these rules locally in WordPress (recommended when your site is behind Cloudflare so it can read the visitor country header)."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:293
+#: includes/pro/authica-bot-protection.php:554
+msgid "For best protection and to reduce server load, you can also deploy the generated expression as a Cloudflare WAF Custom Rule — Cloudflare will then stop traffic at the edge before it reaches WordPress."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:295
+#: includes/pro/authica-bot-protection.php:556
+msgid "Open Cloudflare → Security rules (Custom rules)"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:304
+#: includes/pro/authica-bot-protection.php:567
+msgid "Enable Geo Access"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:309
+#: includes/pro/authica-bot-protection.php:577
+msgid "When enabled, Authica enforces this locally in WordPress. Cloudflare rules (if you created them) are separate and will still run at the edge."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:315
+#: includes/pro/authica-bot-protection.php:585
+msgid "Mode"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:318
+#: includes/pro/authica-bot-protection.php:590
+msgid "Allow selected countries (block all others)"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:319
+#: includes/pro/authica-bot-protection.php:593
+msgid "Block selected countries (allow all others)"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:321
+#: includes/pro/authica-bot-protection.php:598
+msgid "Choose whether your list is an allow list or a block list."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:326
+#: includes/pro/authica-bot-protection.php:605
+msgid "Apply to"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:329
+#: includes/pro/authica-bot-protection.php:610
+msgid "Login / Registration / Password reset"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:330
+#: includes/pro/authica-bot-protection.php:613
+msgid "WP Admin (/wp-admin)"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:331
+#: includes/pro/authica-bot-protection.php:616
+msgid "Whole site"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:333
+#: includes/pro/authica-bot-protection.php:621
+msgid "Controls which paths your Geo Access rule targets."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:338
+#: includes/pro/authica-bot-protection.php:628
+msgid "Country codes"
+msgstr ""
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: includes/demo/authica-bot-protection.php:349
+#: includes/pro/authica-bot-protection.php:643
+#, php-format
+msgid "Use %1$sISO 3166-1 alpha-2 country codes%2$s, comma/space separated."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:359
+#: includes/pro/authica-bot-protection.php:654
+msgid "If country is unknown"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:365
+#: includes/pro/authica-bot-protection.php:667
+msgid "Cloudflare often reports unknown country as \"XX\". Authica treats missing/invalid country as unknown too."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:370
+#: includes/pro/authica-bot-protection.php:674
+msgid "Response"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:373
+#: includes/pro/authica-bot-protection.php:679
+msgid "403 Forbidden"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:374
+#: includes/pro/authica-bot-protection.php:682
+msgid "404 Not Found (Stealth)"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:375
+#: includes/pro/authica-bot-protection.php:685
+msgid "Redirect to URL"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:377
+#: includes/pro/authica-bot-protection.php:690
+msgid "This controls Authica’s local (WordPress) response. In Cloudflare, the Action (Block/Challenge/Redirect/etc) is configured inside the Cloudflare rule."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:382
+#: includes/pro/authica-bot-protection.php:697
+msgid "Redirect URL"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:390
+#: includes/pro/authica-bot-protection.php:708
+msgid "Used only if Response is set to Redirect (local enforcement). If you set a Redirect action in Cloudflare, enter the redirect target in Cloudflare."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:395
+#: includes/pro/authica-bot-protection.php:714
+msgid "Cloudflare rule expression (optional)"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:399
+#: includes/pro/authica-bot-protection.php:719
+msgid "Paste this into Cloudflare WAF / Custom Rules as the expression, then deploy it as a Custom Rule."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:405
+#: includes/pro/authica-bot-protection.php:730
+msgid "Go to Security → WAF → Custom rules"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:407
+#: includes/pro/authica-bot-protection.php:732
+msgid " (sometimes shown as Security → Security rules)."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:409
+#: includes/pro/authica-bot-protection.php:734
+msgid "Select your website (zone) in Cloudflare (not just the account overview)."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:410
+#: includes/pro/authica-bot-protection.php:735
+msgid "Click Create rule / Create a custom rule."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:411
+#: includes/pro/authica-bot-protection.php:736
+msgid "Open Edit expression / Expression Editor."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:412
+#: includes/pro/authica-bot-protection.php:737
+msgid "Paste the expression, then choose an Action (Block / Managed Challenge / JS Challenge / Redirect / Skip)."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:413
+#: includes/pro/authica-bot-protection.php:738
+msgid "Deploy / Save the rule."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:427
+#: includes/pro/authica-bot-protection.php:754
+msgid "Check / Copy"
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:440
+#: includes/pro/authica-bot-protection.php:813
 msgid "Enable real Turnstile analytics pulled from Cloudflare (GraphQL). This uses an Account API token created in your Cloudflare user profile — not the Global API Key."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:218
-#: includes/pro/authica-bot-protection.php:406
+#: includes/demo/authica-bot-protection.php:443
+#: includes/pro/authica-bot-protection.php:815
 msgid "Open Cloudflare Dashboard → My Profile → API Tokens"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:225
-#: includes/pro/authica-bot-protection.php:415
+#: includes/demo/authica-bot-protection.php:451
+#: includes/pro/authica-bot-protection.php:824
 #: includes/pro/authica-user-ip-lock.php:517
 msgid "Enable"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:229
-#: includes/pro/authica-bot-protection.php:423
+#: includes/demo/authica-bot-protection.php:455
+#: includes/pro/authica-bot-protection.php:832
 msgid "Enable Turnstile Analytics"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:232
+#: includes/demo/authica-bot-protection.php:458
 msgid "When enabled, the Analytics card will appear on the Authica dashboard and fetch real data from Cloudflare."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:238
-#: includes/pro/authica-bot-protection.php:438
+#: includes/demo/authica-bot-protection.php:464
+#: includes/pro/authica-bot-protection.php:847
 msgid "Cloudflare API token"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:244
-#: includes/pro/authica-bot-protection.php:449
+#: includes/demo/authica-bot-protection.php:470
+#: includes/pro/authica-bot-protection.php:857
 msgid "Paste token to set/replace"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:247
+#: includes/demo/authica-bot-protection.php:473
 msgid "Token permissions required: Account Analytics (Read). Optional: Zone Analytics (Read)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:248
+#: includes/demo/authica-bot-protection.php:474
 msgid "Demo only."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:254
-#: includes/pro/authica-bot-protection.php:463
+#: includes/demo/authica-bot-protection.php:480
+#: includes/pro/authica-bot-protection.php:870
 msgid "Cloudflare Account ID"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:262
-#: includes/pro/authica-bot-protection.php:477
+#: includes/demo/authica-bot-protection.php:488
+#: includes/pro/authica-bot-protection.php:882
 msgid "Find this in Cloudflare → Account Home → right sidebar (Account ID)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:268
-#: includes/pro/authica-bot-protection.php:484
+#: includes/demo/authica-bot-protection.php:494
+#: includes/pro/authica-bot-protection.php:889
 msgid "Range (days)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:277
+#: includes/demo/authica-bot-protection.php:503
 msgid "The maximum overall range is 29 days."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:283
-#: includes/pro/authica-bot-protection.php:506
+#: includes/demo/authica-bot-protection.php:509
+#: includes/pro/authica-bot-protection.php:907
 msgid "Auto-refresh (minutes)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:292
+#: includes/demo/authica-bot-protection.php:518
 msgid "Cache analytics for this many minutes to avoid reloading data on every page visit."
+msgstr ""
+
+#: includes/demo/authica-bot-protection.php:532
+#: includes/pro/authica-bot-protection.php:930
+msgid "Check"
 msgstr ""
 
 #: includes/demo/authica-brute.php:27
@@ -2749,6 +2979,15 @@ msgstr ""
 #: includes/demo/authica-emergency-lockout.php:241
 #: includes/pro/authica-emergency-lockout.php:606
 msgid "Emergency Lockout tabs"
+msgstr ""
+
+#: includes/demo/authica-emergency-lockout.php:244
+#: includes/demo/authica-ip-restriction.php:289
+#: includes/demo/authica-logging.php:167
+#: includes/pro/authica-emergency-lockout.php:609
+#: includes/pro/authica-ip-restriction.php:993
+#: includes/pro/authica-logging.php:981
+msgid "Settings"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:248
@@ -3636,21 +3875,6 @@ msgstr ""
 msgid "All existing TOTP secrets and trusted devices were reset for %1$d user(s)."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:982
-#: includes/pro/authica-bot-protection.php:390
-#: includes/pro/authica-bot-protection.php:529
-#: includes/pro/authica-brute.php:570
-#: includes/pro/authica-brute.php:693
-#: includes/pro/authica-brute.php:889
-#: includes/pro/authica-ip-restriction.php:1141
-#: includes/pro/authica-ip-restriction.php:1248
-#: includes/pro/authica-ip-restriction.php:1342
-#: includes/pro/authica-ip-restriction.php:1461
-#: includes/pro/authica-redirect.php:588
-#: includes/pro/authica-redirect.php:629
-msgid "Save Changes"
-msgstr ""
-
 #: includes/pro/authica-2fa.php:994
 msgid "This will remove all stored TOTP secrets, backup codes, and trusted devices for every user. Users will need to set up 2FA again. Continue?"
 msgstr ""
@@ -3755,7 +3979,7 @@ msgstr ""
 msgid "The code you entered does not match the generated secret. Please try again."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:93
+#: includes/pro/authica-bot-protection.php:164
 #: includes/pro/authica-brute.php:247
 #: includes/pro/authica-brute.php:286
 #: includes/pro/authica-brute.php:346
@@ -3764,82 +3988,140 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:169
+#: includes/pro/authica-bot-protection.php:236
+msgid "Geo Access settings saved."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:305
 msgid "Bot Protection is disabled. Turnstile Analytics has been disabled."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:170
+#: includes/pro/authica-bot-protection.php:306
 msgid "Turnstile Analytics settings saved."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:427
+#: includes/pro/authica-bot-protection.php:636
+msgid "Example: US, CA, GB"
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:723
+msgid "If you deploy a Cloudflare rule, Cloudflare will enforce it at the edge (before WordPress). Authica can still enforce locally (if enabled) as a fallback."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:742
+msgid "Tip: Cloudflare supports multiple Custom Rules. Authica generates one expression for your current settings. You can duplicate the rule in Cloudflare and adjust it there if you want separate rules per area."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:780
+msgid "Nothing to copy."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:782
+msgid "Copying…"
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:786
+#: includes/pro/authica-bot-protection.php:798
+msgid "Copied. Paste into Cloudflare."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:788
+#: includes/pro/authica-bot-protection.php:798
+#: includes/pro/authica-bot-protection.php:800
+msgid "Copy failed. Select the text and copy manually."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:836
 msgid "When enabled, the Analytics card will appear on the Authica dashboard (About) and fetch real data from Cloudflare."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:430
+#: includes/pro/authica-bot-protection.php:839
 msgid "Bot Protection is disabled. Enable it to use Turnstile Analytics."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:453
+#: includes/pro/authica-bot-protection.php:860
 msgid "Token permissions required: Account Analytics (Read). Optional: Zone Analytics (Read). Leave blank to keep the existing token."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:455
+#: includes/pro/authica-bot-protection.php:862
 msgid "Token is currently saved."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:499
+#: includes/pro/authica-bot-protection.php:900
 msgid "Cloudflare GraphQL limits Turnstile analytics queries to a maximum of 7 days per request. The maximum overall range is 29 days."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:521
-msgid "Cache analytics for this many minutes to avoid reloading data on every page visit. Use Refresh to bypass the cache."
+#: includes/pro/authica-bot-protection.php:918
+msgid "Cache analytics for this many minutes to avoid reloading data on every page visit. Use Refresh/Check to bypass the cache."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:552
+#: includes/pro/authica-bot-protection.php:955
+msgid "JS not loaded. Please refresh the page."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:966
+msgid "OK Analytics is reachable."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:968
+#: includes/pro/authica-bot-protection.php:972
+#: includes/pro/authica-bot-protection.php:1965
+msgid "Analytics unavailable."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:1002
 msgid "Turnstile keys are missing. Bot protection has been disabled."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:743
+#: includes/pro/authica-bot-protection.php:1284
+msgid "Forbidden"
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:1625
 msgid "Analytics unavailable"
 msgstr ""
 
+#: includes/pro/authica-bot-protection.php:1639
+#: includes/pro/authica-bot-protection.php:2184
+msgid "Not allowed."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:1651
+msgid "Missing secret or token."
+msgstr ""
+
+#: includes/pro/authica-bot-protection.php:1674
+msgid "Unknown error"
+msgstr ""
+
 #. translators: %d: auto-refresh interval in minutes.
-#: includes/pro/authica-bot-protection.php:814
+#: includes/pro/authica-bot-protection.php:1832
 #, php-format
 msgid "Authica Turnstile Analytics (%d minutes)"
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:885
+#: includes/pro/authica-bot-protection.php:1882
 msgid "Analytics is disabled."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:890
+#: includes/pro/authica-bot-protection.php:1887
 msgid "Bot Protection is disabled."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:896
+#: includes/pro/authica-bot-protection.php:1893
 msgid "Analytics is not configured."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:965
+#: includes/pro/authica-bot-protection.php:1961
 msgid "Analytics unavailable: invalid response."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:970
-msgid "Analytics unavailable."
-msgstr ""
-
-#: includes/pro/authica-bot-protection.php:1026
-#: includes/pro/authica-bot-protection.php:1085
+#: includes/pro/authica-bot-protection.php:2017
+#: includes/pro/authica-bot-protection.php:2071
 msgid "Total"
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1209
-msgid "Not allowed."
-msgstr ""
-
-#: includes/pro/authica-bot-protection.php:1224
+#: includes/pro/authica-bot-protection.php:2196
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 

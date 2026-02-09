@@ -585,6 +585,149 @@ function authica_get_turnstile_attempts_today(): ?int {
 	return max( 0, (int) $total );
 }
 
+/**
+ * Geo Access summary line for the Dashboard card.
+ * Shows: "Geo access: Enabled • Allow: CA, US" (or Block)
+ */
+if ( ! function_exists( 'authica_saas_get_geo_access_card_line' ) ) {
+	function authica_saas_get_geo_access_card_line(): string {
+
+		// Try multiple option keys (so this works even if you renamed keys internally).
+		$enabled_keys = array(
+			'authica_geo_access_enabled',
+			'authica_geo_access_control_enabled',
+			'authica_gac_enabled',
+			'authica_geo_enabled',
+		);
+
+		$mode_keys = array(
+			'authica_geo_access_mode',
+			'authica_geo_access_policy',
+			'authica_gac_mode',
+			'authica_gac_policy',
+		);
+
+		$allow_list_keys = array(
+			'authica_geo_access_allow_countries',
+			'authica_gac_allow_countries',
+			'authica_geo_allow_countries',
+			'authica_geo_access_countries', // generic
+			'authica_gac_countries',        // generic
+		);
+
+		$block_list_keys = array(
+			'authica_geo_access_block_countries',
+			'authica_gac_block_countries',
+			'authica_geo_block_countries',
+			'authica_geo_access_countries', // generic
+			'authica_gac_countries',        // generic
+		);
+
+		// Resolve enabled (default false if not present).
+		$enabled = false;
+		foreach ( $enabled_keys as $k ) {
+			$v = get_option( $k, null );
+			if ( null !== $v ) {
+				$enabled = (bool) $v;
+				break;
+			}
+		}
+
+		if ( ! $enabled ) {
+			return __( 'Geo access: Disabled.', 'authica' );
+		}
+
+		// Resolve mode (allow/block) with safe fallbacks.
+		$mode_raw = '';
+		foreach ( $mode_keys as $k ) {
+			$v = get_option( $k, null );
+			if ( null !== $v ) {
+				$mode_raw = (string) $v;
+				break;
+			}
+		}
+
+		$mode_raw = strtolower( trim( $mode_raw ) );
+
+		$mode = 'allow';
+		if ( in_array( $mode_raw, array( 'block', 'deny', 'denied', 'blacklist' ), true ) ) {
+			$mode = 'block';
+		} elseif ( in_array( $mode_raw, array( 'allow', 'permit', 'whitelist' ), true ) ) {
+			$mode = 'allow';
+		} elseif ( '' === $mode_raw ) {
+			// If no explicit mode, infer from which list key has content.
+			$maybe_block = '';
+			foreach ( $block_list_keys as $k ) {
+				$v = get_option( $k, null );
+				if ( null !== $v && '' !== trim( is_array( $v ) ? implode( ',', $v ) : (string) $v ) ) {
+					$maybe_block = '1';
+					break;
+				}
+			}
+			$mode = ( '' !== $maybe_block ) ? 'block' : 'allow';
+		}
+
+		// Pick countries based on mode.
+		$raw = null;
+		$list_keys = ( 'block' === $mode ) ? $block_list_keys : $allow_list_keys;
+
+		foreach ( $list_keys as $k ) {
+			$v = get_option( $k, null );
+			if ( null !== $v ) {
+				$raw = $v;
+				break;
+			}
+		}
+
+		// Normalize to an array of 2-letter country codes.
+		$codes = array();
+
+		if ( is_array( $raw ) ) {
+			$codes = $raw;
+		} else {
+			$s = trim( (string) $raw );
+
+			// If JSON, try to decode.
+			if ( '' !== $s && ( '[' === $s[0] || '{' === $s[0] ) ) {
+				$decoded = json_decode( $s, true );
+				if ( is_array( $decoded ) ) {
+					$codes = $decoded;
+				}
+			}
+
+			if ( empty( $codes ) && '' !== $s ) {
+				$parts = preg_split( '/[,\s]+/u', $s ) ?: array();
+				$codes = $parts;
+			}
+		}
+
+		// Extract valid A-Z{2} codes and de-dupe.
+		$clean = array();
+		foreach ( (array) $codes as $c ) {
+			$c = strtoupper( trim( (string) $c ) );
+			if ( preg_match( '/^[A-Z]{2}$/', $c ) ) {
+				$clean[ $c ] = true;
+			}
+		}
+		$clean = array_keys( $clean );
+
+		// Clamp so the card doesn’t overflow.
+		$shown = array_slice( $clean, 0, 5 );
+		$extra = max( 0, count( $clean ) - count( $shown ) );
+
+		$list = ! empty( $shown ) ? implode( ', ', $shown ) : '—';
+		if ( $extra > 0 ) {
+			$list .= ' +' . (int) $extra;
+		}
+
+		$mode_label = ( 'block' === $mode ) ? __( 'Block', 'authica' ) : __( 'Allow', 'authica' );
+
+		/* translators: 1: mode label (Allow/Block), 2: country codes (e.g. "CA, US" or "CA, US +3") */
+		return sprintf( __( 'Geo access: Enabled • %1$s: %2$s', 'authica' ), $mode_label, $list );
+	}
+}
+
+
 function authica_about_page() {
 	$is_pro   = authica_is_pro_active();
 	$plan     = $is_pro ? authica_get_license_plan() : 'free'; // 'free'|'single'|'5-sites'|'agency'.
@@ -935,16 +1078,6 @@ function authica_about_page() {
 		number_format_i18n( $expiry_hours )
 	);
 
-	// Turnstile analytics range in status card.
-	$ts_days = (int) get_option( 'authica_turnstile_analytics_range_days', 7 );
-	$ts_days = max( 1, min( 29, $ts_days ) );
-
-	$ts_days_text = sprintf(
-		/* translators: %s: number of days */
-		_n( 'Analytics: last %s day.', 'Analytics: last %s days.', $ts_days, 'authica' ),
-		number_format_i18n( $ts_days )
-	);
-
 	// Hide login mode label.
 	$hide_mode       = (string) get_option( 'authica_wp_login_block_mode', '404' ); // 404 | page.
 	$hide_mode_label = ( 'page' === $hide_mode ) ? __( 'custom page', 'authica' ) : __( '404', 'authica' );
@@ -994,7 +1127,7 @@ function authica_about_page() {
                         <?php if ( $wl ) : ?>
                             <?php echo esc_html__( 'Login Security', 'authica' ); ?>
                         <?php else : ?>
-                            <?php echo esc_html__( 'Authica', 'authica' ); ?><span class="authica-tm" aria-hidden="true">™</span>
+                            <span class="authica-brand-word"><?php echo esc_html__( 'Authica', 'authica' ); ?></span><span class="authica-tm" aria-hidden="true">™</span>
                         <?php endif; ?>
                     </h1>
 
@@ -1130,17 +1263,22 @@ function authica_about_page() {
 			$bp_lines = array();
 
             if ( ! $is_pro ) {
+
                 $bp_lines[] = __( 'Helps protect your login, registration and password forms.', 'authica' );
                 $bp_lines[] = authica_saas_get_upgrade_link_html();
+
             } else {
+
                 if ( $bp_on ) {
+
                     $bp_lines[] = __( 'Turnstile is enabled.', 'authica' );
+
+                    // Line 2: ALWAYS show Geo Access (even when analytics is off).
+                    $bp_lines[] = authica_saas_get_geo_access_card_line();
 
                     $ts_analytics_enabled = (bool) get_option( 'authica_turnstile_analytics_enabled', 0 );
 
                     if ( $ts_analytics_enabled ) {
-                        // Line 2: your existing range label.
-                        $bp_lines[] = $ts_days_text;
 
                         $today_logins = function_exists( 'authica_saas_get_successful_logins_today' )
                             ? authica_saas_get_successful_logins_today()
@@ -1172,12 +1310,19 @@ function authica_about_page() {
                             $logins_text,
                             $attempts_text
                         );
+
                     } else {
+
                         $bp_lines[] = __( 'Analytics not enabled.', 'authica' );
+
                     }
+
                 } else {
+
                     $bp_lines[] = __( 'Helps protect your login, registration, and password reset forms from bots and abuse.', 'authica' );
+
                 }
+
             }
 
 			$bp_lines  = array_slice( $bp_lines, 0, 3 );
@@ -1186,8 +1331,8 @@ function authica_about_page() {
 
 			<div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $bp_accent ); ?>">
 				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Bot Protection', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-captcha' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Bot Protection', 'authica' ); ?>">
+					<div class="authica-saas-card__title"><?php esc_html_e( 'Turnstile & Edge Security', 'authica' ); ?></div>
+					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-captcha' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Turnstile & Edge Security', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
