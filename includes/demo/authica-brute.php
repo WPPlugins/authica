@@ -123,7 +123,7 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 						href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
 						aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
 						title="<?php echo esc_attr__( 'Back', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-undo" aria-hidden="true"></span>
 					</a>
 				</div>
 			</div>

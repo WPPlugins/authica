@@ -646,29 +646,22 @@ function authica_about_page() {
 	}
 
 	// Compute Redirects status + hint.
-	$redirect_on   = ( $is_pro && function_exists( 'authica_resolve_login_redirect_for_user' ) );
-	$redirect_hint = '';
+    $redirect_on   = false;
+    $redirect_hint = '';
 
-	if ( $redirect_on && function_exists( 'authica_get_redirect_rules' ) ) {
-		$rr  = (array) authica_get_redirect_rules();
-		$cnt = 0;
+    if ( $is_pro && function_exists( 'authica_get_redirect_rules' ) ) {
 
-		if ( ! empty( $rr['by_role'] ) && is_array( $rr['by_role'] ) ) {
-			foreach ( $rr['by_role'] as $u ) {
-				if ( ! empty( $u ) ) {
-					$cnt++;
-				}
-			}
-		}
+        $rr = (array) authica_get_redirect_rules();
 
-		$redirect_hint = sprintf(
-			/* translators: 1: Fallback URL, 2: number of role-based rules, 3: Yes/No */
-			__( 'Fallback: %1$s • Role-based redirection: %2$d • Respect ?redirect_to: %3$s', 'authica' ),
-			esc_url( (string) ( $rr['fallback'] ?? home_url( '/' ) ) ),
-			(int) $cnt,
-			! empty( $rr['respect_requested'] ) ? __( 'Yes', 'authica' ) : __( 'No', 'authica' )
-		);
-	}
+        $fallback_url = trim( (string) ( $rr['fallback'] ?? '' ) );
+        $logout_url   = trim( (string) ( $rr['logout'] ?? '' ) );
+
+        // Your rule: green only when BOTH are non-empty.
+        $redirect_on = ( $fallback_url !== '' && $logout_url !== '' );
+
+    } else {
+        $redirect_on = false; // Free -> yellow
+}
 
 	// IP Restriction status.
 	$ip_on   = false;
@@ -796,18 +789,35 @@ function authica_about_page() {
 		$em_scope = isset( $em_lock['scope'] ) ? (string) $em_lock['scope'] : 'login_admin';
 		$em_resp  = isset( $em_lock['response'] ) ? (string) $em_lock['response'] : '404';
 
-        switch ( $scope ) {
+        switch ( $em_scope ) {
+
+            // Whole site (Front-end + Login + WP Admin)
+            case 'whole_site':
+            case 'site':
             case 'all':
-                $scope_label = __( 'All users', 'authica' );
+                $scope_label = __( 'Apply to: Whole site', 'authica' );
                 break;
 
-            case 'editor_plus':
-                $scope_label = __( 'Editors+', 'authica' ); // short + clear
-                break;
-
-            case 'admins':
+            // Login + WP Admin (recommended)
+            case 'login_admin':
+            case 'login+admin':
+            case 'login_and_admin':
             default:
-                $scope_label = __( 'Admins only', 'authica' );
+                $scope_label = __( 'Apply to: Login + WP Admin', 'authica' );
+                break;
+
+            // Login only
+            case 'login_only':
+            case 'login':
+                $scope_label = __( 'Apply to: Login only', 'authica' );
+                break;
+
+            // WP Admin only
+            case 'admin_only':
+            case 'wp_admin_only':
+            case 'wp_admin':
+            case 'admin':
+                $scope_label = __( 'Apply to: WP Admin only', 'authica' );
                 break;
         }
 
@@ -1105,7 +1115,7 @@ function authica_about_page() {
                 <div class="authica-saas-card__head">
                     <div class="authica-saas-card__title"><?php esc_html_e( 'Email Verification', 'authica' ); ?></div>
                     <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-email_verification' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Email Verification', 'authica' ); ?>">
-                        <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
                 <div class="authica-saas-card__body authica-saas-clamp">
@@ -1178,7 +1188,7 @@ function authica_about_page() {
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'Bot Protection', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-captcha' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Bot Protection', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">
@@ -1239,7 +1249,7 @@ function authica_about_page() {
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'Hide WP Login', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-hide-login' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Hide WP Login', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">
@@ -1253,11 +1263,12 @@ function authica_about_page() {
             // Card: Redirect Rules.
             $redir_lines = array();
 
-            if ( $redirect_on && function_exists( 'authica_get_redirect_rules' ) ) {
+            if ( $is_pro && function_exists( 'authica_get_redirect_rules' ) ) {
+
                 $rr = (array) authica_get_redirect_rules();
 
-                $fallback_url = (string) ( $rr['fallback'] ?? home_url( '/' ) );
-                $logout_url   = (string) ( $rr['logout'] ?? home_url( '/' ) );
+                $fallback_url = trim( (string) ( $rr['fallback'] ?? '' ) );
+                $logout_url   = trim( (string) ( $rr['logout'] ?? '' ) );
 
                 // Count role rules with non-empty URL.
                 $cnt = 0;
@@ -1269,42 +1280,55 @@ function authica_about_page() {
                     }
                 }
 
-                $redir_lines[] = sprintf(
-                    /* translators: %s: login redirect fallback shown as domain/path (no scheme). */
-                    __( 'Login URL: %s', 'authica' ),
-                    authica_saas_pretty_url( $fallback_url )
-                );
+                if ( $redirect_on ) {
 
-                $redir_lines[] = sprintf(
-                    /* translators: %s: logout redirect shown as domain/path (no scheme). */
-                    __( 'Logout URL: %s', 'authica' ),
-                    authica_saas_pretty_url( $logout_url )
-                );
+                    $redir_lines[] = sprintf(
+                        /* translators: %s: Login redirect URL. */
+                        __( 'Login URL: %1$s', 'authica' ),
+                        authica_saas_pretty_url( $fallback_url )
+                    );
 
-                $redir_lines[] = sprintf(
-                    /* translators: %s: number of role rules. */
-                    __( 'Role-based redirection: %s', 'authica' ),
-                    number_format_i18n( $cnt )
-                );
+                    $redir_lines[] = sprintf(
+                        /* translators: %s: Logout redirect URL. */
+                        __( 'Logout URL: %1$s', 'authica' ),
+                        authica_saas_pretty_url( $logout_url )
+                    );
 
-            } elseif ( $redirect_on ) {
-                $redir_lines[] = __( 'Redirect rules are enabled.', 'authica' );
-            } elseif ( ! $is_pro ) {
+                    $redir_lines[] = sprintf(
+                        /* translators: %s: Number of role-based redirect rules. */
+                        __( 'Role-based redirection: %1$s', 'authica' ),
+                        number_format_i18n( $cnt )
+                    );
+
+                } else {
+
+                    $redir_lines[] = __( 'Redirect rules are not configured.', 'authica' );
+                    $redir_lines[] = __( 'Set a Fallback Login Redirect and a Logout Redirect.', 'authica' );
+
+                    $redir_lines[] = sprintf(
+                        /* translators: %s: Number of role-based redirect rules. */
+                        __( 'Role-based rules set: %1$s', 'authica' ),
+                        number_format_i18n( $cnt )
+                    );
+                }
+
+            } else {
+
                 $redir_lines[] = __( 'Control where users land after login or logout.', 'authica' );
                 $redir_lines[] = authica_saas_get_upgrade_link_html();
-            } else {
-                $redir_lines[] = __( 'Redirect rules are disabled.', 'authica' );
             }
 
             $redir_lines  = array_slice( $redir_lines, 0, 3 );
-            $redir_accent = $redirect_on ? 'is-green' : ( ! $is_pro ? 'is-neutral' : 'is-red' );
+
+            // Your requirement: yellow when off (including Free), green when configured.
+            $redir_accent = $redirect_on ? 'is-green' : 'is-neutral';
             ?>
 
             <div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $redir_accent ); ?>">
                 <div class="authica-saas-card__head">
                     <div class="authica-saas-card__title"><?php esc_html_e( 'Redirect Rules', 'authica' ); ?></div>
                     <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-redirects' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Redirect Rules', 'authica' ); ?>">
-                        <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
                 <div class="authica-saas-card__body authica-saas-clamp">
@@ -1432,7 +1456,7 @@ function authica_about_page() {
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'IP Restriction', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-ip_restriction' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open IP Restriction', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">
@@ -1485,7 +1509,7 @@ function authica_about_page() {
                 <div class="authica-saas-card__head">
                     <div class="authica-saas-card__title"><?php esc_html_e( 'Brute Force Protection', 'authica' ); ?></div>
                     <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-brute' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Brute Force Protection', 'authica' ); ?>">
-                        <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
                 <div class="authica-saas-card__body authica-saas-clamp">
@@ -1580,7 +1604,7 @@ function authica_about_page() {
                 <div class="authica-saas-card__head">
                     <div class="authica-saas-card__title"><?php esc_html_e( 'Two-factor authentication', 'authica' ); ?></div>
                     <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-2fa' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open 2FA (TOTP)', 'authica' ); ?>">
-                        <span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
                 <div class="authica-saas-card__body authica-saas-clamp">
@@ -1606,14 +1630,14 @@ function authica_about_page() {
             );
 
             $log_lines  = array_slice( $log_lines, 0, 3 );
-            $log_accent = ! $is_pro ? 'is-neutral' : ( $log_feature_on ? 'is-green' : 'is-red' );
+            $log_accent = ! $is_pro ? 'is-neutral' : ( $log_feature_on ? 'is-green' : 'is-neutral' );
 			?>
 
 			<div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $log_accent ); ?>">
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'Logging & Alerts', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-logging' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Logging & Alerts', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">
@@ -1647,7 +1671,7 @@ function authica_about_page() {
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'Emergency Lockout', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-emergency_lockout' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Emergency Lockout', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">
@@ -1663,7 +1687,7 @@ function authica_about_page() {
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'Appearance', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-customizer' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Appearance', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">
@@ -1675,7 +1699,7 @@ function authica_about_page() {
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'Backup & Restore', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-backup' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Backup & Restore', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">
@@ -1687,7 +1711,7 @@ function authica_about_page() {
 				<div class="authica-saas-card__head">
 					<div class="authica-saas-card__title"><?php esc_html_e( 'Delete All Settings', 'authica' ); ?></div>
 					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-backup' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Delete All Settings', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
 				<div class="authica-saas-card__body authica-saas-clamp">

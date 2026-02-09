@@ -233,7 +233,7 @@ if ( ! function_exists( 'authica_emergency_lockout_page' ) ) {
 						href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
 						aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
 						title="<?php echo esc_attr__( 'Back', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-undo" aria-hidden="true"></span>
 					</a>
 				</div>
 			</div>
@@ -255,6 +255,15 @@ if ( ! function_exists( 'authica_emergency_lockout_page' ) ) {
 
 					<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
 						<h2 class="authica-saas-h2"><?php esc_html_e( 'Core Settings', 'authica' ); ?></h2>
+
+                            <p class="authica-saas-help" style="margin-top:8px;">
+                                <?php
+                                esc_html_e(
+                                    'Note (Caching): If your site uses a CDN or full-page cache, the homepage or other cached pages may continue to display briefly until the cache expires or is purged. Lockout applies immediately once requests reach WordPress.',
+                                    'authica'
+                                );
+                                ?>
+                            </p>
 
 						<table class="form-table authica-saas-form-table" role="presentation">
 

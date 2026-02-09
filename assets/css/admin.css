@@ -486,6 +486,144 @@
    6) SaaS subpages (shared layout + cards + tables + tabs)
    ========================================================= */
 
+/* =========================================================
+   Email Verification – Unverified Users table
+   Wrapper: .authica-unverified-table-wrap
+   Table:   .authica-saas-table
+   ========================================================= */
+
+/* --- Desktop / default table behavior --- */
+.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table{
+	width: 100%;
+}
+
+.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table th,
+.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table td{
+	vertical-align: middle;
+}
+
+/* Important: neutralize any global rule like:
+   .wrap.authica-saas-admin .authica-saas-table td { display:flex; }
+   so the table renders as a real table on desktop. */
+.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table td{
+	display: table-cell !important;
+}
+
+/* Actions cell: buttons beside each other */
+.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table td.authica-saas-actions-cell{
+	display: flex !important;          /* override table-cell for this one cell */
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	flex-wrap: wrap;                   /* allows wrap if the cell becomes narrow */
+	white-space: nowrap;
+}
+
+/* Keep forms inline and tight */
+.wrap.authica-saas-admin .authica-unverified-table-wrap
+.authica-saas-table td.authica-saas-actions-cell form.authica-saas-inlineform{
+	display: inline-flex;
+	margin: 0 !important;
+	width: auto !important;
+	flex: 0 0 auto !important;
+}
+
+/* Remove default WP margins that can cause stacking */
+.wrap.authica-saas-admin .authica-unverified-table-wrap
+.authica-saas-table td.authica-saas-actions-cell .button{
+	margin: 0 !important;
+}
+
+/* --- Mobile: stack rows, use striped backgrounds (no borders) --- */
+@media (max-width: 720px){
+
+	/* Hide header row */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table thead{
+		display: none;
+	}
+
+	/* No "card" spacing borders; keep compact */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table{
+		border-collapse: separate;
+		border-spacing: 0; /* no gaps */
+	}
+
+	/* Each <tr> becomes a block row (no border) */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody tr{
+		display: block;
+		padding: 10px 12px;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent;
+	}
+
+	/* Striped effect like desktop */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody tr:nth-child(odd){
+		background: #fff;
+	}
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody tr:nth-child(even){
+		background: #f6f7f7; /* close to WP striped */
+	}
+
+	/* Each <td> becomes a labeled line */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody td{
+		display: flex !important;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 8px 0;
+		border: 0 !important;
+		white-space: normal;
+	}
+
+	/* Labels */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody td::before{
+		font-weight: 600;
+		opacity: .75;
+		white-space: nowrap;
+		flex: 0 0 auto;
+	}
+
+	/* Column labels (order: Username, Email, Registered, Actions) */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody td:nth-child(1)::before{ content: "Username"; }
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody td:nth-child(2)::before{ content: "Email"; }
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody td:nth-child(3)::before{ content: "Registered"; }
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody td:nth-child(4)::before{ content: "Actions"; }
+
+	/* Email wrapping */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table tbody td:nth-child(2){
+		word-break: break-word;
+		overflow-wrap: anywhere;
+	}
+
+	/* Actions: vertical buttons on mobile */
+	.wrap.authica-saas-admin .authica-unverified-table-wrap .authica-saas-table td.authica-saas-actions-cell{
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		gap: 8px;
+	}
+
+	.wrap.authica-saas-admin .authica-unverified-table-wrap
+	.authica-saas-table td.authica-saas-actions-cell form.authica-saas-inlineform{
+		display: block;
+		width: 100% !important;
+		margin: 0 !important;
+	}
+
+	.wrap.authica-saas-admin .authica-unverified-table-wrap
+	.authica-saas-table td.authica-saas-actions-cell .button{
+		width: 100%;
+		margin: 0 !important;
+	}
+}
+
+/* Remove any default button margins that could cause wrapping/stacking */
+.wrap.authica-saas-admin .authica-saas-table td.authica-saas-actions-cell .button{
+	margin: 0 !important;
+}
+
+
 .wrap.authica-saas-admin.authica-saas-page{
 	width: min(100%, var(--authica-content-max, 1100px));
 	max-width: var(--authica-content-max, 1100px);
@@ -1310,8 +1448,8 @@
 
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table th.column-date,
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table td.column-date{
-	width: 168px;
-	white-space: nowrap;
+	width: 130px;
+	white-space: pre-line;
 }
 
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table th.column-actions,
@@ -1324,7 +1462,7 @@
 /* Event */
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table th:nth-child(2),
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table td:nth-child(2){
-	width: 170px;
+	width: 178px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -2267,7 +2405,7 @@ body.user-edit-php .authica-deny-actions .dashicons{
 
 @media (max-width: 1200px){
 	.wrap.authica-saas-admin{
-		padding: 20px 30px 0 20px;
+		padding: 20px 14px 0 4px;
 	}
 
 	.authica-saas-analytics,

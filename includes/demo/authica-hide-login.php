@@ -134,7 +134,7 @@ if ( ! function_exists( 'authica_hide_login_demo_render' ) ) {
 					   href="<?php echo esc_url( $back_url ); ?>"
 					   aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
 					   title="<?php echo esc_attr__( 'Back', 'authica' ); ?>">
-						<span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+						<span class="dashicons dashicons-undo" aria-hidden="true"></span>
 					</a>
 				</div>
 			</div>

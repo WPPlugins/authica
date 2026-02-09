@@ -257,9 +257,9 @@ function authica_ip_restriction_page() {
 		<div class="authica-saas-header authica-saas-pagehead">
 			<div class="authica-saas-header__left">
 				<div>
-					<h1 class="authica-saas-pagehead__title">
+					<h1 class="authica-saas-pagehead__title authica-saas-title--lock">
 						<?php esc_html_e( 'IP Restriction', 'authica' ); ?>
-						<span class="dashicons dashicons-lock" aria-hidden="true" style="margin-left:6px;"></span>
+						<span class="dashicons dashicons-lock authica-saas-title__lock" aria-hidden="true"></span>
 					</h1>
 
 					<p class="authica-saas-pagehead__subtitle">
@@ -277,7 +277,7 @@ function authica_ip_restriction_page() {
 
 			<div class="authica-saas-header__actions">
 				<a class="authica-saas-iconbtn authica-saas-iconbtn--back" href="<?php echo esc_url( $back_url ); ?>" aria-label="<?php esc_attr_e( 'Back', 'authica' ); ?>">
-					<span class="dashicons dashicons-arrow-left-alt2"></span>
+					<span class="dashicons dashicons-undo" aria-hidden="true"></span>
 				</a>
 			</div>
 		</div>
