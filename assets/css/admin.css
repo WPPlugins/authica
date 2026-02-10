@@ -2533,3 +2533,17 @@ body.authica_page_authica-captcha #authica-check-keys-result.authica-check-resul
   min-height: 32px;
   margin-left: 10px;
 }
+
+/* Save + Check buttons spacing */
+.authica-saas-actions{
+  display: flex;
+  align-items: center;
+  gap: 10px;          /* space between buttons */
+  flex-wrap: wrap;
+}
+
+/* Optional: add a little space before the inline result text */
+.authica-saas-actions .authica-check-result{
+  margin-left: 2px;
+}
+

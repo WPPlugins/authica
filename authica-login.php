@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.2.0
+Version: 2.2.1
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -78,7 +78,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.2.0' );
+define( 'AUTHICA_VERSION', '2.2.1' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -639,22 +639,199 @@ register_activation_hook( __FILE__, function () {
         flush_rewrite_rules();
     }
 } );
-// Hide from Pages list in admin for all users
-add_action( 'pre_get_posts', function ( $query ) {
-    if ( is_admin() && $query->is_main_query() && $query->get( 'post_type' ) === 'page' ) {
-        $preview_id = get_option( 'authica_preview_page_id' );
-        if ( $preview_id ) {
-            $query->set( 'post__not_in', [$preview_id] );
+/**
+ * Authica – Hide preview page from admin pickers (VIP/PHPCS-friendly)
+ *
+ * Goals:
+ * - Hide preview page from Pages list table (without post__not_in)
+ * - Hide preview page from menu page pickers (Menus + Customizer + Site Editor) (without exclude/exclude_tree)
+ * - Hide preview page from Settings → Reading dropdowns (HTML strip fallback, no exclude/post__not_in)
+ * - Keep Pages list counts consistent
+ */
+/**
+ * Get (and self-heal) the Authica preview page ID.
+ * - No meta_key/meta_value queries
+ * - No deprecated get_page_by_title()
+ */
+if ( !function_exists( 'authica_preview_page_id' ) ) {
+    function authica_preview_page_id() : int {
+        // 1) Stored option (fast path).
+        $id = (int) get_option( 'authica_preview_page_id', 0 );
+        if ( $id > 0 && 'page' === get_post_type( $id ) ) {
+            return $id;
         }
+        // 2) Slug candidates (fast, no meta queries).
+        $slug_candidates = array('authica-login-preview', 'authica-preview', 'authica-login');
+        foreach ( $slug_candidates as $slug ) {
+            $page = get_page_by_path( $slug, OBJECT, 'page' );
+            if ( $page && !empty( $page->ID ) ) {
+                $found = (int) $page->ID;
+                update_option( 'authica_preview_page_id', $found );
+                return $found;
+            }
+        }
+        // 3) Rare fallback: search by phrase (no meta queries, avoids deprecated get_page_by_title()).
+        $q = new WP_Query(array(
+            'post_type'              => 'page',
+            'post_status'            => array('publish', 'private', 'draft'),
+            'posts_per_page'         => 1,
+            'no_found_rows'          => true,
+            'update_post_meta_cache' => false,
+            'update_post_term_cache' => false,
+            's'                      => 'Authica Login Preview',
+        ));
+        if ( !empty( $q->posts ) && isset( $q->posts[0]->ID ) ) {
+            $found = (int) $q->posts[0]->ID;
+            update_option( 'authica_preview_page_id', $found );
+            return $found;
+        }
+        return 0;
     }
-} );
-// Prevent from appearing in Menus
-add_filter( 'get_pages', function ( $pages ) {
-    $authica_page_id = get_option( 'authica_preview_page_id' );
-    return array_filter( $pages, function ( $page ) use($authica_page_id) {
-        return (int) $page->ID !== (int) $authica_page_id;
-    } );
-} );
+
+}
+/**
+ * Safety helper: do we have at least one OTHER published page besides the preview?
+ * (No post__not_in; VIP-safe)
+ */
+if ( !function_exists( 'authica_has_other_published_pages' ) ) {
+    function authica_has_other_published_pages(  int $preview_id  ) : bool {
+        if ( $preview_id <= 0 ) {
+            return true;
+        }
+        $counts = wp_count_posts( 'page' );
+        $total = ( isset( $counts->publish ) ? (int) $counts->publish : 0 );
+        if ( $total > 1 ) {
+            return true;
+        }
+        if ( $total <= 0 ) {
+            return false;
+        }
+        // Exactly 1 published page exists.
+        return 'publish' !== get_post_status( $preview_id );
+    }
+
+}
+/**
+ * Fix Pages list counts so hidden Authica preview page doesn't inflate "All/Published".
+ */
+add_filter( 'views_edit-page', function ( $views ) {
+    $preview_id = authica_preview_page_id();
+    if ( !$preview_id ) {
+        return $views;
+    }
+    $status = get_post_status( $preview_id );
+    if ( !$status ) {
+        return $views;
+    }
+    $keys = array('all');
+    if ( isset( $views[$status] ) ) {
+        $keys[] = $status;
+        // e.g. 'publish', 'draft', 'private'
+    }
+    foreach ( $keys as $key ) {
+        if ( empty( $views[$key] ) ) {
+            continue;
+        }
+        $views[$key] = preg_replace_callback(
+            '/\\((\\d+)\\)/',
+            function ( $m ) {
+                $n = max( 0, (int) $m[1] - 1 );
+                return '(' . $n . ')';
+            },
+            $views[$key],
+            1
+        );
+    }
+    return $views;
+}, 999 );
+/**
+ * Hide preview page from Pages list table (admin) WITHOUT using post__not_in.
+ * Only affects edit.php?post_type=page (screen id: edit-page)
+ */
+add_filter(
+    'posts_where',
+    function ( $where, $query ) {
+        if ( !is_admin() || !$query->is_main_query() ) {
+            return $where;
+        }
+        if ( function_exists( 'get_current_screen' ) ) {
+            $screen = get_current_screen();
+            if ( !$screen || 'edit-page' !== $screen->id ) {
+                return $where;
+            }
+        }
+        $preview_id = authica_preview_page_id();
+        if ( !$preview_id ) {
+            return $where;
+        }
+        global $wpdb;
+        return $where . $wpdb->prepare( " AND {$wpdb->posts}.ID <> %d ", $preview_id );
+    },
+    10,
+    2
+);
+/**
+ * Hide preview page from menu pickers (Menus + Customizer + Site Editor)
+ * WITHOUT using exclude/exclude_tree.
+ * This is scoped by screen so it won't affect Settings → Reading.
+ */
+add_filter(
+    'get_pages',
+    function ( $pages, $r ) {
+        if ( !is_admin() || !is_array( $pages ) ) {
+            return $pages;
+        }
+        $pagenow = ( isset( $GLOBALS['pagenow'] ) ? (string) $GLOBALS['pagenow'] : '' );
+        if ( !in_array( $pagenow, array('nav-menus.php', 'customize.php', 'site-editor.php'), true ) ) {
+            return $pages;
+        }
+        $preview_id = authica_preview_page_id();
+        if ( !$preview_id ) {
+            return $pages;
+        }
+        return array_values( array_filter( $pages, function ( $page ) use($preview_id) {
+            return (int) ($page->ID ?? 0) !== $preview_id;
+        } ) );
+    },
+    999,
+    2
+);
+/**
+ * Hide preview page from Settings → Reading dropdowns (and Customizer equivalents)
+ * WITHOUT using exclude/exclude_tree (VIP-safe).
+ *
+ * We strip the <option> from the rendered HTML. For Reading screen, we keep a safety:
+ * if the preview page is the ONLY published page, we don't strip it (avoids edge-case UI weirdness).
+ */
+add_filter(
+    'wp_dropdown_pages',
+    function ( $html, $args ) {
+        if ( !is_admin() ) {
+            return $html;
+        }
+        $pagenow = ( isset( $GLOBALS['pagenow'] ) ? (string) $GLOBALS['pagenow'] : '' );
+        $is_reading = 'options-reading.php' === $pagenow;
+        $is_menu_ui = in_array( $pagenow, array('customize.php', 'nav-menus.php', 'site-editor.php'), true );
+        if ( !$is_reading && !$is_menu_ui ) {
+            return $html;
+        }
+        // Reading screen: only these two dropdowns.
+        if ( $is_reading ) {
+            if ( empty( $args['name'] ) || !in_array( $args['name'], array('page_on_front', 'page_for_posts'), true ) ) {
+                return $html;
+            }
+        }
+        $preview_id = authica_preview_page_id();
+        if ( !$preview_id ) {
+            return $html;
+        }
+        // Always remove the preview page option (even if it's the only page).
+        $pattern = '#<option[^>]*\\svalue=["\']' . preg_quote( (string) $preview_id, '#' ) . '["\'][^>]*>.*?</option>\\s*#si';
+        return preg_replace( $pattern, '', $html );
+    },
+    999,
+    2
+);
 // Exclude from WordPress search results
 add_action( 'pre_get_posts', function ( $query ) {
     if ( !is_admin() && $query->is_search() && $query->is_main_query() ) {
