@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 2.2.1\n"
+"Project-Id-Version: Authica 2.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-02-10T13:58:44+00:00\n"
+"POT-Creation-Date: 2026-02-11T05:17:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
 
 #. Plugin Name of the plugin
 #: authica-login.php
-#: authica-login.php:2243
+#: authica-login.php:2075
 #: includes/authica-dashboard.php:1130
 #: includes/customize-login.php:30
 msgid "Authica"
@@ -175,7 +175,7 @@ msgstr ""
 msgid "Verification link is invalid or already used."
 msgstr ""
 
-#: authica-login.php:1163
+#: authica-login.php:995
 #: includes/demo/authica-logging.php:57
 #: includes/demo/authica-redirect.php:66
 #: includes/pro/authica-logging.php:668
@@ -183,80 +183,80 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: authica-login.php:1168
+#: authica-login.php:1000
 msgid "Preview page not found."
 msgstr ""
 
-#: authica-login.php:1252
-#: authica-login.php:1302
+#: authica-login.php:1084
+#: authica-login.php:1134
 msgid "Home Page"
 msgstr ""
 
-#: authica-login.php:1260
-#: authica-login.php:1345
+#: authica-login.php:1092
+#: authica-login.php:1177
 #: includes/demo/authica-hide-login.php:269
 #: includes/pro/authica-hide-login.php:909
 msgid "Register"
 msgstr ""
 
-#: authica-login.php:1264
-#: authica-login.php:1339
+#: authica-login.php:1096
+#: authica-login.php:1171
 msgid "Lost your password?"
 msgstr ""
 
-#: authica-login.php:1274
-#: authica-login.php:1315
+#: authica-login.php:1106
+#: authica-login.php:1147
 msgid "Disabled in Customizer preview"
 msgstr ""
 
 #. translators: %s: Site name used in the "Go to %s" text when shown as disabled.
 #. translators: %s: Site name used in the "Go to %s" link text.
-#: authica-login.php:1278
-#: authica-login.php:1288
-#: authica-login.php:1318
-#: authica-login.php:1327
+#: authica-login.php:1110
+#: authica-login.php:1120
+#: authica-login.php:1150
+#: authica-login.php:1159
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: authica-login.php:1965
+#: authica-login.php:1797
 msgid "Thank you for purchasing Authica™ Pro!"
 msgstr ""
 
-#: authica-login.php:1966
+#: authica-login.php:1798
 msgid "You now have access to Email Verification and Bot Protection, with more on the way."
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2028
+#: authica-login.php:1860
 #, php-format
 msgid "Your email address was changed on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2045
+#: authica-login.php:1877
 #, php-format
 msgid "Welcome to %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2062
+#: authica-login.php:1894
 #, php-format
 msgid "New user registered on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2079
+#: authica-login.php:1911
 #, php-format
 msgid "A user’s password was changed on %1$s"
 msgstr ""
 
-#: authica-login.php:2242
+#: authica-login.php:2074
 msgid "Authica Settings"
 msgstr ""
 
-#: authica-login.php:2265
-#: authica-login.php:2266
+#: authica-login.php:2097
+#: authica-login.php:2098
 #: includes/authica-dashboard.php:1833
 msgid "Appearance"
 msgstr ""

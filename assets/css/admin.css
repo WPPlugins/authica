@@ -2356,7 +2356,6 @@ body.user-edit-php .authica-deny-actions .dashicons{
 	border-radius: 16px;
 	background: linear-gradient(135deg, #ffffff 0%, #fbfdff 45%, #f5f8ff 100%);
 	color: #111;
-	box-shadow: 0 10px 24px rgba(0,0,0,0.06);
 }
 
 .wrap.authica-saas-admin .authica-saas-card--appearance > *{
