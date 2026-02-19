@@ -194,6 +194,61 @@ if ( ! empty( $authica_google_fonts_url ) ) {
 						</button>
 					</div>
 
+                    <?php if ( function_exists( 'authica_social_login_is_enabled' ) && authica_social_login_is_enabled() ) : ?>
+                        <?php $authica_sl_providers = authica_social_login_get_enabled_providers_public(); ?>
+                        <?php if ( ! empty( $authica_sl_providers ) ) : ?>
+                            <div class="authica-social-login-row" aria-label="<?php echo esc_attr__( 'Social login', 'authica' ); ?>">
+                                <?php foreach ( $authica_sl_providers as $authica_sl_p ) : ?>
+                                    <?php
+                                    $authica_sl_key = isset( $authica_sl_p['key'] ) ? sanitize_key( (string) $authica_sl_p['key'] ) : '';
+                                    if ( '' === $authica_sl_key ) {
+                                        continue;
+                                    }
+
+                                    // Prefer explicit hint/name if your provider array includes them.
+                                    $authica_sl_name = '';
+                                    if ( isset( $authica_sl_p['name'] ) ) {
+                                        $authica_sl_name = (string) $authica_sl_p['name'];
+                                    } elseif ( isset( $authica_sl_p['label'] ) ) {
+                                        $authica_sl_name = (string) $authica_sl_p['label'];
+                                    }
+
+                                    $authica_sl_hint = '';
+                                    if ( isset( $authica_sl_p['hint'] ) ) {
+                                        $authica_sl_hint = (string) $authica_sl_p['hint'];
+                                    } else {
+                                        // If label already looks like "Login with X", keep it. Otherwise build it.
+                                        $authica_sl_raw_label = isset( $authica_sl_p['label'] ) ? (string) $authica_sl_p['label'] : '';
+
+                                        if ( $authica_sl_raw_label && false !== stripos( $authica_sl_raw_label, 'login' ) && false !== stripos( $authica_sl_raw_label, 'with' ) ) {
+                                            $authica_sl_hint = $authica_sl_raw_label;
+                                        } else {
+                                            $authica_sl_hint = sprintf(
+                                                /* translators: %s: provider name (e.g., Google) */
+                                                __( 'Login with %s', 'authica' ),
+                                                ( '' !== $authica_sl_name ) ? $authica_sl_name : ucfirst( $authica_sl_key )
+                                            );
+                                        }
+                                    }
+                                    $authica_sl_configured = ! empty( $authica_sl_p['configured'] );
+                                    $authica_sl_href       = ( $authica_sl_configured && ! empty( $authica_sl_p['url'] ) ) ? (string) $authica_sl_p['url'] : '#';
+                                    ?>
+                                    <a class="authica-social-btn authica-social-btn--<?php echo esc_attr( $authica_sl_key ); ?> <?php echo $authica_sl_configured ? '' : 'is-disabled'; ?>"
+                                       href="<?php echo esc_url( $authica_sl_href ); ?>"
+                                       rel="nofollow"
+                                       aria-label="<?php echo esc_attr( $authica_sl_hint ); ?>"
+                                       aria-disabled="<?php echo $authica_sl_configured ? 'false' : 'true'; ?>"
+                                       data-authica-tooltip="<?php echo esc_attr( $authica_sl_hint ); ?>"
+                                       data-authica-provider="<?php echo esc_attr( $authica_sl_key ); ?>"
+                                       data-authica-configured="<?php echo $authica_sl_configured ? '1' : '0'; ?>">
+                                        <span class="screen-reader-text"><?php echo esc_html( $authica_sl_hint ); ?></span>
+                                        <?php echo wp_kses( (string) $authica_sl_p['svg'], authica_social_login_svg_allowed() ); ?>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endif; ?>
+
 					<div class="authica-custom-html-2 authica-form-text"
 					     style="margin-top: <?php echo esc_attr( $authica_custom_html_2_margin ); ?>;<?php echo $authica_custom_html_2_enable ? '' : 'display:none;'; ?>">
 						<?php echo wp_kses_post( $authica_custom_html_2 ); ?>

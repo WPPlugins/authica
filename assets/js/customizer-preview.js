@@ -1161,4 +1161,90 @@
 
   })(window.wp && window.wp.customize);
 
+
+
+  // --- Disable Social Buttons ---------------------------
+	function isAuthicaCustomizerPreview() {
+		return document.body && document.body.classList.contains('authica-in-customizer');
+	}
+
+	function disableSocialLoginClicks() {
+		if (!isAuthicaCustomizerPreview()) return;
+
+		// Optional: add a class for styling (cursor, opacity, etc.)
+		document.querySelectorAll('.authica-social-btn').forEach(function (a) {
+			a.setAttribute('aria-disabled', 'true');
+			a.setAttribute('data-authica-disabled', '1');
+			a.classList.add('is-disabled');
+			// Keep href so hover/tooltips still work; we cancel clicks below.
+			// Also remove from tab order (optional):
+			a.setAttribute('tabindex', '-1');
+		});
+
+		// Capture-phase click cancel (prevents navigation 100%)
+		document.addEventListener('click', function (e) {
+			var a = e.target && e.target.closest ? e.target.closest('.authica-social-btn') : null;
+			if (!a) return;
+			e.preventDefault();
+			e.stopPropagation();
+		}, true);
+
+		// Also cancel "Enter" key activation, just in case
+		document.addEventListener('keydown', function (e) {
+			if (e.key !== 'Enter' && e.key !== ' ') return;
+			var a = e.target && e.target.closest ? e.target.closest('.authica-social-btn') : null;
+			if (!a) return;
+			e.preventDefault();
+			e.stopPropagation();
+		}, true);
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', disableSocialLoginClicks);
+	} else {
+		disableSocialLoginClicks();
+	}
+  // --- Disable Social Buttons END ---------------------------
+
+
+	// --- Block logo clicks inside the Customizer preview ---------------------------
+    function authicaInCustomizerPreview() {
+        return (
+            document.body.classList.contains('authica-in-customizer') ||
+            (window.wp && wp.customize && wp.customize.preview)
+        );
+    }
+
+    function isAuthicaLogoLink(el) {
+        if (!el || !el.closest) return false;
+        return !!el.closest(
+            'a.authica-logo-link,' +
+            '#authica-logo-wrapper a,' +
+            '#authica-logo-wrapper-2fa a'
+        );
+    }
+
+    // Use capture=true so we intercept before any other click handlers.
+    document.addEventListener('click', function (e) {
+        if (!authicaInCustomizerPreview()) return;
+
+        if (isAuthicaLogoLink(e.target)) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
+
+    // Optional: also block keyboard activation on the logo link
+    document.addEventListener('keydown', function (e) {
+        if (!authicaInCustomizerPreview()) return;
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+
+        if (isAuthicaLogoLink(e.target)) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
+	// --- Block logo clicks inside the Customizer preview END ---------------------------
+
+
 })(jQuery);

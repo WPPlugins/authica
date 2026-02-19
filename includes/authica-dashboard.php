@@ -1852,17 +1852,77 @@ function authica_about_page() {
 				</div>
 			</div>
 
-			<div class="authica-saas-card authica-saas-card--plain">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Delete All Settings', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-backup' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Delete All Settings', 'authica' ); ?>">
-						<span class="dashicons dashicons-external" aria-hidden="true"></span>
-					</a>
-				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
-					<span class="authica-saas-card__line"><?php esc_html_e( 'This removes every option and theme-mod for this plugin. Please backup your settings first.', 'authica' ); ?></span>
-				</div>
-			</div>
+            <?php
+            // Card: Social Login.
+            $sl_lines = array();
+
+            $sl_on      = false;
+            $prov_count = 0;
+
+            // Only read real settings in Pro. DEMO always shows disabled.
+            if ( $is_pro ) {
+                $sl_on = (bool) get_option( 'authica_social_login_enabled', false );
+
+                $prov = get_option( 'authica_social_login_providers', array() );
+                if ( is_array( $prov ) ) {
+                    foreach ( $prov as $row ) {
+                        if ( is_array( $row ) && ! empty( $row['enabled'] ) ) {
+                            $prov_count++;
+                        }
+                    }
+                }
+            }
+
+            if ( $sl_on ) {
+
+                $line1 = __( 'Social login is enabled.', 'authica' );
+
+                if ( $prov_count > 0 ) {
+                    $prov_text = sprintf(
+                        /* translators: %s: number of enabled providers */
+                        _n( '%s provider.', '%s providers.', (int) $prov_count, 'authica' ),
+                        number_format_i18n( (int) $prov_count )
+                    );
+
+                    $line1 .= ' ' . $prov_text;
+                }
+
+                $sl_lines[] = $line1;
+                $sl_lines[] = __( 'Offer fast sign-in with popular providers for a smoother experience.', 'authica' );
+
+            } elseif ( ! $is_pro ) {
+
+                $sl_lines[] = __( 'Offer fast sign-in with popular providers for a smoother experience.', 'authica' );
+                $sl_lines[] = authica_saas_get_upgrade_link_html();
+
+            } else {
+
+                $sl_lines[] = __( 'Social login is disabled.', 'authica' );
+                $sl_lines[] = __( 'Offer fast sign-in with popular providers for a smoother experience.', 'authica' );
+            }
+
+            $sl_lines  = array_slice( $sl_lines, 0, 3 );
+            $sl_accent = $sl_on ? 'is-green' : ( ! $is_pro ? 'is-neutral' : 'is-red' );
+            ?>
+
+            <div class="authica-saas-card authica-saas-card--plain">
+                <div class="authica-saas-card__head">
+                    <div class="authica-saas-card__title"><?php esc_html_e( 'Social Login', 'authica' ); ?></div>
+
+                    <a class="authica-saas-card__go"
+                        href="<?php echo esc_url( admin_url( 'admin.php?page=authica-social-login' ) ); ?>"
+                        draggable="false"
+                        aria-label="<?php esc_attr_e( 'Open Social Login', 'authica' ); ?>">
+                        <span class="dashicons dashicons-external" aria-hidden="true"></span>
+                    </a>
+                </div>
+
+                <div class="authica-saas-card__body authica-saas-clamp">
+                    <?php foreach ( $sl_lines as $line ) : ?>
+                        <span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+                    <?php endforeach; ?>
+                </div>
+            </div>
 
 			<!-- RIGHT SIDE TEXT COLUMN -->
 			<aside class="authica-saas-side" aria-label="<?php esc_attr_e( 'Authica sidebar', 'authica' ); ?>">

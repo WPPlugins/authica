@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.2.2
+Version: 2.3.0
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -78,7 +78,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.2.2' );
+define( 'AUTHICA_VERSION', '2.3.0' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -409,6 +409,16 @@ add_action( 'admin_init', function () {
     }
 } );
 // === Bridge Licensing (production) ====================================
+add_filter( 'allowed_redirect_hosts', function ( $hosts ) {
+    $hosts[] = 'accounts.google.com';
+    $hosts[] = 'github.com';
+    $hosts[] = 'www.facebook.com';
+    $hosts[] = 'login.microsoftonline.com';
+    $hosts[] = 'login.live.com';
+    $hosts[] = 'discord.com';
+    $hosts[] = 'www.linkedin.com';
+    return array_unique( $hosts );
+} );
 // Load Customizer sections (inside this file, use `add_action('customize_register', ...)`)
 require_once plugin_dir_path( __FILE__ ) . 'includes/customize-login.php';
 /* ── Customizer CONTROLS (left panel) ─────────────────────────────── */
@@ -769,25 +779,35 @@ add_action( 'admin_head', function () {
 /**
  * Authica – Hide preview page END
  */
-// Exclude from WordPress search results
-add_action( 'pre_get_posts', function ( $query ) {
-    if ( !is_admin() && $query->is_search() && $query->is_main_query() ) {
-        $authica_page_id = get_option( 'authica_preview_page_id' );
-        if ( $authica_page_id ) {
-            $query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in', [] ), [$authica_page_id] ) );
+// Exclude Authica preview page from FRONT-END search results (VIP-safe: no post__not_in).
+add_filter(
+    'posts_where',
+    function ( $where, $query ) {
+        if ( is_admin() || !$query->is_main_query() || !$query->is_search() ) {
+            return $where;
         }
-    }
-} );
-// Prevent indexing by Yoast SEO plugin
+        $preview_id = authica_preview_page_id();
+        if ( !$preview_id ) {
+            return $where;
+        }
+        global $wpdb;
+        return $where . $wpdb->prepare( " AND {$wpdb->posts}.ID <> %d ", $preview_id );
+    },
+    10,
+    2
+);
+// Yoast: noindex the preview page.
 add_filter( 'wpseo_robots', function ( $robots ) {
-    if ( is_page( get_option( 'authica_preview_page_id' ) ) ) {
+    $preview_id = authica_preview_page_id();
+    if ( $preview_id && is_page( $preview_id ) ) {
         return 'noindex, nofollow';
     }
     return $robots;
 } );
-// Prevent indexing by RankMath SEO plugin
+// RankMath: noindex the preview page.
 add_filter( 'rank_math/frontend/robots', function ( $robots ) {
-    if ( is_page( get_option( 'authica_preview_page_id' ) ) ) {
+    $preview_id = authica_preview_page_id();
+    if ( $preview_id && is_page( $preview_id ) ) {
         $robots['index'] = 'noindex';
         $robots['follow'] = 'nofollow';
     }
@@ -2064,6 +2084,7 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/pro/authica-2fa.php';
         require_once $base . 'includes/pro/authica-logging.php';
         require_once $base . 'includes/pro/authica-emergency-lockout.php';
+        require_once $base . 'includes/pro/authica-social-login.php';
     } else {
         // DEMO / Free: clean up leftover Brute/Stealth state once (admin only).
         add_action( 'admin_init', 'authica_demo_cleanup_pro_leftovers' );
@@ -2076,5 +2097,6 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/demo/authica-2fa.php';
         require_once $base . 'includes/demo/authica-logging.php';
         require_once $base . 'includes/demo/authica-emergency-lockout.php';
+        require_once $base . 'includes/demo/authica-social-login.php';
     }
 }, 20 );

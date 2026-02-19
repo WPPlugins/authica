@@ -91,7 +91,7 @@ body{
    ========================================================= */
 
 .authica-logo-wrapper{
-	margin-top: 20px;
+	margin-top: 0;
 }
 
 .authica-logo-link,
@@ -134,7 +134,8 @@ body{
 	border-radius: var(--authica-form-border-radius, 16px);
 	box-shadow: var(--authica-form-shadow);
 	text-align: center;
-	overflow: auto;
+	overflow-x: hidden;
+	overflow-y: auto;
 
 	max-height: calc((var(--authica-vh, 1vh) * 100) - 2 * clamp(12px, 4vw, 32px) - var(--footer-height, 0px));
 }
@@ -549,6 +550,280 @@ p.authica-remember-me label,
 	filter: opacity(0.55) !important;
 }
 
+/* =========================================================
+	14b) Social Login row (icons under Login button)
+   ========================================================= */
+
+.authica-social-login-row{
+	margin-top: 18px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 7px;
+	flex-wrap: wrap;
+}
+
+.authica-social-btn{
+	width: 32px;
+	height: 32px;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	border-radius: 7px;
+	text-decoration: none;
+	--authica-social-brand: rgba(0,0,0,0.88);
+	--authica-social-bg: rgba(255,255,255,0.34);
+	--authica-social-border: rgba(255,255,255,0.85);
+	color: rgba(0,0,0,0.88);
+	background: rgba(255,255,255,0.24);
+	border: 1px solid rgba(255,255,255,0.24);
+	box-shadow: 0 0 0 1px rgba(0,0,0,0.40);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	transition: transform .12s ease, color .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+
+.authica-social-btn:visited{
+	color: rgba(0,0,0,0.88);
+}
+
+/* Brand colors (applied on hover/focus/press) */
+/*
+ * Hover/focus backgrounds are lightly tinted per brand to improve contrast
+ * while keeping the icon in the provider color.
+ */
+.authica-social-btn--google{
+	--authica-social-brand: #4285F4;
+	--authica-social-bg: rgba(232,240,254,0.92);
+}
+.authica-social-btn--facebook{
+	--authica-social-brand: #1877F2;
+	--authica-social-bg: rgba(231,241,255,0.92);
+}
+.authica-social-btn--github{
+	--authica-social-brand: #24292F;
+	--authica-social-bg: rgba(246,248,250,0.92);
+}
+.authica-social-btn--microsoft{
+	--authica-social-brand: #00A4EF;
+	--authica-social-bg: rgba(229,247,255,0.92);
+}
+.authica-social-btn--linkedin{
+	--authica-social-brand: #0A66C2;
+	--authica-social-bg: rgba(230,241,255,0.92);
+}
+.authica-social-btn--discord{
+	--authica-social-brand: #5865F2;
+	--authica-social-bg: rgba(238,240,255,0.92);
+}
+
+.authica-social-btn--x{
+	--authica-social-brand: #111111;
+	--authica-social-bg: rgba(246,248,250,0.92);
+}
+.authica-social-btn--apple{
+	--authica-social-brand: #111111;
+	--authica-social-bg: rgba(246,248,250,0.92);
+}
+.authica-social-btn--amazon{
+	--authica-social-brand: #FF9900;
+	--authica-social-bg: rgba(255,243,224,0.92);
+}
+.authica-social-btn--gitlab{
+	--authica-social-brand: #FC6D26;
+	--authica-social-bg: rgba(255,238,232,0.92);
+}
+.authica-social-btn--tiktok{
+	--authica-social-brand: #FE2C55;
+	--authica-social-bg: rgba(255,230,238,0.92);
+}
+.authica-social-btn--slack{
+	--authica-social-brand: #4A154B;
+	--authica-social-bg: rgba(243,232,246,0.92);
+}
+.authica-social-btn--steam{
+	--authica-social-brand: #1B2838;
+	--authica-social-bg: rgba(235,241,248,0.92);
+}
+.authica-social-btn--reddit{
+	--authica-social-brand: #FF4500;
+	--authica-social-bg: rgba(255,233,226,0.92);
+}
+
+.authica-social-btn--google svg{
+    scale: 1.1;
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.authica-social-btn--facebook svg{
+    scale: 1.2;
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.authica-social-btn--github svg{
+    scale: 1.0;
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.authica-social-btn--microsoft svg{
+    scale: 0.80;
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.authica-social-btn--linkedin svg{
+    scale: 0.8;
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.authica-social-btn--discord svg{
+    scale: 1;
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.authica-social-btn--x svg{
+	scale: 0.9;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.authica-social-btn--apple svg{
+	scale: 0.9;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.authica-social-btn--amazon svg{
+	scale: 1.1;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.authica-social-btn--gitlab svg{
+	scale: 0.9;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.authica-social-btn--tiktok svg{
+	scale: 0.85;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.authica-social-btn--slack svg{
+	scale: 0.85;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.authica-social-btn--steam svg{
+	scale: 0.95;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+.authica-social-btn--reddit svg{
+	scale: 1.25;
+	width: 24px;
+	height: 24px;
+	display: block;
+}
+
+
+/* Ensure provider SVGs inherit currentColor (default = black; hover = brand color) */
+.authica-social-btn svg{
+	fill: currentColor;
+}
+.authica-social-btn svg path,
+.authica-social-btn svg circle,
+.authica-social-btn svg rect,
+.authica-social-btn svg polygon{
+	fill: currentColor;
+}
+.authica-social-btn:hover,
+.authica-social-btn:focus-visible,
+.authica-social-btn:active{
+	transform: translateY(-1px);
+	color: var(--authica-social-brand, rgba(0,0,0,0.88));
+	border-color: var(--authica-social-border, rgba(255,255,255,0.85));
+	box-shadow: 0 0 0 1px rgba(255,255,255,0.88), 0 0 0 2px rgba(0,0,0,0.40);
+	background: var(--authica-social-bg, rgba(255,255,255,0.34));
+}
+
+.authica-social-btn:focus-visible{
+	outline: 1px solid rgba(255,255,255,0.85);
+	outline-offset: 2px;
+}
+
+.authica-social-btn{
+	position: relative;
+	overflow: visible;
+}
+
+/* default hidden */
+.authica-social-btn::after,
+.authica-social-btn::before{
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .12s ease, transform .12s ease;
+	transform: translateX(-50%) translateY(2px);
+}
+
+/* bubble */
+.authica-social-btn:hover::after,
+.authica-social-btn:focus-visible::after{
+	content: attr(data-authica-tooltip);
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 13px);
+	white-space: nowrap;
+	padding: 6px 10px;
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1;
+	background: rgba(0,0,0,1);
+	color: #fff;
+	box-shadow: none;
+	z-index: 60;
+
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+/* arrow */
+.authica-social-btn:hover::before,
+.authica-social-btn:focus-visible::before{
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 2px);
+	border: 6px solid transparent;
+	border-top-color: rgba(0,0,0,1);
+	z-index: 61;
+
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
 /* Submit button fallback (plain WP-style) */
 .authica-form-overlay button{
 	width: 100%;
@@ -567,6 +842,10 @@ p.authica-remember-me label,
 
 .authica-form-overlay button:hover{
 	background-color: #005f8d;
+}
+
+.authica-in-customizer .authica-social-btn.is-disabled {
+	cursor: not-allowed;
 }
 
 

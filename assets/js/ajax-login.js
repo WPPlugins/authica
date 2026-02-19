@@ -37,6 +37,69 @@ document.addEventListener('DOMContentLoaded', function () {
         return captchaEnabled() && !window.authicaCaptchaToken;
     }
 
+    // --- Social Login bail: refresh captcha on reload without disabling buttons ---
+    (function authicaRefreshCaptchaAfterSocialBail(){
+        try {
+            var url = new URL(window.location.href);
+
+            // Your PHP uses authica_sl_msg (token) and authica_sl_err (legacy msg).
+            var socialBail = url.searchParams.has('authica_sl_msg') || url.searchParams.has('authica_sl_err');
+
+            if (
+                socialBail &&
+                captchaEnabled() &&
+                typeof setCaptchaBarVisible === 'function'
+            ) {
+                // Previous token is effectively "burned" after a reload — force fresh one.
+                window.authicaCaptchaToken = '';
+                setCaptchaBarVisible(true, { reset: true, disable: false }); // keep login buttons usable
+            }
+        } catch (e) {}
+    })();
+
+    // --- Social Login: prevent navigation when provider is NOT configured ---
+    (function authicaBindSocialButtons() {
+        function bind() {
+            document.querySelectorAll('.authica-social-btn').forEach(function (a) {
+                if (a.dataset.authicaBound === '1') return;
+                a.dataset.authicaBound = '1';
+
+                a.addEventListener('click', function (e) {
+                    // Requires step #2 (data-authica-configured on the <a>)
+                    var configured = a.getAttribute('data-authica-configured');
+                    if (configured === '1') return;
+
+                    // stop page navigation / reload
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    // show message only
+                    var provider = a.getAttribute('data-authica-provider') || '';
+                    var pretty   = provider ? (provider.charAt(0).toUpperCase() + provider.slice(1)) : 'This provider';
+
+                    var msg =
+                        (window.AuthicaMessages && AuthicaMessages.error_social_not_configured) ||
+                        (pretty + ' is not configured yet. Please contact the site admin.');
+
+                    if (typeof authicaShowMessage === 'function') {
+                        authicaShowMessage(msg, { error: true });
+                    }
+
+                    // do NOT touch captcha token here
+                    if (typeof setSubmitDisabled === 'function') {
+                        setSubmitDisabled(false);
+                    }
+
+                    return false;
+                }, { passive: false });
+            });
+        }
+
+        // bind now + rebind after any dynamic UI changes (safe)
+        bind();
+        document.addEventListener('authica:cards:changed', bind);
+    })();
+
     function attachLoginHandler(form) {
         if (!form) return;
 
@@ -285,6 +348,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
         });
     }
+
+    // --- URL message bootstrap (Social Login callback, etc.) ----------
+    function authicaConsumeUrlParam(name) {
+        try {
+            var url = new URL(window.location.href);
+            var val = url.searchParams.get(name);
+            if (!val) return '';
+
+            // Remove it so refresh doesn't re-show the same message
+            url.searchParams.delete(name);
+            window.history.replaceState({}, document.title, url.toString());
+
+            return String(val);
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function authicaBootMessageFromUrl() {
+        // Social login error (example param name)
+        var msg = authicaConsumeUrlParam('authica_sl_err');
+        if (!msg) return;
+
+        // Make sure we are on login card (not 2FA/register/lost)
+        if (typeof window.showAuthicaCard === 'function') {
+            window.showAuthicaCard('login');
+        }
+
+        // Use the SAME renderer as AJAX messages
+        authicaShowMessage(msg, { error: true });
+    }
+
+    // Run once on load
+    authicaBootMessageFromUrl();
 
     attachLoginHandler(loginForm);
     attachLoginHandler(twofaForm);

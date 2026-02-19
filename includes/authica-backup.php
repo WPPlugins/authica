@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Authica – Backup & Restore (SaaS UI)
  * - Export/Import Authica settings (options + theme mods)
  * - Delete all Authica settings
- * - Includes Username Protection options automatically
+ * - Exports ALL options starting with authica_ (future-proof)
  */
 
 // -----------------------------------------------------------------------------
@@ -199,7 +199,7 @@ add_action(
 		}
 		check_admin_referer( 'authica_export' );
 
-		// Base option keys to export.
+		// Base option keys to export (still useful as a safety net).
 		$option_keys = array(
 			// Bot protection / Turnstile.
 			'authica_bot_protection_enabled',
@@ -292,36 +292,37 @@ add_action(
 
 			// Emergency Lockout (Pro).
 			'authica_emergency_lockout',
+
+			// Social Login (Pro) (explicit).
+			'authica_social_login_enabled',
+			'authica_social_login_allow_create',
+			'authica_social_login_providers',
 		);
 
-        // Username Protection (auto-include any related options).
-        if ( function_exists( 'authica_get_option_names_by_prefix' ) ) {
-            $option_keys = array_merge(
-                $option_keys,
-                authica_get_option_names_by_prefix( 'authica_username_protection_' ),
-                authica_get_option_names_by_prefix( 'authica_user_protection_' )
-            );
-        }
-
-        // Geo Access Control (auto-include any related options).
-        if ( function_exists( 'authica_get_option_names_by_prefix' ) ) {
-            $option_keys = array_merge(
-                $option_keys,
-                authica_get_option_names_by_prefix( 'authica_geo_' ),
-                authica_get_option_names_by_prefix( 'authica_gac_' ),
-                authica_get_option_names_by_prefix( 'authica_geo_access_' ),
-                authica_get_option_names_by_prefix( 'authica_geo_access_control_' )
-            );
-        }
-
-        $option_keys = array_values( array_unique( $option_keys ) );
-
-        // NOW capture option values (after all merges).
-		$options = array();
-		foreach ( $option_keys as $k ) {
-			$options[ $k ] = get_option( $k );
+		// Export ALL authica_ options if the helper exists (future-proof).
+		if ( function_exists( 'authica_get_option_names_by_prefix' ) ) {
+			$option_keys = array_merge( $option_keys, authica_get_option_names_by_prefix( 'authica_' ) );
 		}
 
+		$option_keys = array_values( array_unique( array_filter( $option_keys ) ) );
+
+		// Capture option values (skip truly missing keys).
+		$sentinel = '__AUTHICA_BACKUP_MISSING__';
+		$options  = array();
+
+		foreach ( $option_keys as $k ) {
+			$k = is_string( $k ) ? $k : '';
+			if ( '' === $k ) {
+				continue;
+			}
+
+			$val = get_option( $k, $sentinel );
+			if ( $sentinel === $val ) {
+				continue;
+			}
+
+			$options[ $k ] = $val;
+		}
 
 		// Customizer settings (mods).
 		$mods = array();
@@ -337,10 +338,19 @@ add_action(
 		}
 
 		$payload = array(
+			// Keep legacy top-level keys (back-compat).
 			'authica_version' => defined( 'AUTHICA_VERSION' ) ? AUTHICA_VERSION : '',
 			'generated_at'    => gmdate( 'c' ),
 			'options'         => $options,
 			'mods'            => $mods,
+
+			// Add richer metadata (ignored by older importers).
+			'meta'            => array(
+				'plugin'      => 'Authica',
+				'plugin_ver'  => defined( 'AUTHICA_VERSION' ) ? (string) AUTHICA_VERSION : '',
+				'exported_at' => gmdate( 'c' ),
+				'site_url'    => (string) home_url( '/' ),
+			),
 		);
 
 		$json = wp_json_encode( $payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
@@ -354,6 +364,7 @@ add_action(
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+		header( 'X-Content-Type-Options: nosniff' );
 
 		echo $json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		exit;
@@ -369,7 +380,7 @@ add_action(
 		}
 		check_admin_referer( 'authica_import' );
 
-		$base = wp_get_referer() ?: admin_url( 'admin.php?page=authica' );
+		$base = wp_get_referer() ?: admin_url( 'admin.php?page=authica-backup' );
 		$base = remove_query_arg( array( 'authica_msg', 'authica_msg_nonce' ), $base );
 		$send = function ( $msg ) use ( $base ) {
 			$nonce = wp_create_nonce( 'authica_admin_msg' );
@@ -424,7 +435,15 @@ add_action(
 		}
 
 		$options_in = ( ! empty( $data['options'] ) && is_array( $data['options'] ) ) ? $data['options'] : array();
-		$mods_in    = ( ! empty( $data['mods'] ) && is_array( $data['mods'] ) ) ? $data['mods'] : array();
+
+		// Back-compat: accept "mods" (old) or "theme_mods" (newer exports).
+		if ( ! empty( $data['mods'] ) && is_array( $data['mods'] ) ) {
+			$mods_in = $data['mods'];
+		} elseif ( ! empty( $data['theme_mods'] ) && is_array( $data['theme_mods'] ) ) {
+			$mods_in = $data['theme_mods'];
+		} else {
+			$mods_in = array();
+		}
 
 		// Helpers.
 		$sanitize_bool     = static fn( $v ) => (int) ( (bool) $v );
@@ -651,14 +670,14 @@ add_action(
 			$out['page_id'] = isset( $v['page_id'] ) ? (int) absint( $v['page_id'] ) : 0;
 
 			if ( array_key_exists( 'auto_disable_mins', $v ) ) {
-				$mins                    = absint( $v['auto_disable_mins'] );
+				$mins                     = absint( $v['auto_disable_mins'] );
 				$out['auto_disable_mins'] = max( 0, min( 43200, (int) $mins ) );
 			}
 
 			$out['noindex']     = empty( $v['noindex'] ) ? 0 : 1;
 			$out['log_blocked'] = empty( $v['log_blocked'] ) ? 0 : 1;
 
-			$ival                   = isset( $v['log_interval_mins'] ) ? absint( $v['log_interval_mins'] ) : $defaults['log_interval_mins'];
+			$ival                    = isset( $v['log_interval_mins'] ) ? absint( $v['log_interval_mins'] ) : $defaults['log_interval_mins'];
 			$out['log_interval_mins'] = max( 1, min( 1440, (int) $ival ) );
 
 			$out['enabled_at'] = 0;
@@ -982,86 +1001,245 @@ add_action(
 				return $sanitize_text( $v );
 			};
 		}
-      
-        // ---------------------------
-        // Geo Access Control dynamic allow + sanitize (OPTIONS)
-        // ---------------------------
-        $sanitize_country_codes = static function( $v ) {
-            $max = 300;
 
-            // Accept array OR string and normalize to a flat string for parsing.
-            if ( is_array( $v ) ) {
-                $s = implode( ' ', array_map( 'strval', $v ) );
-            } else {
-                $s = is_string( $v ) ? $v : '';
-            }
+		// ---------------------------
+		// Geo Access Control dynamic allow + sanitize (OPTIONS)
+		// ---------------------------
+		$sanitize_country_codes = static function( $v ) {
+			$max = 300;
 
-            $parts = preg_split( '/[\s,;]+/', $s, -1, PREG_SPLIT_NO_EMPTY );
+			// Accept array OR string and normalize to a flat string for parsing.
+			if ( is_array( $v ) ) {
+				$s = implode( ' ', array_map( 'strval', $v ) );
+			} else {
+				$s = is_string( $v ) ? $v : '';
+			}
 
-            $out = array();
-            foreach ( (array) $parts as $p ) {
-                $code = strtoupper( trim( (string) $p ) );
-                if ( preg_match( '/^[A-Z]{2}$/', $code ) ) {
-                    $out[] = $code;
-                }
-                if ( count( $out ) >= $max ) {
-                    break;
-                }
-            }
+			$parts = preg_split( '/[\s,;]+/', $s, -1, PREG_SPLIT_NO_EMPTY );
 
-            $out = array_values( array_unique( $out ) );
+			$out = array();
+			foreach ( (array) $parts as $p ) {
+				$code = strtoupper( trim( (string) $p ) );
+				if ( preg_match( '/^[A-Z]{2}$/', $code ) ) {
+					$out[] = $code;
+				}
+				if ( count( $out ) >= $max ) {
+					break;
+				}
+			}
 
-            // Store in the same style your UI suggests: "US, CA, GB"
-            return implode( ', ', $out );
-        };
+			$out = array_values( array_unique( $out ) );
 
-        foreach ( $options_in as $dyn_key => $_dyn_val ) {
-            $dyn_key = (string) $dyn_key;
+			// Store in the same style your UI suggests: "US, CA, GB"
+			return implode( ', ', $out );
+		};
 
-            $is_geo = (
-                0 === strpos( $dyn_key, 'authica_geo_' )
-                || 0 === strpos( $dyn_key, 'authica_gac_' )
-                || 0 === strpos( $dyn_key, 'authica_geo_access_' )
-                || 0 === strpos( $dyn_key, 'authica_geo_access_control_' )
-            );
+		foreach ( $options_in as $dyn_key => $_dyn_val ) {
+			$dyn_key = (string) $dyn_key;
 
-            if ( ! $is_geo ) {
-                continue;
-            }
+			$is_geo = (
+				0 === strpos( $dyn_key, 'authica_geo_' )
+				|| 0 === strpos( $dyn_key, 'authica_gac_' )
+				|| 0 === strpos( $dyn_key, 'authica_geo_access_' )
+				|| 0 === strpos( $dyn_key, 'authica_geo_access_control_' )
+			);
 
-            // Respect explicit rules if already defined.
-            if ( isset( $allowed[ $dyn_key ] ) ) {
-                continue;
-            }
+			if ( ! $is_geo ) {
+				continue;
+			}
 
-            $allowed[ $dyn_key ] = static function( $v ) use ( $dyn_key, $sanitize_bool, $sanitize_text, $sanitize_deep_text, $sanitize_country_codes ) {
+			// Respect explicit rules if already defined.
+			if ( isset( $allowed[ $dyn_key ] ) ) {
+				continue;
+			}
 
-                // Common boolean toggles.
-                if ( preg_match( '/(_enabled|_active|_on)$/', $dyn_key ) ) {
-                    return $sanitize_bool( $v );
-                }
+			$allowed[ $dyn_key ] = static function( $v ) use ( $dyn_key, $sanitize_bool, $sanitize_text, $sanitize_deep_text, $sanitize_country_codes ) {
 
-                // Country lists: be permissive (covers "country_codes", "countries", "country_list", etc.)
-                if ( preg_match( '/country|countries/i', $dyn_key ) ) {
-                    return $sanitize_country_codes( $v );
-                }
+				// Common boolean toggles.
+				if ( preg_match( '/(_enabled|_active|_on)$/', $dyn_key ) ) {
+					return $sanitize_bool( $v );
+				}
 
-                // Common numeric controls.
-                if ( preg_match( '/(_threshold|_window|_duration|_hours|_mins|_minutes|_days|_limit)$/', $dyn_key ) ) {
-                    $n = (int) absint( $v );
-                    return max( 0, min( 100000, $n ) );
-                }
+				// Country lists: be permissive (covers "country_codes", "countries", "country_list", etc.)
+				if ( preg_match( '/country|countries/i', $dyn_key ) ) {
+					return $sanitize_country_codes( $v );
+				}
 
-                // Arrays/meta blobs.
-                if ( is_array( $v ) ) {
-                    return $sanitize_deep_text( $v );
-                }
+				// Common numeric controls.
+				if ( preg_match( '/(_threshold|_window|_duration|_hours|_mins|_minutes|_days|_limit)$/', $dyn_key ) ) {
+					$n = (int) absint( $v );
+					return max( 0, min( 100000, $n ) );
+				}
 
-                // Fallback: plain text.
-                return $sanitize_text( $v );
-            };
-        }
+				// Arrays/meta blobs.
+				if ( is_array( $v ) ) {
+					return $sanitize_deep_text( $v );
+				}
 
+				// Fallback: plain text.
+				return $sanitize_text( $v );
+			};
+		}
+
+		// ---------------------------
+		// Social Login dynamic allow + sanitize (OPTIONS)
+		// ---------------------------
+		$sanitize_social_scopes = static function( $v ) {
+			// Accept array or string; store as "scope1 scope2 scope3"
+			if ( is_array( $v ) ) {
+				$v = implode( ' ', array_map( 'strval', $v ) );
+			}
+			$v = is_string( $v ) ? $v : '';
+			$v = wp_strip_all_tags( $v );
+
+			$parts = preg_split( '/[\s,;]+/', $v, -1, PREG_SPLIT_NO_EMPTY );
+			$out   = array();
+
+			foreach ( (array) $parts as $p ) {
+				$p = trim( (string) $p );
+				if ( '' === $p ) {
+					continue;
+				}
+				// Keep typical OAuth scope characters
+				$p = preg_replace( '/[^A-Za-z0-9._:\/-]/', '', $p );
+				if ( '' !== $p ) {
+					$out[] = $p;
+				}
+				if ( count( $out ) >= 200 ) {
+					break;
+				}
+			}
+
+			$out = array_values( array_unique( $out ) );
+			return implode( ' ', $out );
+		};
+
+		$sanitize_social_providers = static function( $v ) use ( $sanitize_bool, $sanitize_text, $sanitize_deep_text, $sanitize_social_scopes ) {
+			if ( ! is_array( $v ) ) {
+				return array();
+			}
+
+			$out = array();
+
+			foreach ( $v as $provider_key => $row ) {
+				$provider_key = sanitize_key( (string) $provider_key );
+				if ( '' === $provider_key ) {
+					continue;
+				}
+
+				$row   = is_array( $row ) ? $row : array();
+				$clean = array();
+
+				foreach ( $row as $rk => $rv ) {
+					$rk = sanitize_key( (string) $rk );
+					if ( '' === $rk ) {
+						continue;
+					}
+
+					// bool-ish
+					if ( preg_match( '/(enabled|active|on|allow_create)$/', $rk ) ) {
+						$clean[ $rk ] = $sanitize_bool( $rv );
+						continue;
+					}
+
+					// url-ish
+					if ( preg_match( '/(redirect|url|endpoint|callback)/', $rk ) ) {
+						$clean[ $rk ] = esc_url_raw( (string) $rv );
+						continue;
+					}
+
+					// scopes
+					if ( preg_match( '/scope/', $rk ) ) {
+						$clean[ $rk ] = $sanitize_social_scopes( $rv );
+						continue;
+					}
+
+					// arrays/meta
+					if ( is_array( $rv ) ) {
+						$clean[ $rk ] = $sanitize_deep_text( $rv );
+						continue;
+					}
+
+					// default
+					$clean[ $rk ] = $sanitize_text( $rv );
+				}
+
+				$out[ $provider_key ] = $clean;
+			}
+
+			return $out;
+		};
+
+		foreach ( $options_in as $dyn_key => $_dyn_val ) {
+			$dyn_key = (string) $dyn_key;
+
+			$is_social_login = ( 0 === strpos( $dyn_key, 'authica_social_login_' ) );
+
+			if ( ! $is_social_login ) {
+				continue;
+			}
+
+			// Respect explicit rules if already defined.
+			if ( isset( $allowed[ $dyn_key ] ) ) {
+				continue;
+			}
+
+			$allowed[ $dyn_key ] = static function( $v ) use ( $dyn_key, $sanitize_bool, $sanitize_text, $sanitize_deep_text, $sanitize_social_scopes, $sanitize_social_providers ) {
+
+				// Providers blob (common pattern: authica_social_login_providers)
+				if ( preg_match( '/providers/i', $dyn_key ) ) {
+					return $sanitize_social_providers( $v );
+				}
+
+				// Common booleans
+				if ( preg_match( '/(_enabled|_active|_on|_allow_create)$/', $dyn_key ) ) {
+					return $sanitize_bool( $v );
+				}
+
+				// URLs
+				if ( preg_match( '/(redirect|url|endpoint|callback)/i', $dyn_key ) ) {
+					return esc_url_raw( (string) $v );
+				}
+
+				// Scopes
+				if ( preg_match( '/scope/i', $dyn_key ) ) {
+					return $sanitize_social_scopes( $v );
+				}
+
+				// Numbers
+				if ( preg_match( '/(_threshold|_window|_duration|_hours|_mins|_minutes|_days|_limit|max_attempts)$/', $dyn_key ) ) {
+					$n = (int) absint( $v );
+					return max( 0, min( 100000, $n ) );
+				}
+
+				// Arrays/meta
+				if ( is_array( $v ) ) {
+					return $sanitize_deep_text( $v );
+				}
+
+				// Default
+				return $sanitize_text( $v );
+			};
+		}
+
+		// -----------------------------------------------------------------
+		// NEW: allow ANY authica_* option not covered above (future-proof).
+		// We still keep special sanitizers (Emergency Lockout, etc.) as-is.
+		// -----------------------------------------------------------------
+		foreach ( $options_in as $k => $_v ) {
+			$k = (string) $k;
+			if ( '' === $k || 0 !== strpos( $k, 'authica_' ) ) {
+				continue;
+			}
+			if ( isset( $allowed[ $k ] ) ) {
+				continue;
+			}
+
+			// Trust exported values (admin-only import) to preserve exact config.
+			$allowed[ $k ] = static function( $v ) {
+				return $v;
+			};
+		}
 
 		// 1) Apply options.
 		foreach ( $options_in as $key => $val ) {
@@ -1092,11 +1270,12 @@ add_action(
 		}
 
 		// 2) Apply Customizer mods.
+		// IMPORTANT: Do NOT sanitize with sanitize_text_field (it breaks custom CSS/JS + complex values).
 		if ( ! empty( $mods_in ) ) {
 			foreach ( $mods_in as $key => $val ) {
 				$key = (string) $key;
 				if ( 0 === strpos( $key, 'authica_' ) ) {
-					set_theme_mod( $key, is_string( $val ) ? sanitize_text_field( $val ) : $val );
+					set_theme_mod( $key, $val );
 				}
 			}
 		}
@@ -1171,7 +1350,7 @@ add_action(
 		// Helper: build a clean return URL and send a signed message.
 		$base = wp_get_referer();
 		if ( ! $base ) {
-			$base = admin_url( 'admin.php?page=authica' );
+			$base = admin_url( 'admin.php?page=authica-backup' );
 		}
 		$base = remove_query_arg( array( 'authica_msg', 'authica_msg_nonce' ), $base );
 
@@ -1189,7 +1368,7 @@ add_action(
 			exit;
 		};
 
-		// Delete all Authica options (includes Username Protection because it starts with authica_).
+		// Delete all Authica options (anything starting with authica_).
 		$opt_names = authica_get_option_names_by_prefix( 'authica_' );
 		foreach ( (array) $opt_names as $n ) {
 			delete_option( (string) $n );
@@ -1276,6 +1455,14 @@ add_action(
 				set_theme_mod( 'authica_site_icon', $default_icon );
 			}
 		}
+
+		// Rewrites: reset routes after wiping settings.
+		if ( function_exists( 'authica_register_rewrites' ) ) {
+			authica_register_rewrites();
+		} else {
+			do_action( 'authica_register_rewrites' );
+		}
+		flush_rewrite_rules();
 
 		$send( 'deleted' );
 	}

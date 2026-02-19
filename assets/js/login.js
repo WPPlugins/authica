@@ -295,6 +295,10 @@
 
         // Show the correct message
         if (typeof authicaShowMessage === 'function' && window.AuthicaMessages) {
+			// Social login errors (returned from Authica Social Login handler)
+			if (urlParams.has('authica_sl_err')) {
+				authicaShowMessage(urlParams.get('authica_sl_err'), 'error');
+			}
             // If from verification link, show verification success/error
             if (urlParams.has('authica_verify_result')) {
                 if (
