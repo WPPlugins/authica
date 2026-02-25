@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.3.0
+Version: 2.3.1
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -30,21 +30,22 @@ if ( !function_exists( 'authica_fs' ) ) {
             // Include Freemius SDK.
             require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
             $authica_fs = fs_dynamic_init( array(
-                'id'             => '21026',
-                'slug'           => 'authica',
-                'premium_slug'   => 'authica-pro',
-                'type'           => 'plugin',
-                'public_key'     => 'pk_06e7aa6e09e0b260900cb71d05538',
-                'is_premium'     => false,
-                'has_addons'     => false,
-                'has_paid_plans' => true,
-                'menu'           => array(
+                'id'               => '21026',
+                'slug'             => 'authica',
+                'premium_slug'     => 'authica-pro',
+                'type'             => 'plugin',
+                'public_key'       => 'pk_06e7aa6e09e0b260900cb71d05538',
+                'is_premium'       => false,
+                'has_addons'       => false,
+                'has_paid_plans'   => true,
+                'menu'             => array(
                     'slug'       => 'authica',
                     'first-path' => 'admin.php?page=authica',
                     'contact'    => false,
                     'support'    => false,
                 ),
-                'is_live'        => true,
+                'is_live'          => true,
+                'is_org_compliant' => true,
             ) );
         }
         return $authica_fs;
@@ -78,7 +79,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.3.0' );
+define( 'AUTHICA_VERSION', '2.3.1' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -470,19 +471,28 @@ add_action( 'customize_preview_init', function () {
         wp_enqueue_script( $handle );
     }
 } );
-/* ── Front-end CSS (your public pages) ────────────────────────────── */
+/* ── Front-end CSS (ONLY Authica preview page) ────────────────────── */
 add_action( 'wp_enqueue_scripts', function () {
+    // Load only on the Authica preview page.
+    $preview_id = (int) get_option( 'authica_preview_page_id' );
+    if ( !$preview_id || !is_page( $preview_id ) ) {
+        return;
+    }
     $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica.css';
     if ( file_exists( $path ) ) {
         wp_enqueue_style(
             'authica-style',
             plugin_dir_url( __FILE__ ) . 'assets/css/authica.css',
-            [],
+            array(),
             filemtime( $path )
         );
     }
-} );
-/* ── (Optional) WP Login screen CSS ───────────────────────────────── */
+    // If you want Google Fonts on the preview page too:
+    if ( function_exists( 'authica_enqueue_google_fonts_style' ) ) {
+        authica_enqueue_google_fonts_style();
+    }
+}, 20 );
+/* ── WP Login screen CSS (wp-login.php only) ──────────────────────── */
 add_action( 'login_enqueue_scripts', function () {
     $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica.css';
     if ( file_exists( $path ) ) {
@@ -493,7 +503,16 @@ add_action( 'login_enqueue_scripts', function () {
             filemtime( $path )
         );
     }
-    authica_enqueue_google_fonts_style();
+    if ( function_exists( 'authica_enqueue_google_fonts_style' ) ) {
+        authica_enqueue_google_fonts_style();
+    }
+}, 20 );
+add_filter( 'body_class', function ( $classes ) {
+    $preview_id = (int) get_option( 'authica_preview_page_id' );
+    if ( $preview_id && is_page( $preview_id ) ) {
+        $classes[] = 'authica-preview';
+    }
+    return $classes;
 } );
 // Load JS in Live Login Page
 add_action( 'wp_enqueue_scripts', function () {
@@ -2085,6 +2104,8 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/pro/authica-logging.php';
         require_once $base . 'includes/pro/authica-emergency-lockout.php';
         require_once $base . 'includes/pro/authica-social-login.php';
+        require_once $base . 'includes/pro/authica-author-slug.php';
+        require_once $base . 'includes/pro/authica-widget.php';
     } else {
         // DEMO / Free: clean up leftover Brute/Stealth state once (admin only).
         add_action( 'admin_init', 'authica_demo_cleanup_pro_leftovers' );

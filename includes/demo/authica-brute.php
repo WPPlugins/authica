@@ -4,7 +4,7 @@
  *
  * UI preview only (disabled). This file should be used in the Free version.
  * - Same menu slug: authica-brute
- * - Three tabs: Brute Force Protection / Stealth 404 Protection / Username Protection
+ * - Four tabs: Brute Force Protection / Stealth 404 Protection / Hardening / Username Protection
  * - No saving, no processing, no side effects
  * - CTA button at the end stays clickable
  */
@@ -55,14 +55,15 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 		// Active tab.
 		/* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'brute';
-		if ( ! in_array( $tab, array( 'brute', 'stealth', 'username' ), true ) ) {
+		if ( ! in_array( $tab, array( 'brute', 'stealth', 'hardening', 'username' ), true ) ) {
 			$tab = 'brute';
 		}
 
-		$base_url     = admin_url( 'admin.php?page=authica-brute' );
-		$url_brute    = add_query_arg( 'tab', 'brute', $base_url );
-		$url_stealth  = add_query_arg( 'tab', 'stealth', $base_url );
-		$url_username = add_query_arg( 'tab', 'username', $base_url );
+		$base_url      = admin_url( 'admin.php?page=authica-brute' );
+		$url_brute     = add_query_arg( 'tab', 'brute', $base_url );
+		$url_stealth   = add_query_arg( 'tab', 'stealth', $base_url );
+		$url_hardening = add_query_arg( 'tab', 'hardening', $base_url );
+		$url_username  = add_query_arg( 'tab', 'username', $base_url );
 
 		// Optional notice (demo): show warning if IP Restriction is off (read-only; no changes).
 		$ip_restriction_on = (int) get_option( 'authica_ip_restriction_enabled', 0 );
@@ -81,6 +82,13 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 		$demo_username_stealth_first  = false;
 		$demo_username_block_author   = false;
 
+		// Hardening (XML-RPC) demo defaults (display-only).
+		$demo_xmlrpc_disable_all            = 0;
+		$demo_xmlrpc_disable_auth_methods   = 0;
+		$demo_xmlrpc_disable_pingbacks      = 0;
+		$demo_xmlrpc_remove_pingback_header = 0;
+		$demo_xmlrpc_remove_rsd_link        = 0;
+
 		// Demo list (render-only).
 		$username_lines = array(); // empty demo by default (shows empty row)
 		$username_usernames_raw = implode( "\n", $username_lines );
@@ -92,7 +100,7 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 		$notice_html = '';
 
 		?>
-		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--brute <?php echo esc_attr( $is_pro_class ); ?>">
+		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo <?php echo esc_attr( $is_pro_class ); ?>">
 
 			<div class="authica-saas-header authica-saas-pagehead">
 				<div class="authica-saas-header__left authica-saas-pagehead__left">
@@ -135,18 +143,13 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 				<a class="authica-saas-tab <?php echo ( 'stealth' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_stealth ); ?>">
 					<?php esc_html_e( 'Stealth 404 Protection', 'authica' ); ?>
 				</a>
+				<a class="authica-saas-tab <?php echo ( 'hardening' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_hardening ); ?>">
+					<?php esc_html_e( 'Hardening', 'authica' ); ?>
+				</a>
 				<a class="authica-saas-tab <?php echo ( 'username' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_username ); ?>">
 					<?php esc_html_e( 'Username Protection', 'authica' ); ?>
 				</a>
 			</nav>
-
-			<?php if ( ! $ip_restriction_on ) : ?>
-				<div class="notice notice-warning">
-					<p>
-						<?php esc_html_e( 'IP Restriction is currently disabled. Auto-blocked IPs will still be added to the Deny List, but they will not be enforced until IP Restriction is enabled.', 'authica' ); ?>
-					</p>
-				</div>
-			<?php endif; ?>
 
 			<div class="authica-saas-stack">
 
@@ -292,6 +295,111 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 							<?php esc_html_e( 'Statistics are available in Pro. In the Free version, this is a disabled preview.', 'authica' ); ?>
 						</p>
 					</div>
+
+				<?php elseif ( 'hardening' === $tab ) : ?>
+
+					<!-- Hardening (Demo / Disabled) -->
+					<form method="post" action="">
+						<?php wp_nonce_field( 'authica_hardening_save', 'authica_hardening_nonce' ); ?>
+
+						<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+							<h2 class="authica-saas-h2"><?php esc_html_e( 'Hardening', 'authica' ); ?></h2>
+
+							<p class="authica-saas-help">
+								<?php esc_html_e( 'Optional XML-RPC hardening controls. Use these only if your site does not rely on the affected XML-RPC features (for example Jetpack, the WordPress mobile app, or external publishing tools).', 'authica' ); ?>
+							</p>
+
+							<table class="form-table authica-saas-form-table" role="presentation">
+								<tr>
+									<th scope="row"><?php esc_html_e( 'Disable XML-RPC completely', 'authica' ); ?></th>
+									<td>
+										<label>
+											<input
+												type="checkbox"
+												name="authica_xmlrpc_hardening_disable_all"
+												value="1"
+												<?php checked( $demo_xmlrpc_disable_all, 1 ); ?>
+												disabled
+											/>
+											<?php esc_html_e( 'Block all requests to xmlrpc.php (recommended if unused).', 'authica' ); ?>
+										</label>
+										<p class="authica-saas-help" style="margin-top:6px;">
+											<?php esc_html_e( 'This is the strongest option. It disables XML-RPC login methods, pingbacks, and all other XML-RPC methods by blocking the endpoint request.', 'authica' ); ?>
+										</p>
+									</td>
+								</tr>
+
+								<tr>
+									<th scope="row"><?php esc_html_e( 'Disable XML-RPC authenticated methods', 'authica' ); ?></th>
+									<td>
+										<label>
+											<input
+												type="checkbox"
+												name="authica_xmlrpc_hardening_disable_auth_methods"
+												value="1"
+												<?php checked( $demo_xmlrpc_disable_auth_methods, 1 ); ?>
+												disabled
+											/>
+											<?php esc_html_e( 'Disable XML-RPC methods that require a username/password.', 'authica' ); ?>
+										</label>
+										<p class="authica-saas-help" style="margin-top:6px;">
+											<?php esc_html_e( 'Useful if you want to keep the endpoint reachable but do not want XML-RPC authentication. Ignored if “Disable XML-RPC completely” is enabled.', 'authica' ); ?>
+										</p>
+									</td>
+								</tr>
+
+								<tr>
+									<th scope="row"><?php esc_html_e( 'Disable XML-RPC pingbacks', 'authica' ); ?></th>
+									<td>
+										<label>
+											<input
+												type="checkbox"
+												name="authica_xmlrpc_hardening_disable_pingbacks"
+												value="1"
+												<?php checked( $demo_xmlrpc_disable_pingbacks, 1 ); ?>
+												disabled
+											/>
+											<?php esc_html_e( 'Disable pingback XML-RPC methods only.', 'authica' ); ?>
+										</label>
+										<p class="authica-saas-help" style="margin-top:6px;">
+											<?php esc_html_e( 'This keeps other XML-RPC methods available while removing the most commonly abused pingback methods. Ignored if XML-RPC is fully disabled.', 'authica' ); ?>
+										</p>
+									</td>
+								</tr>
+
+								<tr>
+									<th scope="row"><?php esc_html_e( 'Hide XML-RPC hints', 'authica' ); ?></th>
+									<td>
+										<fieldset>
+											<label style="display:block; margin-bottom:8px;">
+												<input
+													type="checkbox"
+													name="authica_xmlrpc_hardening_remove_pingback_header"
+													value="1"
+													<?php checked( $demo_xmlrpc_remove_pingback_header, 1 ); ?>
+													disabled
+												/>
+												<?php esc_html_e( 'Remove X-Pingback HTTP header.', 'authica' ); ?>
+											</label>
+											<label style="display:block;">
+												<input
+													type="checkbox"
+													name="authica_xmlrpc_hardening_remove_rsd_link"
+													value="1"
+													<?php checked( $demo_xmlrpc_remove_rsd_link, 1 ); ?>
+													disabled
+												/>
+												<?php esc_html_e( 'Remove RSD discovery link from page header.', 'authica' ); ?>
+											</label>
+										</fieldset>
+										<p class="authica-saas-help" style="margin-top:6px;">
+											<?php esc_html_e( 'These do not disable XML-RPC by themselves. They only reduce exposure/discovery hints.', 'authica' ); ?>
+										</p>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</form>
 
 				<?php elseif ( 'stealth' === $tab ) : ?>
 
@@ -587,12 +695,12 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 				<?php endif; ?>
 
 				<!-- CTA (clickable) — untouched -->
-				<p class="authica-cta authica-saas-demo-cta">
-					<a class="button button-primary button-hero"
-						href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>">
-						<?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
-					</a>
-				</p>
+                <p class="authica-cta authica-saas-demo-cta">
+                    <a class="button button-primary button-hero"
+                       href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>">
+                        <?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
+                    </a>
+                </p>
 
 			</div>
 		</div>

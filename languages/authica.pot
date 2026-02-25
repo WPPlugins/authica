@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 2.3.0\n"
+"Project-Id-Version: Authica 2.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-02-18T21:26:30+00:00\n"
+"POT-Creation-Date: 2026-02-25T15:03:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
 
 #. Plugin Name of the plugin
 #: authica-login.php
-#: authica-login.php:2180
+#: authica-login.php:2201
 #: includes/authica-dashboard.php:1130
 #: includes/customize-login.php:30
 msgid "Authica"
@@ -42,119 +42,119 @@ msgstr ""
 msgid "https://www.authica.net"
 msgstr ""
 
-#: authica-login.php:527
+#: authica-login.php:548
 #: includes/login-form-vars.php:411
 msgid "Welcome"
 msgstr ""
 
-#: authica-login.php:528
+#: authica-login.php:549
 #: includes/login-form-vars.php:412
 msgid "Register For This Site"
 msgstr ""
 
-#: authica-login.php:529
+#: authica-login.php:550
 #: includes/login-form-vars.php:413
 msgid "Forgot password?"
 msgstr ""
 
-#: authica-login.php:530
+#: authica-login.php:551
 #: includes/login-form-vars.php:414
 msgid "Logout"
 msgstr ""
 
-#: authica-login.php:531
+#: authica-login.php:552
 #: includes/ajax-handlers.php:397
 #: includes/customize-login.php:2583
 #: includes/login-form-vars.php:415
 msgid "Registration successful!"
 msgstr ""
 
-#: authica-login.php:532
+#: authica-login.php:553
 #: includes/ajax-handlers.php:553
 #: includes/login-form-vars.php:416
 msgid "Password reset link sent!"
 msgstr ""
 
-#: authica-login.php:533
+#: authica-login.php:554
 #: includes/customize-login.php:2608
 #: includes/login-form-vars.php:417
 msgid "Please enter your new password"
 msgstr ""
 
-#: authica-login.php:534
+#: authica-login.php:555
 #: includes/ajax-handlers.php:693
 #: includes/customize-login.php:2621
 #: includes/login-form-vars.php:418
 msgid "Your password has been reset successfully!"
 msgstr ""
 
-#: authica-login.php:536
+#: authica-login.php:557
 #: includes/ajax-handlers.php:156
 #: includes/login-form-vars.php:422
 msgid "Incorrect username"
 msgstr ""
 
-#: authica-login.php:537
+#: authica-login.php:558
 #: includes/ajax-handlers.php:155
 #: includes/login-form-vars.php:423
 msgid "Incorrect password"
 msgstr ""
 
-#: authica-login.php:538
+#: authica-login.php:559
 #: includes/ajax-handlers.php:153
 #: includes/ajax-handlers.php:391
 #: includes/login-form-vars.php:424
 msgid "Empty Username"
 msgstr ""
 
-#: authica-login.php:539
+#: authica-login.php:560
 #: includes/ajax-handlers.php:154
 #: includes/ajax-handlers.php:394
 #: includes/login-form-vars.php:425
 msgid "Empty Password"
 msgstr ""
 
-#: authica-login.php:540
+#: authica-login.php:561
 #: includes/ajax-handlers.php:393
 #: includes/ajax-handlers.php:551
 #: includes/login-form-vars.php:426
 msgid "Invalid Email"
 msgstr ""
 
-#: authica-login.php:541
+#: authica-login.php:562
 #: includes/ajax-handlers.php:392
 #: includes/ajax-handlers.php:550
 #: includes/login-form-vars.php:427
 msgid "Empty Email"
 msgstr ""
 
-#: authica-login.php:542
+#: authica-login.php:563
 #: includes/login-form-vars.php:428
 msgid "Username Already Exist"
 msgstr ""
 
-#: authica-login.php:543
+#: authica-login.php:564
 #: includes/login-form-vars.php:429
 msgid "Email Already Exist"
 msgstr ""
 
-#: authica-login.php:544
+#: authica-login.php:565
 #: includes/login-form-vars.php:430
 msgid "Forget Password"
 msgstr ""
 
-#: authica-login.php:545
+#: authica-login.php:566
 #: includes/login-form-vars.php:431
 msgid "Login with Email"
 msgstr ""
 
-#: authica-login.php:546
+#: authica-login.php:567
 #: includes/customize-login.php:2780
 #: includes/login-form-vars.php:432
 msgid "Passwords Don't Match"
 msgstr ""
 
-#: authica-login.php:547
+#: authica-login.php:568
 #: includes/ajax-handlers.php:157
 #: includes/ajax-handlers.php:398
 #: includes/customize-login.php:2786
@@ -162,103 +162,103 @@ msgstr ""
 msgid "Please verify your email"
 msgstr ""
 
-#: authica-login.php:548
+#: authica-login.php:569
 #: includes/ajax-handlers.php:552
 #: includes/login-form-vars.php:434
 msgid "No user found with this email."
 msgstr ""
 
-#: authica-login.php:549
+#: authica-login.php:570
 #: includes/customize-login.php:2810
 #: includes/login-form-vars.php:435
 #: includes/pro/authica-email-verification.php:674
 msgid "Verification link is invalid or already used."
 msgstr ""
 
-#: authica-login.php:1100
+#: authica-login.php:1121
 #: includes/demo/authica-logging.php:57
 #: includes/demo/authica-redirect.php:66
 #: includes/demo/authica-social-login.php:181
-#: includes/pro/authica-logging.php:668
+#: includes/pro/authica-logging.php:1122
 #: includes/pro/authica-redirect.php:458
 #: includes/pro/authica-social-login.php:526
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: authica-login.php:1105
+#: authica-login.php:1126
 msgid "Preview page not found."
 msgstr ""
 
-#: authica-login.php:1189
-#: authica-login.php:1239
+#: authica-login.php:1210
+#: authica-login.php:1260
 msgid "Home Page"
 msgstr ""
 
-#: authica-login.php:1197
-#: authica-login.php:1282
+#: authica-login.php:1218
+#: authica-login.php:1303
 #: includes/demo/authica-hide-login.php:269
 #: includes/pro/authica-hide-login.php:909
 msgid "Register"
 msgstr ""
 
-#: authica-login.php:1201
-#: authica-login.php:1276
+#: authica-login.php:1222
+#: authica-login.php:1297
 msgid "Lost your password?"
 msgstr ""
 
-#: authica-login.php:1211
-#: authica-login.php:1252
+#: authica-login.php:1232
+#: authica-login.php:1273
 msgid "Disabled in Customizer preview"
 msgstr ""
 
 #. translators: %s: Site name used in the "Go to %s" text when shown as disabled.
 #. translators: %s: Site name used in the "Go to %s" link text.
-#: authica-login.php:1215
-#: authica-login.php:1225
-#: authica-login.php:1255
-#: authica-login.php:1264
+#: authica-login.php:1236
+#: authica-login.php:1246
+#: authica-login.php:1276
+#: authica-login.php:1285
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: authica-login.php:1902
+#: authica-login.php:1923
 msgid "Thank you for purchasing Authica™ Pro!"
 msgstr ""
 
-#: authica-login.php:1903
+#: authica-login.php:1924
 msgid "You now have access to Email Verification and Bot Protection, with more on the way."
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:1965
+#: authica-login.php:1986
 #, php-format
 msgid "Your email address was changed on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:1982
+#: authica-login.php:2003
 #, php-format
 msgid "Welcome to %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:1999
+#: authica-login.php:2020
 #, php-format
 msgid "New user registered on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2016
+#: authica-login.php:2037
 #, php-format
 msgid "A user’s password was changed on %1$s"
 msgstr ""
 
-#: authica-login.php:2179
+#: authica-login.php:2200
 msgid "Authica Settings"
 msgstr ""
 
-#: authica-login.php:2202
-#: authica-login.php:2203
+#: authica-login.php:2223
+#: authica-login.php:2224
 #: includes/authica-dashboard.php:1833
 msgid "Appearance"
 msgstr ""
@@ -284,7 +284,7 @@ msgid "Invalid nonce."
 msgstr ""
 
 #: includes/ajax-handlers.php:55
-#: includes/pro/authica-brute.php:1514
+#: includes/pro/authica-brute.php:1632
 #: includes/pro/authica-ip-restriction.php:2269
 msgid "Not found."
 msgstr ""
@@ -356,8 +356,8 @@ msgstr ""
 #: includes/demo/authica-2fa.php:92
 #: includes/demo/authica-bot-protection.php:136
 #: includes/demo/authica-bot-protection.php:137
-#: includes/demo/authica-brute.php:124
-#: includes/demo/authica-brute.php:125
+#: includes/demo/authica-brute.php:132
+#: includes/demo/authica-brute.php:133
 #: includes/demo/authica-email-verification.php:71
 #: includes/demo/authica-email-verification.php:72
 #: includes/demo/authica-emergency-lockout.php:234
@@ -374,17 +374,17 @@ msgstr ""
 #: includes/pro/authica-2fa.php:801
 #: includes/pro/authica-bot-protection.php:362
 #: includes/pro/authica-bot-protection.php:363
-#: includes/pro/authica-brute.php:434
-#: includes/pro/authica-brute.php:435
+#: includes/pro/authica-brute.php:472
+#: includes/pro/authica-brute.php:473
 #: includes/pro/authica-email-verification.php:91
 #: includes/pro/authica-email-verification.php:92
-#: includes/pro/authica-emergency-lockout.php:591
-#: includes/pro/authica-emergency-lockout.php:592
+#: includes/pro/authica-emergency-lockout.php:646
+#: includes/pro/authica-emergency-lockout.php:647
 #: includes/pro/authica-hide-login.php:777
 #: includes/pro/authica-hide-login.php:778
 #: includes/pro/authica-ip-restriction.php:983
-#: includes/pro/authica-logging.php:972
-#: includes/pro/authica-logging.php:973
+#: includes/pro/authica-logging.php:1437
+#: includes/pro/authica-logging.php:1438
 #: includes/pro/authica-redirect.php:485
 #: includes/pro/authica-social-login.php:660
 #: includes/pro/authica-social-login.php:661
@@ -453,7 +453,7 @@ msgstr ""
 
 #: includes/authica-backup.php:198
 #: includes/authica-backup.php:379
-#: includes/authica-backup.php:1346
+#: includes/authica-backup.php:1353
 msgid "Unauthorized"
 msgstr ""
 
@@ -498,13 +498,13 @@ msgid "Geo access: Disabled."
 msgstr ""
 
 #: includes/authica-dashboard.php:723
-#: includes/demo/authica-bot-protection.php:363
+#: includes/demo/authica-bot-protection.php:358
 #: includes/pro/authica-bot-protection.php:662
 msgid "Block"
 msgstr ""
 
 #: includes/authica-dashboard.php:723
-#: includes/demo/authica-bot-protection.php:362
+#: includes/demo/authica-bot-protection.php:357
 #: includes/pro/authica-bot-protection.php:659
 msgid "Allow"
 msgstr ""
@@ -618,6 +618,7 @@ msgstr ""
 
 #: includes/authica-dashboard.php:985
 #: includes/authica-dashboard.php:1083
+#: includes/pro/authica-widget.php:505
 msgid "custom page"
 msgstr ""
 
@@ -683,10 +684,12 @@ msgid "Secure, stylish, and smart login for WordPress, built for great UX and st
 msgstr ""
 
 #: includes/authica-dashboard.php:1142
+#: includes/pro/authica-widget.php:858
 msgid "PRO"
 msgstr ""
 
 #: includes/authica-dashboard.php:1142
+#: includes/pro/authica-widget.php:858
 msgid "FREE"
 msgstr ""
 
@@ -779,7 +782,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: logins today text, 2: attempts today text
+#. translators: 1: enforcement label, 2: scope label
 #: includes/authica-dashboard.php:1309
+#: includes/pro/authica-widget.php:341
 #, php-format
 msgid "%1$s • %2$s"
 msgstr ""
@@ -795,6 +800,8 @@ msgstr ""
 #: includes/authica-dashboard.php:1334
 #: includes/demo/authica-bot-protection.php:121
 #: includes/pro/authica-bot-protection.php:348
+#: includes/pro/authica-widget.php:200
+#: includes/pro/authica-widget.php:257
 msgid "Turnstile & Edge Security"
 msgstr ""
 
@@ -887,7 +894,10 @@ msgid "IP restriction is enabled."
 msgstr ""
 
 #. translators: 1: deny list count, 2: stealth list count
+#. translators: 1: deny count, 2: stealth count
 #: includes/authica-dashboard.php:1584
+#: includes/pro/authica-widget.php:454
+#: includes/pro/authica-widget.php:474
 #, php-format
 msgid "Deny List: %1$s • Stealth List: %2$s"
 msgstr ""
@@ -907,6 +917,10 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:57
 #: includes/pro/authica-ip-restriction.php:58
 #: includes/pro/authica-ip-restriction.php:968
+#: includes/pro/authica-widget.php:433
+#: includes/pro/authica-widget.php:450
+#: includes/pro/authica-widget.php:466
+#: includes/pro/authica-widget.php:966
 msgid "IP Restriction"
 msgstr ""
 
@@ -942,16 +956,19 @@ msgstr ""
 
 #: includes/authica-dashboard.php:1655
 #: includes/demo/authica-brute.php:26
-#: includes/demo/authica-brute.php:101
-#: includes/demo/authica-brute.php:133
-#: includes/demo/authica-brute.php:160
+#: includes/demo/authica-brute.php:109
+#: includes/demo/authica-brute.php:141
+#: includes/demo/authica-brute.php:163
 #: includes/demo/authica-ip-restriction.php:583
 #: includes/pro/authica-brute.php:71
 #: includes/pro/authica-brute.php:72
-#: includes/pro/authica-brute.php:415
-#: includes/pro/authica-brute.php:443
-#: includes/pro/authica-brute.php:469
+#: includes/pro/authica-brute.php:453
+#: includes/pro/authica-brute.php:481
+#: includes/pro/authica-brute.php:510
 #: includes/pro/authica-ip-restriction.php:233
+#: includes/pro/authica-widget.php:368
+#: includes/pro/authica-widget.php:388
+#: includes/pro/authica-widget.php:402
 msgid "Brute Force Protection"
 msgstr ""
 
@@ -960,14 +977,17 @@ msgid "Open Brute Force Protection"
 msgstr ""
 
 #: includes/authica-dashboard.php:1682
+#: includes/pro/authica-widget.php:319
 msgid "Required"
 msgstr ""
 
 #: includes/authica-dashboard.php:1686
+#: includes/pro/authica-widget.php:320
 msgid "Optional"
 msgstr ""
 
 #: includes/authica-dashboard.php:1692
+#: includes/pro/authica-widget.php:324
 msgid "All users"
 msgstr ""
 
@@ -1021,9 +1041,9 @@ msgstr ""
 #: includes/authica-dashboard.php:1783
 #: includes/demo/authica-logging.php:30
 #: includes/demo/authica-logging.php:31
-#: includes/pro/authica-logging.php:453
-#: includes/pro/authica-logging.php:454
-#: includes/pro/authica-logging.php:932
+#: includes/pro/authica-logging.php:909
+#: includes/pro/authica-logging.php:910
+#: includes/pro/authica-logging.php:1397
 msgid "Logging & Alerts"
 msgstr ""
 
@@ -1049,7 +1069,7 @@ msgstr ""
 #: includes/demo/authica-emergency-lockout.php:206
 #: includes/pro/authica-emergency-lockout.php:66
 #: includes/pro/authica-emergency-lockout.php:67
-#: includes/pro/authica-emergency-lockout.php:574
+#: includes/pro/authica-emergency-lockout.php:629
 msgid "Emergency Lockout"
 msgstr ""
 
@@ -1193,7 +1213,7 @@ msgid "Contact your site provider for support."
 msgstr ""
 
 #: includes/authica-dashboard.php:2018
-#: includes/demo/authica-bot-protection.php:437
+#: includes/demo/authica-bot-protection.php:428
 #: includes/pro/authica-bot-protection.php:810
 msgid "Turnstile Analytics"
 msgstr ""
@@ -1286,7 +1306,7 @@ msgstr ""
 
 #: includes/authica-dashboard.php:2134
 #: includes/pro/authica-bot-protection.php:958
-#: includes/pro/authica-bot-protection.php:1660
+#: includes/pro/authica-bot-protection.php:1671
 msgid "Loading…"
 msgstr ""
 
@@ -1967,15 +1987,20 @@ msgstr ""
 #: includes/demo/authica-2fa.php:25
 #: includes/pro/authica-2fa.php:642
 #: includes/pro/authica-2fa.php:643
+#: includes/pro/authica-widget.php:279
+#: includes/pro/authica-widget.php:290
+#: includes/pro/authica-widget.php:304
+#: includes/pro/authica-widget.php:338
 msgid "2FA (TOTP)"
 msgstr ""
 
 #: includes/demo/authica-2fa.php:51
 #: includes/pro/authica-2fa.php:669
-#: includes/pro/authica-brute.php:201
-#: includes/pro/authica-brute.php:258
-#: includes/pro/authica-brute.php:297
-#: includes/pro/authica-brute.php:357
+#: includes/pro/authica-brute.php:208
+#: includes/pro/authica-brute.php:265
+#: includes/pro/authica-brute.php:304
+#: includes/pro/authica-brute.php:362
+#: includes/pro/authica-brute.php:389
 #: includes/pro/authica-ip-restriction.php:453
 #: includes/pro/authica-ip-restriction.php:498
 #: includes/pro/authica-ip-restriction.php:571
@@ -1989,7 +2014,7 @@ msgstr ""
 
 #: includes/demo/authica-2fa.php:78
 #: includes/demo/authica-bot-protection.php:128
-#: includes/demo/authica-brute.php:108
+#: includes/demo/authica-brute.php:116
 #: includes/demo/authica-email-verification.php:58
 #: includes/demo/authica-emergency-lockout.php:220
 #: includes/demo/authica-hide-login.php:123
@@ -2075,7 +2100,7 @@ msgstr ""
 #: includes/demo/authica-logging.php:237
 #: includes/pro/authica-2fa.php:925
 #: includes/pro/authica-2fa.php:971
-#: includes/pro/authica-logging.php:1054
+#: includes/pro/authica-logging.php:1519
 msgid "days"
 msgstr ""
 
@@ -2129,8 +2154,8 @@ msgid "Reset all 2FA enrollments"
 msgstr ""
 
 #: includes/demo/authica-2fa.php:283
-#: includes/demo/authica-bot-protection.php:545
-#: includes/demo/authica-brute.php:593
+#: includes/demo/authica-bot-protection.php:532
+#: includes/demo/authica-brute.php:701
 #: includes/demo/authica-email-verification.php:245
 #: includes/demo/authica-emergency-lockout.php:556
 #: includes/demo/authica-hide-login.php:283
@@ -2153,6 +2178,7 @@ msgstr ""
 
 #: includes/demo/authica-bot-protection.php:149
 #: includes/pro/authica-bot-protection.php:373
+#: includes/pro/authica-widget.php:957
 msgid "Turnstile"
 msgstr ""
 
@@ -2247,8 +2273,8 @@ msgid "Check keys"
 msgstr ""
 
 #: includes/demo/authica-bot-protection.php:242
-#: includes/demo/authica-bot-protection.php:429
-#: includes/demo/authica-bot-protection.php:534
+#: includes/demo/authica-bot-protection.php:420
+#: includes/demo/authica-bot-protection.php:521
 msgid "Demo only"
 msgstr ""
 
@@ -2292,291 +2318,271 @@ msgstr ""
 msgid "Adjust widget scale (70%–120%)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:279
-#: includes/demo/authica-bot-protection.php:423
-#: includes/demo/authica-bot-protection.php:528
-#: includes/pro/authica-2fa.php:982
-#: includes/pro/authica-bot-protection.php:535
-#: includes/pro/authica-bot-protection.php:750
-#: includes/pro/authica-bot-protection.php:926
-#: includes/pro/authica-brute.php:570
-#: includes/pro/authica-brute.php:693
-#: includes/pro/authica-brute.php:889
-#: includes/pro/authica-ip-restriction.php:1141
-#: includes/pro/authica-ip-restriction.php:1248
-#: includes/pro/authica-ip-restriction.php:1342
-#: includes/pro/authica-ip-restriction.php:1461
-#: includes/pro/authica-redirect.php:588
-#: includes/pro/authica-redirect.php:629
-#: includes/pro/authica-social-login.php:711
-#: includes/pro/authica-social-login.php:810
-msgid "Save Changes"
-msgstr ""
-
-#: includes/demo/authica-bot-protection.php:288
+#: includes/demo/authica-bot-protection.php:283
 #: includes/pro/authica-bot-protection.php:549
 msgid "Geo Access Control"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:291
+#: includes/demo/authica-bot-protection.php:286
 #: includes/pro/authica-bot-protection.php:552
 msgid "Limit access by visitor country (ISO codes like US, CA, GB)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:292
+#: includes/demo/authica-bot-protection.php:287
 #: includes/pro/authica-bot-protection.php:553
 msgid "Authica can enforce these rules locally in WordPress (recommended when your site is behind Cloudflare so it can read the visitor country header)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:293
+#: includes/demo/authica-bot-protection.php:288
 #: includes/pro/authica-bot-protection.php:554
 msgid "For best protection and to reduce server load, you can also deploy the generated expression as a Cloudflare WAF Custom Rule — Cloudflare will then stop traffic at the edge before it reaches WordPress."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:295
+#: includes/demo/authica-bot-protection.php:290
 #: includes/pro/authica-bot-protection.php:556
 msgid "Open Cloudflare → Security rules (Custom rules)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:304
+#: includes/demo/authica-bot-protection.php:299
 #: includes/pro/authica-bot-protection.php:567
 msgid "Enable Geo Access"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:309
+#: includes/demo/authica-bot-protection.php:304
 #: includes/pro/authica-bot-protection.php:577
 msgid "When enabled, Authica enforces this locally in WordPress. Cloudflare rules (if you created them) are separate and will still run at the edge."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:315
+#: includes/demo/authica-bot-protection.php:310
 #: includes/pro/authica-bot-protection.php:585
 msgid "Mode"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:318
+#: includes/demo/authica-bot-protection.php:313
 #: includes/pro/authica-bot-protection.php:590
 msgid "Allow selected countries (block all others)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:319
+#: includes/demo/authica-bot-protection.php:314
 #: includes/pro/authica-bot-protection.php:593
 msgid "Block selected countries (allow all others)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:321
+#: includes/demo/authica-bot-protection.php:316
 #: includes/pro/authica-bot-protection.php:598
 msgid "Choose whether your list is an allow list or a block list."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:326
+#: includes/demo/authica-bot-protection.php:321
 #: includes/pro/authica-bot-protection.php:605
 msgid "Apply to"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:329
+#: includes/demo/authica-bot-protection.php:324
 #: includes/pro/authica-bot-protection.php:610
 msgid "Login / Registration / Password reset"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:330
+#: includes/demo/authica-bot-protection.php:325
 #: includes/pro/authica-bot-protection.php:613
 msgid "WP Admin (/wp-admin)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:331
+#: includes/demo/authica-bot-protection.php:326
 #: includes/pro/authica-bot-protection.php:616
 msgid "Whole site"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:333
+#: includes/demo/authica-bot-protection.php:328
 #: includes/pro/authica-bot-protection.php:621
 msgid "Controls which paths your Geo Access rule targets."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:338
+#: includes/demo/authica-bot-protection.php:333
 #: includes/pro/authica-bot-protection.php:628
 msgid "Country codes"
 msgstr ""
 
 #. translators: 1: opening link tag, 2: closing link tag
-#: includes/demo/authica-bot-protection.php:349
+#: includes/demo/authica-bot-protection.php:344
 #: includes/pro/authica-bot-protection.php:643
 #, php-format
 msgid "Use %1$sISO 3166-1 alpha-2 country codes%2$s, comma/space separated."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:359
+#: includes/demo/authica-bot-protection.php:354
 #: includes/pro/authica-bot-protection.php:654
 msgid "If country is unknown"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:365
+#: includes/demo/authica-bot-protection.php:360
 #: includes/pro/authica-bot-protection.php:667
 msgid "Cloudflare often reports unknown country as \"XX\". Authica treats missing/invalid country as unknown too."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:370
+#: includes/demo/authica-bot-protection.php:365
 #: includes/pro/authica-bot-protection.php:674
 msgid "Response"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:373
+#: includes/demo/authica-bot-protection.php:368
 #: includes/pro/authica-bot-protection.php:679
 msgid "403 Forbidden"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:374
+#: includes/demo/authica-bot-protection.php:369
 #: includes/pro/authica-bot-protection.php:682
 msgid "404 Not Found (Stealth)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:375
+#: includes/demo/authica-bot-protection.php:370
 #: includes/pro/authica-bot-protection.php:685
 msgid "Redirect to URL"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:377
+#: includes/demo/authica-bot-protection.php:372
 #: includes/pro/authica-bot-protection.php:690
 msgid "This controls Authica’s local (WordPress) response. In Cloudflare, the Action (Block/Challenge/Redirect/etc) is configured inside the Cloudflare rule."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:382
+#: includes/demo/authica-bot-protection.php:377
 #: includes/pro/authica-bot-protection.php:697
 msgid "Redirect URL"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:390
+#: includes/demo/authica-bot-protection.php:385
 #: includes/pro/authica-bot-protection.php:708
 msgid "Used only if Response is set to Redirect (local enforcement). If you set a Redirect action in Cloudflare, enter the redirect target in Cloudflare."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:395
+#: includes/demo/authica-bot-protection.php:390
 #: includes/pro/authica-bot-protection.php:714
 msgid "Cloudflare rule expression (optional)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:399
+#: includes/demo/authica-bot-protection.php:394
 #: includes/pro/authica-bot-protection.php:719
 msgid "Paste this into Cloudflare WAF / Custom Rules as the expression, then deploy it as a Custom Rule."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:405
+#: includes/demo/authica-bot-protection.php:400
 #: includes/pro/authica-bot-protection.php:730
 msgid "Go to Security → WAF → Custom rules"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:407
+#: includes/demo/authica-bot-protection.php:402
 #: includes/pro/authica-bot-protection.php:732
 msgid " (sometimes shown as Security → Security rules)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:409
+#: includes/demo/authica-bot-protection.php:404
 #: includes/pro/authica-bot-protection.php:734
 msgid "Select your website (zone) in Cloudflare (not just the account overview)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:410
+#: includes/demo/authica-bot-protection.php:405
 #: includes/pro/authica-bot-protection.php:735
 msgid "Click Create rule / Create a custom rule."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:411
+#: includes/demo/authica-bot-protection.php:406
 #: includes/pro/authica-bot-protection.php:736
 msgid "Open Edit expression / Expression Editor."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:412
+#: includes/demo/authica-bot-protection.php:407
 #: includes/pro/authica-bot-protection.php:737
 msgid "Paste the expression, then choose an Action (Block / Managed Challenge / JS Challenge / Redirect / Skip)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:413
+#: includes/demo/authica-bot-protection.php:408
 #: includes/pro/authica-bot-protection.php:738
 msgid "Deploy / Save the rule."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:427
+#: includes/demo/authica-bot-protection.php:418
 #: includes/pro/authica-bot-protection.php:754
 msgid "Check / Copy"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:440
+#: includes/demo/authica-bot-protection.php:431
 #: includes/pro/authica-bot-protection.php:813
 msgid "Enable real Turnstile analytics pulled from Cloudflare (GraphQL). This uses an Account API token created in your Cloudflare user profile — not the Global API Key."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:443
+#: includes/demo/authica-bot-protection.php:434
 #: includes/pro/authica-bot-protection.php:815
 msgid "Open Cloudflare Dashboard → My Profile → API Tokens"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:451
+#: includes/demo/authica-bot-protection.php:442
 #: includes/pro/authica-bot-protection.php:824
 #: includes/pro/authica-user-ip-lock.php:517
 msgid "Enable"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:455
+#: includes/demo/authica-bot-protection.php:446
 #: includes/pro/authica-bot-protection.php:832
 msgid "Enable Turnstile Analytics"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:458
+#: includes/demo/authica-bot-protection.php:449
 msgid "When enabled, the Analytics card will appear on the Authica dashboard and fetch real data from Cloudflare."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:464
+#: includes/demo/authica-bot-protection.php:455
 #: includes/pro/authica-bot-protection.php:847
 msgid "Cloudflare API token"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:470
+#: includes/demo/authica-bot-protection.php:461
 #: includes/pro/authica-bot-protection.php:857
 msgid "Paste token to set/replace"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:473
+#: includes/demo/authica-bot-protection.php:464
 msgid "Token permissions required: Account Analytics (Read). Optional: Zone Analytics (Read)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:474
+#: includes/demo/authica-bot-protection.php:465
 msgid "Demo only."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:480
+#: includes/demo/authica-bot-protection.php:471
 #: includes/pro/authica-bot-protection.php:870
 msgid "Cloudflare Account ID"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:488
+#: includes/demo/authica-bot-protection.php:479
 #: includes/pro/authica-bot-protection.php:882
 msgid "Find this in Cloudflare → Account Home → right sidebar (Account ID)."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:494
+#: includes/demo/authica-bot-protection.php:485
 #: includes/pro/authica-bot-protection.php:889
 msgid "Range (days)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:503
+#: includes/demo/authica-bot-protection.php:494
 msgid "The maximum overall range is 29 days."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:509
+#: includes/demo/authica-bot-protection.php:500
 #: includes/pro/authica-bot-protection.php:907
 msgid "Auto-refresh (minutes)"
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:518
+#: includes/demo/authica-bot-protection.php:509
 msgid "Cache analytics for this many minutes to avoid reloading data on every page visit."
 msgstr ""
 
-#: includes/demo/authica-bot-protection.php:532
+#: includes/demo/authica-bot-protection.php:519
 #: includes/pro/authica-bot-protection.php:930
 msgid "Check"
 msgstr ""
 
 #: includes/demo/authica-brute.php:27
+#: includes/pro/authica-widget.php:963
 msgid "Brute Force"
 msgstr ""
 
@@ -2587,184 +2593,256 @@ msgstr ""
 msgid "(Pro)"
 msgstr ""
 
-#: includes/demo/authica-brute.php:106
-#: includes/pro/authica-brute.php:419
+#: includes/demo/authica-brute.php:114
+#: includes/pro/authica-brute.php:457
 msgid "Configure automated blocking and stealth responses for repeated login abuse. Both features integrate with IP Restriction, so enforcement and exceptions stay centralized in one place."
 msgstr ""
 
-#: includes/demo/authica-brute.php:131
-#: includes/pro/authica-brute.php:441
+#: includes/demo/authica-brute.php:139
+#: includes/pro/authica-brute.php:479
 msgid "Brute protection tabs"
 msgstr ""
 
-#: includes/demo/authica-brute.php:136
-#: includes/demo/authica-brute.php:303
-#: includes/pro/authica-brute.php:446
-#: includes/pro/authica-brute.php:614
+#: includes/demo/authica-brute.php:144
+#: includes/demo/authica-brute.php:411
+#: includes/pro/authica-brute.php:484
+#: includes/pro/authica-brute.php:655
 msgid "Stealth 404 Protection"
 msgstr ""
 
-#: includes/demo/authica-brute.php:139
-#: includes/demo/authica-brute.php:393
-#: includes/pro/authica-brute.php:449
-#: includes/pro/authica-brute.php:705
+#: includes/demo/authica-brute.php:147
+#: includes/demo/authica-brute.php:306
+#: includes/pro/authica-brute.php:487
+#: includes/pro/authica-brute.php:747
+msgid "Hardening"
+msgstr ""
+
+#: includes/demo/authica-brute.php:150
+#: includes/demo/authica-brute.php:501
+#: includes/pro/authica-brute.php:490
+#: includes/pro/authica-brute.php:823
 msgid "Username Protection"
 msgstr ""
 
-#: includes/demo/authica-brute.php:146
-#: includes/pro/authica-brute.php:456
-msgid "IP Restriction is currently disabled. Auto-blocked IPs will still be added to the Deny List, but they will not be enforced until IP Restriction is enabled."
-msgstr ""
-
-#: includes/demo/authica-brute.php:164
-#: includes/pro/authica-brute.php:473
+#: includes/demo/authica-brute.php:167
+#: includes/pro/authica-brute.php:514
 msgid "Monitors failed login attempts by IP and automatically blocks aggressive attackers. When the number of failed attempts from the same IP exceeds your threshold within a time window, Authica adds that IP to your IP Restriction Deny List."
 msgstr ""
 
-#: includes/demo/authica-brute.php:175
-#: includes/pro/authica-brute.php:484
+#: includes/demo/authica-brute.php:178
+#: includes/pro/authica-brute.php:525
 msgid "Enable Brute Force Protection"
 msgstr ""
 
-#: includes/demo/authica-brute.php:189
-#: includes/pro/authica-brute.php:497
+#: includes/demo/authica-brute.php:192
+#: includes/pro/authica-brute.php:538
 msgid "Monitor failed logins and automatically block abusive IP addresses."
 msgstr ""
 
-#: includes/demo/authica-brute.php:197
-#: includes/pro/authica-brute.php:505
+#: includes/demo/authica-brute.php:200
+#: includes/pro/authica-brute.php:546
 msgid "Failed Attempts Threshold"
 msgstr ""
 
-#: includes/demo/authica-brute.php:212
-#: includes/pro/authica-brute.php:519
+#: includes/demo/authica-brute.php:215
+#: includes/pro/authica-brute.php:560
 msgid "Number of failed login attempts from a single IP before it is added to the deny list."
 msgstr ""
 
-#: includes/demo/authica-brute.php:220
-#: includes/pro/authica-brute.php:527
+#: includes/demo/authica-brute.php:223
+#: includes/pro/authica-brute.php:568
 msgid "Time Window (minutes)"
 msgstr ""
 
-#: includes/demo/authica-brute.php:235
-#: includes/pro/authica-brute.php:541
+#: includes/demo/authica-brute.php:238
+#: includes/pro/authica-brute.php:582
 msgid "Time window in minutes over which failed attempts are counted per IP. Each failed attempt refreshes this window."
 msgstr ""
 
-#: includes/demo/authica-brute.php:243
-#: includes/pro/authica-brute.php:549
+#: includes/demo/authica-brute.php:246
+#: includes/pro/authica-brute.php:590
 msgid "Brute Force Duration (hours)"
 msgstr ""
 
-#: includes/demo/authica-brute.php:258
+#: includes/demo/authica-brute.php:261
 msgid "In Pro, automatic IP blocks created by Brute Force Protection can be removed from the deny list after this many hours. Set to 0 to never expire these blocks. Manual entries are never auto-removed."
 msgstr ""
 
-#: includes/demo/authica-brute.php:268
-#: includes/pro/authica-brute.php:577
+#: includes/demo/authica-brute.php:271
+#: includes/pro/authica-brute.php:618
 msgid "Statistics"
 msgstr ""
 
 #. translators: %d: number of auto-block events.
-#: includes/demo/authica-brute.php:274
-#: includes/pro/authica-brute.php:583
+#: includes/demo/authica-brute.php:277
+#: includes/pro/authica-brute.php:624
 #, php-format
 msgid "Auto-block events (lifetime): %d"
 msgstr ""
 
 #. translators: %d: number of unique IPs currently blocked by brute force.
-#: includes/demo/authica-brute.php:280
-#: includes/pro/authica-brute.php:591
+#: includes/demo/authica-brute.php:283
+#: includes/pro/authica-brute.php:632
 #, php-format
 msgid "Unique IPs currently blocked by brute force: %d"
 msgstr ""
 
-#: includes/demo/authica-brute.php:288
-#: includes/pro/authica-brute.php:603
+#: includes/demo/authica-brute.php:291
+#: includes/pro/authica-brute.php:644
 msgid "Reset Statistics"
 msgstr ""
 
-#: includes/demo/authica-brute.php:292
+#: includes/demo/authica-brute.php:295
 msgid "Statistics are available in Pro. In the Free version, this is a disabled preview."
 msgstr ""
 
-#: includes/demo/authica-brute.php:307
-#: includes/pro/authica-brute.php:618
+#: includes/demo/authica-brute.php:309
+#: includes/pro/authica-brute.php:749
+msgid "Optional XML-RPC hardening controls. Use these only if your site does not rely on the affected XML-RPC features (for example Jetpack, the WordPress mobile app, or external publishing tools)."
+msgstr ""
+
+#: includes/demo/authica-brute.php:314
+#: includes/pro/authica-brute.php:754
+msgid "Disable XML-RPC completely"
+msgstr ""
+
+#: includes/demo/authica-brute.php:324
+#: includes/pro/authica-brute.php:758
+msgid "Block all requests to xmlrpc.php (recommended if unused)."
+msgstr ""
+
+#: includes/demo/authica-brute.php:327
+#: includes/pro/authica-brute.php:761
+msgid "This is the strongest option. It disables XML-RPC login methods, pingbacks, and all other XML-RPC methods by blocking the endpoint request."
+msgstr ""
+
+#: includes/demo/authica-brute.php:333
+#: includes/pro/authica-brute.php:767
+msgid "Disable XML-RPC authenticated methods"
+msgstr ""
+
+#: includes/demo/authica-brute.php:343
+#: includes/pro/authica-brute.php:771
+msgid "Disable XML-RPC methods that require a username/password."
+msgstr ""
+
+#: includes/demo/authica-brute.php:346
+#: includes/pro/authica-brute.php:774
+msgid "Useful if you want to keep the endpoint reachable but do not want XML-RPC authentication. Ignored if “Disable XML-RPC completely” is enabled."
+msgstr ""
+
+#: includes/demo/authica-brute.php:352
+#: includes/pro/authica-brute.php:780
+msgid "Disable XML-RPC pingbacks"
+msgstr ""
+
+#: includes/demo/authica-brute.php:362
+#: includes/pro/authica-brute.php:784
+msgid "Disable pingback XML-RPC methods only."
+msgstr ""
+
+#: includes/demo/authica-brute.php:365
+#: includes/pro/authica-brute.php:787
+msgid "This keeps other XML-RPC methods available while removing the most commonly abused pingback methods. Ignored if XML-RPC is fully disabled."
+msgstr ""
+
+#: includes/demo/authica-brute.php:371
+#: includes/pro/authica-brute.php:793
+msgid "Hide XML-RPC hints"
+msgstr ""
+
+#: includes/demo/authica-brute.php:382
+#: includes/pro/authica-brute.php:798
+msgid "Remove X-Pingback HTTP header."
+msgstr ""
+
+#: includes/demo/authica-brute.php:392
+#: includes/pro/authica-brute.php:802
+msgid "Remove RSD discovery link from page header."
+msgstr ""
+
+#: includes/demo/authica-brute.php:396
+#: includes/pro/authica-brute.php:806
+msgid "These do not disable XML-RPC by themselves. They only reduce exposure/discovery hints."
+msgstr ""
+
+#: includes/demo/authica-brute.php:415
+#: includes/pro/authica-brute.php:659
 msgid "Extra camouflage layer on top of brute force protection. Once an IP is already blocked by your deny list and keeps hitting the login page, Authica counts those blocked hits. After the Stealth threshold is reached, that IP will see a normal 404 \"Not Found\" page instead of the login form for a period of time."
 msgstr ""
 
-#: includes/demo/authica-brute.php:318
-#: includes/pro/authica-brute.php:629
+#: includes/demo/authica-brute.php:426
+#: includes/pro/authica-brute.php:670
 msgid "Enable Stealth 404 protection"
 msgstr ""
 
-#: includes/demo/authica-brute.php:332
-#: includes/pro/authica-brute.php:642
+#: includes/demo/authica-brute.php:440
+#: includes/pro/authica-brute.php:683
 msgid "Serve a 404 page to IPs that reach the Stealth 404 threshold while they are already blocked by the deny list."
 msgstr ""
 
-#: includes/demo/authica-brute.php:340
-#: includes/pro/authica-brute.php:650
+#: includes/demo/authica-brute.php:448
+#: includes/pro/authica-brute.php:691
 msgid "Stealth 404 Attempts Threshold"
 msgstr ""
 
-#: includes/demo/authica-brute.php:355
+#: includes/demo/authica-brute.php:463
 msgid "Number of blocked login hits from an already-denied IP before it starts seeing a 404 page instead of the login form."
 msgstr ""
 
-#: includes/demo/authica-brute.php:363
-#: includes/pro/authica-brute.php:672
+#: includes/demo/authica-brute.php:471
+#: includes/pro/authica-brute.php:713
 msgid "Stealth 404 Duration (hours)"
 msgstr ""
 
-#: includes/demo/authica-brute.php:378
-#: includes/pro/authica-brute.php:686
+#: includes/demo/authica-brute.php:486
+#: includes/pro/authica-brute.php:727
 msgid "How long an IP remains in Stealth 404 mode after exceeding the threshold. Default is 24 hours."
 msgstr ""
 
-#: includes/demo/authica-brute.php:397
-#: includes/pro/authica-brute.php:709
+#: includes/demo/authica-brute.php:505
+#: includes/pro/authica-brute.php:827
 msgid "Hardens your site against username discovery and “slow” bot attacks that rotate IPs. Bots often try to figure out your login username first, then brute-force the password. If your public author URL uses the same name as your login (example: /author/john/), you are effectively giving attackers half the key."
 msgstr ""
 
-#: includes/demo/authica-brute.php:402
-#: includes/pro/authica-brute.php:714
+#: includes/demo/authica-brute.php:510
+#: includes/pro/authica-brute.php:832
 msgid "Best practice: keep your public author slug/display name different from your login username."
 msgstr ""
 
-#: includes/demo/authica-brute.php:414
-#: includes/pro/authica-brute.php:725
+#: includes/demo/authica-brute.php:522
+#: includes/pro/authica-brute.php:843
 msgid "Enable Username Protection"
 msgstr ""
 
-#: includes/demo/authica-brute.php:428
-#: includes/pro/authica-brute.php:738
+#: includes/demo/authica-brute.php:536
+#: includes/pro/authica-brute.php:856
 msgid "Enable username-focused hardening features"
 msgstr ""
 
-#: includes/demo/authica-brute.php:435
-#: includes/pro/authica-brute.php:745
+#: includes/demo/authica-brute.php:543
+#: includes/pro/authica-brute.php:863
 msgid "Protected Usernames"
 msgstr ""
 
-#: includes/demo/authica-brute.php:448
-#: includes/pro/authica-brute.php:757
+#: includes/demo/authica-brute.php:556
+#: includes/pro/authica-brute.php:875
 msgid "If a protected username is used, immediately serve a Stealth 404 response on the first attempt."
 msgstr ""
 
-#: includes/demo/authica-brute.php:452
-#: includes/pro/authica-brute.php:761
+#: includes/demo/authica-brute.php:560
+#: includes/pro/authica-brute.php:879
 msgid "Protected usernames (one per line). Use your admin author slug(s), common bot targets like \"admin\", and any decoy names you want to trap."
 msgstr ""
 
-#: includes/demo/authica-brute.php:473
-#: includes/demo/authica-brute.php:474
-#: includes/demo/authica-brute.php:477
-#: includes/pro/authica-brute.php:781
-#: includes/pro/authica-brute.php:782
-#: includes/pro/authica-brute.php:784
-#: includes/pro/authica-emergency-lockout.php:929
-#: includes/pro/authica-emergency-lockout.php:931
+#: includes/demo/authica-brute.php:581
+#: includes/demo/authica-brute.php:582
+#: includes/demo/authica-brute.php:585
+#: includes/pro/authica-brute.php:899
+#: includes/pro/authica-brute.php:900
+#: includes/pro/authica-brute.php:902
+#: includes/pro/authica-emergency-lockout.php:984
+#: includes/pro/authica-emergency-lockout.php:986
 #: includes/pro/authica-ip-restriction.php:1186
 #: includes/pro/authica-ip-restriction.php:1188
 #: includes/pro/authica-ip-restriction.php:1267
@@ -2774,102 +2852,102 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: includes/demo/authica-brute.php:483
-#: includes/demo/authica-brute.php:484
-#: includes/pro/authica-brute.php:790
-#: includes/pro/authica-brute.php:791
+#: includes/demo/authica-brute.php:591
+#: includes/demo/authica-brute.php:592
+#: includes/pro/authica-brute.php:908
+#: includes/pro/authica-brute.php:909
 #: includes/pro/authica-ip-restriction.php:1191
 #: includes/pro/authica-ip-restriction.php:1272
 #: includes/pro/authica-ip-restriction.php:1366
 msgid "Delete selected"
 msgstr ""
 
-#: includes/demo/authica-brute.php:487
-#: includes/pro/authica-brute.php:793
-#: includes/pro/authica-emergency-lockout.php:937
-#: includes/pro/authica-emergency-lockout.php:939
+#: includes/demo/authica-brute.php:595
+#: includes/pro/authica-brute.php:911
+#: includes/pro/authica-emergency-lockout.php:992
+#: includes/pro/authica-emergency-lockout.php:994
 #: includes/pro/authica-ip-restriction.php:1193
 #: includes/pro/authica-ip-restriction.php:1274
 #: includes/pro/authica-ip-restriction.php:1368
 msgid "Delete"
 msgstr ""
 
-#: includes/demo/authica-brute.php:496
-#: includes/pro/authica-brute.php:802
-#: includes/pro/authica-emergency-lockout.php:954
+#: includes/demo/authica-brute.php:604
+#: includes/pro/authica-brute.php:920
+#: includes/pro/authica-emergency-lockout.php:1009
 #: includes/pro/authica-ip-restriction.php:1202
 #: includes/pro/authica-ip-restriction.php:1287
 #: includes/pro/authica-ip-restriction.php:1377
 msgid "Select all"
 msgstr ""
 
-#: includes/demo/authica-brute.php:498
+#: includes/demo/authica-brute.php:606
 #: includes/demo/authica-email-verification.php:207
-#: includes/pro/authica-brute.php:804
+#: includes/pro/authica-brute.php:922
 #: includes/pro/authica-email-verification.php:224
 #: templates/login-form.php:141
 msgid "Username"
 msgstr ""
 
-#: includes/demo/authica-brute.php:522
-#: includes/pro/authica-brute.php:827
+#: includes/demo/authica-brute.php:630
+#: includes/pro/authica-brute.php:945
 msgid "No protected usernames yet. Click + to add one."
 msgstr ""
 
-#: includes/demo/authica-brute.php:532
-#: includes/pro/authica-brute.php:837
-#: includes/pro/authica-emergency-lockout.php:1004
+#: includes/demo/authica-brute.php:640
+#: includes/pro/authica-brute.php:955
+#: includes/pro/authica-emergency-lockout.php:1059
 #: includes/pro/authica-ip-restriction.php:1220
 #: includes/pro/authica-ip-restriction.php:1314
 #: includes/pro/authica-ip-restriction.php:1433
-#: includes/pro/authica-logging.php:1219
-#: includes/pro/authica-logging.php:1449
+#: includes/pro/authica-logging.php:1684
+#: includes/pro/authica-logging.php:1929
 msgid "Show"
 msgstr ""
 
-#: includes/demo/authica-brute.php:544
-#: includes/pro/authica-brute.php:849
-#: includes/pro/authica-emergency-lockout.php:1017
+#: includes/demo/authica-brute.php:652
+#: includes/pro/authica-brute.php:967
+#: includes/pro/authica-emergency-lockout.php:1072
 #: includes/pro/authica-ip-restriction.php:1231
 #: includes/pro/authica-ip-restriction.php:1325
 #: includes/pro/authica-ip-restriction.php:1444
-#: includes/pro/authica-logging.php:1233
-#: includes/pro/authica-logging.php:1237
-#: includes/pro/authica-logging.php:1465
-#: includes/pro/authica-logging.php:1469
+#: includes/pro/authica-logging.php:1698
+#: includes/pro/authica-logging.php:1702
+#: includes/pro/authica-logging.php:1945
+#: includes/pro/authica-logging.php:1949
 msgid "Previous"
 msgstr ""
 
-#: includes/demo/authica-brute.php:548
-#: includes/pro/authica-brute.php:853
-#: includes/pro/authica-emergency-lockout.php:1023
+#: includes/demo/authica-brute.php:656
+#: includes/pro/authica-brute.php:971
+#: includes/pro/authica-emergency-lockout.php:1078
 #: includes/pro/authica-ip-restriction.php:1233
 #: includes/pro/authica-ip-restriction.php:1327
 #: includes/pro/authica-ip-restriction.php:1446
-#: includes/pro/authica-logging.php:1247
-#: includes/pro/authica-logging.php:1251
-#: includes/pro/authica-logging.php:1479
-#: includes/pro/authica-logging.php:1483
+#: includes/pro/authica-logging.php:1712
+#: includes/pro/authica-logging.php:1716
+#: includes/pro/authica-logging.php:1959
+#: includes/pro/authica-logging.php:1963
 msgid "Next"
 msgstr ""
 
-#: includes/demo/authica-brute.php:555
+#: includes/demo/authica-brute.php:663
 #: includes/demo/authica-emergency-lockout.php:539
-#: includes/pro/authica-brute.php:860
-#: includes/pro/authica-emergency-lockout.php:1030
+#: includes/pro/authica-brute.php:978
+#: includes/pro/authica-emergency-lockout.php:1085
 #: includes/pro/authica-ip-restriction.php:1243
 #: includes/pro/authica-ip-restriction.php:1337
 #: includes/pro/authica-ip-restriction.php:1456
 msgid "Tip: Paste multiple lines into a row and the editor will split them into separate entries."
 msgstr ""
 
-#: includes/demo/authica-brute.php:564
-#: includes/pro/authica-brute.php:869
+#: includes/demo/authica-brute.php:672
+#: includes/pro/authica-brute.php:987
 msgid "Block Author Enumeration"
 msgstr ""
 
-#: includes/demo/authica-brute.php:578
-#: includes/pro/authica-brute.php:882
+#: includes/demo/authica-brute.php:686
+#: includes/pro/authica-brute.php:1000
 msgid "Block /?author= enumeration and prevent author archive pages from revealing user slugs."
 msgstr ""
 
@@ -2938,8 +3016,8 @@ msgstr ""
 #: includes/demo/authica-emergency-lockout.php:394
 #: includes/demo/authica-emergency-lockout.php:460
 #: includes/pro/authica-email-verification.php:200
-#: includes/pro/authica-emergency-lockout.php:767
-#: includes/pro/authica-emergency-lockout.php:830
+#: includes/pro/authica-emergency-lockout.php:822
+#: includes/pro/authica-emergency-lockout.php:885
 msgid "minutes"
 msgstr ""
 
@@ -2966,8 +3044,8 @@ msgstr ""
 #: includes/demo/authica-logging.php:380
 #: includes/demo/authica-logging.php:429
 #: includes/pro/authica-email-verification.php:227
-#: includes/pro/authica-logging.php:1268
-#: includes/pro/authica-logging.php:1321
+#: includes/pro/authica-logging.php:1733
+#: includes/pro/authica-logging.php:1801
 #: includes/pro/authica-user-ip-lock.php:543
 msgid "Actions"
 msgstr ""
@@ -2989,8 +3067,8 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:587
 #: includes/demo/authica-ip-restriction.php:611
 #: includes/pro/authica-emergency-lockout.php:47
-#: includes/pro/authica-emergency-lockout.php:365
-#: includes/pro/authica-emergency-lockout.php:374
+#: includes/pro/authica-emergency-lockout.php:420
+#: includes/pro/authica-emergency-lockout.php:429
 #: includes/pro/authica-user-ip-lock.php:552
 #: includes/pro/authica-user-ip-lock.php:561
 msgid "Add row"
@@ -3003,20 +3081,20 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:590
 #: includes/demo/authica-ip-restriction.php:614
 #: includes/pro/authica-emergency-lockout.php:48
-#: includes/pro/authica-emergency-lockout.php:366
-#: includes/pro/authica-emergency-lockout.php:375
+#: includes/pro/authica-emergency-lockout.php:421
+#: includes/pro/authica-emergency-lockout.php:430
 #: includes/pro/authica-user-ip-lock.php:553
 #: includes/pro/authica-user-ip-lock.php:562
 msgid "Remove row"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:212
-#: includes/pro/authica-emergency-lockout.php:579
+#: includes/pro/authica-emergency-lockout.php:634
 msgid "Emergency Lockout is Authica’s panic switch. When enabled, it immediately blocks access to protected areas for everyone except IPs on your Allow List. Use it during an incident to reduce attack surface and buy time to investigate then let auto-disable safely turn it off for you."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:241
-#: includes/pro/authica-emergency-lockout.php:606
+#: includes/pro/authica-emergency-lockout.php:661
 msgid "Emergency Lockout tabs"
 msgstr ""
 
@@ -3024,9 +3102,9 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:289
 #: includes/demo/authica-logging.php:167
 #: includes/demo/authica-social-login.php:234
-#: includes/pro/authica-emergency-lockout.php:609
+#: includes/pro/authica-emergency-lockout.php:664
 #: includes/pro/authica-ip-restriction.php:993
-#: includes/pro/authica-logging.php:981
+#: includes/pro/authica-logging.php:1446
 #: includes/pro/authica-social-login.php:670
 msgid "Settings"
 msgstr ""
@@ -3035,41 +3113,41 @@ msgstr ""
 #: includes/demo/authica-emergency-lockout.php:499
 #: includes/demo/authica-ip-restriction.php:293
 #: includes/demo/authica-ip-restriction.php:460
-#: includes/pro/authica-emergency-lockout.php:613
-#: includes/pro/authica-emergency-lockout.php:888
+#: includes/pro/authica-emergency-lockout.php:668
+#: includes/pro/authica-emergency-lockout.php:943
 #: includes/pro/authica-ip-restriction.php:997
 #: includes/pro/authica-ip-restriction.php:1163
-#: includes/pro/authica-logging.php:1399
+#: includes/pro/authica-logging.php:1879
 msgid "Allow List"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:257
 #: includes/demo/authica-ip-restriction.php:310
-#: includes/pro/authica-emergency-lockout.php:625
+#: includes/pro/authica-emergency-lockout.php:680
 #: includes/pro/authica-ip-restriction.php:1017
 msgid "Core Settings"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:261
-#: includes/pro/authica-emergency-lockout.php:629
+#: includes/pro/authica-emergency-lockout.php:684
 msgid "Note (Caching): If your site uses a CDN or full-page cache, the homepage or other cached pages may continue to display briefly until the cache expires or is purged. Lockout applies immediately once requests reach WordPress."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:272
-#: includes/pro/authica-emergency-lockout.php:640
+#: includes/pro/authica-emergency-lockout.php:695
 msgid "Enable Emergency Lockout"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:284
-#: includes/pro/authica-emergency-lockout.php:651
+#: includes/pro/authica-emergency-lockout.php:706
 msgid "Enable lockout (deny-by-default except Allow List)."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:289
 #: includes/demo/authica-emergency-lockout.php:514
 #: includes/demo/authica-ip-restriction.php:335
-#: includes/pro/authica-emergency-lockout.php:656
-#: includes/pro/authica-emergency-lockout.php:903
+#: includes/pro/authica-emergency-lockout.php:711
+#: includes/pro/authica-emergency-lockout.php:958
 #: includes/pro/authica-ip-restriction.php:1041
 msgid "Your current IP:"
 msgstr ""
@@ -3080,157 +3158,157 @@ msgid "(Preview)"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:296
-#: includes/pro/authica-emergency-lockout.php:667
+#: includes/pro/authica-emergency-lockout.php:722
 msgid "Manage Allow List"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:305
-#: includes/pro/authica-emergency-lockout.php:676
+#: includes/pro/authica-emergency-lockout.php:731
 msgid "Apply lockout to"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:310
-#: includes/pro/authica-emergency-lockout.php:681
+#: includes/pro/authica-emergency-lockout.php:736
 msgid "Login + WP Admin (recommended)"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:313
-#: includes/pro/authica-emergency-lockout.php:684
+#: includes/pro/authica-emergency-lockout.php:739
 msgid "Login only"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:316
-#: includes/pro/authica-emergency-lockout.php:687
+#: includes/pro/authica-emergency-lockout.php:742
 msgid "WP Admin only"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:319
-#: includes/pro/authica-emergency-lockout.php:690
+#: includes/pro/authica-emergency-lockout.php:745
 msgid "Whole site (Front-end + Login + WP Admin)"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:324
-#: includes/pro/authica-emergency-lockout.php:695
+#: includes/pro/authica-emergency-lockout.php:750
 msgid "Login includes wp-login.php and Authica’s public login endpoint (if enabled). WP Admin includes /wp-admin/ (admin-ajax.php is excluded)."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:331
 #: includes/demo/authica-hide-login.php:167
-#: includes/pro/authica-emergency-lockout.php:702
+#: includes/pro/authica-emergency-lockout.php:757
 #: includes/pro/authica-hide-login.php:809
 msgid "When blocked, respond with"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:336
-#: includes/pro/authica-emergency-lockout.php:707
+#: includes/pro/authica-emergency-lockout.php:762
 msgid "Send 404 (stealth)"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:339
 #: includes/demo/authica-hide-login.php:175
-#: includes/pro/authica-emergency-lockout.php:710
+#: includes/pro/authica-emergency-lockout.php:765
 #: includes/pro/authica-hide-login.php:814
 msgid "Redirect to custom page"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:344
-#: includes/pro/authica-emergency-lockout.php:715
+#: includes/pro/authica-emergency-lockout.php:770
 msgid "404 is stealthier. Redirect can show a branded maintenance/security page."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:349
-#: includes/pro/authica-emergency-lockout.php:723
+#: includes/pro/authica-emergency-lockout.php:778
 msgid "Custom page"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:353
-#: includes/pro/authica-emergency-lockout.php:727
+#: includes/pro/authica-emergency-lockout.php:782
 msgid "— Select —"
 msgstr ""
 
 #. translators: %d: page ID.
 #: includes/demo/authica-emergency-lockout.php:362
-#: includes/pro/authica-emergency-lockout.php:736
+#: includes/pro/authica-emergency-lockout.php:791
 #, php-format
 msgid "Page #%d"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:372
-#: includes/pro/authica-emergency-lockout.php:746
+#: includes/pro/authica-emergency-lockout.php:801
 msgid "Only used when “Redirect to custom page” is selected."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:380
-#: includes/pro/authica-emergency-lockout.php:754
+#: includes/pro/authica-emergency-lockout.php:809
 msgid "Auto-disable after"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:398
-#: includes/pro/authica-emergency-lockout.php:771
+#: includes/pro/authica-emergency-lockout.php:826
 msgid "Recommended: 60 minutes. Set 0 to disable auto-disable (lockout stays active until you turn it off)."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:405
-#: includes/pro/authica-emergency-lockout.php:778
+#: includes/pro/authica-emergency-lockout.php:833
 msgid "Noindex blocked responses"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:417
-#: includes/pro/authica-emergency-lockout.php:789
+#: includes/pro/authica-emergency-lockout.php:844
 msgid "Send X-Robots-Tag: noindex, nofollow for blocked requests."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:424
-#: includes/pro/authica-emergency-lockout.php:796
+#: includes/pro/authica-emergency-lockout.php:851
 msgid "Log blocked attempts"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:436
-#: includes/pro/authica-emergency-lockout.php:807
+#: includes/pro/authica-emergency-lockout.php:862
 msgid "Enable rate-limited logging while Emergency Lockout is active."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:440
-#: includes/pro/authica-emergency-lockout.php:811
+#: includes/pro/authica-emergency-lockout.php:866
 msgid "This records blocked hits without flooding the logs during a site-wide lockout."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:445
-#: includes/pro/authica-emergency-lockout.php:816
+#: includes/pro/authica-emergency-lockout.php:871
 msgid "Log at most once per IP every"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:467
 #: includes/demo/authica-hide-login.php:223
-#: includes/pro/authica-emergency-lockout.php:837
+#: includes/pro/authica-emergency-lockout.php:892
 #: includes/pro/authica-hide-login.php:857
 msgid "Emergency Recovery URL"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:482
 #: includes/demo/authica-hide-login.php:233
-#: includes/pro/authica-emergency-lockout.php:856
+#: includes/pro/authica-emergency-lockout.php:911
 #: includes/pro/authica-hide-login.php:868
 msgid "Copy"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:487
-#: includes/pro/authica-emergency-lockout.php:861
+#: includes/pro/authica-emergency-lockout.php:916
 msgid "Keep this URL private. Use it only if you get locked out."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:488
-#: includes/pro/authica-emergency-lockout.php:862
+#: includes/pro/authica-emergency-lockout.php:917
 msgid "Opening the Recovery URL bypasses Emergency Lockout for this request (and may set a short-lived cookie depending on your Hide Login configuration)."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:503
-#: includes/pro/authica-emergency-lockout.php:892
+#: includes/pro/authica-emergency-lockout.php:947
 msgid "Only IPs and CIDR ranges listed here can access protected areas while Emergency Lockout is active."
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:509
-#: includes/pro/authica-emergency-lockout.php:898
+#: includes/pro/authica-emergency-lockout.php:953
 #: includes/pro/authica-ip-restriction.php:1181
 #: includes/pro/authica-ip-restriction.php:1262
 #: includes/pro/authica-ip-restriction.php:1356
@@ -3239,7 +3317,7 @@ msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:519
 #: includes/demo/authica-ip-restriction.php:356
-#: includes/pro/authica-emergency-lockout.php:918
+#: includes/pro/authica-emergency-lockout.php:973
 #: includes/pro/authica-ip-restriction.php:1059
 #: includes/pro/authica-user-ip-lock.php:532
 msgid "Add my current IP"
@@ -3248,7 +3326,7 @@ msgstr ""
 #: includes/demo/authica-emergency-lockout.php:528
 #: includes/demo/authica-ip-restriction.php:469
 #: includes/demo/authica-ip-restriction.php:543
-#: includes/pro/authica-emergency-lockout.php:958
+#: includes/pro/authica-emergency-lockout.php:1013
 #: includes/pro/authica-ip-restriction.php:1204
 #: includes/pro/authica-ip-restriction.php:1289
 #: includes/pro/authica-ip-restriction.php:1379
@@ -3370,7 +3448,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:529
 #: includes/pro/authica-ip-restriction.php:1001
 #: includes/pro/authica-ip-restriction.php:1256
-#: includes/pro/authica-logging.php:1401
+#: includes/pro/authica-logging.php:1881
 msgid "Deny List"
 msgstr ""
 
@@ -3561,8 +3639,8 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:646
 #: includes/demo/authica-logging.php:378
 #: includes/demo/authica-logging.php:421
-#: includes/pro/authica-logging.php:1266
-#: includes/pro/authica-logging.php:1313
+#: includes/pro/authica-logging.php:1731
+#: includes/pro/authica-logging.php:1778
 msgid "IP"
 msgstr ""
 
@@ -3587,29 +3665,29 @@ msgid "Logging and Alerts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:148
-#: includes/pro/authica-logging.php:934
+#: includes/pro/authica-logging.php:1399
 msgid "Record important security events (IP blocks and login activity) and optionally receive email alerts when suspicious behavior is detected. Retention and size limits help keep the log fast and tidy on busy sites."
 msgstr ""
 
 #: includes/demo/authica-logging.php:165
-#: includes/pro/authica-logging.php:979
+#: includes/pro/authica-logging.php:1444
 msgid "Logging & Alerts tabs"
 msgstr ""
 
 #: includes/demo/authica-logging.php:170
 #: includes/demo/authica-logging.php:272
-#: includes/pro/authica-logging.php:984
-#: includes/pro/authica-logging.php:1098
+#: includes/pro/authica-logging.php:1449
+#: includes/pro/authica-logging.php:1563
 msgid "Alerts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:173
-#: includes/pro/authica-logging.php:987
+#: includes/pro/authica-logging.php:1452
 msgid "Recent Activity"
 msgstr ""
 
 #: includes/demo/authica-logging.php:182
-#: includes/pro/authica-logging.php:999
+#: includes/pro/authica-logging.php:1464
 msgid "Logging Settings"
 msgstr ""
 
@@ -3618,62 +3696,62 @@ msgid "Preview only. In Pro, enable logging to store security-related events in 
 msgstr ""
 
 #: includes/demo/authica-logging.php:190
-#: includes/pro/authica-logging.php:1007
+#: includes/pro/authica-logging.php:1472
 msgid "Enable Logging"
 msgstr ""
 
 #: includes/demo/authica-logging.php:195
-#: includes/pro/authica-logging.php:1012
+#: includes/pro/authica-logging.php:1477
 msgid "Record security-related events in the Authica log table."
 msgstr ""
 
 #: includes/demo/authica-logging.php:201
-#: includes/pro/authica-logging.php:1018
+#: includes/pro/authica-logging.php:1483
 msgid "Events to Log"
 msgstr ""
 
 #: includes/demo/authica-logging.php:206
-#: includes/pro/authica-logging.php:1023
+#: includes/pro/authica-logging.php:1488
 msgid "IP Restriction blocks"
 msgstr ""
 
 #: includes/demo/authica-logging.php:211
-#: includes/pro/authica-logging.php:1028
+#: includes/pro/authica-logging.php:1493
 msgid "Failed login attempts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:216
-#: includes/pro/authica-logging.php:1033
+#: includes/pro/authica-logging.php:1498
 msgid "Successful logins"
 msgstr ""
 
 #: includes/demo/authica-logging.php:220
-#: includes/pro/authica-logging.php:1037
+#: includes/pro/authica-logging.php:1502
 msgid "On very busy sites, you can keep successful login logging disabled to reduce noise."
 msgstr ""
 
 #: includes/demo/authica-logging.php:227
-#: includes/pro/authica-logging.php:1044
+#: includes/pro/authica-logging.php:1509
 msgid "Retention (days)"
 msgstr ""
 
 #: includes/demo/authica-logging.php:240
-#: includes/pro/authica-logging.php:1057
+#: includes/pro/authica-logging.php:1522
 msgid "Events older than this period are removed automatically."
 msgstr ""
 
 #: includes/demo/authica-logging.php:247
-#: includes/pro/authica-logging.php:1064
+#: includes/pro/authica-logging.php:1529
 msgid "Max log entries"
 msgstr ""
 
 #: includes/demo/authica-logging.php:257
-#: includes/pro/authica-logging.php:1074
+#: includes/pro/authica-logging.php:1539
 msgid "entries"
 msgstr ""
 
 #: includes/demo/authica-logging.php:260
-#: includes/pro/authica-logging.php:1077
+#: includes/pro/authica-logging.php:1542
 msgid "If the log grows beyond this limit, Authica keeps the newest events and removes the oldest."
 msgstr ""
 
@@ -3682,44 +3760,44 @@ msgid "Preview only. In Pro, email alerts help you react faster to repeated susp
 msgstr ""
 
 #: includes/demo/authica-logging.php:280
-#: includes/pro/authica-logging.php:1106
+#: includes/pro/authica-logging.php:1571
 msgid "Enable Email Alerts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:285
-#: includes/pro/authica-logging.php:1111
+#: includes/pro/authica-logging.php:1576
 msgid "Send email alerts when suspicious activity is detected."
 msgstr ""
 
 #: includes/demo/authica-logging.php:288
-#: includes/pro/authica-logging.php:1114
+#: includes/pro/authica-logging.php:1579
 msgid "Alerts are rate-limited per IP to reduce email noise."
 msgstr ""
 
 #: includes/demo/authica-logging.php:295
-#: includes/pro/authica-logging.php:1121
+#: includes/pro/authica-logging.php:1586
 msgid "Alert Email Address"
 msgstr ""
 
 #. translators: 1: admin email fallback.
 #: includes/demo/authica-logging.php:307
-#: includes/pro/authica-logging.php:1133
+#: includes/pro/authica-logging.php:1598
 #, php-format
 msgid "Leave empty to use the site admin email: %1$s"
 msgstr ""
 
 #: includes/demo/authica-logging.php:317
-#: includes/pro/authica-logging.php:1143
+#: includes/pro/authica-logging.php:1608
 msgid "IP Block Alert Threshold"
 msgstr ""
 
 #: includes/demo/authica-logging.php:327
-#: includes/pro/authica-logging.php:1153
+#: includes/pro/authica-logging.php:1618
 msgid "blocks / 10 minutes"
 msgstr ""
 
 #: includes/demo/authica-logging.php:330
-#: includes/pro/authica-logging.php:1156
+#: includes/pro/authica-logging.php:1621
 msgid "Send an alert if one IP is blocked this many times within 10 minutes."
 msgstr ""
 
@@ -3738,43 +3816,43 @@ msgid "Showing %d preview events"
 msgstr ""
 
 #: includes/demo/authica-logging.php:365
-#: includes/pro/authica-logging.php:1203
-#: includes/pro/authica-logging.php:1435
+#: includes/pro/authica-logging.php:1668
+#: includes/pro/authica-logging.php:1915
 msgid "Clear Log"
 msgstr ""
 
 #: includes/demo/authica-logging.php:374
 #: includes/demo/authica-logging.php:386
-#: includes/pro/authica-logging.php:1262
-#: includes/pro/authica-logging.php:1274
+#: includes/pro/authica-logging.php:1727
+#: includes/pro/authica-logging.php:1739
 msgid "Date"
 msgstr ""
 
 #: includes/demo/authica-logging.php:375
 #: includes/demo/authica-logging.php:403
-#: includes/pro/authica-logging.php:1263
-#: includes/pro/authica-logging.php:1292
+#: includes/pro/authica-logging.php:1728
+#: includes/pro/authica-logging.php:1757
 msgid "Event"
 msgstr ""
 
 #: includes/demo/authica-logging.php:376
 #: includes/demo/authica-logging.php:407
-#: includes/pro/authica-logging.php:1264
-#: includes/pro/authica-logging.php:1296
+#: includes/pro/authica-logging.php:1729
+#: includes/pro/authica-logging.php:1761
 msgid "Context"
 msgstr ""
 
 #: includes/demo/authica-logging.php:377
 #: includes/demo/authica-logging.php:411
-#: includes/pro/authica-logging.php:1265
-#: includes/pro/authica-logging.php:1300
+#: includes/pro/authica-logging.php:1730
+#: includes/pro/authica-logging.php:1765
 msgid "User"
 msgstr ""
 
 #: includes/demo/authica-logging.php:379
 #: includes/demo/authica-logging.php:425
-#: includes/pro/authica-logging.php:1267
-#: includes/pro/authica-logging.php:1317
+#: includes/pro/authica-logging.php:1732
+#: includes/pro/authica-logging.php:1797
 msgid "Details"
 msgstr ""
 
@@ -3909,6 +3987,7 @@ msgstr ""
 
 #: includes/demo/authica-social-login.php:294
 #: includes/pro/authica-social-login.php:739
+#: includes/pro/authica-widget.php:73
 msgid "Enabled"
 msgstr ""
 
@@ -4020,6 +4099,25 @@ msgstr ""
 msgid "All existing TOTP secrets and trusted devices were reset for %1$d user(s)."
 msgstr ""
 
+#: includes/pro/authica-2fa.php:982
+#: includes/pro/authica-bot-protection.php:535
+#: includes/pro/authica-bot-protection.php:750
+#: includes/pro/authica-bot-protection.php:926
+#: includes/pro/authica-brute.php:611
+#: includes/pro/authica-brute.php:734
+#: includes/pro/authica-brute.php:812
+#: includes/pro/authica-brute.php:1007
+#: includes/pro/authica-ip-restriction.php:1141
+#: includes/pro/authica-ip-restriction.php:1248
+#: includes/pro/authica-ip-restriction.php:1342
+#: includes/pro/authica-ip-restriction.php:1461
+#: includes/pro/authica-redirect.php:588
+#: includes/pro/authica-redirect.php:629
+#: includes/pro/authica-social-login.php:711
+#: includes/pro/authica-social-login.php:810
+msgid "Save Changes"
+msgstr ""
+
 #: includes/pro/authica-2fa.php:994
 msgid "This will remove all stored TOTP secrets, backup codes, and trusted devices for every user. Users will need to set up 2FA again. Continue?"
 msgstr ""
@@ -4124,11 +4222,74 @@ msgstr ""
 msgid "The code you entered does not match the generated secret. Please try again."
 msgstr ""
 
+#: includes/pro/authica-author-slug.php:133
+msgid "Edit Author Slug"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:136
+msgid "This controls the author archive URL (example: /author/your-slug/). WordPress will sanitize the slug and, if needed, make it unique by adding a number."
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:145
+msgid "Author Slug"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:148
+msgid "Current:"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:151
+msgid "View author URL"
+msgstr ""
+
+#. translators: %s: link to Authica Username Protection settings.
+#: includes/pro/authica-author-slug.php:162
+#, php-format
+msgid "Note: Username Protection → Block Author Enumeration is enabled, so author archive pages return 404 by design. You can change this in %s."
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:163
+msgid "Authica → Brute Force → Username Protection"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:174
+msgid "Keep current slug (no change)"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:178
+msgid "Use Username"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:182
+msgid "Use Display Name"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:186
+msgid "Use Nickname"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:190
+msgid "Use First + Last Name"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:195
+msgid "Custom"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:207
+msgid "my-custom-slug"
+msgstr ""
+
+#: includes/pro/authica-author-slug.php:210
+msgid "Recommended: lowercase letters, numbers, and dashes. Spaces and symbols will be converted automatically."
+msgstr ""
+
 #: includes/pro/authica-bot-protection.php:164
-#: includes/pro/authica-brute.php:247
-#: includes/pro/authica-brute.php:286
-#: includes/pro/authica-brute.php:346
-#: includes/pro/authica-emergency-lockout.php:422
+#: includes/pro/authica-brute.php:254
+#: includes/pro/authica-brute.php:293
+#: includes/pro/authica-brute.php:353
+#: includes/pro/authica-brute.php:378
+#: includes/pro/authica-emergency-lockout.php:477
 #: includes/pro/authica-ip-restriction.php:619
 #: includes/pro/authica-social-login.php:573
 msgid "Settings saved."
@@ -4205,115 +4366,123 @@ msgstr ""
 msgid "JS not loaded. Please refresh the page."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:966
+#: includes/pro/authica-bot-protection.php:977
 msgid "OK Analytics is reachable."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:968
-#: includes/pro/authica-bot-protection.php:972
-#: includes/pro/authica-bot-protection.php:2001
+#: includes/pro/authica-bot-protection.php:979
+#: includes/pro/authica-bot-protection.php:983
+#: includes/pro/authica-bot-protection.php:2035
 msgid "Analytics unavailable."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1002
+#: includes/pro/authica-bot-protection.php:1013
 msgid "Turnstile keys are missing. Bot protection has been disabled."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1284
+#: includes/pro/authica-bot-protection.php:1295
 msgid "Forbidden"
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1661
+#: includes/pro/authica-bot-protection.php:1672
 msgid "Analytics unavailable"
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1675
-#: includes/pro/authica-bot-protection.php:2220
+#: includes/pro/authica-bot-protection.php:1686
+#: includes/pro/authica-bot-protection.php:2254
 msgid "Not allowed."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1687
+#: includes/pro/authica-bot-protection.php:1698
 msgid "Missing secret or token."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1710
+#: includes/pro/authica-bot-protection.php:1721
 msgid "Unknown error"
 msgstr ""
 
 #. translators: %d: auto-refresh interval in minutes.
-#: includes/pro/authica-bot-protection.php:1868
+#: includes/pro/authica-bot-protection.php:1879
 #, php-format
 msgid "Authica Turnstile Analytics (%d minutes)"
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1918
+#: includes/pro/authica-bot-protection.php:1941
 msgid "Analytics is disabled."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1923
+#: includes/pro/authica-bot-protection.php:1946
 msgid "Bot Protection is disabled."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1929
+#: includes/pro/authica-bot-protection.php:1963
 msgid "Analytics is not configured."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:1997
+#: includes/pro/authica-bot-protection.php:2031
 msgid "Analytics unavailable: invalid response."
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:2053
-#: includes/pro/authica-bot-protection.php:2107
+#: includes/pro/authica-bot-protection.php:2087
+#: includes/pro/authica-bot-protection.php:2141
 msgid "Total"
 msgstr ""
 
-#: includes/pro/authica-bot-protection.php:2232
+#: includes/pro/authica-bot-protection.php:2266
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/pro/authica-brute.php:365
+#: includes/pro/authica-brute.php:397
 msgid "Brute force statistics reset."
 msgstr ""
 
-#: includes/pro/authica-brute.php:563
+#: includes/pro/authica-brute.php:497
+msgid "IP Restriction is currently disabled. Auto-blocked IPs will still be added to the Deny List, but they will not be enforced until IP Restriction is enabled."
+msgstr ""
+
+#: includes/pro/authica-brute.php:604
 msgid "Automatic IP blocks created by Brute Force Protection will be removed from the deny list after this many hours. Set to 0 to never expire these blocks. Manual entries in the deny list are never auto-removed."
 msgstr ""
 
-#: includes/pro/authica-brute.php:600
+#: includes/pro/authica-brute.php:641
 msgid "Are you sure? This will reset brute force statistics but will not remove any IPs from the Deny List."
 msgstr ""
 
-#: includes/pro/authica-brute.php:664
+#: includes/pro/authica-brute.php:705
 msgid "Number of times an IP is blocked on the login page (ip_block events with reason \"deny_list\") before it starts seeing a 404 page instead of the login form."
 msgstr ""
 
 #. translators: %s: IP address.
-#: includes/pro/authica-brute.php:1504
+#: includes/pro/authica-brute.php:1622
 #, php-format
 msgid "Stealth 404 page served to IP %s while in Stealth 404 mode."
 msgstr ""
 
-#: includes/pro/authica-brute.php:1535
-#: includes/pro/authica-brute.php:1932
+#: includes/pro/authica-brute.php:1653
+#: includes/pro/authica-brute.php:2050
 msgid "404 - Page not found"
 msgstr ""
 
 #. translators: 1: IP address, 2: number of blocked hits, 3: duration in hours.
-#: includes/pro/authica-brute.php:1630
+#: includes/pro/authica-brute.php:1748
 #, php-format
 msgid "IP %1$s entered Stealth 404 mode after %2$d blocked login requests (deny list)."
 msgstr ""
 
 #. translators: 1: username, 2: IP, 3: duration hours
-#: includes/pro/authica-brute.php:1736
+#: includes/pro/authica-brute.php:1854
 #, php-format
 msgid "Protected username \"%1$s\" was used in a failed login. IP %2$s entered Stealth 404 mode."
 msgstr ""
 
 #. translators: 1: IP address, 2: number of attempts, 3: time window in minutes, 4: username.
-#: includes/pro/authica-brute.php:1855
+#: includes/pro/authica-brute.php:1973
 #, php-format
 msgid "IP %1$s was blocked by brute force protection after %2$d failed login attempts within %3$d minutes (last username: %4$s)."
+msgstr ""
+
+#: includes/pro/authica-brute.php:2103
+msgid "XML-RPC services are disabled on this site."
 msgstr ""
 
 #: includes/pro/authica-email-verification.php:249
@@ -4348,43 +4517,43 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:424
+#: includes/pro/authica-emergency-lockout.php:479
 #: includes/pro/authica-ip-restriction.php:697
 msgid "Allow List saved."
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:659
-#: includes/pro/authica-emergency-lockout.php:907
+#: includes/pro/authica-emergency-lockout.php:714
+#: includes/pro/authica-emergency-lockout.php:962
 msgid "(Allow List)"
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:661
-#: includes/pro/authica-emergency-lockout.php:909
+#: includes/pro/authica-emergency-lockout.php:716
+#: includes/pro/authica-emergency-lockout.php:964
 msgid "(Not on Allow List)"
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:866
+#: includes/pro/authica-emergency-lockout.php:921
 msgid "Recovery URL is not available (Hide WP Login module may be disabled or missing)."
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:876
+#: includes/pro/authica-emergency-lockout.php:931
 msgid "Save Settings"
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:970
+#: includes/pro/authica-emergency-lockout.php:1025
 msgid "No IPs yet. Use \"Add my current IP\" or click + Add."
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:985
+#: includes/pro/authica-emergency-lockout.php:1040
 #: includes/pro/authica-ip-restriction.php:240
 msgid "Enter IP address..."
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:1015
+#: includes/pro/authica-emergency-lockout.php:1070
 msgid "Pagination"
 msgstr ""
 
-#: includes/pro/authica-emergency-lockout.php:1045
+#: includes/pro/authica-emergency-lockout.php:1100
 msgid "Save Allow List"
 msgstr ""
 
@@ -4499,102 +4668,128 @@ msgid "Missing IP address."
 msgstr ""
 
 #: includes/pro/authica-ip-restriction.php:2602
-#: includes/pro/authica-logging.php:963
+#: includes/pro/authica-logging.php:1428
 msgid "Invalid IP address."
 msgstr ""
 
 #. translators: 1: Site name.
-#: includes/pro/authica-logging.php:317
+#: includes/pro/authica-logging.php:628
 #, php-format
 msgid "Authica alert on %1$s: multiple blocked IP attempts"
 msgstr ""
 
 #. translators: 1: IP address, 2: number of attempts.
-#: includes/pro/authica-logging.php:324
+#: includes/pro/authica-logging.php:635
 #, php-format
 msgid "Authica has blocked %2$d attempts from IP %1$s in the last 10 minutes."
 msgstr ""
 
 #. translators: %s: technical context of the block (e.g. rule or feature name).
-#: includes/pro/authica-logging.php:331
+#: includes/pro/authica-logging.php:642
 #, php-format
 msgid "Context: %s"
 msgstr ""
 
-#: includes/pro/authica-logging.php:338
+#: includes/pro/authica-logging.php:649
 msgid "Last message:"
 msgstr ""
 
+#. translators: %s: human time difference, e.g. "2 minutes"
+#: includes/pro/authica-logging.php:718
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#. translators: 1: relative time, 2: event message
+#. translators: 1: relative time, 2: event label
+#: includes/pro/authica-logging.php:730
+#: includes/pro/authica-logging.php:751
+#, php-format
+msgid "%1$s — %2$s"
+msgstr ""
+
 #. translators: 1: IP, 2: context, 3: reason.
-#: includes/pro/authica-logging.php:371
+#: includes/pro/authica-logging.php:781
 #, php-format
 msgid "IP %1$s was blocked in context \"%2$s\" (reason: %3$s)."
 msgstr ""
 
+#. translators: 1: username, 2: social provider label (e.g. Google).
+#: includes/pro/authica-logging.php:838
+#, php-format
+msgid "User %1$s successfully logged in via %2$s Social Login."
+msgstr ""
+
 #. translators: 1: username.
-#: includes/pro/authica-logging.php:400
+#: includes/pro/authica-logging.php:845
+#, php-format
+msgid "User %1$s successfully logged in via Social Login."
+msgstr ""
+
+#. translators: 1: username.
+#: includes/pro/authica-logging.php:852
 #, php-format
 msgid "User %1$s successfully logged in."
 msgstr ""
 
 #. translators: 1: username.
-#: includes/pro/authica-logging.php:434
+#: includes/pro/authica-logging.php:890
 #, php-format
 msgid "Failed login attempt for username \"%1$s\"."
 msgstr ""
 
-#: includes/pro/authica-logging.php:624
+#: includes/pro/authica-logging.php:1078
 msgid "Unauthorized."
 msgstr ""
 
-#: includes/pro/authica-logging.php:947
+#: includes/pro/authica-logging.php:1412
 msgid "Authica log has been cleared."
 msgstr ""
 
-#: includes/pro/authica-logging.php:957
+#: includes/pro/authica-logging.php:1422
 msgid "IP added to Stealth 404."
 msgstr ""
 
-#: includes/pro/authica-logging.php:959
+#: includes/pro/authica-logging.php:1424
 msgid "That IP is already in Stealth 404."
 msgstr ""
 
-#: includes/pro/authica-logging.php:961
+#: includes/pro/authica-logging.php:1426
 msgid "That IP is manually denied and cannot be moved to Stealth 404."
 msgstr ""
 
-#: includes/pro/authica-logging.php:1001
+#: includes/pro/authica-logging.php:1466
 msgid "Enable logging to store security-related events in a dedicated Authica table. Use retention and maximum row limits to control database growth."
 msgstr ""
 
-#: includes/pro/authica-logging.php:1100
+#: includes/pro/authica-logging.php:1565
 msgid "Email alerts help you react faster to repeated suspicious activity. Alerts are rate-limited per IP to avoid inbox spam."
 msgstr ""
 
 #. translators: %d: number of events.
-#: includes/pro/authica-logging.php:1178
+#: includes/pro/authica-logging.php:1643
 #, php-format
 msgid "Recent Activity (last %d events)"
 msgstr ""
 
-#: includes/pro/authica-logging.php:1187
+#: includes/pro/authica-logging.php:1652
 msgid "No log entries yet. As events occur (IP blocks, login failures, etc.), they will appear here."
 msgstr ""
 
-#: includes/pro/authica-logging.php:1202
-#: includes/pro/authica-logging.php:1434
+#: includes/pro/authica-logging.php:1667
+#: includes/pro/authica-logging.php:1914
 msgid "Clear all logged events?"
 msgstr ""
 
-#: includes/pro/authica-logging.php:1397
+#: includes/pro/authica-logging.php:1877
 msgid "Stealth 404"
 msgstr ""
 
-#: includes/pro/authica-logging.php:1409
+#: includes/pro/authica-logging.php:1889
 msgid "Soft Block"
 msgstr ""
 
-#: includes/pro/authica-logging.php:1459
+#: includes/pro/authica-logging.php:1939
 msgid "events"
 msgstr ""
 
@@ -4732,6 +4927,223 @@ msgstr ""
 
 #: includes/pro/authica-user-ip-lock.php:687
 msgid "Authica: Some IP/CIDR entries were invalid and were ignored:"
+msgstr ""
+
+#: includes/pro/authica-widget.php:20
+msgid "Authica Security Overview"
+msgstr ""
+
+#: includes/pro/authica-widget.php:24
+msgid "Login Security Overview"
+msgstr ""
+
+#: includes/pro/authica-widget.php:73
+msgid "Disabled"
+msgstr ""
+
+#: includes/pro/authica-widget.php:87
+msgid "Deny unknown"
+msgstr ""
+
+#: includes/pro/authica-widget.php:87
+msgid "Allow unknown"
+msgstr ""
+
+#: includes/pro/authica-widget.php:201
+#: includes/pro/authica-widget.php:280
+#: includes/pro/authica-widget.php:369
+#: includes/pro/authica-widget.php:434
+msgid "Available in Pro"
+msgstr ""
+
+#: includes/pro/authica-widget.php:202
+msgid "Login bot protection, Geo access, analytics"
+msgstr ""
+
+#: includes/pro/authica-widget.php:215
+msgid "Turnstile is enabled"
+msgstr ""
+
+#: includes/pro/authica-widget.php:215
+msgid "Turnstile is disabled"
+msgstr ""
+
+#. translators: 1: logins today, 2: attempts today
+#: includes/pro/authica-widget.php:243
+#, php-format
+msgid "Today: %1$s logins • %2$s attempts"
+msgstr ""
+
+#: includes/pro/authica-widget.php:248
+msgid "Analytics not enabled"
+msgstr ""
+
+#: includes/pro/authica-widget.php:251
+msgid "Protects login/register/reset from bots and abuse"
+msgstr ""
+
+#: includes/pro/authica-widget.php:281
+msgid "Require one-time codes for selected users"
+msgstr ""
+
+#: includes/pro/authica-widget.php:291
+msgid "Module not loaded"
+msgstr ""
+
+#: includes/pro/authica-widget.php:292
+msgid "2FA module helper is unavailable"
+msgstr ""
+
+#: includes/pro/authica-widget.php:305
+msgid "Two-factor authentication is disabled"
+msgstr ""
+
+#. translators: %s: enrolled users count
+#: includes/pro/authica-widget.php:308
+#, php-format
+msgid "Currently enrolled: %s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:327
+msgid "Editors+"
+msgstr ""
+
+#: includes/pro/authica-widget.php:331
+msgid "Admins only"
+msgstr ""
+
+#. translators: %s: enrolled users count
+#: includes/pro/authica-widget.php:347
+#, php-format
+msgid "Enrolled: %s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:370
+msgid "Failed-login monitoring and auto blocking"
+msgstr ""
+
+#: includes/pro/authica-widget.php:389
+msgid "Brute force protection is disabled"
+msgstr ""
+
+#. translators: %s: auto-block event count
+#: includes/pro/authica-widget.php:392
+#, php-format
+msgid "Auto-block events total: %s"
+msgstr ""
+
+#. translators: 1: threshold, 2: window in minutes
+#: includes/pro/authica-widget.php:405
+#, php-format
+msgid "%1$s attempts / %2$s min"
+msgstr ""
+
+#. translators: 1: stealth status, 2: auto-block event total
+#: includes/pro/authica-widget.php:411
+#, php-format
+msgid "Stealth 404: %1$s • Auto-block: %2$s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:412
+#: includes/pro/authica-widget.php:539
+#: includes/pro/authica-widget.php:540
+msgid "On"
+msgstr ""
+
+#: includes/pro/authica-widget.php:412
+#: includes/pro/authica-widget.php:539
+#: includes/pro/authica-widget.php:540
+msgid "Off"
+msgstr ""
+
+#: includes/pro/authica-widget.php:435
+msgid "Allow/Deny policy + deny/stealth lists"
+msgstr ""
+
+#: includes/pro/authica-widget.php:451
+msgid "IP restriction is disabled"
+msgstr ""
+
+#. translators: %s: policy label
+#: includes/pro/authica-widget.php:469
+#, php-format
+msgid "Policy: %s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:491
+msgid "Hide WP Login: Pro"
+msgstr ""
+
+#: includes/pro/authica-widget.php:500
+msgid "Hide WP Login: Off"
+msgstr ""
+
+#. translators: %s: response mode (404 or custom page)
+#: includes/pro/authica-widget.php:511
+#, php-format
+msgid "Hide WP Login: %s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:525
+msgid "Logging & Alerts: Pro"
+msgstr ""
+
+#. translators: 1: logging on/off, 2: alerts on/off
+#: includes/pro/authica-widget.php:538
+#, php-format
+msgid "Logging: %1$s • Alerts: %2$s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:553
+msgid "Emergency Lockout: Pro"
+msgstr ""
+
+#: includes/pro/authica-widget.php:563
+msgid "Emergency Lockout: Off"
+msgstr ""
+
+#: includes/pro/authica-widget.php:569
+msgid "Emergency Lockout: ACTIVE"
+msgstr ""
+
+#: includes/pro/authica-widget.php:590
+msgid "No recent events"
+msgstr ""
+
+#: includes/pro/authica-widget.php:624
+msgid "Login Form Appearance"
+msgstr ""
+
+#. translators: %s: plugin version
+#: includes/pro/authica-widget.php:872
+#, php-format
+msgid "v%s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:922
+msgid "Successful logins today"
+msgstr ""
+
+#: includes/pro/authica-widget.php:926
+msgid "Turnstile attempts today"
+msgstr ""
+
+#. translators: %s: last event text
+#: includes/pro/authica-widget.php:946
+#, php-format
+msgid "Last security event: %s"
+msgstr ""
+
+#: includes/pro/authica-widget.php:954
+msgid "Open Dashboard"
+msgstr ""
+
+#: includes/pro/authica-widget.php:960
+msgid "2FA"
+msgstr ""
+
+#: includes/pro/authica-widget.php:969
+msgid "Logs"
 msgstr ""
 
 #: templates/login-form.php:152

@@ -606,44 +606,103 @@
     document.querySelectorAll('.authica-custom-html-3').forEach(el => { el.style.marginTop = (px||0) + 'px'; });
   }));
 
+  // --- Button -------------------------------------------------
   api('authica_button_font_family', s => s.bind(f => {
-    document.querySelectorAll('.authica-login-btn').forEach(btn => { btn.style.fontFamily = "'" + (f||'') + "', sans-serif"; });
+    const fam = "'" + (f || '') + "', sans-serif";
+    document.querySelectorAll('.authica-login-btn').forEach(btn => {
+      btn.style.setProperty('font-family', fam, 'important');
+    });
   }));
+
   api('authica_button_text_color', s => s.bind(c => {
-    document.querySelectorAll('.authica-login-btn').forEach(btn => { btn.style.color = c; });
+    const col = c || '';
+    document.querySelectorAll('.authica-login-btn').forEach(btn => {
+      btn.style.setProperty('color', col, 'important');
+    });
   }));
+
   api('authica_button_text_size', s => s.bind(px => {
-    document.querySelectorAll('.authica-login-btn').forEach(btn => { btn.style.fontSize = (px||0) + 'px'; });
+    const n = parseInt(px, 10) || 0;
+    document.querySelectorAll('.authica-login-btn').forEach(btn => {
+      btn.style.setProperty('font-size', n + 'px', 'important');
+    });
   }));
+
   api('authica_button_width_percent', s => s.bind(p => {
-    document.querySelectorAll('.authica-login-btn').forEach(btn => { btn.style.width = (p||0) + '%'; });
+    const n = parseInt(p, 10) || 0;
+    document.querySelectorAll('.authica-login-btn').forEach(btn => {
+      btn.style.setProperty('width', n + '%', 'important');
+    });
     updateRememberMeAlignment();
   }));
+
   api('authica_button_height_px', s => s.bind(px => {
-    document.querySelectorAll('.authica-login-btn').forEach(btn => { btn.style.height = (px||0) + 'px'; });
+    const n = parseInt(px, 10) || 0;
+    document.querySelectorAll('.authica-login-btn').forEach(btn => {
+      btn.style.setProperty('height', n + 'px', 'important');
+      // optional: keeps text vertically nice when forcing height
+      btn.style.setProperty('line-height', n + 'px', 'important');
+    });
   }));
-  api('authica_button_radius', s => s.bind(px => {
-    document.querySelectorAll('.authica-login-btn').forEach(btn => { btn.style.borderRadius = (px||0) + 'px'; });
-  }));
+  api('authica_button_radius', function (s) {
+    const apply = (px) => {
+      const n = parseInt(px, 10) || 0;
+      document.querySelectorAll('.authica-login-btn').forEach(btn => {
+        btn.style.setProperty('border-radius', n + 'px', 'important');
+      });
+    };
+    apply(s.get ? s.get() : s());
+    s.bind(apply);
+  });
 
   // --- Input fields -------------------------------------------------
   api('authica_input_height', s => s.bind(h => {
-    document.querySelectorAll('.authica-input').forEach(el => { el.style.height = (h||0) + 'px'; });
+    const n = parseInt(h, 10) || 0;
+    document.querySelectorAll('.authica-input').forEach(el => {
+      el.style.setProperty('height', n + 'px', 'important');
+      // Optional: if you set a fixed height, this keeps text vertically centered better
+      // el.style.setProperty('line-height', n + 'px', 'important');
+    });
   }));
+
   api('authica_input_border_radius', s => s.bind(r => {
-    document.querySelectorAll('.authica-input').forEach(el => { el.style.borderRadius = (r||0) + 'px'; });
+    const n = parseInt(r, 10) || 0;
+    document.querySelectorAll('.authica-input').forEach(el => {
+      el.style.setProperty('border-radius', n + 'px', 'important');
+      el.style.setProperty('-webkit-appearance', 'none', 'important');
+      el.style.setProperty('appearance', 'none', 'important');
+      el.style.setProperty('background-clip', 'padding-box', 'important');
+    });
   }));
+
   api('authica_input_margin_bottom', s => s.bind(m => {
-    document.querySelectorAll('.authica-input, .authica-remember-me').forEach(el => { el.style.marginBottom = (m||0) + 'px'; });
+    const n = parseInt(m, 10) || 0;
+    document.querySelectorAll('.authica-input, .authica-remember-me').forEach(el => {
+      el.style.setProperty('margin-bottom', n + 'px', 'important');
+    });
   }));
+
   api('authica_input_padding_bottom', s => s.bind(p => {
-    document.querySelectorAll('.authica-input').forEach(el => { el.style.paddingBottom = (p||0) + 'px'; });
+    const n = parseInt(p, 10) || 0;
+    document.querySelectorAll('.authica-input').forEach(el => {
+      el.style.setProperty('padding-bottom', n + 'px', 'important');
+    });
   }));
+
   api('authica_eye_icon_size', s => s.bind(n => {
-    document.querySelectorAll('.authica-eye').forEach(svg => { svg.style.width = (n||0) + 'px'; svg.style.height = (n||0) + 'px'; });
+    const px = parseInt(n, 10) || 0;
+    document.querySelectorAll('.authica-eye').forEach(svg => {
+      svg.style.setProperty('width', px + 'px', 'important');
+      svg.style.setProperty('height', px + 'px', 'important');
+    });
   }));
+
   api('authica_eye_icon_color', s => s.bind(c => {
-    document.querySelectorAll('.authica-eye').forEach(svg => { svg.style.color = c; svg.style.fill = c; });
+    const col = c || '';
+    document.querySelectorAll('.authica-eye').forEach(svg => {
+      svg.style.setProperty('color', col, 'important');
+      svg.style.setProperty('fill', col, 'important');
+    });
   }));
 
   api.bind('preview-ready', function () {

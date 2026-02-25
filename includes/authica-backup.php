@@ -851,6 +851,13 @@ add_action(
 			},
 			'authica_stealth_404_meta'      => $sanitize_stealth_404_meta,
 
+            /* XML-RPC Hardening (Brute Force > Hardening tab) */
+            'authica_xmlrpc_hardening_disable_all'             => $sanitize_bool,
+            'authica_xmlrpc_hardening_disable_auth_methods'    => $sanitize_bool,
+            'authica_xmlrpc_hardening_disable_pingbacks'       => $sanitize_bool,
+            'authica_xmlrpc_hardening_remove_pingback_header'  => $sanitize_bool,
+            'authica_xmlrpc_hardening_remove_rsd_link'         => $sanitize_bool,
+
 			// 2FA.
 			'authica_2fa_enabled'          => $sanitize_bool,
 			'authica_2fa_enforcement'      => static function( $v ) {

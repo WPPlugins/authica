@@ -274,11 +274,6 @@ function authica_captcha_page() {
 						</tbody>
 					</table>
 
-					<div class="authica-saas-actions">
-						<button type="button" class="button button-primary" disabled aria-disabled="true">
-							<?php esc_html_e( 'Save Changes', 'authica' ); ?>
-						</button>
-					</div>
 				</div>
 
 			<?php elseif ( 'geo' === $tab ) : ?>
@@ -419,10 +414,6 @@ function authica_captcha_page() {
 					</table>
 
 					<div class="authica-saas-actions">
-						<button type="button" class="button button-primary" disabled aria-disabled="true">
-							<?php esc_html_e( 'Save Changes', 'authica' ); ?>
-						</button>
-
 						<button type="button" class="button" disabled aria-disabled="true">
 							<?php esc_html_e( 'Check / Copy', 'authica' ); ?>
 						</button>
@@ -524,10 +515,6 @@ function authica_captcha_page() {
 					</table>
 
 					<div class="authica-saas-actions">
-						<button type="button" class="button button-primary" disabled aria-disabled="true">
-							<?php esc_html_e( 'Save Changes', 'authica' ); ?>
-						</button>
-
 						<button type="button" class="button" disabled aria-disabled="true">
 							<?php esc_html_e( 'Check', 'authica' ); ?>
 						</button>

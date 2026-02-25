@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -193,9 +193,20 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 
 == Changelog ==
 
+= 2.3.1 =
+Released: 2026-02-25
+* Added Author Slug options in Users/Profile [PRO].
+* Added Authica WordPress Dashboard Security Overview Widget [PRO].
+* Added Country code before IP address in Recent Activity [PRO].
+* Added Hardening tab in Brute Force Protection with XML-RPC hardening controls [PRO].
+* Authica login form CSS fixes.
+* Fixed login button radius in some cases/themes.
+* Improved Turnstile Analytics “Check” button: you can now test Cloudflare Analytics credentials before enabling and saving the feature.
+* General improvements and bug fixes.
+
 = 2.3.0 =
 Released: 2026-02-19
-* Added Social Login
+* Added Social Login.
 * General improvements and bug fixes.
 
 = 2.2.2 =

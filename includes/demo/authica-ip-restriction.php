@@ -251,7 +251,7 @@ function authica_ip_restriction_page() {
 	$panel_card = 'authica-saas-card authica-saas-card--plain authica-saas-card--panel';
 
 	?>
-	<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--ip-restriction">
+	<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo">
 
 		<!-- Page header (unchanged layout) -->
 		<div class="authica-saas-header authica-saas-pagehead">

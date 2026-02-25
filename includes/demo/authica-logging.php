@@ -135,7 +135,7 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 		);
 
 		?>
-		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--logging is-free">
+		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo">
 
 			<div class="authica-saas-header authica-saas-pagehead">
 				<div class="authica-saas-header__left authica-saas-pagehead__left">
@@ -439,12 +439,12 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 				<?php endif; ?>
 
 				<!-- CTA at the end -->
-				<p class="authica-cta authica-saas-demo-cta">
-					<a class="button button-primary button-hero"
-					   href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>">
-						<?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
-					</a>
-				</p>
+                <p class="authica-cta authica-saas-demo-cta">
+                    <a class="button button-primary button-hero"
+                       href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>">
+                        <?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
+                    </a>
+                </p>
 
 			</div><!-- /.authica-saas-stack -->
 		</div><!-- /.wrap -->

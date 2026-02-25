@@ -9,10 +9,10 @@
 	1) Base document + viewport
    ========================================================= */
 
-html,
-body{
+html, body{
 	height: 100%;
 	width: 100%;
+	max-width: 100%;
 	margin: 0;
 	padding: 0;
 
@@ -22,7 +22,6 @@ body{
 	min-height: -webkit-fill-available;
 
 	overflow-x: clip;
-
 	font-family: "Segoe UI", sans-serif;
 	color: #111;
 	line-height: normal;
@@ -33,16 +32,19 @@ body{
 	position: relative;
 	display: flex;
 	flex-direction: column;
+	align-items: center;
+	justify-content: center;
 
-	min-height: 100dvh;
 	min-height: 100svh;
+	min-height: 100dvh;
 	min-height: -webkit-fill-available;
 
-	height: 100%;
 	width: 100%;
-	overflow-x: hidden;
-
-	/* flex fallback; grid-only props removed */
+	max-width: 100%;
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+	overflow-x: clip;
 }
 
 .authica-centerer{
@@ -131,12 +133,13 @@ body{
 .authica-resetpass-overlay,
 .authica-2fa-overlay{
 	width: inherit;
+	padding: var(--authica-form-padding, 16px);
+	max-width: calc(100% - (var(--authica-form-padding) * 2));
 	border-radius: var(--authica-form-border-radius, 16px);
 	box-shadow: var(--authica-form-shadow);
 	text-align: center;
 	overflow-x: hidden;
 	overflow-y: auto;
-
 	max-height: calc((var(--authica-vh, 1vh) * 100) - 2 * clamp(12px, 4vw, 32px) - var(--footer-height, 0px));
 }
 
@@ -1169,6 +1172,7 @@ p.authica-remember-me label,
 .authica-captcha-bar.captcha-visible,
 .authica-captcha-bar-below.captcha-visible{
 	opacity: 1;
+	box-shadow: var(--authica-form-shadow);
 	pointer-events: auto;
 }
 

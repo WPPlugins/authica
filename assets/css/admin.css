@@ -4,6 +4,27 @@
    DROP-IN (DEDUPED + GROUPED SECTIONS)
    ========================================================= */
 
+/* =========================================================
+   Authica Admin – Unified Content Centering (dashboard + subpages)
+   Includes attribution/analytics even when rendered outside .wrap
+   ========================================================= */
+:is(
+	.wrap.authica-saas-admin.authica-saas-page,
+	.wrap.authica-saas-admin .authica-saas-header,
+	.wrap.authica-saas-admin .authica-saas-grid,
+	.wrap.authica-saas-admin .authica-saas-analytics,
+	.wrap.authica-saas-admin .authica-saas-attribution,
+	.authica-saas-analytics,
+	.authica-saas-attribution
+){
+	box-sizing: border-box;
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+
 @font-face {
   font-family: "AuthicaBrand";
   src: url("../fonts/authica-brand.woff2") format("woff2"),
@@ -52,7 +73,7 @@
 
 .wrap.authica-saas-admin{
 	margin: 0;
-	padding: 40px 40px 0 40px;
+	padding: 40px 40px 0 20px;
 	color: #565656;
 
 	/* Layout tokens */
@@ -446,15 +467,6 @@
 	box-sizing: border-box;
 	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
 	max-width: var(--authica-content-max, 1100px);
-	margin-left: 40px;
-	margin-right: 40px;
-}
-
-/* Inside .wrap: cancel extra gutters */
-.wrap.authica-saas-admin .authica-saas-analytics,
-.wrap.authica-saas-admin .authica-saas-attribution{
-	margin-left: 0;
-	margin-right: 0;
 }
 
 .authica-saas-analytics{
@@ -504,8 +516,7 @@
 
 /* Attribution line */
 .authica-saas-attribution{
-	margin: 14px 0 0 0;
-	padding: 0;
+	padding: 0 20px 0 0;
 	text-align: center;
 	color: #565656;
 	font-size: 12px;
@@ -656,6 +667,8 @@
 .wrap.authica-saas-admin.authica-saas-page{
 	width: min(100%, var(--authica-content-max, 1100px));
 	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto;
+	margin-right: auto;
 }
 
 .wrap.authica-saas-admin.authica-saas-page .authica-saas-title--lock{
@@ -743,6 +756,7 @@
 
 .wrap.authica-saas-admin.authica-saas-page .authica-saas-form-table td{
 	padding: 14px 0;
+	line-height: 1.8;
 	vertical-align: top;
 }
 
@@ -1509,7 +1523,7 @@
 /* User */
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table th:nth-child(4),
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table td:nth-child(4){
-	width: 130px;
+	width: 120px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -1518,7 +1532,7 @@
 /* IP */
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table th:nth-child(5),
 .wrap.authica-saas-admin.authica-saas-page--logging .authica-log-table td:nth-child(5){
-	width: 150px;
+	width: 160px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -1969,8 +1983,15 @@
 		content: "Stealth" !important;
 	}
 
+	/* Hardening (3rd tab) */
 	.wrap.authica-saas-admin.authica-saas-page--brute .authica-saas-tabs > .authica-saas-tab:nth-child(3)::before,
 	.wrap.authica-saas-admin.authica-saas-page--brute .authica-saas-tabs > *:nth-child(3) .authica-saas-tab::before{
+		content: "Hardening" !important;
+	}
+
+	/* Username (4th tab) */
+	.wrap.authica-saas-admin.authica-saas-page--brute .authica-saas-tabs > .authica-saas-tab:nth-child(4)::before,
+	.wrap.authica-saas-admin.authica-saas-page--brute .authica-saas-tabs > *:nth-child(4) .authica-saas-tab::before{
 		content: "Username" !important;
 	}
 }
@@ -2439,8 +2460,6 @@ body.user-edit-php .authica-deny-actions .dashicons{
 	.authica-saas-analytics,
 	.authica-saas-attribution{
 		width: min(var(--authica-content-max, 1100px), calc(100% - 40px));
-		margin-left: 20px;
-		margin-right: 20px;
 	}
 }
 
