@@ -455,24 +455,78 @@ add_action( 'customize_register', function( $wp_customize ) {
             'step' => 1,
         ),
     ));
-  
-    // Corner Radius Setting
-    $wp_customize->add_setting('authica_form_border_radius', [
-        'default'           => 16,
+
+    // Corner Radius (per-corner)
+    // Keep legacy value (authica_form_border_radius) as a fallback default for all corners.
+    $authica_form_radius_default = absint( get_theme_mod( 'authica_form_border_radius', 16 ) );
+
+    $wp_customize->add_setting( 'authica_form_border_radius_tl', array(
+        'default'           => $authica_form_radius_default,
         'transport'         => 'postMessage',
         'sanitize_callback' => 'absint',
-    ]);
+    ) );
 
-    $wp_customize->add_control('authica_form_border_radius', [
+    $wp_customize->add_control( 'authica_form_border_radius_tl', array(
         'type'        => 'range',
         'section'     => 'authica_login_form',
-        'label'       => __('Corner Radius', 'authica'),
-        'input_attrs' => [
+        'label'       => __( 'Corner Radius (Top Left)', 'authica' ),
+        'input_attrs' => array(
             'min'  => 0,
             'max'  => 64,
             'step' => 1,
-        ],
-    ]);
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_form_border_radius_tr', array(
+        'default'           => $authica_form_radius_default,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'authica_form_border_radius_tr', array(
+        'type'        => 'range',
+        'section'     => 'authica_login_form',
+        'label'       => __( 'Corner Radius (Top Right)', 'authica' ),
+        'input_attrs' => array(
+            'min'  => 0,
+            'max'  => 64,
+            'step' => 1,
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_form_border_radius_br', array(
+        'default'           => $authica_form_radius_default,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'authica_form_border_radius_br', array(
+        'type'        => 'range',
+        'section'     => 'authica_login_form',
+        'label'       => __( 'Corner Radius (Bottom Right)', 'authica' ),
+        'input_attrs' => array(
+            'min'  => 0,
+            'max'  => 64,
+            'step' => 1,
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_form_border_radius_bl', array(
+        'default'           => $authica_form_radius_default,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'absint',
+    ) );
+
+    $wp_customize->add_control( 'authica_form_border_radius_bl', array(
+        'type'        => 'range',
+        'section'     => 'authica_login_form',
+        'label'       => __( 'Corner Radius (Bottom Left)', 'authica' ),
+        'input_attrs' => array(
+            'min'  => 0,
+            'max'  => 64,
+            'step' => 1,
+        ),
+    ) );
 
     // Overlay Shadows Heading
     $wp_customize->add_setting('authica_heading_shadows', array(
@@ -528,6 +582,70 @@ add_action( 'customize_register', function( $wp_customize ) {
     ));
 
     $wp_customize->add_control('authica_form_shadow_opacity', array(
+        'label'       => __('Opacity', 'authica'),
+        'section'     => 'authica_login_form',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min'  => 0,
+            'max'  => 1,
+            'step' => 0.01,
+        ),
+    ));
+
+    // Overlay Border Heading
+    $wp_customize->add_setting('authica_heading_overlay_border', array(
+        'sanitize_callback' => 'sanitize_text_field',
+        'default'           => '',
+    ));
+
+    $wp_customize->add_control(new WP_Customize_Control(
+        $wp_customize, 'authica_heading_overlay_border', array(
+            'label'    => __('Overlay Border', 'authica'),
+            'type'     => 'hidden',
+            'section'  => 'authica_login_form',
+        )
+    ));
+
+    // Login Form Border Color
+    $wp_customize->add_setting('authica_form_overlay_border_color', [
+        'default'           => '#ffffff',
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'sanitize_hex_color',
+    ]);
+
+    $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'authica_form_overlay_border_color', [
+        'label'    => __('Color', 'authica'),
+        'section'  => 'authica_login_form',
+        'settings' => 'authica_form_overlay_border_color',
+    ]));
+
+    // Login Form Border Size
+    $wp_customize->add_setting('authica_form_overlay_border_size', [
+        'default'           => 0,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'absint',
+    ]);
+
+    $wp_customize->add_control('authica_form_overlay_border_size', [
+        'label'       => __('Size', 'authica'),
+        'section'     => 'authica_login_form',
+        'type'        => 'range',
+        'input_attrs' => [
+            'min'  => 0,
+            'max'  => 20,
+            'step' => 1,
+        ],
+    ]);
+
+    // Login Form Border Opacity
+    $wp_customize->add_setting('authica_form_overlay_border_opacity', array(
+        'default'           => 0.25,
+        'type'              => 'theme_mod',
+        'sanitize_callback' => 'authica_absfloat',
+        'transport'         => 'postMessage',
+    ));
+
+    $wp_customize->add_control('authica_form_overlay_border_opacity', array(
         'label'       => __('Opacity', 'authica'),
         'section'     => 'authica_login_form',
         'type'        => 'range',
@@ -915,7 +1033,7 @@ add_action( 'customize_register', function( $wp_customize ) {
         'label' => __('Font Family', 'authica'),
         'type' => 'select',
         'section' => 'authica_title',
-        'choices' => authica_get_combined_fonts(),
+        'choices' => authica_get_combined_font_labels_for_control(),
     ]);
 
     // Title Text Color
@@ -949,6 +1067,38 @@ add_action( 'customize_register', function( $wp_customize ) {
         ),
     ) );
   
+
+    // Title Text Line Height (unitless)
+    $wp_customize->add_setting( 'authica_title_line_height', array(
+        'default'           => 1.4,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => static function ( $v ) {
+            $f = floatval( $v );
+            if ( ! is_finite( $f ) || $f <= 0 ) {
+                $f = 1.4;
+            }
+            if ( $f < 0.9 ) {
+                $f = 0.9;
+            }
+            if ( $f > 2.2 ) {
+                $f = 2.2;
+            }
+            return round( $f, 1 );
+        },
+    ) );
+
+    $wp_customize->add_control( 'authica_title_line_height', array(
+        'label'       => __( 'Line Height', 'authica' ),
+        'section'     => 'authica_title',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min'  => 0.9,
+            'max'  => 2.2,
+            'step' => 0.1,
+        ),
+    ) );
+
+
 	// Title Text Margin
     $wp_customize->add_setting( 'authica_title_margin_all', array(
         'default'           => 0,
@@ -1139,7 +1289,7 @@ add_action( 'customize_register', function( $wp_customize ) {
         'label' => __('Font Family', 'authica'),
         'type' => 'select',
         'section' => 'authica_login_form_text',
-        'choices' => authica_get_combined_fonts(),
+        'choices' => authica_get_combined_font_labels_for_control(),
     ]);
 
     // Form text color
@@ -1977,7 +2127,7 @@ add_action( 'customize_register', function( $wp_customize ) {
         'type'    => 'select',
         'label'   => __('Font Family', 'authica'),
         'section' => 'authica_form_footer',
-        'choices' => authica_get_combined_fonts(), 
+        'choices' => authica_get_combined_font_labels_for_control(), 
     ]);
 
     // Footer Text Color
@@ -2502,6 +2652,145 @@ add_action( 'customize_register', function( $wp_customize ) {
         ],
     ]);
 
+
+    // Messages font Heading
+    $wp_customize->add_setting('authica_heading_messages_font', array(
+        'sanitize_callback' => 'sanitize_text_field',
+        'default'           => '',
+    ));
+
+    $wp_customize->add_control( new WP_Customize_Control(
+        $wp_customize, 'authica_heading_messages_font', array(
+            'label'   => __( 'Messages Font', 'authica' ),
+            'type'    => 'hidden',
+            'section' => 'authica_messages_style',
+        )
+    ) );
+
+    // Message font family
+    $wp_customize->add_setting('authica_message_font_family', array(
+        'default'           => 'Arial',
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'sanitize_text_field',
+    ));
+
+    $wp_customize->add_control('authica_message_font_family', array(
+        'label'   => __( 'Font Family', 'authica' ),
+        'type'    => 'select',
+        'section' => 'authica_messages_style',
+        'choices'  => authica_get_combined_font_labels_for_control(),
+    ));
+
+    // Message text color (leave empty to use the selected style defaults)
+    $wp_customize->add_setting('authica_message_text_color', array(
+        'default'           => '',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
+    ));
+
+    $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'authica_message_text_color', array(
+        'label'    => __( 'Text Color', 'authica' ),
+        'section'  => 'authica_messages_style',
+        'settings' => 'authica_message_text_color',
+    ) ) );
+
+    // Message font size
+    $wp_customize->add_setting('authica_message_font_size', array(
+        'default'           => 14,
+        'sanitize_callback' => 'absint',
+        'transport'         => 'postMessage',
+    ));
+
+    $wp_customize->add_control('authica_message_font_size', array(
+        'label'       => __( 'Font Size', 'authica' ),
+        'section'     => 'authica_messages_style',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min'  => 10,
+            'max'  => 28,
+            'step' => 1,
+        ),
+    ));
+
+    // Messages background Heading
+    $wp_customize->add_setting('authica_heading_messages_background', array(
+        'sanitize_callback' => 'sanitize_text_field',
+        'default'           => '',
+    ));
+
+    $wp_customize->add_control( new WP_Customize_Control(
+        $wp_customize, 'authica_heading_messages_background', array(
+            'label'   => __( 'Messages Background', 'authica' ),
+            'type'    => 'hidden',
+            'section' => 'authica_messages_style',
+        )
+    ) );
+
+    // Message background color (leave empty to use the selected style defaults)
+    $wp_customize->add_setting('authica_message_bg_color', array(
+        'default'           => '',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
+    ));
+
+    $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'authica_message_bg_color', array(
+        'label'    => __( 'Background Color', 'authica' ),
+        'description' => __( 'Tip: In the “Minimal” style this controls the text shadow color (no background fill).', 'authica' ),
+        'section'  => 'authica_messages_style',
+        'settings' => 'authica_message_bg_color',
+    ) ) );
+
+
+    // Message border color
+    $wp_customize->add_setting('authica_message_border_color', array(
+        'default'           => '',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
+    ));
+
+    $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'authica_message_border_color', array(
+        'label'    => __( 'Border Color', 'authica' ),
+        'section'  => 'authica_messages_style',
+        'settings' => 'authica_message_border_color',
+    ) ) );
+
+    // Message border size
+    $wp_customize->add_setting('authica_message_border_size', array(
+        'default'           => 0,
+        'sanitize_callback' => 'authica_sanitize_message_border_size',
+        'transport'         => 'postMessage',
+    ));
+
+    $wp_customize->add_control('authica_message_border_size', array(
+        'label'       => __( 'Border Size', 'authica' ),
+        'section'     => 'authica_messages_style',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min'  => 0,
+            'max'  => 10,
+            'step' => 1,
+        ),
+    ));
+
+    // Message border opacity
+    $wp_customize->add_setting('authica_message_border_opacity', array(
+        'default'           => 1,
+        'type'              => 'theme_mod',
+        'sanitize_callback' => 'authica_absfloat',
+        'transport'         => 'postMessage',
+    ));
+
+    $wp_customize->add_control('authica_message_border_opacity', array(
+        'label'       => __( 'Border Opacity', 'authica' ),
+        'section'     => 'authica_messages_style',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min'  => 0,
+            'max'  => 1,
+            'step' => 0.01,
+        ),
+    ));
+
     // === Welcome messages  ===
     $wp_customize->add_section( 'authica_welcome_messages', array(
         'title'    => __( 'Welcome Messages', 'authica' ),
@@ -2703,6 +2992,29 @@ add_action( 'customize_register', function( $wp_customize ) {
         'label'   => __('Empty Password Message', 'authica'),
         'section' => 'authica_error_messages',
     ]);
+
+    // Error Message Password Too Short
+    $wp_customize->add_setting('authica_error_password_too_short', [
+        'default'   => __('Password must be at least 8 characters.', 'authica'),
+        'transport' => 'postMessage',
+    ]);
+    $wp_customize->add_control('authica_error_password_too_short', [
+        'type'    => 'text',
+        'label'   => __('Password Too Short Message', 'authica'),
+        'section' => 'authica_error_messages',
+    ]);
+
+    // Error Message Weak Password
+    $wp_customize->add_setting('authica_error_password_too_simple', [
+        'default'   => __('Please choose a stronger password.', 'authica'),
+        'transport' => 'postMessage',
+    ]);
+    $wp_customize->add_control('authica_error_password_too_simple', [
+        'type'    => 'text',
+        'label'   => __('Weak Password Message', 'authica'),
+        'section' => 'authica_error_messages',
+    ]);
+
 
     // Error Message Invalid Email
     $wp_customize->add_setting('authica_error_invalid_email', [

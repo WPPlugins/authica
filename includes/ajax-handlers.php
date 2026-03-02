@@ -427,6 +427,25 @@ function authica_handle_register() {
     if ( $password === '' ) {
         wp_send_json_error( array( 'message' => ( $show_errors ? $error_empty_password : '' ) ), 400 );
     }
+
+    // Password policy (min length + strength)
+    if ( function_exists( 'authica_password_policy_check' ) ) {
+        $pw_res = authica_password_policy_check( $password, $username, $email );
+        if ( is_wp_error( $pw_res ) ) {
+            $msg = function_exists( 'authica_password_policy_message' )
+                ? authica_password_policy_message( $pw_res )
+                : $pw_res->get_error_message();
+
+            wp_send_json_error(
+                array(
+                    'message' => ( $show_errors ? $msg : '' ),
+                    'code'    => $pw_res->get_error_code(),
+                ),
+                400
+            );
+        }
+    }
+
     if ( username_exists( $username ) ) {
         wp_send_json_error( array( 'message' => ( $show_errors ? $error_username_exists : '' ) ), 409 );
     }
@@ -686,6 +705,7 @@ function authica_handle_reset_password_ajax() {
 
     // -------- Messages (theme mods or defaults) --------
     $show_success      = get_theme_mod('authica_welcome_enable', true);
+    $show_errors       = get_theme_mod('authica_error_enable', true);
     $msg_empty_login   = get_theme_mod('authica_error_empty_username',       __('Username required', 'authica'));
     $msg_empty_pass    = get_theme_mod('authica_error_empty_password',       __('Password required', 'authica'));
     $msg_no_match      = get_theme_mod('authica_error_passwords_dont_match', __('Passwords do not match', 'authica'));
@@ -715,6 +735,41 @@ function authica_handle_reset_password_ajax() {
             'code'    => $code ?: 'invalid_key',
             'message' => $msg_invalid_key,
         ]);
+    }
+
+	    // Block re-using the current password.
+	    if ( '' !== $pass1 && wp_check_password( $pass1, (string) $user->user_pass, (int) $user->ID ) ) {
+	        $pw_res = new WP_Error( 'authica_pw_same_as_old', 'same_as_old' );
+	        $msg    = function_exists( 'authica_password_policy_message' )
+	            ? authica_password_policy_message( $pw_res )
+	            : __( 'New password must be different from your current password.', 'authica' );
+
+	        wp_send_json_error(
+	            array(
+	                'code'    => $pw_res->get_error_code(),
+	                'message' => ( $show_errors ? $msg : '' ),
+	            ),
+	            400
+	        );
+	    }
+
+
+    // Password policy (min length + strength)
+    if ( function_exists( 'authica_password_policy_check' ) ) {
+        $pw_res = authica_password_policy_check( $pass1, $user->user_login, $user->user_email );
+        if ( is_wp_error( $pw_res ) ) {
+            $msg = function_exists( 'authica_password_policy_message' )
+                ? authica_password_policy_message( $pw_res )
+                : $pw_res->get_error_message();
+
+            wp_send_json_error(
+                array(
+                    'code'    => $pw_res->get_error_code(),
+                    'message' => ( $show_errors ? $msg : '' ),
+                ),
+                400
+            );
+        }
     }
 
     // -------- (Pro) Turnstile verification --------

@@ -1737,7 +1737,7 @@ function authica_about_page() {
 
                 // Only show an explicit disabled line if the 2FA module is actually available.
                 if ( $twofa_available ) {
-                    $twofa_lines[] = __( 'Two-factor authentication is disabled.', 'authica' );
+                    $twofa_lines[] = __( 'Two-Factor Authentication is disabled.', 'authica' );
                 }
             }
 
@@ -1747,7 +1747,7 @@ function authica_about_page() {
 
             <div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $twofa_accent ); ?>">
                 <div class="authica-saas-card__head">
-                    <div class="authica-saas-card__title"><?php esc_html_e( 'Two-factor authentication', 'authica' ); ?></div>
+                    <div class="authica-saas-card__title"><?php esc_html_e( 'Two-Factor Authentication', 'authica' ); ?></div>
                     <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-2fa' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open 2FA (TOTP)', 'authica' ); ?>">
                         <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>

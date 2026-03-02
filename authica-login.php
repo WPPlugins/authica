@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.3.1
+Version: 2.3.2
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -79,7 +79,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.3.1' );
+define( 'AUTHICA_VERSION', '2.3.2' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -143,6 +143,17 @@ if ( !function_exists( 'authica_sanitize_uint_range' ) ) {
             $i = (int) $max;
         }
         return $i;
+    }
+
+}
+if ( !function_exists( 'authica_sanitize_message_border_size' ) ) {
+    function authica_sanitize_message_border_size(  $v  ) {
+        return authica_sanitize_uint_range(
+            $v,
+            0,
+            10,
+            0
+        );
     }
 
 }
@@ -224,6 +235,229 @@ if ( !function_exists( 'authica_hex2rgba' ) ) {
 
 }
 // ---- /sanitizers ----
+// === Password Policy (Registration + Password Changes) ====================
+if ( !function_exists( 'authica_password_policy_check' ) ) {
+    /**
+     * Validate password against Authica policy.
+     *
+     * @param string $password Raw password (do not sanitize).
+     * @param string $username Optional username (for similarity checks).
+     * @param string $email    Optional email (for similarity checks).
+     * @return true|WP_Error
+     */
+    function authica_password_policy_check(  $password, $username = '', $email = ''  ) {
+        $password = (string) $password;
+        $min_len = (int) apply_filters( 'authica_password_min_length', 8 );
+        if ( $min_len < 6 ) {
+            $min_len = 6;
+        }
+        if ( $min_len > 128 ) {
+            $min_len = 128;
+        }
+        if ( strlen( $password ) < $min_len ) {
+            return new WP_Error('authica_pw_too_short', 'too_short', array(
+                'min' => $min_len,
+            ));
+        }
+        // Common weak passwords (small list; filterable).
+        $pw_lc = strtolower( $password );
+        $common = apply_filters( 'authica_password_common_list', array(
+            'password',
+            'password1',
+            'password123',
+            '123456',
+            '1234567',
+            '12345678',
+            '123456789',
+            'qwerty',
+            'qwerty123',
+            'letmein',
+            'welcome',
+            'admin',
+            'admin123',
+            'iloveyou',
+            '11111111',
+            '00000000',
+            'abc123',
+            'monkey'
+        ) );
+        if ( is_array( $common ) ) {
+            $common_lc = array_map( 'strtolower', $common );
+            if ( in_array( $pw_lc, $common_lc, true ) ) {
+                return new WP_Error('authica_pw_too_weak', 'too_simple');
+            }
+        }
+        // All the same character (e.g. "aaaaaaaa" or "11111111").
+        if ( preg_match( '/^(.)\\1+$/', $password ) ) {
+            return new WP_Error('authica_pw_too_weak', 'too_simple');
+        }
+        // Avoid including username/email local-part.
+        $needles = array();
+        $u = strtolower( trim( (string) $username ) );
+        if ( $u !== '' ) {
+            $needles[] = $u;
+        }
+        $e = strtolower( trim( (string) $email ) );
+        if ( $e !== '' ) {
+            $parts = explode( '@', $e );
+            if ( !empty( $parts[0] ) ) {
+                $needles[] = (string) $parts[0];
+            }
+        }
+        foreach ( $needles as $n ) {
+            $n = preg_replace( '/\\s+/', '', (string) $n );
+            if ( strlen( $n ) >= 3 && false !== strpos( $pw_lc, $n ) ) {
+                return new WP_Error('authica_pw_too_weak', 'too_simple');
+            }
+        }
+        // Character class count.
+        $classes = 0;
+        if ( preg_match( '/[a-z]/', $password ) ) {
+            $classes++;
+        }
+        if ( preg_match( '/[A-Z]/', $password ) ) {
+            $classes++;
+        }
+        if ( preg_match( '/[0-9]/', $password ) ) {
+            $classes++;
+        }
+        if ( preg_match( '/[^a-zA-Z0-9]/', $password ) ) {
+            $classes++;
+        }
+        $min_classes = (int) apply_filters( 'authica_password_min_classes', 3 );
+        if ( $min_classes < 1 ) {
+            $min_classes = 1;
+        }
+        if ( $min_classes > 4 ) {
+            $min_classes = 4;
+        }
+        // Allow slightly simpler passwords if they are long.
+        if ( strlen( $password ) >= 12 ) {
+            $min_classes = min( $min_classes, 2 );
+        }
+        if ( $classes < $min_classes ) {
+            return new WP_Error('authica_pw_too_weak', 'too_simple');
+        }
+        return true;
+    }
+
+}
+if ( !function_exists( 'authica_password_policy_message' ) ) {
+    /**
+     * Convert policy error codes to message (Customizer-aware).
+     *
+     * @param WP_Error $err
+     * @return string
+     */
+    function authica_password_policy_message(  $err  ) {
+        $min_len = (int) apply_filters( 'authica_password_min_length', 8 );
+        if ( $min_len < 6 ) {
+            $min_len = 6;
+        }
+        if ( $min_len > 128 ) {
+            $min_len = 128;
+        }
+        /* translators: %d: Minimum password length in characters. */
+        $default_short_tpl = __( 'Password must be at least %d characters.', 'authica' );
+        $default_short = sprintf( $default_short_tpl, $min_len );
+        $msg_short = get_theme_mod( 'authica_error_password_too_short', $default_short );
+        $default_weak = __( 'Please choose a stronger password.', 'authica' );
+        $msg_weak = get_theme_mod( 'authica_error_password_too_simple', $default_weak );
+        $default_same = __( 'New password must be different from your current password.', 'authica' );
+        $msg_same = get_theme_mod( 'authica_error_password_same_as_old', $default_same );
+        $code = ( is_wp_error( $err ) ? $err->get_error_code() : '' );
+        if ( 'authica_pw_too_short' === $code ) {
+            return (string) $msg_short;
+        }
+        if ( 'authica_pw_too_weak' === $code ) {
+            return (string) $msg_weak;
+        }
+        if ( 'authica_pw_same_as_old' === $code ) {
+            return (string) $msg_same;
+        }
+        return __( 'Invalid password.', 'authica' );
+    }
+
+}
+// Enforce policy on core WordPress flows too (register, profile, reset).
+add_filter(
+    'registration_errors',
+    function ( $errors, $sanitized_user_login, $user_email ) {
+        // This hook runs during core registration processing. We only validate.
+        // Passwords must remain unsanitized to preserve symbols.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        if ( isset( $_POST['user_pass'] ) ) {
+            $pass = (string) wp_unslash( $_POST['user_pass'] );
+            $res = authica_password_policy_check( $pass, $sanitized_user_login, $user_email );
+            if ( is_wp_error( $res ) ) {
+                $errors->add( $res->get_error_code(), authica_password_policy_message( $res ) );
+            }
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        return $errors;
+    },
+    10,
+    3
+);
+add_filter(
+    'validate_password_reset',
+    function ( $errors, $user ) {
+        if ( !$user || is_wp_error( $user ) ) {
+            return $errors;
+        }
+        // This runs during core password reset processing. We only validate.
+        // Passwords must remain unsanitized to preserve symbols.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        if ( isset( $_POST['pass1'] ) ) {
+            $pass = (string) wp_unslash( $_POST['pass1'] );
+            // Block re-using the current password.
+            if ( '' !== $pass && wp_check_password( $pass, (string) $user->user_pass, (int) $user->ID ) ) {
+                $errors->add( 'authica_pw_same_as_old', authica_password_policy_message( new WP_Error('authica_pw_same_as_old', 'same_as_old') ) );
+                return $errors;
+            }
+            $res = authica_password_policy_check( $pass, $user->user_login, $user->user_email );
+            if ( is_wp_error( $res ) ) {
+                $errors->add( $res->get_error_code(), authica_password_policy_message( $res ) );
+            }
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        return $errors;
+    },
+    10,
+    2
+);
+add_action(
+    'user_profile_update_errors',
+    function ( $errors, $update, $user ) {
+        if ( !$user || !is_object( $user ) ) {
+            return;
+        }
+        // Core profile update; we only validate here.
+        // Passwords must remain unsanitized to preserve symbols.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $pass1 = ( isset( $_POST['pass1'] ) ? (string) wp_unslash( $_POST['pass1'] ) : '' );
+        $pass2 = ( isset( $_POST['pass2'] ) ? (string) wp_unslash( $_POST['pass2'] ) : '' );
+        // phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        if ( '' !== $pass1 || '' !== $pass2 ) {
+            if ( $pass1 !== $pass2 ) {
+                // Core already handles mismatch.
+                return;
+            }
+            // Block re-using the current password.
+            if ( '' !== $pass1 && wp_check_password( $pass1, (string) $user->user_pass, (int) $user->ID ) ) {
+                $errors->add( 'authica_pw_same_as_old', authica_password_policy_message( new WP_Error('authica_pw_same_as_old', 'same_as_old') ) );
+                return;
+            }
+            $res = authica_password_policy_check( $pass1, (string) $user->user_login, (string) $user->user_email );
+            if ( is_wp_error( $res ) ) {
+                $errors->add( $res->get_error_code(), authica_password_policy_message( $res ) );
+            }
+        }
+    },
+    10,
+    3
+);
+// === /Password Policy ======================================================
 // === Licence Helpers (production) =====================================
 if ( !function_exists( 'authica_is_pro_active' ) ) {
     function authica_is_pro_active() : bool {
@@ -1644,7 +1878,9 @@ function authica_get_selected_google_fonts() {
         get_theme_mod( 'authica_title_font_family', '' ),
         get_theme_mod( 'authica_form_text_font', '' ),
         get_theme_mod( 'authica_input_font', '' ),
-        get_theme_mod( 'authica_button_font_family', '' )
+        get_theme_mod( 'authica_button_font_family', '' ),
+        get_theme_mod( 'authica_message_font_family', '' ),
+        get_theme_mod( 'authica_footer_font_family', '' )
     );
     $selected = array();
     foreach ( $candidates as $font ) {

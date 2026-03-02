@@ -341,28 +341,61 @@
     });
   }
 
-  api('authica_welcome_animation', s => s.bind(() => {
-    // Use whatever was last used (welcome/error) when tweaking animation
-    scheduleWelcomePreview();
-  }));
+  
+  function syncAuthicaMessagesProp(prop, value) {
+    try {
+      if (window.AuthicaMessages && typeof window.AuthicaMessages === 'object') {
+        window.AuthicaMessages[prop] = value;
+      }
+    } catch (e) {}
+  }
 
-  api('authica_welcome_style', s => s.bind(() => {
-    scheduleWelcomePreview();
-  }));
+  api('authica_welcome_animation', function (s) {
+    const apply = function (v, silent) {
+      syncAuthicaMessagesProp('welcome_anim', v);
+      if (document.body) {
+        document.body.setAttribute('data-authica-animation', v || '');
+      }
+      if (!silent) scheduleWelcomePreview();
+    };
+    apply(s.get(), true);
+    s.bind(function (v) { apply(v, false); });
+  });
 
-  api('authica_welcome_position', s => s.bind(() => {
-    scheduleWelcomePreview();
-  }));
+  api('authica_welcome_style', function (s) {
+    const apply = function (v, silent) {
+      syncAuthicaMessagesProp('welcome_style', v);
+      if (!silent) scheduleWelcomePreview();
+    };
+    apply(s.get(), true);
+    s.bind(function (v) { apply(v, false); });
+  });
 
-  api('authica_welcome_enable', s => s.bind(() => {
-    authicaLastMessagePreviewSource = 'welcome';
-    scheduleWelcomePreview('welcome');
-  }));
+  api('authica_welcome_position', function (s) {
+    const apply = function (v, silent) {
+      syncAuthicaMessagesProp('welcome_position', v);
+      if (!silent) scheduleWelcomePreview();
+    };
+    apply(s.get(), true);
+    s.bind(function (v) { apply(v, false); });
+  });
 
-  api('authica_error_enable', s => s.bind(() => {
-    authicaLastMessagePreviewSource = 'error';
-    scheduleWelcomePreview('error');
-  }));
+
+  api('authica_welcome_enable', function (s) {
+    s.bind(function (enabled) {
+      syncAuthicaMessagesProp('welcome_enabled', !!enabled);
+      authicaLastMessagePreviewSource = 'welcome';
+      scheduleWelcomePreview('welcome');
+    });
+  });
+
+  api('authica_error_enable', function (s) {
+    s.bind(function (enabled) {
+      syncAuthicaMessagesProp('error_enabled', !!enabled);
+      authicaLastMessagePreviewSource = 'error';
+      scheduleWelcomePreview('error');
+    });
+  });
 
   // Error/Welcome checkboxes (show/hide block)
   api('authica_error_enable', s => s.bind(enabled => {
@@ -372,14 +405,133 @@
     const msg = document.querySelector('.authica-welcome-message'); if (msg) msg.style.display = enabled ? '' : 'none';
   }));
 
-  // --- Form radius -------------------------------------------------
-  api('authica_form_border_radius', function (s) {
-    s.bind(function (px) {
-      document.querySelectorAll('.authica-form-overlay, .authica-welcome-message').forEach(function(el) {
-        el.style.setProperty('--authica-form-border-radius', (parseInt(px,10)||0) + 'px');
-      });
-    });
+
+
+  // --- Messages font/background ------------------------------------
+  function setAuthicaMessageVar(prop, value) {
+    const vp = document.querySelector('.authica-viewport');
+    if (!vp) return;
+    if (value === '' || value === null || typeof value === 'undefined') {
+      vp.style.removeProperty(prop);
+    } else {
+      vp.style.setProperty(prop, value);
+    }
+  }
+
+  api('authica_message_font_family', function (s) {
+    s.bind(function (fam) {
+      setAuthicaMessageVar('--authica-message-font-family', fam || '');
+          scheduleWelcomePreview();
+});
   });
+
+  api('authica_message_font_size', function (s) {
+    s.bind(function (px) {
+      const n = parseInt(px, 10);
+      setAuthicaMessageVar('--authica-message-font-size', (isNaN(n) ? 14 : n) + 'px');
+          scheduleWelcomePreview();
+});
+  });
+
+  api('authica_message_text_color', function (s) {
+    s.bind(function (c) {
+      setAuthicaMessageVar('--authica-message-text-color', c || '');
+          scheduleWelcomePreview();
+});
+  });
+
+  api('authica_message_bg_color', function (s) {
+    s.bind(function (c) {
+      setAuthicaMessageVar('--authica-message-bg', c || '');
+          scheduleWelcomePreview();
+});
+  });
+
+  // Message border (color + size + opacity)
+function updateAuthicaMessageBorder() {
+  const vp = document.querySelector('.authica-viewport');
+  if (!vp) return;
+
+  let size = parseInt(val('authica_message_border_size', 0), 10);
+  if (!isFinite(size) || size < 0) size = 0;
+  if (size > 10) size = 10;
+
+  const color = val('authica_message_border_color', '');
+
+  let opacity = parseFloat(val('authica_message_border_opacity', 1));
+  if (!isFinite(opacity)) opacity = 1;
+  if (opacity > 1) opacity = opacity / 100;
+  opacity = Math.max(0, Math.min(1, opacity));
+
+  vp.style.setProperty('--authica-message-border-size', size + 'px');
+
+  if (color) {
+    vp.style.setProperty('--authica-message-border-color', hexToRgba(color, opacity));
+  } else {
+    vp.style.removeProperty('--authica-message-border-color');
+  }
+}
+['authica_message_border_color','authica_message_border_size','authica_message_border_opacity']
+  .forEach(id => api(id, s => s.bind(function () { updateAuthicaMessageBorder(); scheduleWelcomePreview(); })));
+
+  // --- Form radius (per-corner) ------------------------------------
+  // NOTE: do NOT gate bindings behind api.has(). In the Customizer preview
+  // the setting objects may be registered *after* this script loads;
+  // wp.customize(id, cb) safely waits for them.
+  function updateAuthicaFormRadius() {
+    var legacy = parseInt(val('authica_form_border_radius', 16), 10);
+    if (!isFinite(legacy)) legacy = 16;
+
+    function clamp(n) {
+      n = parseInt(n, 10);
+      if (!isFinite(n)) n = legacy;
+      if (n < 0) n = 0;
+      if (n > 128) n = 128;
+      return n;
+    }
+
+    var tl = clamp(val('authica_form_border_radius_tl', legacy));
+    var tr = clamp(val('authica_form_border_radius_tr', legacy));
+    var br = clamp(val('authica_form_border_radius_br', legacy));
+    var bl = clamp(val('authica_form_border_radius_bl', legacy));
+
+    var css = tl + 'px ' + tr + 'px ' + br + 'px ' + bl + 'px';
+
+    // Update viewport (authoritative place for CSS variables)
+    var vp = document.querySelector('.authica-viewport');
+    if (vp) vp.style.setProperty('--authica-form-border-radius', css);
+
+    // Update all overlay containers (login/register/lostpass/reset/2FA)
+    var nodes = document.querySelectorAll(
+      '.authica-form-overlay, .authica-register-overlay, .authica-lostpass-overlay, .authica-resetpass-overlay, .authica-2fa-overlay'
+    );
+
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      el.style.setProperty('--authica-form-border-radius', css);
+      // Hard-apply per-corner too (defensive against any CSS overrides).
+      el.style.borderTopLeftRadius = tl + 'px';
+      el.style.borderTopRightRadius = tr + 'px';
+      el.style.borderBottomRightRadius = br + 'px';
+      el.style.borderBottomLeftRadius = bl + 'px';
+    }
+  }
+
+  // Bind to per-corner settings (works even if settings register after this file loads)
+  api('authica_form_border_radius_tl', function (s) { s.bind(updateAuthicaFormRadius); });
+  api('authica_form_border_radius_tr', function (s) { s.bind(updateAuthicaFormRadius); });
+  api('authica_form_border_radius_br', function (s) { s.bind(updateAuthicaFormRadius); });
+  api('authica_form_border_radius_bl', function (s) { s.bind(updateAuthicaFormRadius); });
+
+  // Back-compat: legacy single-radius (older imports)
+  api('authica_form_border_radius', function (s) { s.bind(updateAuthicaFormRadius); });
+
+  // Initialize after Customizer preview is ready
+  if (typeof api.bind === 'function') {
+    api.bind('preview-ready', updateAuthicaFormRadius);
+    api.bind('ready', updateAuthicaFormRadius);
+  }
+  setTimeout(updateAuthicaFormRadius, 0);
 
   // --- Footer toggles/appearance -----------------------------------
   api('authica_footer_enable', s => s.bind(enabled => { $('.authica-footer-bar').toggle(!!enabled); }));
@@ -731,10 +883,23 @@
         el.style.fontFamily = "'" + fontFamily + "', sans-serif";
         el.style.border = borderWidth + 'px solid ' + (filled ? borderFilled : borderEmpty);
         el.style.setProperty('--authica-placeholder-color', phColor);
+                // Store latest border settings on the element so the input listener
+        // doesn't use stale closure values after other controls change.
+        el._authicaBorderEmpty = borderEmpty;
+        el._authicaBorderFilled = borderFilled;
+        el._authicaBorderWidth = borderWidth;
+
         if (!el._authicaInputListenerAttached) {
           el.addEventListener('input', () => {
             const isFilled = el.value.trim().length > 0;
-            el.style.border = borderWidth + 'px solid ' + (isFilled ? borderFilled : borderEmpty);
+
+            const bw = parseInt(el._authicaBorderWidth, 10);
+            const w  = isFinite(bw) ? bw : 1;
+
+            const emptyCol  = el._authicaBorderEmpty || '#cccccc';
+            const filledCol = el._authicaBorderFilled || '#666666';
+
+            el.style.border = w + 'px solid ' + (isFilled ? filledCol : emptyCol);
           });
           el._authicaInputListenerAttached = true;
         }
@@ -787,13 +952,13 @@
     let cssValue = 'none';
     switch(style){
       case 'solid':        cssValue = rgba; break;
-      case 'fade-bottom':  cssValue = 'linear-gradient(to bottom,'+rgba+','+transparent+')'; break;
-      case 'fade-top':     cssValue = 'linear-gradient(to top,'+rgba+','+transparent+')'; break;
-      case 'fade-left':    cssValue = 'linear-gradient(to left,'+rgba+','+transparent+')'; break;
-      case 'fade-right':   cssValue = 'linear-gradient(to right,'+rgba+','+transparent+')'; break;
+      case 'fade-bottom':  cssValue = 'linear-gradient(to bottom,'+rgba+' 0%,'+rgba+' 1px,'+transparent+' 100%,'+transparent+' 101%)'; break;
+      case 'fade-top':     cssValue = 'linear-gradient(to top,'+rgba+' 0%,'+rgba+' 1px,'+transparent+' 100%,'+transparent+' 101%)'; break;
+      case 'fade-left':    cssValue = 'linear-gradient(to left,'+rgba+' 0%,'+rgba+' 1px,'+transparent+' 100%,'+transparent+' 101%)'; break;
+      case 'fade-right':   cssValue = 'linear-gradient(to right,'+rgba+' 0%,'+rgba+' 1px,'+transparent+' 100%,'+transparent+' 101%)'; break;
       case 'fade-diagonal':
-      case 'soft-diagonal':cssValue = 'linear-gradient(135deg,'+rgba+','+transparent+')'; break;
-      case 'radial-focus': cssValue = 'radial-gradient(circle,'+rgba+' 0%,'+transparent+' 70%)'; break;
+      case 'soft-diagonal':cssValue = 'linear-gradient(135deg,'+rgba+' 0%,'+rgba+' 1px,'+transparent+' 100%,'+transparent+' 101%)'; break;
+      case 'radial-focus': cssValue = 'radial-gradient(circle,'+rgba+' 0%,'+transparent+' 70%,'+transparent+' 71%)'; break;
     }
     overlay.style.display = (style === 'none') ? 'none' : 'block';
     overlay.style.setProperty('--authica-overlay-gradient', cssValue);
@@ -836,18 +1001,82 @@
 
   // --- Form Shadow ---------------------------------------------------
   function updateFormShadow() {
-    const forms = document.querySelectorAll('.authica-form-overlay');
-    if (!forms.length) return;
-    const color   = val('authica_form_shadow_color', '#000000');
-    const size    = parseInt(val('authica_form_shadow_size', 0), 10);
-    const opacity = parseFloat(val('authica_form_shadow_opacity', 1));
-    const rgba = hexToRgba(color, opacity);
-    const shadow = size > 0 ? ('0 0 ' + size + 'px ' + rgba) : 'none';
+    const viewport = document.querySelector('.authica-viewport');
+    const forms = document.querySelectorAll(
+      '.authica-form-overlay, .authica-register-overlay, .authica-lostpass-overlay, .authica-resetpass-overlay, .authica-2fa-overlay'
+    );
+    if (!forms.length && !viewport) return;
+
+    const color = val('authica_form_shadow_color', '#000000');
+
+    let size = parseInt(val('authica_form_shadow_size', 20), 10);
+    if (!isFinite(size)) size = 20;
+    size = Math.max(0, Math.min(200, size));
+
+    // Stored as 0..1, but support 0..100 sliders too.
+    let opacity = parseFloat(val('authica_form_shadow_opacity', 0.3));
+    if (!isFinite(opacity)) opacity = 0.3;
+    if (opacity > 1) opacity = opacity / 100;
+    opacity = Math.max(0, Math.min(1, opacity));
+
+    let shadow = '0 0 0 transparent';
+
+    if (size > 0 && opacity > 0) {
+      // Drop shadow profile (stronger “core”, natural falloff)
+      const y1 = Math.max(1, Math.round(size * 0.35));
+      const b1 = Math.max(1, Math.round(size * 1.00));
+      const y2 = Math.max(1, Math.round(size * 0.90));
+      const b2 = Math.max(1, Math.round(size * 2.20));
+
+      // Strength tuning: make 100% look like 100%
+      const a1 = Math.min(1, opacity * 0.95);
+      const a2 = Math.min(1, opacity * 0.65);
+
+      const rgba1 = hexToRgba(color, a1);
+      const rgba2 = hexToRgba(color, a2);
+
+      shadow = `0 ${y1}px ${b1}px ${rgba1}, 0 ${y2}px ${b2}px ${rgba2}`;
+    }
+
+    if (viewport) viewport.style.setProperty('--authica-form-shadow', shadow);
     forms.forEach(f => f.style.setProperty('--authica-form-shadow', shadow));
   }
+
   ['authica_form_shadow_color','authica_form_shadow_size','authica_form_shadow_opacity']
-    .forEach(id => api(id, s => s.bind(updateFormShadow)));
-  api.bind('preview-ready', () => { updateOverlayPreview(); updateFormShadow(); });
+  .forEach(id => api(id, s => s.bind(updateFormShadow)));
+
+  // --- Form Border ---------------------------------------------------
+  function updateFormBorder() {
+    const forms = document.querySelectorAll('.authica-form-overlay, .authica-register-overlay, .authica-lostpass-overlay, .authica-resetpass-overlay, .authica-2fa-overlay');
+    if (!forms.length) return;
+
+    const color = val('authica_form_overlay_border_color', '#ffffff');
+
+    let size = parseInt(val('authica_form_overlay_border_size', 0), 10);
+    if (!isFinite(size) || size < 0) size = 0;
+    if (size > 200) size = 200;
+
+    // Stored as 0..1, but we defensively support 0..100 sliders.
+    let opacity = parseFloat(val('authica_form_overlay_border_opacity', 0.25));
+    if (!isFinite(opacity)) opacity = 0.25;
+    if (opacity > 1) opacity = opacity / 100;
+    if (opacity < 0) opacity = 0;
+    if (opacity > 1) opacity = 1;
+
+    const rgba = hexToRgba(color, opacity);
+
+    // If opacity is 0, treat the border as "off" and render it as 0px.
+    const effSize = (opacity <= 0) ? 0 : size;
+
+    forms.forEach(f => {
+      f.style.setProperty('--authica-form-border-size', effSize + 'px');
+      f.style.setProperty('--authica-form-border-color', rgba);
+    });
+  }
+  ['authica_form_overlay_border_color','authica_form_overlay_border_size','authica_form_overlay_border_opacity','authica_form_overlay_style']
+    .forEach(id => api(id, s => s.bind(updateFormBorder)));
+
+  api.bind('preview-ready', () => { updateOverlayPreview(); updateFormShadow(); updateFormBorder(); });
 
   // --- Form Text -----------------------------------------------------
   function updateFormTextStyles() {
@@ -872,25 +1101,53 @@
 
   // --- Form overlay live --------------------------------------------
   function updateFormOverlayLive() {
-    const overlays = document.querySelectorAll('.authica-form-overlay');
+    const overlays = document.querySelectorAll('.authica-form-overlay, .authica-register-overlay, .authica-lostpass-overlay, .authica-resetpass-overlay, .authica-2fa-overlay');
     if (!overlays.length) return;
+
     const style = val('authica_form_overlay_style', 'none');
     const hex   = val('authica_form_overlay_color', '#000000');
     const alpha = parseFloat(val('authica_form_overlay_opacity', 0));
     const blur  = parseInt(val('authica_form_blur_strength', 0), 10);
+
     const rgba  = hexToRgba(hex, alpha);
     const rgba0 = hexToRgba(hex, 0);
+
     overlays.forEach(el => {
       switch (style) {
-        case 'solid':        el.style.background = rgba; break;
-        case 'fade-bottom':  el.style.background = 'linear-gradient(to bottom,'+rgba+','+rgba0+')'; break;
-        case 'fade-diagonal':el.style.background = 'linear-gradient(135deg,'+rgba+','+rgba0+')'; break;
-        case 'radial-focus': el.style.background = 'radial-gradient(circle,'+rgba+' 0%,'+rgba0+' 70%)'; break;
-        case 'fade-top':     el.style.background = 'linear-gradient(to top,'+rgba+','+rgba0+')'; break;
-        case 'fade-left':    el.style.background = 'linear-gradient(to left,'+rgba+','+rgba0+')'; break;
-        case 'fade-right':   el.style.background = 'linear-gradient(to right,'+rgba+','+rgba0+')'; break;
-        default:             el.style.background = '';
+        case 'solid':
+          el.style.backgroundColor = rgba;
+          el.style.backgroundImage = 'none';
+          break;
+        case 'fade-bottom':
+          el.style.backgroundColor = 'transparent';
+          el.style.backgroundImage = 'linear-gradient(to bottom, ' + rgba + ' 0%, ' + rgba + ' 1px, ' + rgba0 + ' calc(100% - 1px), ' + rgba0 + ' 100%)';
+          break;
+        case 'fade-diagonal':
+          el.style.backgroundColor = 'transparent';
+          el.style.backgroundImage = 'linear-gradient(135deg, ' + rgba + ' 0%, ' + rgba + ' 1px, ' + rgba0 + ' calc(100% - 1px), ' + rgba0 + ' 100%)';
+          break;
+        case 'radial-focus':
+          el.style.backgroundColor = 'transparent';
+          el.style.backgroundImage = 'radial-gradient(circle, ' + rgba + ' 0%, ' + rgba + ' 1px, ' + rgba0 + ' calc(70% - 1px), ' + rgba0 + ' 70%, ' + rgba0 + ' 71%)';
+          break;
+        case 'fade-top':
+          el.style.backgroundColor = 'transparent';
+          el.style.backgroundImage = 'linear-gradient(to top, ' + rgba + ' 0%, ' + rgba + ' 1px, ' + rgba0 + ' calc(100% - 1px), ' + rgba0 + ' 100%)';
+          break;
+        case 'fade-left':
+          el.style.backgroundColor = 'transparent';
+          el.style.backgroundImage = 'linear-gradient(to left, ' + rgba + ' 0%, ' + rgba + ' 1px, ' + rgba0 + ' calc(100% - 1px), ' + rgba0 + ' 100%)';
+          break;
+        case 'fade-right':
+          el.style.backgroundColor = 'transparent';
+          el.style.backgroundImage = 'linear-gradient(to right, ' + rgba + ' 0%, ' + rgba + ' 1px, ' + rgba0 + ' calc(100% - 1px), ' + rgba0 + ' 100%)';
+          break;
+        default:
+          el.style.backgroundColor = '';
+          el.style.backgroundImage = '';
       }
+// background-clip is handled by CSS via --authica-form-bg-clip.
+
       if (blur > 0) {
         el.style.backdropFilter = 'blur(' + blur + 'px)';
         el.style.webkitBackdropFilter = 'blur(' + blur + 'px)';
@@ -1002,6 +1259,23 @@
       applySize(setting());
       setting.bind(applySize);
     });
+    // LINE HEIGHT (unitless)
+    api('authica_title_line_height', function (setting) {
+      function applyLH(v) {
+        let n = parseFloat(v);
+        if (!isFinite(n) || n <= 0) {
+          eachTitle(t => { t.style.removeProperty('line-height'); });
+          return;
+        }
+        if (n < 0.9) n = 0.9;
+        if (n > 2.2) n = 2.2;
+        n = Math.round(n * 10) / 10;
+        eachTitle(t => { t.style.lineHeight = String(n); });
+      }
+      applyLH(setting());
+      setting.bind(applyLH);
+    });
+
   });
 
   // Duplicate-protection blur listener (unchanged)
@@ -1128,7 +1402,9 @@
   (function (api) {
     if (!api) return;
 
-    const SYSTEM_FONTS = [
+    const SYSTEM_FONTS = (window.AuthicaFonts && AuthicaFonts.system_fonts)
+      ? Object.keys(AuthicaFonts.system_fonts)
+      : [
       'Arial',
       'Helvetica',
       'Georgia',
@@ -1145,7 +1421,9 @@
       'authica_title_font_family',
       'authica_form_text_font',
       'authica_input_font',
-      'authica_button_font_family'
+      'authica_button_font_family',
+      'authica_message_font_family',
+      'authica_footer_font_family'
     ];
 
     const LINK_ID = 'authica-preview-google-fonts';
@@ -1186,6 +1464,13 @@
     }
 
     function refreshPreviewGoogleFonts() {
+      const enabledSetting = api('authica_enable_google_fonts');
+      const enabled = enabledSetting ? !!enabledSetting() : true;
+      if (!enabled) {
+        ensureLink('');
+        return;
+      }
+
       const selected = new Set();
 
       FONT_SETTINGS.forEach(id => {
@@ -1208,6 +1493,14 @@
     api.bind('preview-ready', function () {
 
       refreshPreviewGoogleFonts();
+
+      if (api('authica_enable_google_fonts')) {
+        api('authica_enable_google_fonts', function (setting) {
+          setting.bind(function () {
+            refreshPreviewGoogleFonts();
+          });
+        });
+      }
 
       FONT_SETTINGS.forEach(id => {
         api(id, function (setting) {

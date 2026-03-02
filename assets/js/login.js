@@ -427,8 +427,8 @@
         var $activeCard = $('.authica-form-card.active');
         var $msgBar = $('#authica-message-bar:visible');
         var $msgBarBelow = $('#authica-message-bar-below:visible');
-        var $captchaBar = $('#authica-captcha-bar:visible');
-        var $captchaBelow = $('#authica-captcha-bar-below:visible');
+        var $captchaBar = $('#authica-captcha-bar');
+        var $captchaBelow = $('#authica-captcha-bar-below');
 
         if ($activeCard.length && $container.length) {
             var containerOffset = $container.offset();
@@ -466,37 +466,74 @@
                 });
             }
 
-            // Shared sizing
+                        // Shared sizing (render Turnstile at 100%, then shrink inside to the chosen %)
             var scale = parseFloat(getTurnstileScaleFromSetting('authica_turnstile_size')) || 1;
-            var size  = String(window.authica_turnstile_size || 'normal').toLowerCase();
-            var base  = (size === 'compact') ? 36 : (size === 'invisible' ? 0 : 65);
-            var capH  = base * scale;
+            if (!isFinite(scale) || scale <= 0) { scale = 1; }
+
+            // Turnstile "normal" widget is 300x65 at 100%
+            var baseW = 300;
+            var baseH = 65;
+
+            // Bar uses no horizontal padding in this build (tight fit)
+            var padX = 2;
+
+            var capInnerW = Math.round(baseW * scale);
+            var capInnerH = Math.round(baseH * scale);
+            var capOuterW = capInnerW + padX;
 
             var cardTop    = containerOffset.top + centerY;
             var cardBottom = cardTop + cardHeight;
 
+            function applyCaptchaBox($bar) {
+                if (!$bar || !$bar.length) return;
+
+                // Size the bar itself (border-box includes padding)
+                $bar.css({
+                    width: capOuterW + 'px',
+                    height: capInnerH + 'px'
+                });
+
+                // Toggle crisp Authica border only when scaled (< 100%)
+                try {
+                    if (Math.abs(scale - 1) > 0.001) { $bar.addClass('authica-ts-scaled'); }
+                    else { $bar.removeClass('authica-ts-scaled'); }
+                } catch (e) {}
+
+
+                // Size + scale the inner wrapper (so we never transform the bar)
+                var box = $bar[0].querySelector('.authica-turnstile-box');
+                var scaler = $bar[0].querySelector('.authica-turnstile-scale');
+                if (box) {
+                    box.style.width = capInnerW + 'px';
+                    box.style.height = capInnerH + 'px';
+                }
+                if (scaler) {
+                    scaler.style.width = baseW + 'px';
+                    scaler.style.height = baseH + 'px';
+                    scaler.style.transform = 'scale(' + scale + ')';
+                }
+            }
+
             // Top captcha bar (above card)
             if ($captchaBar.length) {
-              $captchaBar.css({
-                position: 'absolute',
-                left: left + 'px',
-                top: (cardTop - GAP - capH) + 'px',     // exact GAP above the card
-                transform: 'scale(' + scale + ')',
-                'transform-origin': 'top center',
-                zIndex: 1999
-              });
+                $captchaBar.css({
+                    position: 'absolute',
+                    transform: 'none',
+                    top: Math.round(cardTop - GAP - capInnerH) + 'px',
+                    zIndex: 1999
+                });
+                applyCaptchaBox($captchaBar);
             }
 
             // Bottom captcha bar (below card)
             if ($captchaBelow.length) {
-              $captchaBelow.css({
-                position: 'absolute',
-                left: left + 'px',
-                top: (cardBottom + GAP) + 'px',         // exact GAP below the card
-                transform: 'scale(' + scale + ')',
-                'transform-origin': 'top center',
-                zIndex: 1999
-              });
+                $captchaBelow.css({
+                    position: 'absolute',
+                    transform: 'none',
+                    top: Math.round(cardBottom + GAP) + 'px',
+                    zIndex: 1999
+                });
+                applyCaptchaBox($captchaBelow);
             }
         }
     }
@@ -525,6 +562,8 @@
         }
 
         if (show) {
+		// DEBUG: allow captcha bar to render outside the centerer (prevents 1px edge clipping)
+		document.querySelectorAll(".authica-centerer").forEach(function(n){ n.classList.add("authica-captcha-overflow"); });
             // Always clear any previous token when we show the captcha
             window.authicaCaptchaToken = null;
 
@@ -550,7 +589,9 @@
             // Schedule a single fade-out
             el._authicaCaptchaHideTimeout = setTimeout(function () {
                 el.classList.remove('captcha-visible');
-                el._authicaCaptchaHideTimeout = null;
+				// DEBUG: restore normal clipping when captcha is hidden
+				document.querySelectorAll(".authica-centerer").forEach(function(n){ n.classList.remove("authica-captcha-overflow"); });
+				el._authicaCaptchaHideTimeout = null;
             }, 1400); // keep your existing timing
         }
     };
@@ -564,9 +605,38 @@
                  document.getElementById('authica-captcha-bar-below');
         if (el && window.authicaTurnstile && window.authicaTurnstile.enabled && typeof turnstile !== 'undefined') {
             // Remove old captcha widget/iframe if present
-            el.innerHTML = '';
+el.innerHTML = '';
 
-            window.turnstileWidgetId = turnstile.render('#' + el.id, {
+// Render Turnstile at 100% into an inner host, then we scale it down via CSS/JS.
+var hostId = el.id + '-turnstile-host';
+el.innerHTML = '<div class="authica-turnstile-box"><div class="authica-turnstile-scale"><div id="' + hostId + '"></div></div></div>';
+
+// Auto-retry for transient Turnstile errors (e.g. dashboard mode changes propagating)
+var tsRetryTimer = null;
+var tsRetryAttempt = 0;
+function clearTurnstileRetry() {
+  if (tsRetryTimer) { try { clearTimeout(tsRetryTimer); } catch (e) {} }
+  tsRetryTimer = null;
+  tsRetryAttempt = 0;
+}
+function scheduleTurnstileRetry() {
+  if (tsRetryTimer) return;
+  var delays = [2000, 4000, 8000, 15000, 30000];
+  var delay = delays[Math.min(tsRetryAttempt, delays.length - 1)];
+  tsRetryTimer = setTimeout(function () {
+    tsRetryTimer = null;
+    tsRetryAttempt++;
+    if (window.authicaCaptchaToken) { clearTurnstileRetry(); return; }
+    if (typeof turnstile !== 'undefined' && window.turnstileWidgetId) {
+      try { turnstile.reset(window.turnstileWidgetId); } catch (e) {}
+    }
+    // Keep retrying until a token is obtained (covers short propagation windows).
+    scheduleTurnstileRetry();
+  }, delay);
+}
+
+window.turnstileWidgetId = turnstile.render('#' + hostId, {
+
                 sitekey: window.authicaTurnstile.sitekey,
                 theme: window.authicaTurnstile.theme,
                 action: 'login',
@@ -574,17 +644,24 @@
                 callback: function(token) {
                     // Captcha solved: Fade out
                     window.authicaCaptchaToken = token;
+					try { clearTurnstileRetry(); } catch (e) {}
 					setCaptchaBarVisible(false);
                 },
                 'expired-callback': function() {
                     // Widget expired/reset: Fade in
                     setCaptchaBarVisible(true);
+					try { scheduleTurnstileRetry(); } catch (e) {}
                 },
                 'error-callback': function() {
                     // Widget error: Fade in
                     setCaptchaBarVisible(true);
+					try { scheduleTurnstileRetry(); } catch (e) {}
                 }
             });
+
+            // Apply initial sizing/scale immediately (prevents post-render jumps)
+            try { positionAuthicaUIBars(); } catch (e) {}
+
 
             // Fade in on initial render (captcha is unsolved/spinning)
             setCaptchaBarVisible(true);

@@ -79,22 +79,22 @@ switch ( $authica_overlay_style ) {
 		$authica_overlay_css = "background-color: $authica_rgba;";
 		break;
 	case 'fade-bottom':
-		$authica_overlay_css = "background-image: linear-gradient(to bottom, $authica_rgba, $authica_rgba_transparent);";
+		$authica_overlay_css = "background-color: transparent; background-image: linear-gradient(to bottom, $authica_rgba 0%, $authica_rgba 1px, $authica_rgba_transparent 100%, $authica_rgba_transparent 101%);";
 		break;
 	case 'fade-diagonal':
-		$authica_overlay_css = "background-image: linear-gradient(135deg, $authica_rgba, $authica_rgba_transparent);";
+		$authica_overlay_css = "background-color: transparent; background-image: linear-gradient(135deg, $authica_rgba 0%, $authica_rgba 1px, $authica_rgba_transparent 100%, $authica_rgba_transparent 101%);";
 		break;
 	case 'radial-focus':
-		$authica_overlay_css = "background-image: radial-gradient(circle, $authica_rgba 0%, $authica_rgba_transparent 70%);";
+		$authica_overlay_css = "background-color: transparent; background-image: radial-gradient(circle, $authica_rgba 0%, $authica_rgba_transparent 70%, $authica_rgba_transparent 71%);";
 		break;
 	case 'fade-top':
-		$authica_overlay_css = "background-image: linear-gradient(to top, $authica_rgba, $authica_rgba_transparent);";
+		$authica_overlay_css = "background-color: transparent; background-image: linear-gradient(to top, $authica_rgba 0%, $authica_rgba 1px, $authica_rgba_transparent 100%, $authica_rgba_transparent 101%);";
 		break;
 	case 'fade-left':
-		$authica_overlay_css = "background-image: linear-gradient(to left, $authica_rgba, $authica_rgba_transparent);";
+		$authica_overlay_css = "background-color: transparent; background-image: linear-gradient(to left, $authica_rgba 0%, $authica_rgba 1px, $authica_rgba_transparent 100%, $authica_rgba_transparent 101%);";
 		break;
 	case 'fade-right':
-		$authica_overlay_css = "background-image: linear-gradient(to right, $authica_rgba, $authica_rgba_transparent);";
+		$authica_overlay_css = "background-color: transparent; background-image: linear-gradient(to right, $authica_rgba 0%, $authica_rgba 1px, $authica_rgba_transparent 100%, $authica_rgba_transparent 101%);";
 		break;
 	default:
 		$authica_overlay_css = '';
@@ -123,6 +123,18 @@ $authica_form_text_style = sprintf(
 $authica_title_color       = get_theme_mod( 'authica_title_color', '#444444' );
 $authica_title_font        = get_theme_mod( 'authica_title_font_family', 'Arial' );
 $authica_title_size        = absint( get_theme_mod( 'authica_title_size', 24 ) );
+$authica_title_line_height = floatval( get_theme_mod( 'authica_title_line_height', 1.4 ) );
+if ( ! is_finite( $authica_title_line_height ) || $authica_title_line_height <= 0 ) {
+	$authica_title_line_height = 1.4;
+}
+if ( $authica_title_line_height < 0.9 ) {
+	$authica_title_line_height = 0.9;
+}
+if ( $authica_title_line_height > 2.2 ) {
+	$authica_title_line_height = 2.2;
+}
+$authica_title_line_height = round( $authica_title_line_height, 1 );
+
 $authica_title_margin      = absint( get_theme_mod( 'authica_title_margin_all', 0 ) );
 $authica_title_padding     = absint( get_theme_mod( 'authica_title_padding_bottom', 24 ) );
 $authica_title_shadow      = absint( get_theme_mod( 'authica_title_shadow_size', 0 ) );
@@ -155,46 +167,96 @@ $authica_form_overlay_opacity  = floatval( get_theme_mod( 'authica_form_overlay_
 $authica_form_rgba             = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_form_overlay_color, $authica_form_overlay_opacity ) : $authica_form_overlay_color;
 $authica_form_blur_strength    = absint( get_theme_mod( 'authica_form_blur_strength', 4 ) );
 $authica_form_rgba_transparent = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_form_overlay_color, 0 ) : $authica_form_overlay_color;
-$authica_form_border_radius    = get_theme_mod( 'authica_form_border_radius', 16 );
+$authica_form_border_radius_legacy = absint( get_theme_mod( 'authica_form_border_radius', 16 ) );
+$authica_form_border_radius_tl     = absint( get_theme_mod( 'authica_form_border_radius_tl', $authica_form_border_radius_legacy ) );
+$authica_form_border_radius_tr     = absint( get_theme_mod( 'authica_form_border_radius_tr', $authica_form_border_radius_legacy ) );
+$authica_form_border_radius_br     = absint( get_theme_mod( 'authica_form_border_radius_br', $authica_form_border_radius_legacy ) );
+$authica_form_border_radius_bl     = absint( get_theme_mod( 'authica_form_border_radius_bl', $authica_form_border_radius_legacy ) );
+$authica_form_border_radius_css    = $authica_form_border_radius_tl . 'px ' . $authica_form_border_radius_tr . 'px ' . $authica_form_border_radius_br . 'px ' . $authica_form_border_radius_bl . 'px';
 
 switch ( $authica_form_overlay_style ) {
 	case 'solid':
 		$authica_form_overlay_css = "background-color: $authica_form_rgba;";
 		break;
 	case 'fade-bottom':
-		$authica_form_overlay_css = "background-image: linear-gradient(to bottom, $authica_form_rgba, $authica_form_rgba_transparent);";
+		$authica_form_overlay_css = "background-color: transparent; background-image: linear-gradient(to bottom, $authica_form_rgba 0%, $authica_form_rgba 1px, $authica_form_rgba_transparent calc(100% - 1px), $authica_form_rgba_transparent 100%);";
 		break;
 	case 'fade-diagonal':
-		$authica_form_overlay_css = "background-image: linear-gradient(135deg, $authica_form_rgba, $authica_form_rgba_transparent);";
+		$authica_form_overlay_css = "background-color: transparent; background-image: linear-gradient(135deg, $authica_form_rgba 0%, $authica_form_rgba 1px, $authica_form_rgba_transparent calc(100% - 1px), $authica_form_rgba_transparent 100%);";
 		break;
 	case 'radial-focus':
-		$authica_form_overlay_css = "background-image: radial-gradient(circle, $authica_form_rgba 0%, $authica_form_rgba_transparent 70%);";
+		$authica_form_overlay_css = "background-color: transparent; background-image: radial-gradient(circle, $authica_form_rgba 0%, $authica_form_rgba 1px, $authica_form_rgba_transparent calc(70% - 1px), $authica_form_rgba_transparent 70%, $authica_form_rgba_transparent 71%);";
 		break;
 	case 'fade-top':
-		$authica_form_overlay_css = "background-image: linear-gradient(to top, $authica_form_rgba, $authica_form_rgba_transparent);";
+		$authica_form_overlay_css = "background-color: transparent; background-image: linear-gradient(to top, $authica_form_rgba 0%, $authica_form_rgba 1px, $authica_form_rgba_transparent calc(100% - 1px), $authica_form_rgba_transparent 100%);";
 		break;
 	case 'fade-left':
-		$authica_form_overlay_css = "background-image: linear-gradient(to left, $authica_form_rgba, $authica_form_rgba_transparent);";
+		$authica_form_overlay_css = "background-color: transparent; background-image: linear-gradient(to left, $authica_form_rgba 0%, $authica_form_rgba 1px, $authica_form_rgba_transparent calc(100% - 1px), $authica_form_rgba_transparent 100%);";
 		break;
 	case 'fade-right':
-		$authica_form_overlay_css = "background-image: linear-gradient(to right, $authica_form_rgba, $authica_form_rgba_transparent);";
+		$authica_form_overlay_css = "background-color: transparent; background-image: linear-gradient(to right, $authica_form_rgba 0%, $authica_form_rgba 1px, $authica_form_rgba_transparent calc(100% - 1px), $authica_form_rgba_transparent 100%);";
 		break;
 	default:
 		$authica_form_overlay_css = '';
 }
 
-$authica_form_blur_css    = $authica_form_blur_strength > 0 ? "backdrop-filter: blur({$authica_form_blur_strength}px); -webkit-backdrop-filter: blur({$authica_form_blur_strength}px);" : '';
+$authica_form_blur_css    = $authica_form_blur_strength > 0
+	? "backdrop-filter: blur({$authica_form_blur_strength}px); -webkit-backdrop-filter: blur({$authica_form_blur_strength}px);"
+	: '';
+
 $authica_form_shadow_size = absint( get_theme_mod( 'authica_form_shadow_size', 20 ) );
 $authica_form_shadow_op   = floatval( get_theme_mod( 'authica_form_shadow_opacity', 0.3 ) );
 $authica_form_shadow_col  = get_theme_mod( 'authica_form_shadow_color', '#000000' );
-$authica_form_shadow_rgba = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_form_shadow_col, $authica_form_shadow_op ) : $authica_form_shadow_col;
-$authica_form_shadow_css  = "--authica-form-shadow: 0 0 {$authica_form_shadow_size}px {$authica_form_shadow_rgba};";
+
+// Support both 0–1 and 0–100 inputs.
+if ( $authica_form_shadow_op > 1 ) {
+	$authica_form_shadow_op = $authica_form_shadow_op / 100;
+}
+$authica_form_shadow_op = max( 0, min( 1, $authica_form_shadow_op ) );
+
+if ( $authica_form_shadow_size <= 0 || $authica_form_shadow_op <= 0 ) {
+	$authica_form_shadow = '0 0 0 transparent';
+} else {
+	$authica_shadow_y1 = max( 1, (int) round( $authica_form_shadow_size * 0.35 ) );
+	$authica_shadow_b1 = max( 1, (int) round( $authica_form_shadow_size * 1.00 ) );
+	$authica_shadow_y2 = max( 1, (int) round( $authica_form_shadow_size * 0.90 ) );
+	$authica_shadow_b2 = max( 1, (int) round( $authica_form_shadow_size * 2.20 ) );
+
+	// These multipliers define how “strong” 100% feels.
+	$authica_shadow_rgba1 = authica_hex2rgba( $authica_form_shadow_col, min( 1, $authica_form_shadow_op * 0.95 ) );
+	$authica_shadow_rgba2 = authica_hex2rgba( $authica_form_shadow_col, min( 1, $authica_form_shadow_op * 0.65 ) );
+
+	$authica_form_shadow = "0 {$authica_shadow_y1}px {$authica_shadow_b1}px {$authica_shadow_rgba1}, 0 {$authica_shadow_y2}px {$authica_shadow_b2}px {$authica_shadow_rgba2}";
+}
+
+$authica_form_shadow_css = "--authica-form-shadow: {$authica_form_shadow};";
+
+// Overlay border
+$authica_form_border_size = absint( get_theme_mod( 'authica_form_overlay_border_size', 0 ) );
+$authica_form_border_op   = floatval( get_theme_mod( 'authica_form_overlay_border_opacity', 0.25 ) );
+// Support both 0..1 and 0..100 storage (defensive).
+if ( $authica_form_border_op > 1 ) {
+	$authica_form_border_op = $authica_form_border_op / 100;
+}
+if ( $authica_form_border_op < 0 ) {
+	$authica_form_border_op = 0;
+}
+if ( $authica_form_border_op > 1 ) {
+	$authica_form_border_op = 1;
+}
+$authica_form_border_col  = get_theme_mod( 'authica_form_overlay_border_color', '#ffffff' );
+$authica_form_border_rgba = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_form_border_col, $authica_form_border_op ) : $authica_form_border_col;
+
+// If opacity is 0, treat the border as "off" and render it as 0px.
+// This avoids gradient seams/stripes caused by transparent borders + border-radius.
+$authica_form_border_size_effective = ( $authica_form_border_op <= 0 ) ? 0 : $authica_form_border_size;
+
+
 $authica_form_width       = absint( get_theme_mod( 'authica_form_width', 300 ) );
 $authica_form_width_css   = "--authica-form-width: {$authica_form_width}px;";
 $authica_form_padding     = absint( get_theme_mod( 'authica_form_padding_all', 30 ) );
 $authica_form_padding_css = "--authica-form-padding: {$authica_form_padding}px;";
 $authica_footer_height    = absint( get_theme_mod( 'authica_footer_height', 60 ) );
-$authica_form_shadow      = "0 0 {$authica_form_shadow_size}px {$authica_form_shadow_rgba}";
 $authica_form_offset_pct  = (int) get_theme_mod( 'authica_form_offset_percent', 0 );
 $authica_form_offset_pct  = max( -100, min( 100, $authica_form_offset_pct ) );
 $authica_form_offset_fac  = $authica_form_offset_pct / 100;
@@ -270,7 +332,9 @@ $authica_css_vars = [
     "--authica-title-shadow-size: {$authica_title_shadow}px",
     "--authica-title-shadow-color: {$authica_title_shadow_rgba}",
     "--authica-placeholder-color: {$authica_input_placeholder}",
-    "--authica-form-border-radius: {$authica_form_border_radius}px",
+    "--authica-form-border-radius: {$authica_form_border_radius_css}",
+    "--authica-form-border-size: {$authica_form_border_size_effective}px",
+    "--authica-form-border-color: {$authica_form_border_rgba}",
 ];
 
 // Join variables and merge with the other style fragments
@@ -407,6 +471,26 @@ $authica_welcome_enabled  = get_theme_mod( 'authica_welcome_enable', true );
 $authica_welcome_style    = get_theme_mod( 'authica_welcome_style', 'card' );
 $authica_welcome_anim     = get_theme_mod( 'authica_welcome_animation', 'bounce' );
 $authica_welcome_position = get_theme_mod( 'authica_welcome_position', 'top' );
+
+// Message appearance (font + background overrides)
+$authica_message_font_family  = get_theme_mod( 'authica_message_font_family', 'Arial' );
+$authica_message_font_size    = absint( get_theme_mod( 'authica_message_font_size', 14 ) );
+$authica_message_text_color   = get_theme_mod( 'authica_message_text_color', '' );
+$authica_message_bg_color     = get_theme_mod( 'authica_message_bg_color', '' );
+$authica_message_border_size  = min( 10, absint( get_theme_mod( 'authica_message_border_size', 0 ) ) );
+$authica_message_border_color = get_theme_mod( 'authica_message_border_color', '' );
+
+
+$authica_message_border_opacity = (float) get_theme_mod( 'authica_message_border_opacity', 1 );
+$authica_message_border_opacity = max( 0, min( 1, $authica_message_border_opacity ) );
+
+$authica_message_border_rgba = '';
+if ( ! empty( $authica_message_border_color ) && function_exists( 'authica_hex2rgba' ) ) {
+	$authica_message_border_rgba = authica_hex2rgba( $authica_message_border_color, $authica_message_border_opacity );
+} else {
+	$authica_message_border_rgba = $authica_message_border_color;
+}
+
 
 $authica_welcome_login          = get_theme_mod( 'authica_welcome_login', __( 'Welcome', 'authica' ) );
 $authica_welcome_registration   = get_theme_mod( 'authica_welcome_register', __( 'Register For This Site', 'authica' ) );

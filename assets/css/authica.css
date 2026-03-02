@@ -133,13 +133,26 @@ html, body{
 .authica-resetpass-overlay,
 .authica-2fa-overlay{
 	width: inherit;
-	padding: var(--authica-form-padding, 16px);
-	max-width: calc(100% - (var(--authica-form-padding) * 2));
-	border-radius: var(--authica-form-border-radius, 16px);
-	box-shadow: var(--authica-form-shadow);
+	padding: calc(var(--authica-form-padding, 16px) + var(--authica-form-border-size, 0px));
+	max-width: 100%;
+	box-sizing: border-box;
+	border: 0 !important;
+		border-radius: var(--authica-form-border-radius, 16px);
+		/* Border is rendered as an inset shadow to avoid gradient/backdrop compositing seams */
+		box-shadow: var(--authica-form-shadow, 0 0 0 transparent),
+				inset 0 0 0 var(--authica-form-border-size, 0px) var(--authica-form-border-color, transparent);
+	filter: none;
+	-webkit-filter: none;
 	text-align: center;
+
+	position: relative;
+	isolation: isolate;
+	transform: translateZ(0);
+	backface-visibility: hidden;
+
 	overflow-x: hidden;
 	overflow-y: auto;
+
 	max-height: calc((var(--authica-vh, 1vh) * 100) - 2 * clamp(12px, 4vw, 32px) - var(--footer-height, 0px));
 }
 
@@ -1051,7 +1064,11 @@ p.authica-remember-me label,
 /* Form Blur Fade */
 .authica-anim-form-blur .authica-form-overlay{
 	opacity: 0;
+
+	/* Keep the overlay shadow while animating blur (filter is not additive). */
 	filter: blur(15px);
+	-webkit-filter: blur(15px);
+
 	animation: authicaFormBlurFade 0.3s ease-out forwards;
 }
 
@@ -1059,8 +1076,10 @@ p.authica-remember-me label,
 	to{
 		opacity: 1;
 		filter: blur(0);
+		-webkit-filter: blur(0);
 	}
 }
+
 
 /* Shared Fade In (used by form + message bars) */
 @keyframes authicaFadeIn{
@@ -1107,8 +1126,9 @@ p.authica-remember-me label,
 	align-items: center;
 	justify-content: center;
 
-	font-family: Arial, sans-serif;
-	font-size: 14px;
+	font-family: var(--authica-message-font-family, Arial), sans-serif;
+	font-size: var(--authica-message-font-size, 14px);
+	line-height: 1.4;
 
 	will-change: opacity, transform;
 }
@@ -1123,9 +1143,8 @@ p.authica-remember-me label,
 #authica-message-bar,
 #authica-message-bar-below{
 	margin: 0;
-	padding: 8px 28px;
+	padding: 8px 16px;
 
-	border: none !important;
 	text-align: center;
 
 	min-width: 60px;
@@ -1172,7 +1191,8 @@ p.authica-remember-me label,
 .authica-captcha-bar.captcha-visible,
 .authica-captcha-bar-below.captcha-visible{
 	opacity: 1;
-	box-shadow: var(--authica-form-shadow);
+	/* No shadow on captcha bar (prevents a visible "ghost" frame in Turnstile Invisible mode). */
+	box-shadow: none;
 	pointer-events: auto;
 }
 
@@ -1182,40 +1202,47 @@ p.authica-remember-me label,
    ========================================================= */
 
 .authica-welcome-style-bubble{
-	background: rgba(255,255,255,0.92);
-	color: #444444;
+	background: var(--authica-message-bg, rgba(255,255,255,0.92));
+	color: var(--authica-message-text-color, #444444);
 	border-radius: 9px;
-	font-weight: 500;
-	box-shadow: var(--authica-form-shadow);
+	font-weight: normal;
+	border: var(--authica-message-border-size, 0px) solid var(--authica-message-border-color, transparent);
+	box-shadow: var(--authica-form-shadow, 0 0 0 transparent);
 }
 
 .authica-welcome-style-banner{
-	background: linear-gradient(90deg, #0064e8 20%, #5fffdc 100%);
-	color: #fff;
+	/* Default = solid white (Customizer can override via Message Background color). */
+	background: var(--authica-message-bg, #ffffff);
+	color: var(--authica-message-text-color, #444444);
 	border-radius: 0 0 18px 18px;
-	font-weight: 500;
-	box-shadow: var(--authica-form-shadow);
+	font-weight: normal;
+	border: var(--authica-message-border-size, 0px) solid var(--authica-message-border-color, transparent);
+	box-shadow: var(--authica-form-shadow, 0 0 0 transparent);
 }
 
 .authica-welcome-style-card{
-	background: #fff;
-	color: #444444;
+	background: var(--authica-message-bg, #fff);
+	color: var(--authica-message-text-color, #444444);
 	border-radius: 50px;
-	box-shadow: var(--authica-form-shadow);
+	border: var(--authica-message-border-size, 0px) solid var(--authica-message-border-color, transparent);
+	box-shadow: var(--authica-form-shadow, 0 0 0 transparent);
 }
 
 .authica-welcome-style-minimal{
-	background: none;
-	font-weight: 400;
-	color: #444444 !important;
+	/* Minimal = text-only. Background control maps to shadow color (not a fill). */
+	background: none !important;
+	font-weight: normal;
+	color: var(--authica-message-text-color, #444444) !important;
+	border: none !important;
 
 	border-radius: 0;
 
+	--authica-message-shadow-color: var(--authica-message-bg, #fff);
 	text-shadow:
-		0 4px 32px #fff,
-		0 2px 16px #fff,
-		0 0 8px #fff,
-		0 0 4px #fff;
+		0 4px 32px var(--authica-message-shadow-color),
+		0 2px 16px var(--authica-message-shadow-color),
+		0 0 8px var(--authica-message-shadow-color),
+		0 0 4px var(--authica-message-shadow-color);
 
 	box-shadow: none !important;
 }
@@ -1277,7 +1304,6 @@ p.authica-remember-me label,
 
 @media (max-width: 540px){
 	.authica-welcome-message{
-		font-size: 1.1em;
 		padding: 0.5em 1em;
 	}
 
@@ -1351,4 +1377,75 @@ p.authica-remember-me label{
 	font-family:
 		var(--authica-footer-font,
 		var(--authica-font-family, system-ui)), sans-serif;
+}
+
+/* Turnstile: prevent parent clipping while the captcha bar is visible */
+.authica-centerer.authica-captcha-overflow{ overflow: visible !important; }
+
+
+/* =========================================================
+   Turnstile: Stable border overlay (draw on .cf-turnstile so it matches widget size)
+   ========================================================= */
+/* =========================================================
+   Turnstile scaling (render at 100%, then shrink to chosen %)
+   - We do NOT scale the captcha bar itself (prevents 74/75/76/77 border drift)
+   - We scale an inner wrapper and size the bar to the scaled dimensions
+   ========================================================= */
+
+.authica-turnstile-box{
+	position: relative;
+	z-index: 1;
+	display: block;
+	line-height: 0;
+}
+
+.authica-turnstile-scale{
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: top left;
+	line-height: 0;
+}
+
+.authica-turnstile-box .cf-turnstile,
+.authica-turnstile-box iframe{
+	display: block;
+	line-height: 0;
+}
+
+/* Turnstile border (scaled-only): draw on the CAPTCHA BAR, aligned to the widget edge.
+	- We render Turnstile at 100% and scale an inner wrapper
+	- Bar has padding: 0 2px (so the widget sits inset by 2px on each side)
+	- This border is drawn at left/right = 2px so it overlays the widget edge,
+	  avoiding "double frame" while still fixing missing-side borders on Firefox. */
+
+.authica-turnstile-scale{ z-index: 1; }
+
+.authica-captcha-bar.authica-ts-scaled::after,
+.authica-captcha-bar-below.authica-ts-scaled::after{
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 2px;
+	right: 2px;
+	border: 1px solid rgba(255,255,255,0.96);
+	border-radius: 2px;
+	pointer-events: none;
+	z-index: 3;
+}
+
+
+/* =========================================================
+   Turnstile: NO borders (user request)
+   - Remove any Authica-added border overlays on captcha bars
+   ========================================================= */
+.authica-captcha-bar::after,
+.authica-captcha-bar-below::after,
+.authica-captcha-bar.authica-ts-scaled::after,
+.authica-captcha-bar-below.authica-ts-scaled::after{
+	content: none !important;
+	display: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
 }

@@ -12,9 +12,16 @@
     'authica_button_radius': 'px',
 	'authica_button_outline': 'px',
     'authica_title_size': 'px',
+    'authica_title_line_height': '',
+    'authica_form_border_radius_tl': 'px',
+    'authica_form_border_radius_tr': 'px',
+    'authica_form_border_radius_br': 'px',
+    'authica_form_border_radius_bl': 'px',
+    // legacy (pre per-corner)
     'authica_form_border_radius': 'px',
     'authica_form_blur_strength': 'px',       // glass: blur in px
     'authica_form_shadow_size': 'px',
+    'authica_form_overlay_border_size': 'px',
 
     // percents
     'authica_button_width_percent': '%',
@@ -27,6 +34,10 @@
     'authica_form_text_shadow_opacity': '%',
     'authica_title_shadow_opacity': '%',
     'authica_logo_shadow_opacity':  '%'
+    ,
+    'authica_form_overlay_border_opacity': '%',
+    'authica_form_shadow_opacity': '%',
+    'authica_message_border_opacity': '%'
   };
 
   // If a setting is 0–1 but you want to **display** percentage, set scale 100 here
@@ -37,13 +48,19 @@
     'authica_form_text_shadow_opacity': 100,
     'authica_title_shadow_opacity': 100,
     'authica_logo_shadow_opacity':  100
+    ,
+    'authica_form_overlay_border_opacity': 100,
+    'authica_form_shadow_opacity': 100,
+    'authica_message_border_opacity': 100
   };
 
   // Optional label decimal overrides (otherwise inferred from input step)
   const DECIMALS_BY_SETTING = {
     'authica_form_overlay_opacity': 0,
     'authica_bg_overlay_opacity':   0,
-    'authica_footer_bg_opacity':    0
+    'authica_footer_bg_opacity':    0,
+    'authica_form_shadow_opacity': 0,
+    'authica_message_border_opacity': 0
   };
 
   function getSettingId($range) {
@@ -65,7 +82,7 @@
     if (du) return du;
 
     // per-setting fallback
-    if (UNIT_BY_SETTING[id]) return UNIT_BY_SETTING[id];
+    if (Object.prototype.hasOwnProperty.call(UNIT_BY_SETTING, id)) return UNIT_BY_SETTING[id];
 
     // heuristic
     if (/percent|opacity|alpha|_pct|_percent/i.test(id)) return '%';

@@ -199,9 +199,7 @@ function authica_captcha_page() {
 								<td>
 									<p class="description authica-desc-medium" style="margin:0;">
 										<strong><?php esc_html_e( 'Important:', 'authica' ); ?></strong>
-										<?php esc_html_e( ' In your Cloudflare Turnstile dashboard, set this site’s widget to ', 'authica' ); ?>
-										<strong><?php esc_html_e( 'Non-interactive', 'authica' ); ?></strong>.
-										<?php esc_html_e( ' Authica uses non-interactive mode for consistent UX.', 'authica' ); ?>
+										<?php esc_html_e( ' In your Cloudflare Turnstile dashboard, this site’s widget can be set to Managed, Non-interactive, or Invisible. Authica works with all three modes. If you switch modes, Cloudflare may take a minute or two to propagate the change.', 'authica' ); ?>
 									</p>
 								</td>
 							</tr>

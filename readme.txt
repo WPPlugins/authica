@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,7 +161,7 @@ This plugin can integrate with Cloudflare Turnstile to protect login, registrati
   - Cloudflare Terms of Service: https://www.cloudflare.com/terms/
 
 • How do I disable it?
-  Turnstile integrations can be disabled at **Authica → Bot Protection**, which stops the
+  Turnstile integrations can be disabled at **Authica → Turnstile & Edge Security**, which stops the
   widget from loading and the verification endpoint from being called.
 
 = jsDelivr (Chart.js fallback, admin-only) =
@@ -192,6 +192,19 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 2.3.2 =
+Released: 2026-03-02
+* Added Messages Font controls (Font Family, Text Color, Font Size slider) for Authica welcome/error messages.
+* Added Messages Background controls (Background Color, Border Color, Border Size slider, Border Opacity slider).
+* Added Overlay Border section to Form Style (Border Color, Border Size slider, Border Opacity slider).
+* Added in Minimal message style, “Background Color” now controls shadow color (Minimal remains font + shadow only).
+* Added Title Text Line Height control (slider) for finer spacing and readability.
+* Added independent Form Overlay corner-radius controls (Top Left/Top Right/Bottom Right/Bottom Left) with live preview support.
+* Fixed and unified Customizer font dropdown lists for more consistent display and behavior.
+* Fixed: Input border thickness no longer resets in live preview when typing or changing border colors.
+* Enforced stronger password rules (minimum length + strength checks) and blocked reusing the current password during password changes/resets.
+* General improvements and bug fixes.
 
 = 2.3.1 =
 Released: 2026-02-25

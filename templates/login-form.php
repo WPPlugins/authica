@@ -78,8 +78,14 @@ if ( ! empty( $authica_google_fonts_url ) ) {
 	<div class="authica-viewport"
 	     style="
             --footer-height: <?php echo esc_html( $authica_footer_enabled ? absint( $authica_footer_height ) . 'px' : '0px' ); ?>;
-            --authica-form-border-radius: <?php echo esc_attr( $authica_form_border_radius ); ?>;
+            --authica-form-border-radius: <?php echo esc_attr( $authica_form_border_radius_css ); ?>;
             --authica-form-shadow: <?php echo esc_attr( $authica_form_shadow ); ?>;
+            --authica-message-font-family: <?php echo esc_attr( $authica_message_font_family ); ?>;
+            --authica-message-font-size: <?php echo absint( $authica_message_font_size ); ?>px;
+            --authica-message-border-size: <?php echo absint( $authica_message_border_size ); ?>px;
+            <?php if ( ! empty( $authica_message_text_color ) ) : ?>--authica-message-text-color: <?php echo esc_attr( $authica_message_text_color ); ?>;<?php endif; ?>
+            <?php if ( ! empty( $authica_message_bg_color ) ) : ?>--authica-message-bg: <?php echo esc_attr( $authica_message_bg_color ); ?>;<?php endif; ?>
+            <?php if ( ! empty( $authica_message_border_rgba ) ) : ?>--authica-message-border-color: <?php echo esc_attr( $authica_message_border_rgba ); ?>;<?php endif; ?>
          ">
 
 		<div class="authica-overlay-bg"
@@ -122,6 +128,7 @@ if ( ! empty( $authica_google_fonts_url ) ) {
                            color: <?php echo esc_attr( $authica_title_color ); ?>;
                            font-family: '<?php echo esc_attr( $authica_title_font ); ?>', sans-serif;
                            font-size: <?php echo absint( $authica_title_size ); ?>px;
+                           line-height: <?php echo esc_attr( $authica_title_line_height ); ?>;
                            margin-block: <?php echo absint( $authica_title_margin ); ?>px;  /* top & bottom */
                            margin-inline: 0;                                               /* left & right */
                            padding-block-end: <?php echo absint( $authica_title_padding ); ?>px;
@@ -288,6 +295,7 @@ if ( ! empty( $authica_google_fonts_url ) ) {
                                    color: <?php echo esc_attr( $authica_title_color ); ?>;
                                    font-family: '<?php echo esc_attr( $authica_title_font ); ?>', sans-serif;
                                    font-size: <?php echo absint( $authica_title_size ); ?>px;
+                                   line-height: <?php echo esc_attr( $authica_title_line_height ); ?>;
                                    margin-block: <?php echo absint( $authica_title_margin ); ?>px;
                                    margin-inline: 0;
                                    padding-block-end: <?php echo absint( $authica_title_padding ); ?>px;
@@ -393,6 +401,7 @@ if ( ! empty( $authica_google_fonts_url ) ) {
                            color: <?php echo esc_attr( $authica_title_color ); ?>;
                            font-family: '<?php echo esc_attr( $authica_title_font ); ?>', sans-serif;
                            font-size: <?php echo absint( $authica_title_size ); ?>px;
+                           line-height: <?php echo esc_attr( $authica_title_line_height ); ?>;
                            margin-block: <?php echo absint( $authica_title_margin ); ?>px;  /* top & bottom */
                            margin-inline: 0;                                               /* left & right */
                            padding-block-end: <?php echo absint( $authica_title_padding ); ?>px;
@@ -458,6 +467,7 @@ if ( ! empty( $authica_google_fonts_url ) ) {
                            color: <?php echo esc_attr( $authica_title_color ); ?>;
                            font-family: '<?php echo esc_attr( $authica_title_font ); ?>', sans-serif;
                            font-size: <?php echo absint( $authica_title_size ); ?>px;
+                           line-height: <?php echo esc_attr( $authica_title_line_height ); ?>;
                            margin-block: <?php echo absint( $authica_title_margin ); ?>px;  /* top & bottom */
                            margin-inline: 0;                                               /* left & right */
                            padding-block-end: <?php echo absint( $authica_title_padding ); ?>px;
@@ -513,6 +523,7 @@ if ( ! empty( $authica_google_fonts_url ) ) {
                            color: <?php echo esc_attr( $authica_title_color ); ?>;
                            font-family: '<?php echo esc_attr( $authica_title_font ); ?>', sans-serif;
                            font-size: <?php echo absint( $authica_title_size ); ?>px;
+                           line-height: <?php echo esc_attr( $authica_title_line_height ); ?>;
                            margin-block: <?php echo absint( $authica_title_margin ); ?>px;  /* top & bottom */
                            margin-inline: 0;                                               /* left & right */
                            padding-block-end: <?php echo absint( $authica_title_padding ); ?>px;
