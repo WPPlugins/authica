@@ -226,23 +226,37 @@ function authica_captcha_page() {
 									<label for="authica_turnstile_secret_key"><?php esc_html_e( 'Turnstile Secret Key', 'authica' ); ?></label>
 								</th>
 								<td>
-									<input type="password"
-									       id="authica_turnstile_secret_key"
-									       class="regular-text authica-saas-input"
-									       value="<?php echo esc_attr( $demo_secret_key ); ?>"
-									       disabled aria-disabled="true">
-									<p class="description" style="margin:6px 0 0 0;">
-										<?php esc_html_e( 'Your secret key is used for server-side verification. Keep it safe!', 'authica' ); ?>
-									</p>
+									<div class="authica-keys-flex">
+										<div class="authica-keys-left">
+											<input type="password"
+											       id="authica_turnstile_secret_key"
+											       class="regular-text authica-saas-input"
+											       value="<?php echo esc_attr( $demo_secret_key ); ?>"
+											       disabled aria-disabled="true">
+											<p class="description" style="margin:6px 0 0 0;">
+												<?php esc_html_e( 'Your secret key is used for server-side verification. Keep it safe!', 'authica' ); ?>
+											</p>
 
-									<p style="margin:10px 0 0 0;">
-										<button type="button" class="button" disabled aria-disabled="true"><?php esc_html_e( 'Check keys', 'authica' ); ?></button>
-										<span class="authica-check-result" style="margin-left:8px;color:#565656;"><?php esc_html_e( 'Demo only', 'authica' ); ?></span>
-									</p>
+											<p style="margin:10px 0 0 0;">
+												<button type="button" class="button" disabled aria-disabled="true"><?php esc_html_e( 'Check keys', 'authica' ); ?></button>
+												<span class="authica-check-result" style="margin-left:8px;color:#565656;"><?php esc_html_e( 'Demo only', 'authica' ); ?></span>
+											</p>
 
-									<p class="description" style="margin:6px 0 0 0;">
-										<?php esc_html_e( 'Press "Check keys" to render a non-interactive Turnstile widget and validate this Site Key + Secret Key pair.', 'authica' ); ?>
-									</p>
+											<p class="description" style="margin:6px 0 0 0;">
+												<?php esc_html_e( 'Press "Check keys" to render a non-interactive Turnstile widget and validate this Site Key + Secret Key pair.', 'authica' ); ?>
+											</p>
+										</div>
+
+										<div class="authica-keys-right">
+											<?php $authica_keys_scale = 1.0; ?>
+											<div id="authica-keys-scale-outer" style="width: <?php echo esc_attr( (string) ceil( 300 * $authica_keys_scale ) ); ?>px; height: <?php echo esc_attr( (string) ceil( 65 * $authica_keys_scale ) ); ?>px;">
+												<div id="authica-keys-scale-wrap" style="transform: scale(<?php echo esc_attr( sprintf( '%.2f', $authica_keys_scale ) ); ?>); transform-origin: 0 0;">
+													<div id="authica-keys-test-widget"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+
 								</td>
 							</tr>
 

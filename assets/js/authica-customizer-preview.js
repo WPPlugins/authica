@@ -268,6 +268,17 @@
       void welcome.offsetWidth;
       welcome.classList.add(animationMap[animationKey]);
     }
+
+    // Style switches (for example soft bubble -> minimal) can change the bar's
+    // effective height immediately. Reposition now and again on the next frame
+    // so the active GAP applies without waiting for the gap slider to fire.
+    try { window.positionAuthicaUIBars && window.positionAuthicaUIBars({ animate: false, force: true }); } catch (e) {}
+    try {
+      window.requestAnimationFrame(function () {
+        try { window.positionAuthicaUIBars && window.positionAuthicaUIBars({ animate: false, force: true }); } catch (e) {}
+      });
+    } catch (e) {}
+
     if (welcomeTimeout) clearTimeout(welcomeTimeout);
     welcomeTimeout = setTimeout(() => {
       if (animationMap[animationKey]) welcome.classList.remove(animationMap[animationKey]);
@@ -325,6 +336,11 @@
     // Base preview text – same for both
     activeBar.textContent = 'Message is enabled';
 
+    // Ensure bars are positioned immediately when switching position (top/below)
+    // so the current GAP applies without requiring another control change.
+    try { window.positionAuthicaUIBars && window.positionAuthicaUIBars({ animate: false, force: true }); } catch (e) {}
+
+
     // Reset + apply error styling only when previewing error
     activeBar.classList.remove('authica-message-error');
     if (mode === 'error') {
@@ -340,6 +356,39 @@
       getValsAndReplay(source);
     });
   }
+
+  // Ensure a message preview is visible while adjusting message controls.
+  // Used by the GAP slider and other message appearance controls.
+  function ensureMessagePreviewVisible() {
+    const topBar = document.getElementById('authica-message-bar');
+    const belowBar = document.getElementById('authica-message-bar-below');
+
+    // If a preview message is already visible, don't override it.
+    const isVisible = (bar) => {
+      if (!bar) return false;
+      const txt = (bar.textContent || '').trim();
+      // display:none is used by our resetAllBars().
+      return bar.style.display !== 'none' && txt.length > 0 && !bar.classList.contains('authica-hide');
+    };
+    if (isVisible(topBar) || isVisible(belowBar)) return;
+
+    const anim  = val('authica_welcome_animation', 'none');
+    const style = val('authica_welcome_style', 'bubble');
+    const pos   = val('authica_welcome_position', 'top');
+
+    const barId = (pos === 'below') ? 'authica-message-bar-below' : 'authica-message-bar';
+    const bar   = document.getElementById(barId);
+    if (!bar) return;
+
+    // Minimal preview: show the message and run the usual animation/auto-hide.
+    bar.style.display = '';
+    bar.textContent = 'Message is enabled';
+    try { window.positionAuthicaUIBars && window.positionAuthicaUIBars({ animate: false, force: true }); } catch (e) {}
+    replayWelcomeMessage(anim, style, pos);
+  }
+
+  // Back-compat alias (older builds referenced this name for the GAP slider)
+  const ensureMessagePreviewVisibleForGap = ensureMessagePreviewVisible;
 
   
   function syncAuthicaMessagesProp(prop, value) {
@@ -381,7 +430,27 @@
   });
 
 
-  api('authica_welcome_enable', function (s) {
+  
+  api('authica_messages_gap', function (s) {
+    const apply = function (v, silent) {
+      let g = parseInt(v, 10);
+      if (!isFinite(g)) g = 40;
+      if (g < 20) g = 20;
+      if (g > 100) g = 100;
+      syncAuthicaMessagesProp('messages_gap', g);
+      if (!silent) {
+        // Ensure something is visible while the user is adjusting the gap.
+        ensureMessagePreviewVisibleForGap();
+        // Apply immediately while dragging; form-switch animations are handled elsewhere.
+        // Force reposition even if a bar is in its entrance animation lock window.
+        try { window.positionAuthicaUIBars && window.positionAuthicaUIBars({ animate: false, force: true }); } catch (e) {}
+      }
+    };
+    apply(s.get(), true);
+    s.bind(function (v) { apply(v, false); });
+  });
+
+api('authica_welcome_enable', function (s) {
     s.bind(function (enabled) {
       syncAuthicaMessagesProp('welcome_enabled', !!enabled);
       authicaLastMessagePreviewSource = 'welcome';
@@ -429,7 +498,8 @@
     s.bind(function (px) {
       const n = parseInt(px, 10);
       setAuthicaMessageVar('--authica-message-font-size', (isNaN(n) ? 14 : n) + 'px');
-          scheduleWelcomePreview();
+	  // Show a message while adjusting size so users see the effect immediately.
+	  ensureMessagePreviewVisible();
 });
   });
 
@@ -443,7 +513,8 @@
   api('authica_message_bg_color', function (s) {
     s.bind(function (c) {
       setAuthicaMessageVar('--authica-message-bg', c || '');
-          scheduleWelcomePreview();
+	  // Show a message while adjusting background so users see the effect immediately.
+	  ensureMessagePreviewVisible();
 });
   });
 
@@ -472,7 +543,11 @@ function updateAuthicaMessageBorder() {
   }
 }
 ['authica_message_border_color','authica_message_border_size','authica_message_border_opacity']
-  .forEach(id => api(id, s => s.bind(function () { updateAuthicaMessageBorder(); scheduleWelcomePreview(); })));
+  .forEach(id => api(id, s => s.bind(function () {
+	updateAuthicaMessageBorder();
+	// Show a message while adjusting border settings so users see the effect immediately.
+	ensureMessagePreviewVisible();
+  })));
 
   // --- Form radius (per-corner) ------------------------------------
   // NOTE: do NOT gate bindings behind api.has(). In the Customizer preview
@@ -1523,14 +1598,14 @@ function updateAuthicaMessageBorder() {
 	function disableSocialLoginClicks() {
 		if (!isAuthicaCustomizerPreview()) return;
 
-		// Optional: add a class for styling (cursor, opacity, etc.)
+		// Keep buttons visually enabled in the preview; we cancel navigation below.
 		document.querySelectorAll('.authica-social-btn').forEach(function (a) {
-			a.setAttribute('aria-disabled', 'true');
+			a.classList.remove('is-disabled');
+			a.removeAttribute('aria-disabled');
+			a.removeAttribute('disabled');
 			a.setAttribute('data-authica-disabled', '1');
-			a.classList.add('is-disabled');
 			// Keep href so hover/tooltips still work; we cancel clicks below.
-			// Also remove from tab order (optional):
-			a.setAttribute('tabindex', '-1');
+			// Keep tabindex intact so the buttons *look* enabled in the preview.
 		});
 
 		// Capture-phase click cancel (prevents navigation 100%)

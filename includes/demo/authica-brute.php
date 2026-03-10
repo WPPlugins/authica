@@ -90,7 +90,14 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 		$demo_xmlrpc_remove_rsd_link        = 0;
 
 		// Demo list (render-only).
-		$username_lines = array(); // empty demo by default (shows empty row)
+		$username_lines = array(
+			'admin',
+			'administrator',
+			'wpadmin',
+			'webmaster',
+			'support',
+			'root',
+		);
 		$username_usernames_raw = implode( "\n", $username_lines );
 
 		// Render pro-active class safely (demo will usually be free, but keep your class logic).
@@ -100,7 +107,7 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 		$notice_html = '';
 
 		?>
-		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo <?php echo esc_attr( $is_pro_class ); ?>">
+		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo authica-saas-page--brute <?php echo esc_attr( $is_pro_class ); ?>">
 
 			<div class="authica-saas-header authica-saas-pagehead">
 				<div class="authica-saas-header__left authica-saas-pagehead__left">

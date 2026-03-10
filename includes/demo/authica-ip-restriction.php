@@ -45,6 +45,178 @@ add_action( 'admin_head', function () {
 	</style>';
 } );
 
+
+
+if ( ! function_exists( 'authica_demo_ipr_get_preview_page_count' ) ) {
+	/**
+	 * Get static preview paging data for demo tables.
+	 *
+	 * @param int $items_count Number of real items.
+	 * @param int $page_size  Preview page size.
+	 * @return int
+	 */
+	function authica_demo_ipr_get_preview_page_count( $items_count, $page_size = 50 ) {
+		$items_count = max( 0, (int) $items_count );
+		$page_size   = max( 1, (int) $page_size );
+
+		return max( 1, (int) ceil( $items_count / $page_size ) );
+	}
+}
+
+if ( ! function_exists( 'authica_demo_ipr_render_fixed_rows' ) ) {
+	/**
+	 * Render disabled Pro-style fixed rows for the demo IP Restriction tables.
+	 *
+	 * @param array  $list        Source rows.
+	 * @param int    $page_size   Preview page size.
+	 * @param int    $columns     Allow: 2, Deny: 5, Stealth: 4.
+	 * @param string $textarea_id Hidden textarea identifier.
+	 * @param array  $opts        Optional arguments.
+	 */
+	function authica_demo_ipr_render_fixed_rows( $list, int $page_size = 50, int $columns = 2, string $textarea_id = '', array $opts = array() ): void {
+		$page_size  = max( 1, (int) $page_size );
+		$columns    = (int) $columns;
+		$is_deny    = ( $columns >= 5 );
+		$is_stealth = ! empty( $opts['stealth'] );
+
+		$entries = array();
+
+		if ( $is_deny ) {
+			if ( is_array( $list ) ) {
+				foreach ( $list as $pattern => $meta ) {
+					$pattern = trim( (string) $pattern );
+					if ( '' === $pattern ) {
+						continue;
+					}
+					$entries[] = array(
+						'pattern' => $pattern,
+						'meta'    => is_array( $meta ) ? $meta : array(),
+					);
+				}
+			}
+		} elseif ( $is_stealth ) {
+			if ( is_array( $list ) ) {
+				foreach ( $list as $ip => $meta ) {
+					$ip = trim( (string) $ip );
+					if ( '' === $ip ) {
+						continue;
+					}
+					$entries[] = array(
+						'ip'   => $ip,
+						'meta' => is_array( $meta ) ? $meta : array(),
+					);
+				}
+			}
+		} else {
+			if ( is_array( $list ) ) {
+				foreach ( $list as $pattern ) {
+					$pattern = trim( (string) $pattern );
+					if ( '' === $pattern ) {
+						continue;
+					}
+					$entries[] = array(
+						'pattern' => $pattern,
+					);
+				}
+			}
+		}
+
+		$entries = array_slice( $entries, 0, $page_size );
+		$count   = count( $entries );
+		$total   = ( $count < $page_size ) ? max( 1, $count + 1 ) : max( 1, $count );
+
+		for ( $i = 0; $i < $total; $i++ ) {
+			$is_filled = ( $i < $count );
+			$is_edit   = ( ! $is_filled && $i === $count );
+			$is_pad    = ( ! $is_filled && ! $is_edit );
+
+			$row_class = array();
+			if ( ! $is_deny && ! $is_stealth ) {
+				$row_class[] = 'authica-allow-row';
+			}
+			if ( $is_edit ) {
+				$row_class[] = 'authica-ipr-row--edit';
+			} elseif ( $is_pad ) {
+				$row_class[] = 'authica-ipr-row--pad';
+			}
+
+			echo '<tr class="' . esc_attr( trim( implode( ' ', $row_class ) ) ) . '">';
+
+			if ( $is_deny ) {
+				if ( $is_filled ) {
+					$pattern = (string) $entries[ $i ]['pattern'];
+					$meta    = (array) $entries[ $i ]['meta'];
+					$is_brute = ( isset( $meta['source'] ) && 'brute' === $meta['source'] );
+					$added_ts = isset( $meta['added'] ) ? (int) $meta['added'] : 0;
+					$added_str = $added_ts ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $added_ts, wp_timezone() ) : '—';
+					$expires_str = '—';
+					$retention_hours = isset( $opts['retention_hours'] ) ? (int) $opts['retention_hours'] : 0;
+					if ( $is_brute && $retention_hours > 0 && $added_ts > 0 ) {
+						$expires_ts  = $added_ts + ( HOUR_IN_SECONDS * $retention_hours );
+						$expires_str = wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $expires_ts, wp_timezone() );
+					}
+
+					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">';
+					echo '  <input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" />';
+					echo '</td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $pattern ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'Source', 'authica' ) . '">' . ( $is_brute ? esc_html__( 'Brute Force Protection', 'authica' ) : esc_html__( 'Manual / Import', 'authica' ) ) . '</td>';
+					echo '<td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">' . esc_html( $added_str ) . '</td>';
+					echo '<td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">' . esc_html( $expires_str ) . '</td>';
+				} elseif ( $is_edit ) {
+					echo '<td class="authica-ipr-col-actions authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'Source', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">&nbsp;</td>';
+				} else {
+					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">&nbsp;</td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Source', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">&nbsp;</td>';
+				}
+			} elseif ( $is_stealth ) {
+				if ( $is_filled ) {
+					$ip      = (string) $entries[ $i ]['ip'];
+					$meta    = (array) $entries[ $i ]['meta'];
+					$added_ts = isset( $meta['added'] ) ? (int) $meta['added'] : 0;
+					$dur_h    = isset( $meta['duration'] ) ? (int) $meta['duration'] : ( isset( $opts['default_hours'] ) ? (int) $opts['default_hours'] : 24 );
+					$added_str = $added_ts ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $added_ts, wp_timezone() ) : '—';
+					$expires_str = '—';
+					if ( $added_ts > 0 && $dur_h > 0 ) {
+						$expires_ts  = $added_ts + ( $dur_h * HOUR_IN_SECONDS );
+						$expires_str = wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $expires_ts, wp_timezone() );
+					}
+
+					echo '<td class="authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input authica-stealth-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $ip ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">' . esc_html( $added_str ) . '</td>';
+					echo '<td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">' . esc_html( $expires_str ) . '</td>';
+				} elseif ( $is_edit ) {
+					echo '<td class="authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input authica-stealth-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">&nbsp;</td>';
+				} else {
+					echo '<td class="authica-ipr-col-check">&nbsp;</td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">&nbsp;</td>';
+				}
+			} else {
+				if ( $is_filled ) {
+					$pattern = (string) $entries[ $i ]['pattern'];
+					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">';
+					echo '  <input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" />';
+					echo '</td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $pattern ) . '" disabled="disabled" aria-disabled="true" /></td>';
+				} elseif ( $is_edit ) {
+					echo '<td class="authica-ipr-col-actions authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></td>';
+				} else {
+					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">&nbsp;</td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '">&nbsp;</td>';
+				}
+			}
+
+			echo '</tr>';
+		}
+	}
+}
+
 /* --------------------------------------------------------------
  * Settings page callback (UI only).
  * -------------------------------------------------------------- */
@@ -63,96 +235,57 @@ function authica_ip_restriction_page() {
 		$current_ip = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
 	}
 
-	$allow_raw = (string) get_option( 'authica_ip_allow_list', '' );
-	$deny_raw  = (string) get_option( 'authica_ip_deny_list', '' );
+	// Demo preview data only. Never expose the site's real stored lists here.
+	$demo_now = time();
 
-	$allow_rows = preg_split( '/\r\n|\r|\n/', $allow_raw );
-	$allow_rows = is_array( $allow_rows ) ? $allow_rows : array();
-	$allow_rows = array_values(
-		array_filter(
-			array_map(
-				static function ( $line ) {
-					return trim( (string) $line );
-				},
-				$allow_rows
-			),
-			static function ( $line ) {
-				return '' !== $line;
-			}
-		)
+	$allow_rows = array(
+		'203.0.113.25',
+		'203.0.113.0/24',
+		'198.51.100.42',
+		'2001:db8:100::/48',
+	);
+	$allow_raw  = implode( "\n", $allow_rows );
+
+	$deny_patterns = array(
+		'198.51.100.77',
+		'198.51.100.0/24',
+		'203.0.113.190',
+		'2001:db8:200::25',
+	);
+	$deny_raw      = implode( "\n", $deny_patterns );
+
+	$brute_meta = array(
+		'198.51.100.77'   => array(
+			'source' => 'brute',
+			'added'  => $demo_now - ( 2 * HOUR_IN_SECONDS ),
+		),
+		'203.0.113.190'   => array(
+			'source' => 'brute',
+			'added'  => $demo_now - ( 9 * HOUR_IN_SECONDS ),
+		),
+		'2001:db8:200::25' => array(
+			'source' => 'brute',
+			'added'  => $demo_now - ( 30 * MINUTE_IN_SECONDS ),
+		),
 	);
 
-	$deny_patterns = preg_split( '/\r\n|\r|\n/', $deny_raw );
-	$deny_patterns = is_array( $deny_patterns ) ? $deny_patterns : array();
-	$deny_patterns = array_values(
-		array_filter(
-			array_map(
-				static function ( $line ) {
-					return trim( (string) $line );
-				},
-				$deny_patterns
-			),
-			static function ( $line ) {
-				return '' !== $line;
-			}
-		)
+	$retention_hours = 24;
+	$default_hours   = 24;
+
+	$stealth_rows = array(
+		'203.0.113.88'    => array(
+			'added'    => $demo_now - ( 35 * MINUTE_IN_SECONDS ),
+			'duration' => 12,
+		),
+		'198.51.100.201'  => array(
+			'added'    => $demo_now - ( 3 * HOUR_IN_SECONDS ),
+			'duration' => 24,
+		),
+		'2001:db8:404::9' => array(
+			'added'    => $demo_now - ( 50 * MINUTE_IN_SECONDS ),
+			'duration' => 6,
+		),
 	);
-
-	$brute_meta = get_option( 'authica_brute_deny_meta', array() );
-	if ( ! is_array( $brute_meta ) ) {
-		$brute_meta = array();
-	}
-
-	$retention_hours = (int) get_option( 'authica_brute_retention_days', 6 );
-
-	$stealth_meta = get_option( 'authica_stealth_404_meta', array() );
-	if ( ! is_array( $stealth_meta ) ) {
-		$stealth_meta = array();
-	}
-
-	$default_hours = (int) get_option( 'authica_stealth_404_duration', 24 );
-	$default_hours = max( 0, $default_hours );
-
-	$now         = time();
-	$stealth_rows = array();
-
-	// Build Stealth rows (display-only; do not modify options).
-	foreach ( $stealth_meta as $ip => $data ) {
-		$ip = trim( (string) $ip );
-		if ( '' === $ip ) {
-			continue;
-		}
-
-		$added = 0;
-		$hours = $default_hours;
-
-		if ( is_array( $data ) ) {
-			if ( isset( $data['added'] ) ) {
-				$added = (int) $data['added'];
-			} elseif ( isset( $data['first_seen'] ) ) {
-				$added = (int) $data['first_seen'];
-			}
-
-			if ( isset( $data['duration'] ) ) {
-				$hours = max( 0, (int) $data['duration'] );
-			}
-		} elseif ( is_numeric( $data ) ) {
-			$added = (int) $data;
-		}
-
-		// Filter expired for display.
-		if ( $added > 0 && $hours > 0 ) {
-			$expires_ts = $added + ( $hours * HOUR_IN_SECONDS );
-			if ( $expires_ts <= $now ) {
-				continue;
-			}
-		}
-
-		$stealth_rows[ $ip ] = array(
-			'added'    => $added,
-			'duration' => $hours,
-		);
-	}
 
 	// Minimal matcher (display-only).
 	$match_pattern = static function ( $ip, $pattern ) : bool {
@@ -251,7 +384,21 @@ function authica_ip_restriction_page() {
 	$panel_card = 'authica-saas-card authica-saas-card--plain authica-saas-card--panel';
 
 	?>
-	<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo">
+	<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo authica-saas-page--ip-restriction">
+
+		<style>
+			.wrap.authica-saas-page--demo.authica-saas-page--ip-restriction #authica-allow-meta-table tbody tr:nth-child(n+11),
+			.wrap.authica-saas-page--demo.authica-saas-page--ip-restriction #authica-deny-meta-table tbody tr:nth-child(n+11),
+			.wrap.authica-saas-page--demo.authica-saas-page--ip-restriction #authica-stealth-table tbody tr:nth-child(n+11) {
+				display: table-row;
+			}
+
+			.wrap.authica-saas-page--demo.authica-saas-page--ip-restriction #authica-allow-meta-table tbody tr:nth-child(n+52),
+			.wrap.authica-saas-page--demo.authica-saas-page--ip-restriction #authica-deny-meta-table tbody tr:nth-child(n+52),
+			.wrap.authica-saas-page--demo.authica-saas-page--ip-restriction #authica-stealth-table tbody tr:nth-child(n+52) {
+				display: none;
+			}
+		</style>
 
 		<!-- Page header (unchanged layout) -->
 		<div class="authica-saas-header authica-saas-pagehead">
@@ -456,248 +603,264 @@ function authica_ip_restriction_page() {
 
 			<?php elseif ( 'allow' === $tab ) : ?>
 
-				<div class="<?php echo esc_attr( $panel_card ); ?>">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Allow List', 'authica' ); ?></h2>
-					<p class="authica-saas-help">
-						<?php esc_html_e( 'One IP address or CIDR range per row.', 'authica' ); ?>
-					</p>
+					<div class="<?php echo esc_attr( $panel_card ); ?>">
+						<h2 class="authica-saas-h2"><?php esc_html_e( 'Allow List', 'authica' ); ?></h2>
+						<p class="authica-saas-help">
+							<?php if ( ! empty( $current_ip ) ) : ?>
+								<?php $policy = get_option( 'authica_ip_default_policy', 'allow' ); ?>
+								<span class="authica-ipr-currentip-note">
+									<?php esc_html_e( 'Your current IP appears to be', 'authica' ); ?>
+									<code class="authica-ipr-ipchip"><?php echo esc_html( $current_ip ); ?></code>.
+									<?php if ( 'deny' === $policy ) : ?>
+										<?php esc_html_e( 'Make sure it stays allowed.', 'authica' ); ?>
+									<?php else : ?>
+										<?php esc_html_e( 'Make sure it stays allowed if you switch the default policy to "Deny".', 'authica' ); ?>
+									<?php endif; ?>
+								</span>
+								<br />
+							<?php endif; ?>
 
-					<div class="authica-saas-tablewrap">
-						<table id="authica-allow-meta-table" class="widefat striped authica-saas-table authica-deny-meta-table" data-min-empty="1">
-							<thead>
-								<tr>
-									<th><?php esc_html_e( 'IP / CIDR', 'authica' ); ?></th>
-									<th class="authica-ipr-col-actions"><?php esc_html_e( 'Actions', 'authica' ); ?></th>
-								</tr>
-							</thead>
+							<?php esc_html_e( 'Type directly into the table. A new empty row appears automatically. Use Save Changes to apply.', 'authica' ); ?>
+							<br />
+							<?php esc_html_e( 'Examples: 203.0.113.5, 203.0.113.0/24, 2001:db8::/48.', 'authica' ); ?>
+						</p>
 
-							<tbody>
-								<?php
-								$min_rows  = 20;
-								$entries   = array();
-								foreach ( $allow_rows as $pattern ) {
-									$pattern = trim( (string) $pattern );
-									if ( '' === $pattern ) {
-										continue;
-									}
-									$entries[] = $pattern;
-								}
+						<div class="authica-saas-actions authica-ipr-toolbar authica-ipr-toolbar--top" data-table="authica-allow-meta-table">
+							<button type="button" class="button authica-ipr-btn authica-ipr-addrow" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Add', 'authica' ); ?>">
+								<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+								<span class="authica-ipr-btn__label"><?php esc_html_e( 'Add', 'authica' ); ?></span>
+							</button>
 
-								$count = count( $entries );
-								$total = max( $min_rows, $count );
+							<button type="button" class="button authica-ipr-btn authica-ipr-delrows" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Delete selected', 'authica' ); ?>">
+								<span class="dashicons dashicons-trash" aria-hidden="true"></span>
+								<span class="authica-ipr-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span>
+							</button>
+						</div>
 
-								for ( $i = 0; $i < $total; $i++ ) {
-									$is_filled = ( $i < $count );
-									$is_edit   = ( ! $is_filled && $i === $count );
-
-									echo '<tr class="authica-allow-row">';
-
-									if ( $is_filled ) {
-										$val = (string) $entries[ $i ];
-										echo '<td><input type="text" class="authica-deny-input" data-authica-list="authica_ip_allow_list" value="' . esc_attr( $val ) . '" disabled="disabled" aria-disabled="true" /></td>';
-										echo '<td class="authica-ipr-col-actions">';
-										echo '  <button type="button" class="button-link authica-deny-add authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="' . esc_attr__( 'Add row', 'authica' ) . '"><span class="dashicons dashicons-plus-alt2"></span></button>';
-										echo '  <button type="button" class="button-link authica-deny-del authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="' . esc_attr__( 'Remove row', 'authica' ) . '"><span class="dashicons dashicons-trash"></span></button>';
-										echo '</td>';
-									} elseif ( $is_edit ) {
-										echo '<td><input type="text" class="authica-deny-input" data-authica-list="authica_ip_allow_list" value="" disabled="disabled" aria-disabled="true" /></td>';
-										echo '<td class="authica-ipr-col-actions">';
-										echo '  <button type="button" class="button-link authica-deny-add authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="' . esc_attr__( 'Add row', 'authica' ) . '"><span class="dashicons dashicons-plus-alt2"></span></button>';
-										echo '  <button type="button" class="button-link authica-deny-del authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="' . esc_attr__( 'Remove row', 'authica' ) . '"><span class="dashicons dashicons-trash"></span></button>';
-										echo '</td>';
-									} else {
-										echo '<td>&nbsp;</td><td class="authica-ipr-col-actions">&nbsp;</td>';
-									}
-
-									echo '</tr>';
-								}
-								?>
-							</tbody>
-						</table>
-					</div>
-
-					<textarea id="authica_ip_allow_list" name="authica_ip_allow_list" rows="8" cols="50" style="display:none;" disabled="disabled" aria-disabled="true"><?php
-						echo esc_textarea( $allow_raw );
-					?></textarea>
-
-					<!-- Save button intentionally removed for demo -->
-				</div>
-
-			<?php elseif ( 'deny' === $tab ) : ?>
-
-				<div class="<?php echo esc_attr( $panel_card ); ?>">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Deny List', 'authica' ); ?></h2>
-					<p class="authica-saas-help">
-						<?php esc_html_e( 'IPs and CIDR ranges in the deny list are always blocked, regardless of the default policy.', 'authica' ); ?>
-					</p>
-
-					<div class="authica-saas-tablewrap">
-						<table
-							id="authica-deny-meta-table"
-							class="widefat striped authica-saas-table authica-deny-meta-table"
-							data-min-empty="1"
-							data-manual-label="<?php echo esc_attr__( 'Manual / Import', 'authica' ); ?>"
-						>
-							<thead>
-								<tr>
-									<th><?php esc_html_e( 'IP / CIDR', 'authica' ); ?></th>
-									<th><?php esc_html_e( 'Source', 'authica' ); ?></th>
-									<th><?php esc_html_e( 'Added on', 'authica' ); ?></th>
-									<th><?php esc_html_e( 'Auto-expires', 'authica' ); ?></th>
-									<th class="authica-ipr-col-actions"><?php esc_html_e( 'Actions', 'authica' ); ?></th>
-								</tr>
-							</thead>
-
-							<tbody>
-								<?php
-								$rendered = 0;
-
-								if ( ! empty( $deny_patterns ) ) :
-									foreach ( $deny_patterns as $pattern ) :
-										$pattern = trim( (string) $pattern );
-										if ( '' === $pattern ) {
-											continue;
-										}
-
-										$rendered++;
-
-										$is_brute = ( isset( $brute_meta[ $pattern ] ) && is_array( $brute_meta[ $pattern ] ) );
-
-										$added_ts  = 0;
-										if ( $is_brute && isset( $brute_meta[ $pattern ]['added'] ) ) {
-											$added_ts = (int) $brute_meta[ $pattern ]['added'];
-										}
-
-										$added_str = $added_ts
-											? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $added_ts, wp_timezone() )
-											: '—';
-
-										$expires_str = '—';
-										if ( $is_brute && $retention_hours > 0 && $added_ts > 0 ) {
-											$expires_ts  = $added_ts + ( HOUR_IN_SECONDS * $retention_hours );
-											$expires_str = wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $expires_ts, wp_timezone() );
-										}
-										?>
-										<tr>
-											<td><input type="text" class="authica-deny-input" value="<?php echo esc_attr( $pattern ); ?>" disabled="disabled" aria-disabled="true" /></td>
-											<td><?php echo $is_brute ? esc_html__( 'Brute Force Protection', 'authica' ) : esc_html__( 'Manual / Import', 'authica' ); ?></td>
-											<td><?php echo esc_html( $added_str ); ?></td>
-											<td><?php echo esc_html( $expires_str ); ?></td>
-											<td class="authica-ipr-col-actions">
-												<button type="button" class="button-link authica-deny-add authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Add row', 'authica' ); ?>">
-													<span class="dashicons dashicons-plus-alt2"></span>
-												</button>
-												<button type="button" class="button-link authica-deny-del authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Remove row', 'authica' ); ?>">
-													<span class="dashicons dashicons-trash"></span>
-												</button>
-											</td>
-										</tr>
-										<?php
-									endforeach;
-								endif;
-
-								$min_rows = 20;
-								$pad      = max( 0, $min_rows - $rendered );
-
-								for ( $i = 0; $i < $pad; $i++ ) :
-									?>
-									<tr class="authica-deny-row authica-deny-row--empty <?php echo ( 0 === $i ) ? 'authica-deny-row--control' : ''; ?>">
-										<td><input type="text" class="authica-deny-input" value="" disabled="disabled" aria-disabled="true" /></td>
-										<td>&nbsp;</td>
-										<td>&nbsp;</td>
-										<td>&nbsp;</td>
-										<td class="authica-ipr-col-actions">
-											<?php if ( 0 === $i ) : ?>
-												<button type="button" class="button-link authica-deny-add authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Add row', 'authica' ); ?>">
-													<span class="dashicons dashicons-plus-alt2"></span>
-												</button>
-												<button type="button" class="button-link authica-deny-del authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Remove row', 'authica' ); ?>">
-													<span class="dashicons dashicons-trash"></span>
-												</button>
-											<?php else : ?>
-												&nbsp;
-											<?php endif; ?>
-										</td>
-									</tr>
-								<?php endfor; ?>
-							</tbody>
-						</table>
-					</div>
-
-					<textarea id="authica_ip_deny_list" name="authica_ip_deny_list" rows="8" cols="50" style="display:none;" disabled="disabled" aria-disabled="true"><?php
-						echo esc_textarea( $deny_raw );
-					?></textarea>
-
-					<!-- Save button intentionally removed for demo -->
-				</div>
-
-			<?php else : /* stealth */ ?>
-
-				<div class="<?php echo esc_attr( $panel_card ); ?>">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Stealth 404 List', 'authica' ); ?></h2>
-					<p class="authica-saas-help">
-						<?php esc_html_e( 'These IPs are temporarily protected by Stealth 404. You can remove an IP manually using the trash icon.', 'authica' ); ?>
-					</p>
-
-					<div class="authica-saas-tablewrap">
-						<table class="widefat striped authica-saas-table">
-							<thead>
-								<tr>
-									<th><?php esc_html_e( 'IP', 'authica' ); ?></th>
-									<th><?php esc_html_e( 'Added on', 'authica' ); ?></th>
-									<th><?php esc_html_e( 'Auto-expires', 'authica' ); ?></th>
-									<th class="authica-ipr-col-actions"><?php esc_html_e( 'Actions', 'authica' ); ?></th>
-								</tr>
-							</thead>
-							<tbody>
-								<?php
-								$rendered = 0;
-
-								if ( ! empty( $stealth_rows ) ) :
-									foreach ( $stealth_rows as $ip => $info ) :
-										$rendered++;
-
-										$added_ts = isset( $info['added'] ) ? (int) $info['added'] : 0;
-										$dur_h    = isset( $info['duration'] ) ? (int) $info['duration'] : $default_hours;
-
-										$added_str = $added_ts
-											? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $added_ts, wp_timezone() )
-											: '—';
-
-										$expires_str = '—';
-										if ( $added_ts > 0 && $dur_h > 0 ) {
-											$expires_ts  = $added_ts + ( $dur_h * HOUR_IN_SECONDS );
-											$expires_str = wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $expires_ts, wp_timezone() );
-										}
-										?>
-										<tr>
-											<td><?php echo esc_html( $ip ); ?></td>
-											<td><?php echo esc_html( $added_str ); ?></td>
-											<td><?php echo esc_html( $expires_str ); ?></td>
-											<td class="authica-ipr-col-actions">
-												<button type="button" class="button-link authica-ipr-actionbtn" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Remove IP from Stealth 404 list', 'authica' ); ?>">
-													<span class="dashicons dashicons-trash"></span>
-												</button>
-											</td>
-										</tr>
-										<?php
-									endforeach;
-								endif;
-
-								$min_rows = 20;
-								$pad      = max( 0, $min_rows - $rendered );
-								for ( $i = 0; $i < $pad; $i++ ) :
-									?>
+						<div class="authica-saas-tablewrap">
+							<table id="authica-allow-meta-table" class="widefat striped authica-saas-table authica-ipr-table">
+								<thead>
 									<tr>
-										<td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="authica-ipr-col-actions">&nbsp;</td>
+										<th class="authica-ipr-col-check">
+											<input type="checkbox" class="authica-ipr-headcheck" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Select all', 'authica' ); ?>" />
+										</th>
+										<th><?php esc_html_e( 'IP / CIDR', 'authica' ); ?></th>
 									</tr>
-								<?php endfor; ?>
-							</tbody>
-						</table>
-					</div>
-				</div>
+								</thead>
+								<tbody>
+									<?php authica_demo_ipr_render_fixed_rows( $allow_rows, 50, 2, 'authica_ip_allow_list' ); ?>
+								</tbody>
+							</table>
+						</div>
 
-			<?php endif; ?>
+						<div class="authica-ipr-toolbar authica-ipr-toolbar--bottom" data-table="authica-allow-meta-table">
+							<div class="authica-ipr-toolbar__right" data-table="authica-allow-meta-table">
+								<label class="authica-ipr-pagesize-wrap">
+									<span class="authica-ipr-pagesize-label"><?php esc_html_e( 'Show', 'authica' ); ?></span>
+									<select class="authica-ipr-pagesize" disabled="disabled" aria-disabled="true">
+										<option value="10">10</option>
+										<option value="50" selected>50</option>
+										<option value="100">100</option>
+										<option value="250">250</option>
+										<option value="500">500</option>
+									</select>
+								</label>
+
+								<div class="authica-ipr-nav">
+									<button type="button" class="button authica-ipr-prev" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Previous', 'authica' ); ?></button>
+									<span class="authica-ipr-pageinfo">1/<?php echo esc_html( authica_demo_ipr_get_preview_page_count( count( $allow_rows ), 50 ) ); ?></span>
+									<button type="button" class="button authica-ipr-next" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Next', 'authica' ); ?></button>
+								</div>
+							</div>
+						</div>
+
+						<textarea id="authica_ip_allow_list" name="authica_ip_allow_list" rows="8" cols="50" class="authica-ipr-hidden" hidden aria-hidden="true" tabindex="-1" disabled="disabled" aria-disabled="true"><?php
+							echo esc_textarea( $allow_raw );
+						?></textarea>
+
+						<p class="authica-saas-help authica-ipr-tip">
+							<?php esc_html_e( 'Tip: Paste multiple lines into a row and the editor will split them into separate entries.', 'authica' ); ?>
+						</p>
+
+						<!-- Save button intentionally removed for demo -->
+					</div>
+
+				<?php elseif ( 'deny' === $tab ) : ?>
+
+					<div class="<?php echo esc_attr( $panel_card ); ?>">
+						<h2 class="authica-saas-h2"><?php esc_html_e( 'Deny List', 'authica' ); ?></h2>
+						<p class="authica-saas-help">
+							<?php esc_html_e( 'IPs and CIDR ranges in the deny list are always blocked, regardless of the default policy. Manual / Import entries will not be removed automatically.', 'authica' ); ?>
+							<br />
+							<?php esc_html_e( 'Type directly into the table. A new empty row appears automatically. Use Save Changes to apply.', 'authica' ); ?>
+							<br />
+							<?php esc_html_e( 'Examples: 203.0.113.5, 203.0.113.0/24, 2001:db8::/48.', 'authica' ); ?>
+						</p>
+
+						<div class="authica-saas-actions authica-ipr-toolbar authica-ipr-toolbar--top" data-table="authica-deny-meta-table">
+							<button type="button" class="button authica-ipr-btn authica-ipr-addrow" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Add', 'authica' ); ?>">
+								<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+								<span class="authica-ipr-btn__label"><?php esc_html_e( 'Add', 'authica' ); ?></span>
+							</button>
+
+							<button type="button" class="button authica-ipr-btn authica-ipr-delrows" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Delete selected', 'authica' ); ?>">
+								<span class="dashicons dashicons-trash" aria-hidden="true"></span>
+								<span class="authica-ipr-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span>
+							</button>
+						</div>
+
+						<div class="authica-saas-tablewrap">
+							<table
+								id="authica-deny-meta-table"
+								class="widefat striped authica-saas-table authica-ipr-table authica-deny-meta-table"
+								data-manual-label="<?php echo esc_attr__( 'Manual / Import', 'authica' ); ?>"
+							>
+								<thead>
+									<tr>
+										<th class="authica-ipr-col-check">
+											<input type="checkbox" class="authica-ipr-headcheck" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Select all', 'authica' ); ?>" />
+										</th>
+										<th><?php esc_html_e( 'IP / CIDR', 'authica' ); ?></th>
+										<th><?php esc_html_e( 'Source', 'authica' ); ?></th>
+										<th><?php esc_html_e( 'Added on', 'authica' ); ?></th>
+										<th><?php esc_html_e( 'Auto-expires', 'authica' ); ?></th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php
+									$deny_rows = array();
+									if ( ! empty( $deny_patterns ) ) {
+										foreach ( $deny_patterns as $pattern ) {
+											$pattern = trim( (string) $pattern );
+											if ( '' === $pattern ) {
+												continue;
+											}
+
+											$deny_rows[ $pattern ] = array(
+												'source' => ( isset( $brute_meta[ $pattern ] ) && is_array( $brute_meta[ $pattern ] ) ) ? 'brute' : 'manual',
+												'added'  => ( isset( $brute_meta[ $pattern ]['added'] ) ) ? (int) $brute_meta[ $pattern ]['added'] : 0,
+											);
+										}
+									}
+									authica_demo_ipr_render_fixed_rows(
+										$deny_rows,
+										50,
+										5,
+										'authica_ip_deny_list',
+										array(
+											'retention_hours' => $retention_hours,
+										)
+									);
+									?>
+								</tbody>
+							</table>
+						</div>
+
+						<div class="authica-ipr-toolbar authica-ipr-toolbar--bottom" data-table="authica-deny-meta-table">
+							<div class="authica-ipr-toolbar__right" data-table="authica-deny-meta-table">
+								<label class="authica-ipr-pagesize-wrap">
+									<span class="authica-ipr-pagesize-label"><?php esc_html_e( 'Show', 'authica' ); ?></span>
+									<select class="authica-ipr-pagesize" disabled="disabled" aria-disabled="true">
+										<option value="10">10</option>
+										<option value="50" selected>50</option>
+										<option value="100">100</option>
+										<option value="250">250</option>
+										<option value="500">500</option>
+									</select>
+								</label>
+
+								<div class="authica-ipr-nav">
+									<button type="button" class="button authica-ipr-prev" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Previous', 'authica' ); ?></button>
+									<span class="authica-ipr-pageinfo">1/<?php echo esc_html( authica_demo_ipr_get_preview_page_count( count( $deny_patterns ), 50 ) ); ?></span>
+									<button type="button" class="button authica-ipr-next" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Next', 'authica' ); ?></button>
+								</div>
+							</div>
+						</div>
+
+						<textarea id="authica_ip_deny_list" name="authica_ip_deny_list" rows="8" cols="50" class="authica-ipr-hidden" hidden aria-hidden="true" tabindex="-1" disabled="disabled" aria-disabled="true"><?php
+							echo esc_textarea( $deny_raw );
+						?></textarea>
+
+						<p class="authica-saas-help authica-ipr-tip">
+							<?php esc_html_e( 'Tip: Paste multiple lines into a row and the editor will split them into separate entries.', 'authica' ); ?>
+						</p>
+
+						<!-- Save button intentionally removed for demo -->
+					</div>
+
+				<?php else : /* stealth */ ?>
+
+					<div class="<?php echo esc_attr( $panel_card ); ?>">
+						<h2 class="authica-saas-h2"><?php esc_html_e( 'Stealth 404 List', 'authica' ); ?></h2>
+						<p class="authica-saas-help">
+							<?php esc_html_e( 'These IPs are temporarily protected by Stealth 404. They are not part of the deny list and will automatically clear after the Stealth 404 duration.', 'authica' ); ?>
+							<br />
+							<?php esc_html_e( 'Type directly into the table. A new empty row appears automatically. Use Save Changes to apply.', 'authica' ); ?>
+							<br />
+							<?php esc_html_e( 'Examples: 203.0.113.5, 203.0.113.0/24, 2001:db8::/48.', 'authica' ); ?>
+						</p>
+
+						<div class="authica-saas-actions authica-ipr-toolbar authica-ipr-toolbar--top" data-table="authica-stealth-table">
+							<button type="button" class="button authica-ipr-btn authica-ipr-addrow" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Add', 'authica' ); ?>">
+								<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+								<span class="authica-ipr-btn__label"><?php esc_html_e( 'Add', 'authica' ); ?></span>
+							</button>
+
+							<button type="button" class="button authica-ipr-btn authica-ipr-delrows" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Delete selected', 'authica' ); ?>">
+								<span class="dashicons dashicons-trash" aria-hidden="true"></span>
+								<span class="authica-ipr-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span>
+							</button>
+						</div>
+
+						<div class="authica-saas-tablewrap">
+							<table id="authica-stealth-table" class="widefat striped authica-saas-table authica-ipr-table">
+								<thead>
+									<tr>
+										<th class="authica-ipr-col-check">
+											<input type="checkbox" class="authica-ipr-headcheck" disabled="disabled" aria-disabled="true" aria-label="<?php esc_attr_e( 'Select all', 'authica' ); ?>" />
+										</th>
+										<th><?php esc_html_e( 'IP / CIDR', 'authica' ); ?></th>
+										<th><?php esc_html_e( 'Added on', 'authica' ); ?></th>
+										<th><?php esc_html_e( 'Auto-expires', 'authica' ); ?></th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php authica_demo_ipr_render_fixed_rows( $stealth_rows, 50, 4, 'authica_ip_stealth_list', array( 'stealth' => true, 'default_hours' => $default_hours ) ); ?>
+								</tbody>
+							</table>
+						</div>
+
+						<div class="authica-ipr-toolbar authica-ipr-toolbar--bottom" data-table="authica-stealth-table">
+							<div class="authica-ipr-toolbar__right" data-table="authica-stealth-table">
+								<label class="authica-ipr-pagesize-wrap">
+									<span class="authica-ipr-pagesize-label"><?php esc_html_e( 'Show', 'authica' ); ?></span>
+									<select class="authica-ipr-pagesize" disabled="disabled" aria-disabled="true">
+										<option value="10">10</option>
+										<option value="50" selected>50</option>
+										<option value="100">100</option>
+										<option value="250">250</option>
+										<option value="500">500</option>
+									</select>
+								</label>
+
+								<div class="authica-ipr-nav">
+									<button type="button" class="button authica-ipr-prev" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Previous', 'authica' ); ?></button>
+									<span class="authica-ipr-pageinfo">1/<?php echo esc_html( authica_demo_ipr_get_preview_page_count( count( $stealth_rows ), 50 ) ); ?></span>
+									<button type="button" class="button authica-ipr-next" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Next', 'authica' ); ?></button>
+								</div>
+							</div>
+						</div>
+
+						<textarea id="authica_ip_stealth_list" name="authica_ip_stealth_list" rows="8" cols="50" class="authica-ipr-hidden" hidden aria-hidden="true" tabindex="-1" disabled="disabled" aria-disabled="true"><?php
+							echo esc_textarea( implode( "\n", array_keys( $stealth_rows ) ) );
+						?></textarea>
+
+						<p class="authica-saas-help authica-ipr-tip">
+							<?php esc_html_e( 'Tip: Paste multiple lines into a row and the editor will split them into separate entries.', 'authica' ); ?>
+						</p>
+					</div>
+
+				<?php endif; ?>
 
 		</div><!-- /.authica-saas-stack -->
 

@@ -2652,6 +2652,29 @@ add_action( 'customize_register', function( $wp_customize ) {
         ],
     ]);
 
+    // Message/Captcha Bar Gap
+    $wp_customize->add_setting('authica_messages_gap', [
+        'default'           => 40,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => function ( $val ) {
+            $v = absint( $val );
+            if ( $v < 20 ) { $v = 20; }
+            if ( $v > 100 ) { $v = 100; }
+            return $v;
+        },
+    ]);
+    $wp_customize->add_control('authica_messages_gap', [
+        'type'        => 'range',
+        'label'       => __( 'Messages Gap', 'authica' ),
+        'section'     => 'authica_messages_style',
+        'input_attrs' => [
+            'min'  => 20,
+            'max'  => 100,
+            'step' => 1,
+        ],
+    ]);
+
+
 
     // Messages font Heading
     $wp_customize->add_setting('authica_heading_messages_font', array(

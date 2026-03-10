@@ -52,7 +52,7 @@ add_action( 'admin_head', function () {
 add_action( 'admin_enqueue_scripts', function( $hook ) {
 	if ( $hook !== 'authica_page_' . AUTHICA_REDIRECT_SLUG ) return;
 
-	$css_rel  = 'assets/css/admin.css';
+	$css_rel  = 'assets/css/authica-admin.css';
 	$css_path = plugin_dir_path( AUTHICA_FILE ) . $css_rel;
 	$css_url  = plugin_dir_url( AUTHICA_FILE ) . $css_rel;
 

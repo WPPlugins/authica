@@ -1444,7 +1444,7 @@ add_action(
 		}
 
 		update_option( 'authica_preview_page_id', (int) $preview_id );
-		update_post_meta( (int) $preview_id, '_wp_page_template', 'templates/login-form.php' );
+		update_post_meta( (int) $preview_id, '_wp_page_template', 'templates/authica-login-form.php' );
 
 		// Restore Authica branding (only if empty).
 		if ( defined( 'AUTHICA_URL' ) ) {

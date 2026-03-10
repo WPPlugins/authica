@@ -5,6 +5,15 @@
     window.authicaShowMessage = function(msg, opts = {}) {
         const cfg = (typeof AuthicaMessages !== 'undefined') ? AuthicaMessages : {};
 
+        // Back-compat: older calls pass a string like 'error'/'success' as the 2nd argument.
+        if (typeof opts === 'string') {
+            const t = opts;
+            opts = {};
+            if (t === 'error') {
+                opts.error = true;
+            }
+        }
+
         const position = opts.position || cfg.welcome_position || 'top';
         const msgBar = (position === 'below')
             ? document.getElementById('authica-message-bar-below')
@@ -26,6 +35,7 @@
         if (otherBar) {
             otherBar.textContent = '';
             otherBar.className = otherBar.className.replace(/\bauthica-(message-error|hide|welcome-anim-\w+|welcome-style-\w+)\b/g, '');
+            otherBar.classList.remove('authica-welcome-pos-top', 'authica-welcome-pos-below');
             otherBar.style.display = 'none';
             if (otherBar._authicaFadeTimeout) clearTimeout(otherBar._authicaFadeTimeout);
             if (otherBar._authicaFadeHideTimeout) clearTimeout(otherBar._authicaFadeHideTimeout);
@@ -49,19 +59,18 @@
         }
 
         // Reset classes
-        msgBar.classList.remove('authica-message-error', 'authica-hide');
+        msgBar.classList.remove('authica-message-error', 'authica-hide', 'authica-welcome-pos-top', 'authica-welcome-pos-below');
         msgBar.className = msgBar.className
             .replace(/\bauthica-welcome-anim-\w+\b/g, '')
             .replace(/\bauthica-welcome-style-\w+\b/g, '')
             .replace(/\bauthica-welcome-animation-\w+\b/g, '');
         void msgBar.offsetWidth;
 
-        // If message is empty: fade out, then hide and clear text
+        // If message is empty: fully hide and clear.
+        // (Previous code attempted to bind a null transitionend handler.)
         if (!msg || msg.trim() === '') {
+            msgBar.textContent = '';
             msgBar.style.display = 'none';
-            msgBar.removeEventListener('transitionend', msgBar._authicaHideHandler);
-            msgBar._authicaHideHandler = null;
-            msgBar.addEventListener('transitionend', msgBar._authicaHideHandler);
             return;
         }
 
@@ -74,12 +83,27 @@
         const styleClass = 'authica-welcome-style-' + (opts.style || cfg.welcome_style || 'bubble');
         msgBar.classList.add(styleClass);
 
+        // Ensure edge-safe animation direction (top vs below).
+        msgBar.classList.remove('authica-welcome-pos-top', 'authica-welcome-pos-below');
+        msgBar.classList.add(position === 'below' ? 'authica-welcome-pos-below' : 'authica-welcome-pos-top');
+
+        // Position message/captcha bars immediately so entrance animation doesn't "jump" mid-flight.
+        // We also lock bar positioning briefly; a later resize/layout pass (mobile URL bar, late fonts, etc.)
+        // can otherwise re-run positionAuthicaUIBars() during the entrance animation and cause a visible snap.
+        try { if (typeof positionAuthicaUIBars === 'function') { positionAuthicaUIBars(); } } catch (e) {}
+
         // Use the SAME animation for welcome + errors,
         // unless a specific one is passed in opts.animation.
         const anim = opts.animation || cfg.welcome_anim || 'card';
 
+        // Lock position updates for the duration of the entrance animation (~1s).
+        // This prevents intermittent "starts too high then snaps" when a later layout pass repositions the bar.
+        try { msgBar._authicaLockUntil = Date.now() + 1200; } catch (e) {}
+
+        // Keep this in outer scope so the auto-hide callback can reliably remove it.
+        let animationClass = '';
         if (anim) {
-            const animationClass = 'authica-welcome-animation-' + anim;
+            animationClass = 'authica-welcome-animation-' + anim;
             msgBar.classList.add(animationClass);
 
             // restart animation cleanly for every message
@@ -94,7 +118,11 @@
             msgBar.classList.add('authica-hide');
             msgBar._authicaFadeHideTimeout = setTimeout(function() {
                 msgBar.textContent = '';
-                msgBar.classList.remove('authica-message-error', 'authica-hide', styleClass, animationClass);
+                msgBar.classList.remove('authica-message-error', 'authica-hide', styleClass);
+                if (animationClass) {
+                    msgBar.classList.remove(animationClass);
+                }
+                try { msgBar._authicaLockUntil = 0; } catch (e) {}
                 msgBar.style.display = 'none';
             }, 1000);
         }, 6000);
@@ -210,26 +238,30 @@
 
 
     // ---- Navigation Links ----
-    $(document).on('click', '.authica-show-register',  e => { e.preventDefault(); showAuthicaCard('register');  setShowParam('register'); });
-    $(document).on('click', '.authica-show-lostpass',  e => { e.preventDefault(); showAuthicaCard('lostpass');  setShowParam('lostpass'); });
-    $(document).on('click', '.authica-show-login',     e => { e.preventDefault(); showAuthicaCard('login');     setShowParam('login'); });
+    $(document).on('click', '.authica-show-register',  e => { e.preventDefault(); showAuthicaCard('register', { animate: true });  setShowParam('register'); });
+    $(document).on('click', '.authica-show-lostpass',  e => { e.preventDefault(); showAuthicaCard('lostpass', { animate: true });  setShowParam('lostpass'); });
+    $(document).on('click', '.authica-show-login',     e => { e.preventDefault(); showAuthicaCard('login', { animate: true });     setShowParam('login'); });
 	// ---- Navigation Links END ----
 
 
     // ---- Authica Card Switcher ----
-    window.showAuthicaCard = function(card) {
+    window.showAuthicaCard = function(card, opts) {
+        opts = opts || {};
+        var doAnimate = !!opts.animate;
+        var welcomeMsg = null;
+
         var $cards = $('.authica-form-card');
         var $next;
 
         if (card === 'register') {
             $next = $('.authica-register-overlay');
-            authicaShowMessage(AuthicaMessages.welcome_registration);
+            welcomeMsg = AuthicaMessages.welcome_registration;
         } else if (card === 'lostpass') {
             $next = $('.authica-lostpass-overlay');
-            authicaShowMessage(AuthicaMessages.welcome_lost_password);
+            welcomeMsg = AuthicaMessages.welcome_lost_password;
         } else if (card === 'resetpass') {
             $next = $('.authica-resetpass-overlay');
-            authicaShowMessage(AuthicaMessages.welcome_resetpass);
+            welcomeMsg = AuthicaMessages.welcome_resetpass;
         } else if (card === '2fa' || card === 'twofa') {
             $next = $('.authica-2fa-overlay');
             // For 2FA we usually show the server-provided message,
@@ -246,7 +278,12 @@
                 requestAnimationFrame(updateRememberMeAlignment);
             });
         }
-        positionAuthicaUIBars && positionAuthicaUIBars();
+        try { if (typeof positionAuthicaUIBars === 'function') { positionAuthicaUIBars({ animate: doAnimate, reason: 'card-switch' }); } } catch (e) {}
+
+        // Show welcome message AFTER switching cards so it positions correctly (no mid-animation jump)
+        if (welcomeMsg && typeof authicaShowMessage === 'function') {
+            try { authicaShowMessage(welcomeMsg); } catch (e) {}
+        }
 
 		// --- Focus first fielad ---
         setTimeout(function() {
@@ -290,7 +327,7 @@
 
         // Show the correct overlay/card
         if (typeof showAuthicaCard === 'function') {
-            showAuthicaCard(cardToShow);
+            showAuthicaCard(cardToShow, { animate: false, initial: true });
         }
 
         // Show the correct message
@@ -300,7 +337,7 @@
 				authicaShowMessage(urlParams.get('authica_sl_err'), 'error');
 			}
             // If from verification link, show verification success/error
-            if (urlParams.has('authica_verify_result')) {
+            else if (urlParams.has('authica_verify_result')) {
                 if (
                     urlParams.get('authica_verify_result') === 'verified' &&
                     AuthicaMessages.success_registration
@@ -421,8 +458,106 @@
 
 
     // --- Message possition on show ---
-    function positionAuthicaUIBars() {
-        var GAP = 50; // Gap above/below card
+    function positionAuthicaUIBars(opts) {
+		var GAP = 40; // Gap above/below card (keeps bars comfortably away from the overlay)
+		// Allow Customizer to control gap (shared for message + captcha bars)
+		try {
+			if (typeof AuthicaMessages !== 'undefined' && AuthicaMessages && AuthicaMessages.messages_gap != null) {
+				var g = parseInt(AuthicaMessages.messages_gap, 10);
+				if (isFinite(g)) {
+					if (g < 20) g = 20;
+					if (g > 100) g = 100;
+					GAP = g;
+				}
+			}
+		} catch (e) {}
+
+        var EDGE = 10; // Keep bars at least 10px from viewport edges (requested)
+
+        opts = opts || {};
+        var animateMove = !!opts.animate;
+        var animMs = 220;
+
+        function isBarShown(el) {
+            try {
+                if (!el) return false;
+                if (el.style && el.style.display === 'none') return false;
+                if (el.classList && el.classList.contains('authica-hide')) return false;
+                if (el.classList && (el.classList.contains('authica-captcha-bar') || el.classList.contains('authica-captcha-bar-below'))) {
+                    return el.classList.contains('captcha-visible');
+                }
+                var t = (el.textContent || '').trim();
+                return t.length > 0;
+            } catch (e) { return false; }
+        }
+
+        function animateTop(el, fromTop, toTop) {
+            try {
+                if (!el || !el.animate) return;
+                if (!isFinite(fromTop) || !isFinite(toTop)) return;
+                if (Math.abs(fromTop - toTop) < 1) return;
+                if (el._authicaTopAnim) {
+                    try { el._authicaTopAnim.cancel(); } catch (e) {}
+                    el._authicaTopAnim = null;
+                }
+                el._authicaTopAnim = el.animate(
+                    [ { top: fromTop + 'px' }, { top: toTop + 'px' } ],
+                    { duration: animMs, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' }
+                );
+                el._authicaTopAnim.onfinish = function() {
+                    try { el._authicaTopAnim.cancel(); } catch (e) {}
+                    el._authicaTopAnim = null;
+                };
+            } catch (e) {}
+        }
+
+        function setBarCss($bar, cssObj, doAnimate) {
+            if (!$bar || !$bar.length) return;
+            var el = $bar[0];
+            var oldTop = NaN;
+            try {
+                oldTop = parseFloat(el.style.top);
+                if (!isFinite(oldTop)) {
+                    var off = $bar.offset();
+                    if (off && isFinite(off.top)) oldTop = off.top;
+                }
+            } catch (e) {}
+
+            // Apply final styles first
+            $bar.css(cssObj);
+
+            if (doAnimate && animateMove && isBarShown(el) && isFinite(oldTop)) {
+                var newTop = NaN;
+                try { newTop = parseFloat(cssObj.top); } catch (e) {}
+                if (isFinite(newTop)) {
+                    animateTop(el, oldTop, newTop);
+                }
+            }
+        }
+
+        function isBarLocked(el) {
+            try {
+                // Customizer live tweaks (e.g. GAP slider) may request a forced reposition.
+                if (opts && opts.force) return false;
+                if (!el) return false;
+                var until = el._authicaLockUntil || 0;
+                return (until && Date.now() < until);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Safe-area insets (iOS notch etc.) – populated via CSS vars on .authica-viewport.
+        var safeTop = 0;
+        var safeBottom = 0;
+        try {
+            var vp = document.querySelector('.authica-viewport');
+            if (vp && window.getComputedStyle) {
+                var cs = window.getComputedStyle(vp);
+                safeTop = parseFloat(cs.getPropertyValue('--authica-safe-top')) || 0;
+                safeBottom = parseFloat(cs.getPropertyValue('--authica-safe-bottom')) || 0;
+            }
+        } catch (e) {}
         var $container = $('.authica-centerer');
         var $activeCard = $('.authica-form-card.active');
         var $msgBar = $('#authica-message-bar:visible');
@@ -438,35 +573,90 @@
 			var cardOffset = $activeCard.offset();
 			var left = cardOffset.left;
 
+            // Viewport bounds (document coordinates) so bars never go off-screen.
+            var scrollTop = $(window).scrollTop() || 0;
+            var viewH = window.innerHeight || $(window).height() || 0;
+            var viewW = window.innerWidth || $(window).width() || 0;
+            var viewTop = scrollTop + EDGE + safeTop;
+            var viewBottom = scrollTop + viewH - EDGE - safeBottom;
+
+            // Keep clear of footer when present.
+            try {
+                var $footer = $('.authica-footer-bar:visible');
+                if ($footer.length) {
+                    var fh = $footer.outerHeight() || 0;
+                    if (isFinite(fh) && fh > 0) viewBottom = viewBottom - fh;
+                }
+            } catch (e) {}
+
+            if (!isFinite(viewBottom) || viewBottom <= viewTop) {
+                viewBottom = viewTop + 1;
+            }
+
+            function clampBox(desiredLeft, desiredTop, desiredW, desiredH) {
+                var w = desiredW;
+                var h = desiredH;
+
+                if (isFinite(viewW) && viewW > 0 && isFinite(w) && w > (viewW - (EDGE * 2))) {
+                    w = Math.max(60, viewW - (EDGE * 2));
+                }
+
+                var x = desiredLeft;
+                if (isFinite(viewW) && viewW > 0 && isFinite(w)) {
+                    var maxX = viewW - w - EDGE;
+                    if (!isFinite(maxX)) maxX = x;
+                    if (x < EDGE) x = EDGE;
+                    if (x > maxX) x = maxX;
+                }
+
+                var y = desiredTop;
+                if (y < viewTop) y = viewTop;
+                if (isFinite(h) && (y + h) > viewBottom) y = viewBottom - h;
+                if (y < viewTop) y = viewTop;
+
+                return { left: x, top: y, width: w };
+            }
+
             // Card's centered Y position within container
             var centerY = (containerHeight - cardHeight) / 2;
 
             // Top message bar (above card)
             if ($msgBar.length) {
+                if (isBarLocked($msgBar[0])) {
+                    // Skip repositioning during entrance/fade to prevent mid-animation snapping.
+                } else {
                 var msgHeight = $msgBar.outerHeight();
-                var calculatedTop = containerOffset.top + centerY - msgHeight - GAP;
-                $msgBar.css({
+                var calculatedTop = cardOffset.top - msgHeight - GAP;
+                var m = clampBox(left, calculatedTop, cardWidth, msgHeight);
+                setBarCss($msgBar, {
                     position: 'absolute',
-                    left: left + 'px',
-                    top: calculatedTop + 'px',
-                    width: cardWidth + 'px',
+                    left: m.left + 'px',
+                    top: m.top + 'px',
+                    width: m.width + 'px',
                     zIndex: 2000
-                });
+                }, true);
+                }
             }
 
             // Bottom message bar (below card)
             if ($msgBarBelow.length) {
-                var belowTop = containerOffset.top + centerY + cardHeight + GAP;
-                $msgBarBelow.css({
+                if (isBarLocked($msgBarBelow[0])) {
+                    // Skip repositioning during entrance/fade to prevent mid-animation snapping.
+                } else {
+                var belowTop = (cardOffset.top + cardHeight) + GAP;
+                var msgBelowH = $msgBarBelow.outerHeight();
+                var mb = clampBox(left, belowTop, cardWidth, msgBelowH);
+                setBarCss($msgBarBelow, {
                     position: 'absolute',
-                    left: left + 'px',
-                    top: belowTop + 'px',
-                    width: cardWidth + 'px',
+                    left: mb.left + 'px',
+                    top: mb.top + 'px',
+                    width: mb.width + 'px',
                     zIndex: 2000
-                });
+                }, true);
+                }
             }
 
-                        // Shared sizing (render Turnstile at 100%, then shrink inside to the chosen %)
+            // Shared sizing (render Turnstile at 100%, then shrink inside to the chosen %)
             var scale = parseFloat(getTurnstileScaleFromSetting('authica_turnstile_size')) || 1;
             if (!isFinite(scale) || scale <= 0) { scale = 1; }
 
@@ -477,11 +667,22 @@
             // Bar uses no horizontal padding in this build (tight fit)
             var padX = 2;
 
+            // If the viewport is extremely narrow, fit-to-screen so the captcha never overflows.
+            if (isFinite(viewW) && viewW > 0) {
+                var maxOuterW = viewW - (EDGE * 2);
+                if (isFinite(maxOuterW) && maxOuterW > 0) {
+                    var fitScale = (maxOuterW - padX) / baseW;
+                    if (isFinite(fitScale) && fitScale > 0) {
+                        scale = Math.min(scale, fitScale);
+                    }
+                }
+            }
+
             var capInnerW = Math.round(baseW * scale);
             var capInnerH = Math.round(baseH * scale);
             var capOuterW = capInnerW + padX;
 
-            var cardTop    = containerOffset.top + centerY;
+            var cardTop    = cardOffset.top;
             var cardBottom = cardTop + cardHeight;
 
             function applyCaptchaBox($bar) {
@@ -516,27 +717,48 @@
 
             // Top captcha bar (above card)
             if ($captchaBar.length) {
-                $captchaBar.css({
+                if (isBarLocked($captchaBar[0])) {
+                    // Skip repositioning during entrance/fade to prevent mid-animation snapping.
+                } else {
+                var desiredTopCap = Math.round(cardTop - GAP - capInnerH);
+                var desiredLeftCap = left + Math.round((cardWidth - capOuterW) / 2);
+                var capBox = clampBox(desiredLeftCap, desiredTopCap, capOuterW, capInnerH);
+                setBarCss($captchaBar, {
                     position: 'absolute',
                     transform: 'none',
-                    top: Math.round(cardTop - GAP - capInnerH) + 'px',
+                    left: capBox.left + 'px',
+                    top: capBox.top + 'px',
+                    width: capBox.width + 'px',
                     zIndex: 1999
-                });
+                }, true);
                 applyCaptchaBox($captchaBar);
-            }
+                            }
+}
 
             // Bottom captcha bar (below card)
             if ($captchaBelow.length) {
-                $captchaBelow.css({
+                if (isBarLocked($captchaBelow[0])) {
+                    // Skip repositioning during entrance/fade to prevent mid-animation snapping.
+                } else {
+                var desiredTopCapB = Math.round(cardBottom + GAP);
+                var desiredLeftCapB = left + Math.round((cardWidth - capOuterW) / 2);
+                var capBoxB = clampBox(desiredLeftCapB, desiredTopCapB, capOuterW, capInnerH);
+                setBarCss($captchaBelow, {
                     position: 'absolute',
                     transform: 'none',
-                    top: Math.round(cardBottom + GAP) + 'px',
+                    left: capBoxB.left + 'px',
+                    top: capBoxB.top + 'px',
+                    width: capBoxB.width + 'px',
                     zIndex: 1999
-                });
+                }, true);
                 applyCaptchaBox($captchaBelow);
-            }
+                            }
+}
         }
     }
+
+    // Expose for Customizer live preview (postMessage) and other UI updates.
+    try { window.positionAuthicaUIBars = positionAuthicaUIBars; } catch (e) {}
 
     // Call this after card animation finishes and on resize
     $(window).on('resize', positionAuthicaUIBars);
@@ -546,6 +768,79 @@
 
 
     // --- Fade in Captcha manually ---
+    // Keep Social Login buttons in sync with captcha state (same behavior as login button).
+    window.authicaSetSocialButtonsDisabled = function (disabled) {
+        try {
+            document.querySelectorAll('.authica-social-btn').forEach(function (a) {
+                if (!a) return;
+
+                // In Customizer preview we keep the buttons visually enabled, but still block interaction.
+                // (No .is-disabled class, no tabindex tampering; click is cancelled elsewhere.)
+                if (document.body && document.body.classList.contains('authica-in-customizer')) {
+                    a.classList.remove('is-disabled');
+                    a.removeAttribute('aria-disabled');
+                    a.removeAttribute('disabled');
+                    if (disabled) a.setAttribute('data-authica-disabled', '1');
+                    else a.removeAttribute('data-authica-disabled');
+                    return;
+                }
+
+                a.classList.toggle('is-disabled', !!disabled);
+                a.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+
+                // Anchors cannot be truly "disabled"; make them unfocusable while blocked.
+                if (disabled) {
+                    if (typeof a.dataset.authicaPrevTabindex === 'undefined') {
+                        a.dataset.authicaPrevTabindex = a.getAttribute('tabindex') || '';
+                    }
+                    a.setAttribute('tabindex', '-1');
+                } else {
+                    if (typeof a.dataset.authicaPrevTabindex !== 'undefined') {
+                        if (a.dataset.authicaPrevTabindex === '') {
+                            a.removeAttribute('tabindex');
+                        } else {
+                            a.setAttribute('tabindex', a.dataset.authicaPrevTabindex);
+                        }
+                        delete a.dataset.authicaPrevTabindex;
+                    } else {
+                        a.removeAttribute('tabindex');
+                    }
+                }
+            });
+        } catch (e) {}
+    };
+
+    // Hard-prevent activation while disabled (covers keyboard activation edge cases).
+    document.addEventListener(
+        'click',
+        function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('.authica-social-btn') : null;
+            if (!a) return;
+            if (a.classList.contains('is-disabled') || a.getAttribute('aria-disabled') === 'true' || a.getAttribute('data-authica-disabled') === '1') {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        },
+        true
+    );
+
+    window.authicaSetPasskeyLoginDisabled = function (disabled) {
+        try {
+            var forceDisabled = !!disabled || (document.body && document.body.classList.contains('authica-in-customizer'));
+            document.querySelectorAll('.authica-passkey-login-btn').forEach(function (btn) {
+                if (!btn) return;
+                btn.disabled = forceDisabled;
+                btn.classList.toggle('is-disabled', forceDisabled);
+                btn.setAttribute('aria-disabled', forceDisabled ? 'true' : 'false');
+                if (forceDisabled) {
+                    btn.setAttribute('data-authica-disabled', '1');
+                } else {
+                    btn.removeAttribute('data-authica-disabled');
+                }
+            });
+        } catch (e) {}
+    };
+
     window.setCaptchaBarVisible = function (show, opts = { reset: true }) {
         if (!isAuthicaCaptchaReady()) return;
 
@@ -555,6 +850,29 @@
 
         if (!el) return;
 
+        // Helper: lock/unlock captcha bar positioning to prevent intermittent mid-animation snapping.
+        function lockCaptchaBars(ms) {
+            try {
+                var a = document.getElementById('authica-captcha-bar');
+                var b = document.getElementById('authica-captcha-bar-below');
+                var until = Date.now() + (ms || 0);
+                [a, b].forEach(function (n) { if (n) n._authicaLockUntil = until; });
+            } catch (e) {}
+        }
+        function clearCaptchaBarLocks() {
+            try {
+                var a = document.getElementById('authica-captcha-bar');
+                var b = document.getElementById('authica-captcha-bar-below');
+                [a, b].forEach(function (n) { if (n) n._authicaLockUntil = 0; });
+            } catch (e) {}
+        }
+
+        // Cancel any pending unlock/reposition from a previous call
+        if (el._authicaCaptchaPosUnlockTimeout) {
+            try { clearTimeout(el._authicaCaptchaPosUnlockTimeout); } catch (e) {}
+            el._authicaCaptchaPosUnlockTimeout = null;
+        }
+
         // Cancel any pending hide from a previous call
         if (el._authicaCaptchaHideTimeout) {
             clearTimeout(el._authicaCaptchaHideTimeout);
@@ -562,6 +880,7 @@
         }
 
         if (show) {
+            try { clearCaptchaBarLocks(); } catch (e) {}
 		// DEBUG: allow captcha bar to render outside the centerer (prevents 1px edge clipping)
 		document.querySelectorAll(".authica-centerer").forEach(function(n){ n.classList.add("authica-captcha-overflow"); });
             // Always clear any previous token when we show the captcha
@@ -578,6 +897,25 @@
                 btn.disabled = true;
             });
 
+            // Social login must wait for captcha as well.
+            if (typeof window.authicaSetSocialButtonsDisabled === 'function') {
+                window.authicaSetSocialButtonsDisabled(true);
+            }
+            if (typeof window.authicaSetPasskeyLoginDisabled === 'function') {
+                window.authicaSetPasskeyLoginDisabled(true);
+            }
+
+
+            // Position once before we animate in, then temporarily lock position updates for the
+            // entrance fade so the bar doesn't start "too high" and snap mid-animation.
+            try { positionAuthicaUIBars(); } catch (e) {}
+            try { lockCaptchaBars(1200); } catch (e) {}
+            el._authicaCaptchaPosUnlockTimeout = setTimeout(function () {
+                try { clearCaptchaBarLocks(); } catch (e) {}
+                try { positionAuthicaUIBars(); } catch (e) {}
+                el._authicaCaptchaPosUnlockTimeout = null;
+            }, 1250);
+
             // Restart transition cleanly
             void el.offsetWidth;
             el.classList.add('captcha-visible');
@@ -586,9 +924,21 @@
                 btn.disabled = false;
             });
 
+            // Captcha solved -> allow Social buttons.
+            if (typeof window.authicaSetSocialButtonsDisabled === 'function') {
+                window.authicaSetSocialButtonsDisabled(false);
+            }
+            if (typeof window.authicaSetPasskeyLoginDisabled === 'function') {
+                window.authicaSetPasskeyLoginDisabled(false);
+            }
+
+
+            // Lock position updates during fade-out as well, then clear locks when hidden.
+            try { lockCaptchaBars(1500); } catch (e) {}
             // Schedule a single fade-out
             el._authicaCaptchaHideTimeout = setTimeout(function () {
                 el.classList.remove('captcha-visible');
+                try { clearCaptchaBarLocks(); } catch (e) {}
 				// DEBUG: restore normal clipping when captcha is hidden
 				document.querySelectorAll(".authica-centerer").forEach(function(n){ n.classList.remove("authica-captcha-overflow"); });
 				el._authicaCaptchaHideTimeout = null;

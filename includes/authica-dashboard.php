@@ -390,53 +390,91 @@ if ( ! function_exists( 'authica_saas_get_successful_logins_today' ) ) {
 
 		$datetime_is_local = (bool) apply_filters( 'authica_logging_datetime_is_local', false );
 		$success_key       = (string) apply_filters( 'authica_login_success_event_key', 'login_success' );
+		$success_keys      = array_values(
+			array_unique(
+				array_filter(
+					array_map(
+						'sanitize_key',
+						array( $success_key, 'passkey_login_success' )
+					)
+				)
+			)
+		);
 
 		// ------------------------------------------------------------------
-		// If login_success exists, prefer it.
+		// If explicit success events exist, prefer them.
 		// NOTE: Inline esc_sql() at the sink to satisfy PluginCheck taint rules.
 		// ------------------------------------------------------------------
 		$has_success = false;
 
-		if ( '' !== $event_col ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$has_success = (bool) $wpdb->get_var(
-				$wpdb->prepare(
-					'SELECT 1 FROM `' . esc_sql( $table ) . '` WHERE `' . esc_sql( $event_col ) . '` = %s LIMIT 1',
-					$success_key
-				)
-			);
-		}
+        if ( '' !== $event_col && ! empty( $success_keys ) ) {
+            $table_name  = (string) $table;
+            $column_name = (string) $event_col;
+
+            if (
+                ! preg_match( '/^[A-Za-z0-9_]+$/', $table_name ) ||
+                ! preg_match( '/^[A-Za-z0-9_]+$/', $column_name )
+            ) {
+                $has_success = false;
+            } else {
+                $success_placeholders = implode( ', ', array_fill( 0, count( $success_keys ), '%s' ) );
+
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+                $has_success = (bool) $wpdb->get_var(
+                    $wpdb->prepare(
+                        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Table/column names are strictly validated and the dynamic IN() placeholder count intentionally matches the prepared value array.
+                        "SELECT 1 FROM `{$table_name}` WHERE `{$column_name}` IN ($success_placeholders) LIMIT 1",
+                        array_values( $success_keys )
+                    )
+                );
+            }
+        }
 
 		$count = 0;
 
-		if ( $time_is_int ) {
+        if ( $time_is_int ) {
 
-			if ( '' !== $event_col && $has_success ) {
+            $table_name = (string) $table;
+            $event_name = (string) $event_col;
+            $time_name  = (string) $time_col;
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-				$count = (int) $wpdb->get_var(
-					$wpdb->prepare(
-						'SELECT COUNT(1) FROM `' . esc_sql( $table ) . '` WHERE `' . esc_sql( $event_col ) . '` = %s AND `' . esc_sql( $time_col ) . '` >= %d AND `' . esc_sql( $time_col ) . '` < %d',
-						$success_key,
-						$start_ts,
-						$end_ts
-					)
-				);
+            if (
+                ! preg_match( '/^[A-Za-z0-9_]+$/', $table_name ) ||
+                ( '' !== $event_name && ! preg_match( '/^[A-Za-z0-9_]+$/', $event_name ) ) ||
+                ( '' !== $time_name && ! preg_match( '/^[A-Za-z0-9_]+$/', $time_name ) )
+            ) {
+                $count = 0;
 
-			} elseif ( '' !== $event_col ) {
+            } elseif ( '' !== $event_name && $has_success ) {
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-				$count = (int) $wpdb->get_var(
-					$wpdb->prepare(
-						'SELECT COUNT(1) FROM `' . esc_sql( $table ) . '` WHERE `' . esc_sql( $event_col ) . '` LIKE %s AND `' . esc_sql( $event_col ) . '` != %s AND `' . esc_sql( $time_col ) . '` >= %d AND `' . esc_sql( $time_col ) . '` < %d',
-						'login%',
-						'login_failed',
-						$start_ts,
-						$end_ts
-					)
-				);
+                $success_placeholders = implode( ', ', array_fill( 0, count( $success_keys ), '%s' ) );
+                $prepare_args         = array_merge( array_values( $success_keys ), array( (int) $start_ts, (int) $end_ts ) );
 
-			} elseif ( '' !== $ctx_col ) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+                $count = (int) $wpdb->get_var(
+                    // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+                    $wpdb->prepare(
+                        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Table/column identifiers are strictly validated; dynamic IN() placeholder count matches the prepared value array.
+                        "SELECT COUNT(1) FROM `{$table_name}` WHERE `{$event_name}` IN ($success_placeholders) AND `{$time_name}` >= %d AND `{$time_name}` < %d",
+                        $prepare_args
+                    )
+                );
+
+            } elseif ( '' !== $event_name ) {
+
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+                $count = (int) $wpdb->get_var(
+                    $wpdb->prepare(
+                        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table/column identifiers are strictly validated before interpolation.
+                        "SELECT COUNT(1) FROM `{$table_name}` WHERE `{$event_name}` LIKE %s AND `{$event_name}` != %s AND `{$time_name}` >= %d AND `{$time_name}` < %d",
+                        'login%',
+                        'login_failed',
+                        (int) $start_ts,
+                        (int) $end_ts
+                    )
+                );
+
+            } elseif ( '' !== $ctx_col ) {
 
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				$count = (int) $wpdb->get_var(
@@ -462,19 +500,34 @@ if ( ! function_exists( 'authica_saas_get_successful_logins_today' ) ) {
 				? wp_date( 'Y-m-d H:i:s', $end_ts )
 				: gmdate( 'Y-m-d H:i:s', $end_ts );
 
-			if ( '' !== $event_col && $has_success ) {
+            if ( '' !== $event_col && $has_success ) {
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-				$count = (int) $wpdb->get_var(
-					$wpdb->prepare(
-						'SELECT COUNT(1) FROM `' . esc_sql( $table ) . '` WHERE `' . esc_sql( $event_col ) . '` = %s AND `' . esc_sql( $time_col ) . '` >= %s AND `' . esc_sql( $time_col ) . '` < %s',
-						$success_key,
-						$start_sql,
-						$end_sql
-					)
-				);
+                $table_name = (string) $table;
+                $event_name = (string) $event_col;
+                $time_name  = (string) $time_col;
 
-			} elseif ( '' !== $event_col ) {
+                if (
+                    ! preg_match( '/^[A-Za-z0-9_]+$/', $table_name ) ||
+                    ! preg_match( '/^[A-Za-z0-9_]+$/', $event_name ) ||
+                    ! preg_match( '/^[A-Za-z0-9_]+$/', $time_name )
+                ) {
+                    $count = 0;
+                } else {
+                    $success_placeholders = implode( ', ', array_fill( 0, count( $success_keys ), '%s' ) );
+                    $prepare_args         = array_merge( array_values( $success_keys ), array( $start_sql, $end_sql ) );
+
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+                    $count = (int) $wpdb->get_var(
+                        // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+                        $wpdb->prepare(
+                            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Table/column identifiers are strictly validated; dynamic IN() placeholder count matches the prepared value array.
+                            "SELECT COUNT(1) FROM `{$table_name}` WHERE `{$event_name}` IN ($success_placeholders) AND `{$time_name}` >= %s AND `{$time_name}` < %s",
+                            $prepare_args
+                        )
+                    );
+                }
+
+            } elseif ( '' !== $event_col ) {
 
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				$count = (int) $wpdb->get_var(
@@ -1851,15 +1904,17 @@ function authica_about_page() {
 					<span class="authica-saas-card__line"><?php esc_html_e( 'Save a backup of your settings and restore them anytime. Perfect for testing, recovery or migrations.', 'authica' ); ?></span>
 				</div>
 			</div>
-
             <?php
-            // Card: Social Login.
+            // Card: Login Methods.
             $sl_lines = array();
 
-            $sl_on      = false;
-            $prov_count = 0;
+            $sl_on            = false;
+            $prov_count       = 0;
+            $pk_on            = false;
+            $pk_enrolled_cnt  = 0;
+            $ml_on            = false;
+            $ml_user_cnt      = 0;
 
-            // Only read real settings in Pro. DEMO always shows disabled.
             if ( $is_pro ) {
                 $sl_on = (bool) get_option( 'authica_social_login_enabled', false );
 
@@ -1871,48 +1926,80 @@ function authica_about_page() {
                         }
                     }
                 }
+
+                $pk_on = (bool) get_option( 'authica_passkeys_enabled', false );
+
+				if ( function_exists( 'authica_passkeys_count_enrolled_users' ) ) {
+					$pk_enrolled_cnt = (int) authica_passkeys_count_enrolled_users();
+				}
+
+                $ml_on = (bool) get_option( 'authica_auto_login_enabled', false );
+                $ids   = get_option( 'authica_auto_login_user_ids', array() );
+                if ( is_array( $ids ) ) {
+                    $ids = array_filter( array_map( 'absint', $ids ) );
+                    foreach ( $ids as $uid ) {
+                        if ( $uid > 0 && get_user_by( 'id', (int) $uid ) ) {
+                            $ml_user_cnt++;
+                        }
+                    }
+                }
             }
 
-            if ( $sl_on ) {
+            if ( ! $is_pro ) {
+                $sl_lines[] = __( 'Social sign-in, Passkeys, and Magic Links help users sign in faster.', 'authica' );
+                $sl_lines[] = authica_saas_get_upgrade_link_html();
+            } else {
+                if ( $sl_on ) {
+                    $line1 = __( 'Social login is enabled.', 'authica' );
+                    if ( $prov_count > 0 ) {
+                      $line1 .= ' ' . sprintf(
+                          /* translators: %s: number of enabled social login providers. */
+                          _n( '%s provider.', '%s providers.', (int) $prov_count, 'authica' ),
+                          number_format_i18n( (int) $prov_count )
+                      );
+                    }
+                } else {
+                    $line1 = __( 'Social login is disabled.', 'authica' );
+                }
 
-                $line1 = __( 'Social login is enabled.', 'authica' );
-
-                if ( $prov_count > 0 ) {
-                    $prov_text = sprintf(
-                        /* translators: %s: number of enabled providers */
-                        _n( '%s provider.', '%s providers.', (int) $prov_count, 'authica' ),
-                        number_format_i18n( (int) $prov_count )
+                if ( $pk_on ) {
+                    /* translators: %s: number of users enrolled in passkeys. */
+                    $line2 = __( 'Passkeys are enabled.', 'authica' ) . ' ' . sprintf(
+                        /* translators: %s: number of users enrolled in passkeys. */
+                        _n( '%s user.', '%s users.', (int) $pk_enrolled_cnt, 'authica' ),
+                        number_format_i18n( (int) $pk_enrolled_cnt )
                     );
+                } else {
+                    $line2 = __( 'Passkeys are disabled.', 'authica' );
+                }
 
-                    $line1 .= ' ' . $prov_text;
+                if ( $ml_on ) {
+                    /* translators: %s: number of users with Magic Links enabled. */
+                    $line3 = __( 'Magic Links are enabled.', 'authica' ) . ' ' . sprintf(
+                        /* translators: %s: number of users with Magic Links. */
+                        _n( '%s user.', '%s users.', (int) $ml_user_cnt, 'authica' ),
+                        number_format_i18n( (int) $ml_user_cnt )
+                    );
+                } else {
+                    $line3 = __( 'Magic Links are disabled.', 'authica' );
                 }
 
                 $sl_lines[] = $line1;
-                $sl_lines[] = __( 'Offer fast sign-in with popular providers for a smoother experience.', 'authica' );
-
-            } elseif ( ! $is_pro ) {
-
-                $sl_lines[] = __( 'Offer fast sign-in with popular providers for a smoother experience.', 'authica' );
-                $sl_lines[] = authica_saas_get_upgrade_link_html();
-
-            } else {
-
-                $sl_lines[] = __( 'Social login is disabled.', 'authica' );
-                $sl_lines[] = __( 'Offer fast sign-in with popular providers for a smoother experience.', 'authica' );
+                $sl_lines[] = $line2;
+                $sl_lines[] = $line3;
             }
 
-            $sl_lines  = array_slice( $sl_lines, 0, 3 );
-            $sl_accent = $sl_on ? 'is-green' : ( ! $is_pro ? 'is-neutral' : 'is-red' );
+            $sl_lines = array_slice( $sl_lines, 0, 3 );
             ?>
 
             <div class="authica-saas-card authica-saas-card--plain">
                 <div class="authica-saas-card__head">
-                    <div class="authica-saas-card__title"><?php esc_html_e( 'Social Login', 'authica' ); ?></div>
+                    <div class="authica-saas-card__title"><?php echo esc_html( __( 'Login Methods', 'authica' ) ); ?></div>
 
                     <a class="authica-saas-card__go"
                         href="<?php echo esc_url( admin_url( 'admin.php?page=authica-social-login' ) ); ?>"
                         draggable="false"
-                        aria-label="<?php esc_attr_e( 'Open Social Login', 'authica' ); ?>">
+                        aria-label="<?php echo esc_attr( __( 'Open Login Methods', 'authica' ) ); ?>">
                         <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -1923,6 +2010,7 @@ function authica_about_page() {
                     <?php endforeach; ?>
                 </div>
             </div>
+
 
 			<!-- RIGHT SIDE TEXT COLUMN -->
 			<aside class="authica-saas-side" aria-label="<?php esc_attr_e( 'Authica sidebar', 'authica' ); ?>">

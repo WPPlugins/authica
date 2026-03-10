@@ -59,13 +59,92 @@ function authica_ajax_login() {
             );
         }
     }
+
     // =============================================================
+
+    // Peek login identifier early (needed for Username Protection override and per-user IP lock).
+    $login_peek = '';
+    foreach ( array( 'log', 'username', 'user_login', 'email' ) as $key ) {
+        /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below */
+        if ( isset( $_POST[ $key ] ) ) {
+            $login_peek = ( 'email' === $key )
+                ? sanitize_email( (string) wp_unslash( $_POST[ $key ] ) )
+                : sanitize_text_field( (string) wp_unslash( $_POST[ $key ] ) );
+            break;
+        }
+    }
+    $login_peek = trim( (string) $login_peek );
 
     // === IP RESTRICTION (Pro) ====================================
     // Only reached if NOT in Stealth 404 mode.
     if ( function_exists( 'authica_ip_decision' ) ) {
         $ip_check = authica_ip_decision( 'login' ); // reuse "login" scope
         if ( ! empty( $ip_check['blocked'] ) ) {
+
+            // Username Protection override:
+            // If a protected username is used, always serve Stealth 404 (when enabled),
+            // even if the IP is restricted by default/deny policy. This prevents leaking policy info.
+            $userp_enabled  = (int) get_option( 'authica_username_protection_enabled', 0 );
+            $stealth_first  = (int) get_option( 'authica_username_protection_stealth_first', 0 );
+            $stealth_active = (int) get_option( 'authica_stealth_404_enabled', 0 );
+
+            if (
+                $userp_enabled
+                && $stealth_first
+                && $stealth_active
+                && ! empty( $ip )
+                && ! empty( $login_peek )
+                && function_exists( 'authica_username_protection_is_protected' )
+                && authica_username_protection_is_protected( (string) $login_peek )
+            ) {
+                $duration_hours = (int) get_option( 'authica_stealth_404_duration', 24 );
+                if ( $duration_hours < 1 ) {
+                    $duration_hours = 24;
+                }
+
+                $already_stealth = false;
+                if ( function_exists( 'authica_is_ip_in_active_stealth_404' ) ) {
+                    $already_stealth = (bool) authica_is_ip_in_active_stealth_404( $ip );
+                } else {
+                    $already_stealth = (bool) get_transient( 'authica_stealth_404_' . md5( $ip ) );
+                }
+
+                $added = false;
+                if ( function_exists( 'authica_username_protection_add_ip_to_stealth' ) ) {
+                    $added = (bool) authica_username_protection_add_ip_to_stealth( $ip, $duration_hours );
+                }
+
+                if ( $added && ! $already_stealth && function_exists( 'authica_brute_inc_auto_block_events_total' ) ) {
+                    authica_brute_inc_auto_block_events_total( 1 );
+                    if ( function_exists( 'authica_brute_stats_record_auto_block_ip' ) ) {
+                        authica_brute_stats_record_auto_block_ip( $ip );
+                    }
+                }
+
+                if ( $added && function_exists( 'authica_log_event' ) ) {
+                    $message = sprintf(
+                        /* translators: 1: username, 2: IP, 3: duration hours */
+                        __( 'Protected username "%1$s" was used while the IP was restricted. IP %2$s entered Stealth 404 mode.', 'authica' ),
+                        (string) $login_peek,
+                        $ip,
+                        $duration_hours
+                    );
+                    authica_log_event( 'username_protection', 'login', $message, 0, $ip );
+                }
+
+                if ( function_exists( 'authica_brute_send_stealth_404' ) ) {
+                    authica_brute_send_stealth_404( $ip, true, 'login' );
+                }
+
+                wp_send_json_error(
+                    array(
+                        'message'     => __( 'Not found.', 'authica' ),
+                        'stealth_404' => true,
+                    ),
+                    404
+                );
+            }
+
             wp_send_json_error(
                 array(
                     'message' => $ip_check['message'],
@@ -80,17 +159,6 @@ function authica_ajax_login() {
     // === PER-USER LOGIN IP RESTRICTION (Pro) =====================
     // Block BEFORE captcha verification to avoid consuming captcha tokens unnecessarily.
     if ( function_exists( 'authica_user_ip_lock_precheck_by_login' ) ) {
-        $login_peek = '';
-        foreach ( array( 'log', 'username', 'user_login', 'email' ) as $key ) {
-            /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below */
-            if ( isset( $_POST[ $key ] ) ) {
-                $login_peek = ( 'email' === $key )
-                    ? sanitize_email( (string) wp_unslash( $_POST[ $key ] ) )
-                    : sanitize_text_field( (string) wp_unslash( $_POST[ $key ] ) );
-                break;
-            }
-        }
-        $login_peek = trim( (string) $login_peek );
 
         $pre = authica_user_ip_lock_precheck_by_login( $login_peek );
         if ( is_wp_error( $pre ) ) {

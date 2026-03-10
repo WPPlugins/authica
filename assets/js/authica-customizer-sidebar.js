@@ -38,6 +38,9 @@
     'authica_form_overlay_border_opacity': '%',
     'authica_form_shadow_opacity': '%',
     'authica_message_border_opacity': '%'
+    ,
+    // message/captcha bar spacing
+    'authica_messages_gap': 'px'
   };
 
   // If a setting is 0–1 but you want to **display** percentage, set scale 100 here
@@ -154,6 +157,24 @@
       raf = requestAnimationFrame(() => { raf = 0; render(); });
     };
 
+    // Push range updates to the setting on *input* so postMessage previews update while dragging.
+    // Core often updates range settings on "change" (mouse-up) only.
+    const settingId = id;
+    if (settingId && window.wp && wp.customize && typeof wp.customize.value === 'function') {
+      const setting = wp.customize.value(settingId);
+      if (setting && typeof setting.set === 'function') {
+        let setRaf = 0;
+        const pushSetting = () => {
+          if (setRaf) return;
+          setRaf = requestAnimationFrame(() => {
+            setRaf = 0;
+            try { setting.set($range.val()); } catch (e) {}
+          });
+        };
+        $range.off('input.authicaLive').on('input.authicaLive', pushSetting);
+      }
+    }
+
     render();
     $range.off('input.authica change.authica').on('input.authica change.authica', onInput);
   }
@@ -179,3 +200,102 @@ wp.customize.bind('widget-updated',   updateAuthicaRangeLabels);
 
 
 })(jQuery);
+
+/* Authica Customizer: remove WordPress block-theme Site Editor notice and collapse its reserved space */
+(function () {
+  function isAuthicaCustomizer() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('authica') === '1') {
+        return true;
+      }
+    } catch (e) {}
+
+    const body = document.body;
+    return !!(body && (
+      body.classList.contains('authica-customizer') ||
+      document.querySelector('#sub-accordion-panel-authica_panel')
+    ));
+  }
+
+  function getHeaderHeight() {
+    const header = document.getElementById('customize-header-actions');
+    return header ? Math.ceil(header.getBoundingClientRect().height) : 45;
+  }
+
+  function collapseSiteEditorNotice() {
+    if (!isAuthicaCustomizer()) {
+      return;
+    }
+
+    document.body.classList.add('authica-customizer');
+
+    const notificationsArea = document.getElementById('customize-notifications-area');
+    if (!notificationsArea) {
+      return;
+    }
+
+    const siteEditorNotice = notificationsArea.querySelector('li[data-code="site_editor_block_theme_notice"]');
+    if (siteEditorNotice) {
+      siteEditorNotice.style.display = 'none';
+    }
+
+    const remainingVisible = Array.from(notificationsArea.querySelectorAll('li')).filter(function (item) {
+      if (!item) return false;
+      const style = window.getComputedStyle(item);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
+
+    if (remainingVisible.length === 0) {
+      notificationsArea.style.display = 'none';
+      notificationsArea.style.minHeight = '0';
+      notificationsArea.style.height = '0';
+      notificationsArea.style.margin = '0';
+      notificationsArea.style.padding = '0';
+      notificationsArea.setAttribute('aria-hidden', 'true');
+
+      const sidebarContents = document.querySelectorAll('.wp-full-overlay-sidebar-content');
+      const top = getHeaderHeight() + 'px';
+      sidebarContents.forEach(function (el) {
+        el.style.top = top;
+      });
+    }
+  }
+
+  function bootAuthicaCustomizerNoticeFix() {
+    if (!isAuthicaCustomizer()) {
+      return;
+    }
+
+    collapseSiteEditorNotice();
+
+    let raf = 0;
+    const rerun = function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        raf = 0;
+        collapseSiteEditorNotice();
+      });
+    };
+
+    const observer = new MutationObserver(rerun);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+
+    window.addEventListener('resize', rerun, { passive: true });
+    document.addEventListener('DOMContentLoaded', rerun, { passive: true });
+
+    if (window.wp && wp.customize && typeof wp.customize.bind === 'function') {
+      wp.customize.bind('pane-contents-reflowed', rerun);
+      wp.customize.bind('section-expanded', rerun);
+      wp.customize.bind('panel-expanded', rerun);
+      wp.customize.bind('pane-visible', rerun);
+      wp.customize.bind('ready', rerun);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAuthicaCustomizerNoticeFix);
+  } else {
+    bootAuthicaCustomizerNoticeFix();
+  }
+})();

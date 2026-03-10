@@ -135,7 +135,7 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 		);
 
 		?>
-		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo">
+		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--logging authica-saas-page--demo">
 
 			<div class="authica-saas-header authica-saas-pagehead">
 				<div class="authica-saas-header__left authica-saas-pagehead__left">
@@ -348,22 +348,31 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 						</p>
 
 						<div class="authica-saas-logbar">
-							<div class="authica-saas-logbar__right">
-								<span class="authica-saas-logbar__meta">
-									<?php
-									echo esc_html(
-										sprintf(
-											/* translators: %d: number of preview rows. */
-											__( 'Showing %d preview events', 'authica' ),
-											(int) count( $demo_events )
-										)
-									);
-									?>
-								</span>
-
+							<div class="authica-saas-logbar__left">
 								<span class="button button-table authica-saas-logbar__btn disabled" aria-disabled="true">
 									<?php esc_html_e( 'Clear Log', 'authica' ); ?>
 								</span>
+							</div>
+
+							<div class="authica-saas-logbar__right">
+								<div class="authica-saas-logbar__limit">
+									<span class="authica-saas-logbar__label"><?php esc_html_e( 'Show', 'authica' ); ?></span>
+									<select disabled>
+										<option selected="selected">50</option>
+									</select>
+								</div>
+
+								<div class="authica-saas-logbar__pager">
+									<span class="button button-table authica-saas-logbar__btn disabled" aria-disabled="true">
+										<?php esc_html_e( 'Previous', 'authica' ); ?>
+									</span>
+
+									<span class="authica-saas-logbar__page">1/1</span>
+
+									<span class="button button-table authica-saas-logbar__btn disabled" aria-disabled="true">
+										<?php esc_html_e( 'Next', 'authica' ); ?>
+									</span>
+								</div>
 							</div>
 						</div>
 
@@ -388,15 +397,14 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 											$created_gmt = (string) $row->created_at;
 											$created_ts  = $created_gmt ? strtotime( $created_gmt . ' UTC' ) : 0;
 
-											echo $created_ts
-												? esc_html(
-													wp_date(
-														get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
-														$created_ts,
-														wp_timezone()
-													)
-												)
-												: '—';
+											if ( $created_ts ) {
+												$date_str = wp_date( get_option( 'date_format' ), $created_ts, wp_timezone() );
+												$time_str = wp_date( get_option( 'time_format' ), $created_ts, wp_timezone() );
+
+												echo esc_html( $date_str . "\n" . $time_str );
+											} else {
+												echo '—';
+											}
 											?>
 										</td>
 
@@ -433,6 +441,30 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 								<?php endforeach; ?>
 								</tbody>
 							</table>
+						</div>
+
+						<div class="authica-saas-logbar authica-saas-logpager-bottom">
+							<div class="authica-saas-logbar__left"></div>
+							<div class="authica-saas-logbar__right">
+								<div class="authica-saas-logbar__limit">
+									<span class="authica-saas-logbar__label"><?php esc_html_e( 'Show', 'authica' ); ?></span>
+									<select disabled>
+										<option selected="selected">50</option>
+									</select>
+								</div>
+
+								<div class="authica-saas-logbar__pager">
+									<span class="button button-table authica-saas-logbar__btn disabled" aria-disabled="true">
+										<?php esc_html_e( 'Previous', 'authica' ); ?>
+									</span>
+
+									<span class="authica-saas-logbar__page">1/1</span>
+
+									<span class="button button-table authica-saas-logbar__btn disabled" aria-disabled="true">
+										<?php esc_html_e( 'Next', 'authica' ); ?>
+									</span>
+								</div>
+							</div>
 						</div>
 					</div>
 

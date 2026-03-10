@@ -45,6 +45,10 @@ html, body{
 	margin: 0;
 	box-sizing: border-box;
 	overflow-x: clip;
+	/* Safe-area insets (for JS clamping + notch devices) */
+	--authica-safe-top: env(safe-area-inset-top, 0px);
+	--authica-safe-bottom: env(safe-area-inset-bottom, 0px);
+
 }
 
 .authica-centerer{
@@ -153,7 +157,7 @@ html, body{
 	overflow-x: hidden;
 	overflow-y: auto;
 
-	max-height: calc((var(--authica-vh, 1vh) * 100) - 2 * clamp(12px, 4vw, 32px) - var(--footer-height, 0px));
+	max-height: calc((var(--authica-vh, 1vh) * 100) - var(--footer-height, 0px));
 }
 
 #loginform,
@@ -536,6 +540,65 @@ p.authica-remember-me label,
 	width: 100%;
 }
 
+.authica-login-actions{
+	display: flex;
+	align-items: stretch;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+}
+
+.authica-login-actions .authica-login-btn{
+	margin: 0 !important;
+	width: auto !important;
+	min-width: 0;
+}
+
+.authica-login-actions .authica-login-submit{
+	flex: 1 1 0;
+}
+
+.authica-passkey-link-row{
+	margin-top: 12px;
+	text-align: center;
+	line-height: inherit;
+}
+
+.authica-form-overlay .authica-passkey-login-link{
+	display: inline;
+	margin: 0;
+	padding: 8px 0 0 0;
+	width: auto !important;
+	min-width: 0;
+	min-height: 0 !important;
+	background: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	color: inherit !important;
+	font: inherit !important;
+	font-weight: inherit !important;
+	line-height: inherit !important;
+	text-shadow: inherit !important;
+	text-align: inherit;
+	text-decoration: none !important;
+	vertical-align: baseline;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.authica-passkey-login-link:hover,
+.authica-passkey-login-link:focus{
+	background: none !important;
+	box-shadow: none !important;
+	text-decoration: none !important;
+}
+
+.authica-passkey-login-link:focus-visible{
+	outline: none;
+}
+
 .authica-login-btn{
 	display: inline-block;
 	position: relative;
@@ -860,8 +923,24 @@ p.authica-remember-me label,
 	background-color: #005f8d;
 }
 
+/* Social buttons can be temporarily disabled (e.g., waiting for CAPTCHA). */
+.authica-social-btn.is-disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
 .authica-in-customizer .authica-social-btn.is-disabled {
 	cursor: not-allowed;
+}
+
+.authica-in-customizer .authica-social-btn,
+.authica-in-customizer .authica-social-btn.is-disabled,
+.authica-in-customizer .authica-social-btn[aria-disabled="true"],
+.authica-in-customizer .authica-social-btn[data-authica-disabled="1"] {
+	opacity: 1 !important;
+	filter: none !important;
+	pointer-events: auto !important;
 }
 
 
@@ -1160,6 +1239,15 @@ p.authica-remember-me label,
 	will-change: opacity, transform;
 }
 
+/* Keep scale/zoom/pulse from spilling outside viewport edges */
+#authica-message-bar{
+	transform-origin: top center;
+}
+#authica-message-bar-below{
+	transform-origin: bottom center;
+}
+
+
 /* CAPTCHA BAR */
 .authica-captcha-bar,
 .authica-captcha-bar-below{
@@ -1247,6 +1335,17 @@ p.authica-remember-me label,
 	box-shadow: none !important;
 }
 
+#authica-message-bar.authica-welcome-style-minimal,
+#authica-message-bar-below.authica-welcome-style-minimal{
+	/* Minimal has no visible box, so remove the invisible bar height/padding
+	   that otherwise makes the text sit visually too high. */
+	padding: 0 4px;
+	min-height: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
 
 /* =========================================================
 	20) Welcome bar entrance animations (ENTRANCE ONLY)
@@ -1261,9 +1360,32 @@ p.authica-remember-me label,
 }
 
 @keyframes authicaWelcomeSlideIn{
+	/* Default = edge-safe for TOP bars (slides in from below). */
+	from{ opacity: 0; transform: translateY(48px); }
+	to{ opacity: 1; transform: translateY(0); }
+}
+
+/* Edge-safe: BELOW bars must slide in from ABOVE (never from below). */
+.authica-welcome-pos-below.authica-welcome-anim-slide{
+	animation: authicaWelcomeSlideInUp 1s forwards;
+}
+
+@keyframes authicaWelcomeSlideInUp{
 	from{ opacity: 0; transform: translateY(-48px); }
 	to{ opacity: 1; transform: translateY(0); }
 }
+
+
+/* Edge-safe variants: prevent slide/bounce from moving off-screen at the top/bottom edges */
+.authica-welcome-pos-top.authica-welcome-anim-slide{
+	animation: authicaWelcomeSlideInDown 1s forwards;
+}
+
+@keyframes authicaWelcomeSlideInDown{
+	from{ opacity: 0; transform: translateY(48px); }
+	to{ opacity: 1; transform: translateY(0); }
+}
+
 
 .authica-welcome-anim-zoom{
 	animation: authicaWelcomeZoomIn 0.6s forwards;
@@ -1284,6 +1406,32 @@ p.authica-remember-me label,
 	80%{ transform: translateY(4px) scale(0.98); }
 	100%{ opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Bounce: invert direction depending on bar position to stay inside the viewport */
+.authica-welcome-pos-below.authica-welcome-anim-bounce{
+	animation: authicaBounceInUp 0.9s cubic-bezier(.23,1.24,.32,1) forwards;
+}
+
+@keyframes authicaBounceInUp{
+	/* BELOW bar: never translate DOWN (positive Y). */
+	0%{ opacity: 0; transform: translateY(-24px) scale(0.97); }
+	60%{ opacity: 1; transform: translateY(0px) scale(1.04); }
+	80%{ transform: translateY(-6px) scale(0.98); }
+	100%{ opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.authica-welcome-pos-top.authica-welcome-anim-bounce{
+	animation: authicaBounceInDown 0.9s cubic-bezier(.23,1.24,.32,1) forwards;
+}
+
+@keyframes authicaBounceInDown{
+	/* TOP bar: never translate UP (negative Y). */
+	0%{ opacity: 0; transform: translateY(24px) scale(0.97); }
+	60%{ opacity: 1; transform: translateY(0px) scale(1.04); }
+	80%{ transform: translateY(6px) scale(0.98); }
+	100%{ opacity: 1; transform: translateY(0) scale(1); }
+}
+
 
 .authica-welcome-anim-pulse{
 	opacity: 0;
@@ -1448,4 +1596,24 @@ p.authica-remember-me label{
 	display: none !important;
 	border: 0 !important;
 	box-shadow: none !important;
+}
+
+@media (max-width: 420px){
+	.authica-login-actions{
+		gap: 8px;
+	}
+
+	.authica-passkey-link-row{
+		margin-top: 10px;
+	}
+}
+
+.authica-passkey-login-wrap {
+	margin-top: 0;
+}
+
+.authica-passkey-login-btn.is-disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+	text-decoration: none;
 }

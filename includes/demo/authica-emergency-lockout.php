@@ -69,6 +69,41 @@ if ( ! function_exists( 'authica_emlock_get_settings' ) ) {
 	}
 }
 
+if ( ! function_exists( 'authica_emlock_demo_allow_list' ) ) {
+	function authica_emlock_demo_allow_list() {
+		return array(
+			'203.0.113.24',
+			'198.51.100.42',
+			'203.0.113.0/24',
+			'2001:db8:100::/48',
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_emlock_render_allow_preview_rows' ) ) {
+	function authica_emlock_render_allow_preview_rows( array $patterns ): void {
+		$entries = array();
+		foreach ( $patterns as $pattern ) {
+			$pattern = trim( (string) $pattern );
+			if ( '' !== $pattern ) {
+				$entries[] = $pattern;
+			}
+		}
+
+		if ( empty( $entries ) ) {
+			echo '<tr class="authica-ipr-row--empty"><td class="authica-ipr-empty" colspan="2"><em>' . esc_html__( 'No IPs yet. Use "Add my current IP" or click + Add.', 'authica' ) . '</em></td></tr>';
+			return;
+		}
+
+		foreach ( $entries as $pattern ) {
+			echo '<tr class="authica-ipr-row">';
+			echo '<td class="authica-ipr-col-check"><input type="checkbox" class="authica-ipr-rowcheck" disabled="disabled" aria-disabled="true" /></td>';
+			echo '<td><input type="text" class="authica-deny-input" value="' . esc_attr( $pattern ) . '" disabled="disabled" /></td>';
+			echo '</tr>';
+		}
+	}
+}
+
 /* --------------------------------------------------------------
  * Fixed-height Allow List rows (20 visible) – DEMO (disabled UI)
  * -------------------------------------------------------------- */
@@ -181,19 +216,8 @@ if ( ! function_exists( 'authica_emergency_lockout_page' ) ) {
 		$tab_url_settings = add_query_arg( 'tab', 'settings', $base_url );
 		$tab_url_allow    = add_query_arg( 'tab', 'allow', $base_url );
 
-		// Allow list rows (read-only view).
-		$allow_rows = preg_split( '/\r\n|\r|\n/', (string) $s['allow_list'] );
-		$allow_rows = is_array( $allow_rows ) ? $allow_rows : array();
-		$allow_rows = array_values(
-			array_filter(
-				array_map(
-					static function ( $line ) {
-						return trim( (string) $line );
-					},
-					$allow_rows
-				)
-			)
-		);
+		// Demo preview rows (do not reflect real saved settings).
+		$allow_rows = authica_emlock_demo_allow_list();
 
 		?>
 		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--emergency-lockout authica-saas-page--ip-restriction">
@@ -510,29 +534,70 @@ if ( ! function_exists( 'authica_emergency_lockout_page' ) ) {
 						</p>
 
 						<?php if ( ! empty( $current_ip ) ) : ?>
-							<p class="authica-saas-help" style="margin-bottom:10px;">
+							<p class="authica-saas-help authica-emlock-current-ip">
 								<strong><?php esc_html_e( 'Your current IP:', 'authica' ); ?></strong>
 								<code><?php echo esc_html( $current_ip ); ?></code>
-								<span><?php esc_html_e( '(Preview)', 'authica' ); ?></span>
-
-								<button type="button" class="button is-disabled" disabled="disabled" aria-disabled="true" style="margin-left:10px;">
-									<?php esc_html_e( 'Add my current IP', 'authica' ); ?>
-								</button>
+								<span class="authica-emlock-current-ip__status"><?php esc_html_e( '(Preview)', 'authica' ); ?></span>
+								<button type="button" class="button authica-emlock-current-ip__btn" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Add my current IP', 'authica' ); ?></button>
 							</p>
 						<?php endif; ?>
 
+						<div class="authica-ipr-toolbar authica-emlock-toolbar authica-emlock-toolbar--top">
+							<div class="authica-ipr-toolbar__left">
+								<button type="button" class="button button-table authica-ipr-btn authica-ipr-btn--add authica-emlock-addrow" disabled="disabled" aria-disabled="true" aria-label="<?php echo esc_attr__( 'Add', 'authica' ); ?>">
+									<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
+									<span class="authica-ipr-btn__text"><?php esc_html_e( 'Add', 'authica' ); ?></span>
+								</button>
+								<button type="button" class="button button-table authica-ipr-btn authica-ipr-btn--delete authica-emlock-delrows" disabled="disabled" aria-disabled="true" aria-label="<?php echo esc_attr__( 'Delete', 'authica' ); ?>">
+									<span class="dashicons dashicons-trash" aria-hidden="true"></span>
+									<span class="authica-ipr-btn__text"><?php esc_html_e( 'Delete', 'authica' ); ?></span>
+								</button>
+							</div>
+							<div class="authica-ipr-toolbar__right"></div>
+						</div>
+
 						<div class="authica-saas-tablewrap">
-							<table id="authica-emlock-meta-table" class="widefat striped authica-saas-table">
+							<table id="authica-emlock-meta-table" class="widefat striped authica-saas-table authica-emlock-table">
 								<thead>
 									<tr>
-										<th><?php esc_html_e( 'IP / CIDR', 'authica' ); ?></th>
-										<th class="authica-ipr-col-actions"><?php esc_html_e( 'Actions', 'authica' ); ?></th>
+										<th class="authica-ipr-col-check" scope="col">
+											<label class="authica-ipr-checkall" for="authica-emlock-check-all-demo">
+												<span class="screen-reader-text"><?php esc_html_e( 'Select all', 'authica' ); ?></span>
+												<input type="checkbox" id="authica-emlock-check-all-demo" disabled="disabled" aria-disabled="true" />
+											</label>
+										</th>
+										<th scope="col"><?php esc_html_e( 'IP / CIDR', 'authica' ); ?></th>
 									</tr>
 								</thead>
 								<tbody>
-									<?php authica_emlock_render_allow_rows( $allow_rows, 20, 'authica_emlock_allow_list' ); ?>
+									<?php authica_emlock_render_allow_preview_rows( $allow_rows ); ?>
 								</tbody>
 							</table>
+						</div>
+
+						<div class="authica-ipr-toolbar authica-emlock-toolbar authica-emlock-toolbar--bottom">
+							<div class="authica-ipr-toolbar__left">
+								<!-- left empty to match Pro layout -->
+							</div>
+
+							<div class="authica-ipr-toolbar__right">
+								<div class="authica-ipr-pagesize-wrap">
+									<span class="authica-ipr-pagesize-label"><?php esc_html_e( 'Show', 'authica' ); ?></span>
+									<select id="authica-emlock-pagesize-demo" class="authica-ipr-pagesize" disabled="disabled" aria-disabled="true">
+										<option value="10" selected>10</option>
+										<option value="50">50</option>
+										<option value="100">100</option>
+										<option value="250">250</option>
+										<option value="500">500</option>
+									</select>
+								</div>
+
+								<div class="authica-ipr-nav" aria-label="<?php echo esc_attr__( 'Pagination', 'authica' ); ?>">
+									<button type="button" class="button authica-ipr-prev" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Previous', 'authica' ); ?></button>
+									<span class="authica-ipr-pageinfo">1/1</span>
+									<button type="button" class="button authica-ipr-next" disabled="disabled" aria-disabled="true"><?php esc_html_e( 'Next', 'authica' ); ?></button>
+								</div>
+							</div>
 						</div>
 
 						<p class="authica-saas-help" style="margin-top:10px;">
@@ -544,7 +609,7 @@ if ( ! function_exists( 'authica_emergency_lockout_page' ) ) {
 							name="authica_emlock_allow_list"
 							rows="8"
 							cols="50"
-							style="display:none;"><?php echo esc_textarea( (string) $s['allow_list'] ); ?></textarea>
+							style="display:none;"><?php echo esc_textarea( implode( "\n", $allow_rows ) ); ?></textarea>
 					</div>
 
 				<?php endif; ?>

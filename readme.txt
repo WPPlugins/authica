@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,8 +52,8 @@ Add app-based 2FA for stronger account security.
 * Security Logs & Alerts
 Monitor login activity and suspicious events from a single place.
 
-* Social Login
-Coming soon.
+* Login Methods
+Social Login, Passkeys section foundation, and Magic Links with per-user passwordless link controls.
 
 Authica Free includes full visual branding tools plus core security features. Upgrade to Authica Pro for advanced controls and premium protections.
 
@@ -192,6 +192,14 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 2.4.0 =
+Released: 2026-03-02
+* Added Magic Login module with per-user passwordless links, policy/expiry controls, and dashboard status [PRO].
+* Added the new Passkey module with support for passwordless sign-in and enrolled user/device tracking [PRO].
+* Added password visibility toggle to the Register form using the eye icon.
+* Fixed Social login buttons are now disabled until CAPTCHA/Turnstile is successfully solved (same behavior as the Login button) [PRO].
+* General improvements and bug fixes.
 
 = 2.3.2 =
 Released: 2026-03-02

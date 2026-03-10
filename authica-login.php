@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.3.2
+Version: 2.4.0
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -79,7 +79,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.3.2' );
+define( 'AUTHICA_VERSION', '2.4.0' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -655,23 +655,23 @@ add_filter( 'allowed_redirect_hosts', function ( $hosts ) {
     return array_unique( $hosts );
 } );
 // Load Customizer sections (inside this file, use `add_action('customize_register', ...)`)
-require_once plugin_dir_path( __FILE__ ) . 'includes/customize-login.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/authica-customize-login.php';
 /* ── Customizer CONTROLS (left panel) ─────────────────────────────── */
 add_action( 'customize_controls_enqueue_scripts', function () {
     // CSS
-    $css_path = plugin_dir_path( __FILE__ ) . 'assets/css/customizer.css';
+    $css_path = plugin_dir_path( __FILE__ ) . 'assets/css/authica-customizer.css';
     if ( file_exists( $css_path ) ) {
         wp_enqueue_style(
             'authica-customizer',
-            plugin_dir_url( __FILE__ ) . 'assets/css/customizer.css',
+            plugin_dir_url( __FILE__ ) . 'assets/css/authica-customizer.css',
             [],
             filemtime( $css_path )
         );
     }
     // JS (register → translations → enqueue)
     $handle = 'authica-customizer-controls';
-    $js_path = plugin_dir_path( __FILE__ ) . 'assets/js/customizer-sidebar.js';
-    $js_url = plugin_dir_url( __FILE__ ) . 'assets/js/customizer-sidebar.js';
+    $js_path = plugin_dir_path( __FILE__ ) . 'assets/js/authica-customizer-sidebar.js';
+    $js_url = plugin_dir_url( __FILE__ ) . 'assets/js/authica-customizer-sidebar.js';
     if ( file_exists( $js_path ) ) {
         wp_register_script(
             $handle,
@@ -689,8 +689,8 @@ add_action( 'customize_controls_enqueue_scripts', function () {
 /* ── Customizer PREVIEW (right iframe) ────────────────────────────── */
 add_action( 'customize_preview_init', function () {
     $handle = 'authica-customizer-preview';
-    $js_path = plugin_dir_path( __FILE__ ) . 'assets/js/customizer-preview.js';
-    $js_url = plugin_dir_url( __FILE__ ) . 'assets/js/customizer-preview.js';
+    $js_path = plugin_dir_path( __FILE__ ) . 'assets/js/authica-customizer-preview.js';
+    $js_url = plugin_dir_url( __FILE__ ) . 'assets/js/authica-customizer-preview.js';
     if ( file_exists( $js_path ) ) {
         wp_register_script(
             $handle,
@@ -712,11 +712,11 @@ add_action( 'wp_enqueue_scripts', function () {
     if ( !$preview_id || !is_page( $preview_id ) ) {
         return;
     }
-    $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica.css';
+    $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica-login.css';
     if ( file_exists( $path ) ) {
         wp_enqueue_style(
             'authica-style',
-            plugin_dir_url( __FILE__ ) . 'assets/css/authica.css',
+            plugin_dir_url( __FILE__ ) . 'assets/css/authica-login.css',
             array(),
             filemtime( $path )
         );
@@ -728,11 +728,11 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 /* ── WP Login screen CSS (wp-login.php only) ──────────────────────── */
 add_action( 'login_enqueue_scripts', function () {
-    $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica.css';
+    $path = plugin_dir_path( __FILE__ ) . 'assets/css/authica-login.css';
     if ( file_exists( $path ) ) {
         wp_enqueue_style(
             'authica-style',
-            plugin_dir_url( __FILE__ ) . 'assets/css/authica.css',
+            plugin_dir_url( __FILE__ ) . 'assets/css/authica-login.css',
             array(),
             filemtime( $path )
         );
@@ -750,12 +750,12 @@ add_filter( 'body_class', function ( $classes ) {
 } );
 // Load JS in Live Login Page
 add_action( 'wp_enqueue_scripts', function () {
-    if ( is_page( 'authica' ) || is_page_template( 'templates/login-form.php' ) ) {
+    if ( is_page( 'authica' ) || is_page_template( 'templates/authica-login-form.php' ) ) {
         wp_enqueue_script(
             'authica-customizer',
-            plugin_dir_url( __FILE__ ) . 'assets/js/login.js',
+            plugin_dir_url( __FILE__ ) . 'assets/js/authica-login.js',
             ['jquery'],
-            filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/login.js' ),
+            filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/authica-login.js' ),
             true
         );
         wp_localize_script( 'authica-customizer', 'AuthicaInputVars', [
@@ -768,6 +768,7 @@ add_action( 'wp_enqueue_scripts', function () {
             'welcome_style'              => get_theme_mod( 'authica_welcome_style', 'card' ),
             'welcome_anim'               => get_theme_mod( 'authica_welcome_animation', 'bounce' ),
             'welcome_position'           => get_theme_mod( 'authica_welcome_position', 'top' ),
+            'messages_gap'               => absint( get_theme_mod( 'authica_messages_gap', 40 ) ),
             'welcome_login'              => get_theme_mod( 'authica_welcome_login', __( 'Welcome', 'authica' ) ),
             'welcome_registration'       => get_theme_mod( 'authica_welcome_register', __( 'Register For This Site', 'authica' ) ),
             'welcome_lost_password'      => get_theme_mod( 'authica_welcome_lostpass', __( 'Forgot password?', 'authica' ) ),
@@ -796,19 +797,19 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 // Load Google Fonts on the Authica login preview page only
 add_action( 'wp_enqueue_scripts', function () {
-    if ( is_page_template( 'templates/login-form.php' ) || is_page( 'authica' ) ) {
+    if ( is_page_template( 'templates/authica-login-form.php' ) || is_page( 'authica' ) ) {
         authica_enqueue_google_fonts_style();
     }
 }, 20 );
 // Load AJAX handlers
-require_once plugin_dir_path( __FILE__ ) . 'includes/ajax-handlers.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/authica-ajax-handlers.php';
 // Load Authica login JS
 function authica_enqueue_login_js() {
     wp_enqueue_script(
         'authica-login',
-        plugin_dir_url( __FILE__ ) . 'assets/js/ajax-login.js',
+        plugin_dir_url( __FILE__ ) . 'assets/js/authica-ajax-login.js',
         array(),
-        filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/ajax-login.js' ),
+        filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/authica-ajax-login.js' ),
         true
     );
     wp_localize_script( 'authica-login', 'AuthicaLogin', array(
@@ -864,7 +865,7 @@ function authica_get_preview_url(  array $args = []  ) : string {
 
 function authica_is_authica_screen() : bool {
     $id = authica_get_preview_page_id();
-    return $id && is_page( $id ) || is_page_template( 'templates/login-form.php' );
+    return $id && is_page( $id ) || is_page_template( 'templates/authica-login-form.php' );
 }
 
 // Activation hook: create preview page
@@ -887,7 +888,7 @@ register_activation_hook( __FILE__, function () {
         ] );
         if ( $page_id && !is_wp_error( $page_id ) ) {
             update_option( 'authica_preview_page_id', $page_id );
-            update_post_meta( $page_id, '_wp_page_template', 'templates/login-form.php' );
+            update_post_meta( $page_id, '_wp_page_template', 'templates/authica-login-form.php' );
             if ( empty( get_theme_mod( 'authica_bg_image' ) ) ) {
                 set_theme_mod( 'authica_bg_image', plugin_dir_url( __FILE__ ) . 'assets/images/authicabkg.jpg' );
             }
@@ -1511,12 +1512,12 @@ function authica_do_shortcodes_in_text(  $value  ) {
 
 // Register custom page template inside the plugin
 add_filter( 'theme_page_templates', function ( $templates ) {
-    $templates['templates/login-form.php'] = 'Authica Login Preview';
+    $templates['templates/authica-login-form.php'] = 'Authica Login Preview';
     return $templates;
 } );
 add_filter( 'template_include', function ( $template ) {
     if ( is_page() && get_the_ID() === intval( get_option( 'authica_preview_page_id' ) ) ) {
-        $custom_template = plugin_dir_path( __FILE__ ) . 'templates/login-form.php';
+        $custom_template = plugin_dir_path( __FILE__ ) . 'templates/authica-login-form.php';
         if ( file_exists( $custom_template ) ) {
             return $custom_template;
         }
@@ -1946,7 +1947,7 @@ function authica_get_combined_font_labels_for_control() {
 add_action( 'customize_controls_enqueue_scripts', function () {
     wp_enqueue_script(
         'authica-font-picker',
-        plugins_url( 'assets/js/font-picker.js', __FILE__ ),
+        plugins_url( 'assets/js/authica-font-picker.js', __FILE__ ),
         array('jquery', 'customize-controls'),
         '1.0',
         true
@@ -1973,7 +1974,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         return;
     }
     // Build URL RELATIVE TO THIS FILE (bullet-proof)
-    $css_rel_path = 'assets/css/admin.css';
+    $css_rel_path = 'assets/css/authica-admin.css';
     $css_url = plugins_url( $css_rel_path, __FILE__ );
     $css_file = plugin_dir_path( __FILE__ ) . $css_rel_path;
     // Use filemtime for cache-busting while developing
@@ -2339,7 +2340,7 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/pro/authica-2fa.php';
         require_once $base . 'includes/pro/authica-logging.php';
         require_once $base . 'includes/pro/authica-emergency-lockout.php';
-        require_once $base . 'includes/pro/authica-social-login.php';
+        require_once $base . 'includes/pro/authica-login-methods.php';
         require_once $base . 'includes/pro/authica-author-slug.php';
         require_once $base . 'includes/pro/authica-widget.php';
     } else {
@@ -2354,6 +2355,6 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/demo/authica-2fa.php';
         require_once $base . 'includes/demo/authica-logging.php';
         require_once $base . 'includes/demo/authica-emergency-lockout.php';
-        require_once $base . 'includes/demo/authica-social-login.php';
+        require_once $base . 'includes/demo/authica-login-methods.php';
     }
 }, 20 );

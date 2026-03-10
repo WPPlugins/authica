@@ -1,5 +1,5 @@
 Authica – Branded Login & Security
-Copyright (C) 2025  Emil Simunovic  (https://authica.net)
+Copyright (C) 2026  Emil Simunovic  (https://authica.net)
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
