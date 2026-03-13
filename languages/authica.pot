@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 2.4.1\n"
+"Project-Id-Version: Authica 2.4.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-13T00:46:08+00:00\n"
+"POT-Creation-Date: 2026-03-13T01:40:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
@@ -203,7 +203,7 @@ msgstr ""
 
 #: authica-login.php:1437
 #: includes/demo/authica-logging.php:57
-#: includes/demo/authica-login-methods.php:181
+#: includes/demo/authica-login-methods.php:210
 #: includes/demo/authica-redirect.php:67
 #: includes/pro/authica-logging.php:1137
 #: includes/pro/authica-login-methods.php:1027
@@ -407,8 +407,8 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:426
 #: includes/demo/authica-logging.php:158
 #: includes/demo/authica-logging.php:159
-#: includes/demo/authica-login-methods.php:223
-#: includes/demo/authica-login-methods.php:224
+#: includes/demo/authica-login-methods.php:252
+#: includes/demo/authica-login-methods.php:253
 #: includes/demo/authica-redirect.php:128
 #: includes/pro/authica-2fa.php:800
 #: includes/pro/authica-2fa.php:801
@@ -1912,9 +1912,9 @@ msgid "Magic Links are disabled."
 msgstr ""
 
 #: includes/authica-dashboard.php:2123
-#: includes/demo/authica-login-methods.php:150
-#: includes/demo/authica-login-methods.php:151
-#: includes/demo/authica-login-methods.php:209
+#: includes/demo/authica-login-methods.php:179
+#: includes/demo/authica-login-methods.php:180
+#: includes/demo/authica-login-methods.php:238
 #: includes/pro/authica-login-methods.php:1003
 #: includes/pro/authica-login-methods.php:1004
 #: includes/pro/authica-login-methods.php:1462
@@ -2197,7 +2197,7 @@ msgstr ""
 #: includes/demo/authica-hide-login.php:123
 #: includes/demo/authica-ip-restriction.php:416
 #: includes/demo/authica-logging.php:150
-#: includes/demo/authica-login-methods.php:215
+#: includes/demo/authica-login-methods.php:244
 #: includes/demo/authica-redirect.php:116
 msgid "This is a Pro feature. The UI below is a preview and disabled in the Free version."
 msgstr ""
@@ -2338,7 +2338,7 @@ msgstr ""
 #: includes/demo/authica-hide-login.php:283
 #: includes/demo/authica-ip-restriction.php:871
 #: includes/demo/authica-logging.php:477
-#: includes/demo/authica-login-methods.php:350
+#: includes/demo/authica-login-methods.php:379
 #: includes/demo/authica-redirect.php:250
 msgid "Get Authica™ Pro"
 msgstr ""
@@ -2756,7 +2756,7 @@ msgstr ""
 #: includes/demo/authica-brute.php:27
 #: includes/demo/authica-email-verification.php:18
 #: includes/demo/authica-hide-login.php:44
-#: includes/demo/authica-login-methods.php:151
+#: includes/demo/authica-login-methods.php:180
 msgid "(Pro)"
 msgstr ""
 
@@ -3013,7 +3013,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:703
 #: includes/demo/authica-ip-restriction.php:804
 #: includes/demo/authica-ip-restriction.php:806
-#: includes/demo/authica-login-methods.php:337
+#: includes/demo/authica-login-methods.php:366
 #: includes/pro/authica-brute.php:901
 #: includes/pro/authica-brute.php:902
 #: includes/pro/authica-brute.php:904
@@ -3050,7 +3050,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:636
 #: includes/demo/authica-ip-restriction.php:708
 #: includes/demo/authica-ip-restriction.php:811
-#: includes/demo/authica-login-methods.php:337
+#: includes/demo/authica-login-methods.php:366
 #: includes/pro/authica-brute.php:913
 #: includes/pro/authica-emergency-lockout.php:994
 #: includes/pro/authica-emergency-lockout.php:996
@@ -3096,7 +3096,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:836
 #: includes/demo/authica-logging.php:359
 #: includes/demo/authica-logging.php:450
-#: includes/demo/authica-login-methods.php:342
+#: includes/demo/authica-login-methods.php:371
 #: includes/pro/authica-brute.php:957
 #: includes/pro/authica-email-verification.php:448
 #: includes/pro/authica-emergency-lockout.php:1061
@@ -3117,7 +3117,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:847
 #: includes/demo/authica-logging.php:367
 #: includes/demo/authica-logging.php:458
-#: includes/demo/authica-login-methods.php:343
+#: includes/demo/authica-login-methods.php:372
 #: includes/pro/authica-brute.php:969
 #: includes/pro/authica-email-verification.php:459
 #: includes/pro/authica-emergency-lockout.php:1074
@@ -3140,7 +3140,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:849
 #: includes/demo/authica-logging.php:373
 #: includes/demo/authica-logging.php:464
-#: includes/demo/authica-login-methods.php:343
+#: includes/demo/authica-login-methods.php:372
 #: includes/pro/authica-brute.php:973
 #: includes/pro/authica-email-verification.php:461
 #: includes/pro/authica-emergency-lockout.php:1080
@@ -3268,7 +3268,7 @@ msgstr ""
 #: includes/demo/authica-email-verification.php:400
 #: includes/demo/authica-logging.php:389
 #: includes/demo/authica-logging.php:437
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-email-verification.php:398
 #: includes/pro/authica-email-verification.php:410
 #: includes/pro/authica-email-verification.php:414
@@ -4123,7 +4123,7 @@ msgstr ""
 
 #: includes/demo/authica-logging.php:386
 #: includes/demo/authica-logging.php:419
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-logging.php:1745
 #: includes/pro/authica-logging.php:1780
 #: includes/pro/authica-login-methods.php:1902
@@ -4149,321 +4149,321 @@ msgstr ""
 msgid "Pro only"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:213
+#: includes/demo/authica-login-methods.php:242
 msgid "Preview Social Login, Passkeys, and Magic Links in one place."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:231
-#: includes/demo/authica-login-methods.php:239
+#: includes/demo/authica-login-methods.php:260
+#: includes/demo/authica-login-methods.php:268
 #: includes/pro/authica-login-methods.php:1488
 #: includes/pro/authica-login-methods.php:1508
 msgid "Social Login"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:232
-#: includes/demo/authica-login-methods.php:310
+#: includes/demo/authica-login-methods.php:261
+#: includes/demo/authica-login-methods.php:339
 #: includes/pro/authica-login-methods.php:1492
 #: includes/pro/authica-login-methods.php:1640
 msgid "Passkeys"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:233
-#: includes/demo/authica-login-methods.php:330
+#: includes/demo/authica-login-methods.php:262
+#: includes/demo/authica-login-methods.php:359
 #: includes/pro/authica-login-methods.php:1496
 #: includes/pro/authica-login-methods.php:1775
 msgid "Magic Links"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:240
+#: includes/demo/authica-login-methods.php:269
 msgid "Offer fast sign-in with trusted providers and control account creation for new provider users."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:243
+#: includes/demo/authica-login-methods.php:272
 #: includes/pro/authica-login-methods.php:1515
 msgid "Enable Social Login"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:245
+#: includes/demo/authica-login-methods.php:274
 #: includes/pro/authica-login-methods.php:1519
 msgid "Show provider icons below the login button"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:246
+#: includes/demo/authica-login-methods.php:275
 #: includes/pro/authica-login-methods.php:1521
 msgid "Icons appear only when Social Login is enabled and at least one provider is configured and switched on."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:250
+#: includes/demo/authica-login-methods.php:279
 #: includes/pro/authica-login-methods.php:1525
 msgid "Allow account creation"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:252
+#: includes/demo/authica-login-methods.php:281
 #: includes/pro/authica-login-methods.php:1529
 msgid "Create a WordPress user if the email does not exist"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:253
+#: includes/demo/authica-login-methods.php:282
 msgid "If disabled, users must already have a matching account."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:258
+#: includes/demo/authica-login-methods.php:287
 #: includes/pro/authica-login-methods.php:1536
 msgid "Providers"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:260
+#: includes/demo/authica-login-methods.php:289
 #: includes/pro/authica-login-methods.php:1538
 msgid "Enable the providers you want, then paste the OAuth Client ID and Client Secret from each provider dashboard."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:261
+#: includes/demo/authica-login-methods.php:290
 #: includes/pro/authica-login-methods.php:1539
 msgid "Use the dropdown to focus on one provider at a time instead of showing all provider settings at once."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:279
+#: includes/demo/authica-login-methods.php:308
 #: includes/pro/authica-login-methods.php:1566
 msgid "Show all providers"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:291
+#: includes/demo/authica-login-methods.php:320
 #: includes/pro/authica-login-methods.php:1595
 #: includes/pro/authica-widget.php:73
 msgid "Enabled"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:293
+#: includes/demo/authica-login-methods.php:322
 #: includes/pro/authica-login-methods.php:1599
 msgid "Client ID"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:295
+#: includes/demo/authica-login-methods.php:324
 #: includes/pro/authica-login-methods.php:1602
 msgid "Team ID"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:296
+#: includes/demo/authica-login-methods.php:325
 #: includes/pro/authica-login-methods.php:1603
 msgid "Key ID"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:297
+#: includes/demo/authica-login-methods.php:326
 #: includes/pro/authica-login-methods.php:1604
 msgid "Private Key (.p8)"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:299
+#: includes/demo/authica-login-methods.php:328
 #: includes/pro/authica-login-methods.php:1607
 msgid "Client Secret (optional)"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:299
+#: includes/demo/authica-login-methods.php:328
 #: includes/pro/authica-login-methods.php:1607
 msgid "Client Secret"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:302
+#: includes/demo/authica-login-methods.php:331
 #: includes/pro/authica-login-methods.php:1612
 msgid "Callback / Redirect URI:"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:311
+#: includes/demo/authica-login-methods.php:340
 #: includes/pro/authica-login-methods.php:1642
 msgid "Prepare passwordless sign-in with passkey enrollment, device management, and fallback rules."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:313
+#: includes/demo/authica-login-methods.php:342
 #: includes/pro/authica-login-methods.php:1646
 msgid "Enable Passkeys"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:313
+#: includes/demo/authica-login-methods.php:342
 #: includes/pro/authica-login-methods.php:1650
 msgid "Show Passkeys as a login method in Authica"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:314
+#: includes/demo/authica-login-methods.php:343
 #: includes/pro/authica-login-methods.php:1656
 msgid "Show Passkey button"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:314
+#: includes/demo/authica-login-methods.php:343
 #: includes/pro/authica-login-methods.php:1660
 msgid "Display a dedicated “Sign in with Passkey” button on the login form"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:315
+#: includes/demo/authica-login-methods.php:344
 #: includes/pro/authica-login-methods.php:1665
 msgid "Allow multiple devices"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:315
+#: includes/demo/authica-login-methods.php:344
 #: includes/pro/authica-login-methods.php:1669
 msgid "Let each user register more than one passkey device"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:316
+#: includes/demo/authica-login-methods.php:345
 #: includes/pro/authica-login-methods.php:1674
 msgid "Enrollment safeguards"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:316
+#: includes/demo/authica-login-methods.php:345
 #: includes/pro/authica-login-methods.php:1678
 msgid "Require verified email before passkey enrollment"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:316
+#: includes/demo/authica-login-methods.php:345
 #: includes/pro/authica-login-methods.php:1682
 msgid "Require recent password confirmation before adding or removing devices"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:317
+#: includes/demo/authica-login-methods.php:346
 #: includes/pro/authica-login-methods.php:1687
 msgid "Fallback methods"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:317
+#: includes/demo/authica-login-methods.php:346
 #: includes/pro/authica-login-methods.php:1691
 msgid "Allow password fallback after passkey enrollment"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:317
+#: includes/demo/authica-login-methods.php:346
 #: includes/pro/authica-login-methods.php:1695
 msgid "Allow Magic Links as a recovery fallback"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:318
+#: includes/demo/authica-login-methods.php:347
 #: includes/pro/authica-login-methods.php:1700
 msgid "Roles allowed"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:318
-#: includes/demo/authica-login-methods.php:319
+#: includes/demo/authica-login-methods.php:347
+#: includes/demo/authica-login-methods.php:348
 #: includes/pro/authica-login-methods.php:1708
 #: includes/pro/authica-login-methods.php:1723
 msgid "Clear selection"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:318
-#: includes/demo/authica-login-methods.php:319
+#: includes/demo/authica-login-methods.php:347
+#: includes/demo/authica-login-methods.php:348
 msgid "Use Ctrl/Cmd-click to toggle individual roles in Pro."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:318
+#: includes/demo/authica-login-methods.php:347
 #: includes/pro/authica-login-methods.php:1711
 msgid "Leave empty to allow passkeys for all roles."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:319
+#: includes/demo/authica-login-methods.php:348
 #: includes/pro/authica-login-methods.php:1715
 msgid "Roles required"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:319
+#: includes/demo/authica-login-methods.php:348
 #: includes/pro/authica-login-methods.php:1726
 msgid "Use this to prepare future passkey enrollment requirements for high-trust roles."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:320
+#: includes/demo/authica-login-methods.php:349
 #: includes/pro/authica-login-methods.php:1730
 msgid "Enrollment grace period"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:324
+#: includes/demo/authica-login-methods.php:353
 #: includes/pro/authica-login-methods.php:2008
 msgid "Enrolled Users & Devices"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:325
+#: includes/demo/authica-login-methods.php:354
 msgid "Users enrolled: 0"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:326
+#: includes/demo/authica-login-methods.php:355
 msgid "Devices registered: 0"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:331
+#: includes/demo/authica-login-methods.php:360
 #: includes/pro/authica-login-methods.php:1777
 msgid "Generate passwordless sign-in links for selected users and control default policy, validity, and per-user overrides."
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:333
+#: includes/demo/authica-login-methods.php:362
 #: includes/pro/authica-login-methods.php:1782
 msgid "Enable Magic Links"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:333
+#: includes/demo/authica-login-methods.php:362
 #: includes/pro/authica-login-methods.php:1786
 msgid "Allow passwordless sign-in links for selected users"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:334
+#: includes/demo/authica-login-methods.php:363
 #: includes/pro/authica-login-methods.php:1792
 msgid "Default link policy"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:334
+#: includes/demo/authica-login-methods.php:363
 #: includes/pro/authica-login-methods.php:1795
 msgid "One-time (single use)"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:334
+#: includes/demo/authica-login-methods.php:363
 #: includes/pro/authica-login-methods.php:1796
 msgid "Multi-use (reusable until expiry)"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:335
+#: includes/demo/authica-login-methods.php:364
 #: includes/pro/authica-login-methods.php:1802
 msgid "Default link validity (days)"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:337
+#: includes/demo/authica-login-methods.php:366
 #: includes/pro/authica-login-methods.php:1880
 msgid "Select a user…"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:337
+#: includes/demo/authica-login-methods.php:366
 msgid "Olivia Carter — olivia@example.com"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:337
+#: includes/demo/authica-login-methods.php:366
 msgid "Noah Bennett — noah@example.com"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:337
+#: includes/demo/authica-login-methods.php:366
 msgid "Support Team — support@example.com"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:337
+#: includes/demo/authica-login-methods.php:366
 msgid "Store Manager — store@example.com"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1903
 #: includes/pro/authica-login-methods.php:1948
 msgid "Policy"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1904
 #: includes/pro/authica-login-methods.php:1955
 msgid "Days"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1905
 #: includes/pro/authica-login-methods.php:1966
 msgid "Current link"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1906
 #: includes/pro/authica-login-methods.php:1967
 msgid "Expires"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1907
 #: includes/pro/authica-login-methods.php:1968
 #: includes/pro/authica-login-methods.php:3806
@@ -4471,12 +4471,12 @@ msgstr ""
 msgid "Last used"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 msgid "Olivia Carter"
 msgstr ""
 
 #. translators: %s: current global Magic Links mode label.
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1841
 #: includes/pro/authica-login-methods.php:1928
 #: includes/pro/authica-login-methods.php:1943
@@ -4484,22 +4484,22 @@ msgstr ""
 msgid "One-time"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1974
 #: includes/pro/authica-login-methods.php:1976
 msgid "Generate link"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1978
-msgid "Disable"
+msgid "Delete link"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 msgid "Noah Bennett"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 #: includes/pro/authica-login-methods.php:1841
 #: includes/pro/authica-login-methods.php:1928
 #: includes/pro/authica-login-methods.php:1943
@@ -4507,11 +4507,11 @@ msgstr ""
 msgid "Multi-use"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 msgid "Support Team"
 msgstr ""
 
-#: includes/demo/authica-login-methods.php:338
+#: includes/demo/authica-login-methods.php:367
 msgid "Store Manager"
 msgstr ""
 

@@ -1678,6 +1678,10 @@
 	pointer-events: none;
 }
 
+.wrap.authica-saas-page--social-login .authica-al-actions-item.is-danger{
+	color: #b32d2e;
+}
+
 @media (max-width: 1040px){
 	.wrap.authica-saas-admin.authica-saas-page.authica-saas-page--social-login .authica-auto-login-userselect{
 		width: 260px;

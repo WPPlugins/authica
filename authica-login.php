@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.4.1
+Version: 2.4.2
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -79,7 +79,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.4.1' );
+define( 'AUTHICA_VERSION', '2.4.2' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -684,7 +684,7 @@ if ( !function_exists( 'authica_admin_current_page_slug' ) ) {
                 if ( !empty( $screen->base ) && false !== strpos( $screen->base, 'authica-' ) ) {
                     if ( isset( $screen->id ) ) {
                         $id = (string) $screen->id;
-                        if ( preg_match( '/(?:^|_page_)(authica-[a-z0-9\\-]+)/', $id, $m ) ) {
+                        if ( preg_match( '/(?:^|_page_)(authica-[a-z0-9\\-_]+)/', $id, $m ) ) {
                             return sanitize_key( $m[1] );
                         }
                     }
