@@ -90,7 +90,11 @@
         // Position message/captcha bars immediately so entrance animation doesn't "jump" mid-flight.
         // We also lock bar positioning briefly; a later resize/layout pass (mobile URL bar, late fonts, etc.)
         // can otherwise re-run positionAuthicaUIBars() during the entrance animation and cause a visible snap.
-        try { if (typeof positionAuthicaUIBars === 'function') { positionAuthicaUIBars(); } } catch (e) {}
+        try {
+            if (typeof positionAuthicaUIBars === 'function') {
+                positionAuthicaUIBars({ animate: doAnimate, force: true, reason: 'card-switch' });
+            }
+        } catch (e) {}
 
         // Use the SAME animation for welcome + errors,
         // unless a specific one is passed in opts.animation.
@@ -278,7 +282,11 @@
                 requestAnimationFrame(updateRememberMeAlignment);
             });
         }
-        try { if (typeof positionAuthicaUIBars === 'function') { positionAuthicaUIBars({ animate: doAnimate, reason: 'card-switch' }); } } catch (e) {}
+        try {
+            if (typeof positionAuthicaUIBars === 'function') {
+                positionAuthicaUIBars({ animate: doAnimate, force: true, reason: 'card-switch' });
+            }
+        } catch (e) {}
 
         // Show welcome message AFTER switching cards so it positions correctly (no mid-animation jump)
         if (welcomeMsg && typeof authicaShowMessage === 'function') {
@@ -537,8 +545,7 @@
 
         function isBarLocked(el) {
             try {
-                // Customizer live tweaks (e.g. GAP slider) may request a forced reposition.
-                if (opts && opts.force) return false;
+                if (opts && (opts.force || opts.reason === 'card-switch')) return false;
                 if (!el) return false;
                 var until = el._authicaLockUntil || 0;
                 return (until && Date.now() < until);

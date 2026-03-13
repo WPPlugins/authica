@@ -555,6 +555,10 @@ function updateAuthicaMessageBorder() {
   // wp.customize(id, cb) safely waits for them.
   function updateAuthicaFormRadius() {
     var legacy = parseInt(val('authica_form_border_radius', 16), 10);
+    var defTl = 16;
+    var defTr = 50;
+    var defBr = 16;
+    var defBl = 50;
     if (!isFinite(legacy)) legacy = 16;
 
     function clamp(n) {
@@ -565,10 +569,10 @@ function updateAuthicaMessageBorder() {
       return n;
     }
 
-    var tl = clamp(val('authica_form_border_radius_tl', legacy));
-    var tr = clamp(val('authica_form_border_radius_tr', legacy));
-    var br = clamp(val('authica_form_border_radius_br', legacy));
-    var bl = clamp(val('authica_form_border_radius_bl', legacy));
+    var tl = clamp(val('authica_form_border_radius_tl', defTl));
+    var tr = clamp(val('authica_form_border_radius_tr', defTr));
+    var br = clamp(val('authica_form_border_radius_br', defBr));
+    var bl = clamp(val('authica_form_border_radius_bl', defBl));
 
     var css = tl + 'px ' + tr + 'px ' + br + 'px ' + bl + 'px';
 
@@ -1127,12 +1131,12 @@ function updateAuthicaMessageBorder() {
 
     const color = val('authica_form_overlay_border_color', '#ffffff');
 
-    let size = parseInt(val('authica_form_overlay_border_size', 0), 10);
+    let size = parseInt(val('authica_form_overlay_border_size', 1), 10);
     if (!isFinite(size) || size < 0) size = 0;
     if (size > 200) size = 200;
 
     // Stored as 0..1, but we defensively support 0..100 sliders.
-    let opacity = parseFloat(val('authica_form_overlay_border_opacity', 0.25));
+    let opacity = parseFloat(val('authica_form_overlay_border_opacity', 0.5));
     if (!isFinite(opacity)) opacity = 0.25;
     if (opacity > 1) opacity = opacity / 100;
     if (opacity < 0) opacity = 0;
@@ -1181,7 +1185,7 @@ function updateAuthicaMessageBorder() {
 
     const style = val('authica_form_overlay_style', 'none');
     const hex   = val('authica_form_overlay_color', '#000000');
-    const alpha = parseFloat(val('authica_form_overlay_opacity', 0));
+    const alpha = parseFloat(val('authica_form_overlay_opacity', 0.24));
     const blur  = parseInt(val('authica_form_blur_strength', 0), 10);
 
     const rgba  = hexToRgba(hex, alpha);

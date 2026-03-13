@@ -434,11 +434,19 @@ add_action(
 		}
 
 		$screen_id = (string) $screen->id;
+		$page_slug = function_exists( 'authica_admin_current_page_slug' ) ? authica_admin_current_page_slug() : '';
 
-		// Authica screens are typically:
-		// - toplevel_page_authica
-		// - authica_page_authica-...
-		if ( 'toplevel_page_authica' !== $screen_id && 0 !== strpos( $screen_id, 'authica_page_' ) ) {
+		// White-label / agency mode can change the generated screen id prefix because it
+		// is derived from the visible menu title. The page slug stays stable.
+		if ( '' === $page_slug && 'toplevel_page_authica' !== $screen_id && 0 !== strpos( $screen_id, 'authica_page_' ) ) {
+			return;
+		}
+
+		if ( '' !== $page_slug && ! function_exists( 'authica_is_admin_plugin_page' ) ) {
+			return;
+		}
+
+		if ( '' !== $page_slug && ! authica_is_admin_plugin_page() ) {
 			return;
 		}
 

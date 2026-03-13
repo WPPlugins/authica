@@ -163,15 +163,15 @@ if ( 'none' !== $authica_form_animation ) {
 // Form overlay, shadow, blur, padding
 $authica_form_overlay_style    = get_theme_mod( 'authica_form_overlay_style', 'fade-bottom' );
 $authica_form_overlay_color    = get_theme_mod( 'authica_form_overlay_color', '#ffffff' );
-$authica_form_overlay_opacity  = floatval( get_theme_mod( 'authica_form_overlay_opacity', 0.46 ) );
+$authica_form_overlay_opacity  = floatval( get_theme_mod( 'authica_form_overlay_opacity', 0.24 ) );
 $authica_form_rgba             = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_form_overlay_color, $authica_form_overlay_opacity ) : $authica_form_overlay_color;
 $authica_form_blur_strength    = absint( get_theme_mod( 'authica_form_blur_strength', 4 ) );
 $authica_form_rgba_transparent = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_form_overlay_color, 0 ) : $authica_form_overlay_color;
 $authica_form_border_radius_legacy = absint( get_theme_mod( 'authica_form_border_radius', 16 ) );
-$authica_form_border_radius_tl     = absint( get_theme_mod( 'authica_form_border_radius_tl', $authica_form_border_radius_legacy ) );
-$authica_form_border_radius_tr     = absint( get_theme_mod( 'authica_form_border_radius_tr', $authica_form_border_radius_legacy ) );
-$authica_form_border_radius_br     = absint( get_theme_mod( 'authica_form_border_radius_br', $authica_form_border_radius_legacy ) );
-$authica_form_border_radius_bl     = absint( get_theme_mod( 'authica_form_border_radius_bl', $authica_form_border_radius_legacy ) );
+$authica_form_border_radius_tl     = absint( get_theme_mod( 'authica_form_border_radius_tl', get_theme_mod( 'authica_form_border_radius', 16 ) ) );
+$authica_form_border_radius_tr     = absint( get_theme_mod( 'authica_form_border_radius_tr', get_theme_mod( 'authica_form_border_radius', 50 ) ) );
+$authica_form_border_radius_br     = absint( get_theme_mod( 'authica_form_border_radius_br', get_theme_mod( 'authica_form_border_radius', 16 ) ) );
+$authica_form_border_radius_bl     = absint( get_theme_mod( 'authica_form_border_radius_bl', get_theme_mod( 'authica_form_border_radius', 50 ) ) );
 $authica_form_border_radius_css    = $authica_form_border_radius_tl . 'px ' . $authica_form_border_radius_tr . 'px ' . $authica_form_border_radius_br . 'px ' . $authica_form_border_radius_bl . 'px';
 
 switch ( $authica_form_overlay_style ) {
@@ -232,8 +232,8 @@ if ( $authica_form_shadow_size <= 0 || $authica_form_shadow_op <= 0 ) {
 $authica_form_shadow_css = "--authica-form-shadow: {$authica_form_shadow};";
 
 // Overlay border
-$authica_form_border_size = absint( get_theme_mod( 'authica_form_overlay_border_size', 0 ) );
-$authica_form_border_op   = floatval( get_theme_mod( 'authica_form_overlay_border_opacity', 0.25 ) );
+$authica_form_border_size = absint( get_theme_mod( 'authica_form_overlay_border_size', 1 ) );
+$authica_form_border_op   = floatval( get_theme_mod( 'authica_form_overlay_border_opacity', 0.5 ) );
 // Support both 0..1 and 0..100 storage (defensive).
 if ( $authica_form_border_op > 1 ) {
 	$authica_form_border_op = $authica_form_border_op / 100;

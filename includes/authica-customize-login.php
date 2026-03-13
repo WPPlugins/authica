@@ -420,7 +420,7 @@ add_action( 'customize_register', function( $wp_customize ) {
 
     // Overlay Opacity (transparency)
     $wp_customize->add_setting('authica_form_overlay_opacity', array(
-        'default'           => 0.46,
+        'default'           => 0.24,
         'type'              => 'theme_mod',
         'sanitize_callback' => 'authica_absfloat',
         'transport'         => 'postMessage',
@@ -458,10 +458,13 @@ add_action( 'customize_register', function( $wp_customize ) {
 
     // Corner Radius (per-corner)
     // Keep legacy value (authica_form_border_radius) as a fallback default for all corners.
-    $authica_form_radius_default = absint( get_theme_mod( 'authica_form_border_radius', 16 ) );
+    $authica_form_radius_default_tl = absint( get_theme_mod( 'authica_form_border_radius', 16 ) );
+    $authica_form_radius_default_tr = absint( get_theme_mod( 'authica_form_border_radius', 50 ) );
+    $authica_form_radius_default_br = absint( get_theme_mod( 'authica_form_border_radius', 16 ) );
+    $authica_form_radius_default_bl = absint( get_theme_mod( 'authica_form_border_radius', 50 ) );
 
     $wp_customize->add_setting( 'authica_form_border_radius_tl', array(
-        'default'           => $authica_form_radius_default,
+        'default'           => $authica_form_radius_default_tl,
         'transport'         => 'postMessage',
         'sanitize_callback' => 'absint',
     ) );
@@ -478,7 +481,7 @@ add_action( 'customize_register', function( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'authica_form_border_radius_tr', array(
-        'default'           => $authica_form_radius_default,
+        'default'           => $authica_form_radius_default_tr,
         'transport'         => 'postMessage',
         'sanitize_callback' => 'absint',
     ) );
@@ -495,7 +498,7 @@ add_action( 'customize_register', function( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'authica_form_border_radius_br', array(
-        'default'           => $authica_form_radius_default,
+        'default'           => $authica_form_radius_default_br,
         'transport'         => 'postMessage',
         'sanitize_callback' => 'absint',
     ) );
@@ -512,7 +515,7 @@ add_action( 'customize_register', function( $wp_customize ) {
     ) );
 
     $wp_customize->add_setting( 'authica_form_border_radius_bl', array(
-        'default'           => $authica_form_radius_default,
+        'default'           => $authica_form_radius_default_bl,
         'transport'         => 'postMessage',
         'sanitize_callback' => 'absint',
     ) );
@@ -621,7 +624,7 @@ add_action( 'customize_register', function( $wp_customize ) {
 
     // Login Form Border Size
     $wp_customize->add_setting('authica_form_overlay_border_size', [
-        'default'           => 0,
+        'default'           => 1,
         'transport'         => 'postMessage',
         'sanitize_callback' => 'absint',
     ]);
@@ -639,7 +642,7 @@ add_action( 'customize_register', function( $wp_customize ) {
 
     // Login Form Border Opacity
     $wp_customize->add_setting('authica_form_overlay_border_opacity', array(
-        'default'           => 0.25,
+        'default'           => 0.5,
         'type'              => 'theme_mod',
         'sanitize_callback' => 'authica_absfloat',
         'transport'         => 'postMessage',

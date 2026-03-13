@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -193,8 +193,16 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 
 == Changelog ==
 
+= 2.4.1 =
+Released: 2026-03-12
+* Fixed welcome/error messages position in some cases.
+* Added dashboard notes with multi-tab support.
+* Admin CSS fixes.
+* General improvements and bug fixes.
+
+
 = 2.4.0 =
-Released: 2026-03-02
+Released: 2026-03-10
 * Added Magic Login module with per-user passwordless links, policy/expiry controls, and dashboard status [PRO].
 * Added the new Passkey module with support for passwordless sign-in and enrolled user/device tracking [PRO].
 * Added password visibility toggle to the Register form using the eye icon.

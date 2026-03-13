@@ -36,7 +36,9 @@ add_action( 'admin_head', function () {
 add_action( 'admin_enqueue_scripts', 'authica_email_verification_demo_admin_enqueue' );
 
 function authica_email_verification_demo_admin_enqueue( $hook ) {
-	if ( 'authica_page_authica-email_verification' !== $hook ) {
+	unset( $hook );
+
+	if ( ! function_exists( 'authica_is_admin_plugin_page' ) || ! authica_is_admin_plugin_page( 'authica-email_verification' ) ) {
 		return;
 	}
 

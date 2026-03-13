@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.4.0
+Version: 2.4.1
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -79,7 +79,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.4.0' );
+define( 'AUTHICA_VERSION', '2.4.1' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -539,6 +539,25 @@ function authica_whitelabel_enabled() : bool {
     return (bool) apply_filters( 'authica_whitelabel_enabled', $wl );
 }
 
+if ( !function_exists( 'authica_admin_menu_brand_name' ) ) {
+    function authica_admin_menu_brand_name() : string {
+        return ( authica_whitelabel_enabled() ? __( 'Login Security', 'authica' ) : __( 'Authica', 'authica' ) );
+    }
+
+}
+if ( !function_exists( 'authica_is_admin_plugin_page' ) ) {
+    function authica_is_admin_plugin_page(  string $page_slug = ''  ) : bool {
+        $current_page = authica_admin_current_page_slug();
+        if ( '' !== $page_slug ) {
+            return $current_page === $page_slug;
+        }
+        if ( '' === $current_page ) {
+            return false;
+        }
+        return 'authica' === $current_page || 0 === strpos( $current_page, 'authica-' ) || 0 === strpos( $current_page, 'authica_' );
+    }
+
+}
 if ( !function_exists( 'authica_get_site_limit_for_plan' ) ) {
     function authica_get_site_limit_for_plan(  string $plan  ) : int {
         // Map plans → numeric limit (0 = Unlimited)
@@ -654,6 +673,30 @@ add_filter( 'allowed_redirect_hosts', function ( $hosts ) {
     $hosts[] = 'www.linkedin.com';
     return array_unique( $hosts );
 } );
+if ( !function_exists( 'authica_admin_current_page_slug' ) ) {
+    function authica_admin_current_page_slug() {
+        if ( !is_admin() ) {
+            return '';
+        }
+        if ( function_exists( 'get_current_screen' ) ) {
+            $screen = get_current_screen();
+            if ( $screen instanceof WP_Screen ) {
+                if ( !empty( $screen->base ) && false !== strpos( $screen->base, 'authica-' ) ) {
+                    if ( isset( $screen->id ) ) {
+                        $id = (string) $screen->id;
+                        if ( preg_match( '/(?:^|_page_)(authica-[a-z0-9\\-]+)/', $id, $m ) ) {
+                            return sanitize_key( $m[1] );
+                        }
+                    }
+                }
+            }
+        }
+        // Reading the current admin page slug for enqueue/routing only; no state change is performed.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        return ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+    }
+
+}
 // Load Customizer sections (inside this file, use `add_action('customize_register', ...)`)
 require_once plugin_dir_path( __FILE__ ) . 'includes/authica-customize-login.php';
 /* ── Customizer CONTROLS (left panel) ─────────────────────────────── */
@@ -1966,26 +2009,23 @@ add_filter( 'query_vars', function ( $vars ) {
     $vars[] = 'token';
     return $vars;
 } );
-//Load Authica admin CSS on Authica pages only.
+// Load Authica admin CSS on Authica pages only.
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
-    // Covers top-level and Authica subpages
-    $is_authica = strpos( $hook, 'toplevel_page_authica' ) === 0 || strpos( $hook, 'authica_page_authica-' ) === 0 || $hook === 'authica_page_authica-about';
-    if ( !$is_authica ) {
+    unset($hook);
+    if ( !function_exists( 'authica_is_admin_plugin_page' ) || !authica_is_admin_plugin_page() ) {
         return;
     }
-    // Build URL RELATIVE TO THIS FILE (bullet-proof)
     $css_rel_path = 'assets/css/authica-admin.css';
     $css_url = plugins_url( $css_rel_path, __FILE__ );
     $css_file = plugin_dir_path( __FILE__ ) . $css_rel_path;
-    // Use filemtime for cache-busting while developing
-    $ver = ( file_exists( $css_file ) ? filemtime( $css_file ) : '1.0.0' );
+    $ver = ( file_exists( $css_file ) ? (string) filemtime( $css_file ) : AUTHICA_VERSION );
     wp_enqueue_style(
         'authica-admin',
         $css_url,
-        [],
+        array(),
         $ver
     );
-} );
+}, 20 );
 // Show notice only on Authica > About (PHPCS-safe)
 if ( !function_exists( 'authica_is_about_screen' ) ) {
     function authica_is_about_screen() : bool {
@@ -2270,16 +2310,18 @@ if ( !function_exists( 'authica_demo_cleanup_pro_leftovers' ) ) {
 // --- Helpers for brute IPs -------------------------------------------------------------
 // Main admin menu and submenus
 add_action( 'admin_menu', function () {
+    $brand = ( function_exists( 'authica_admin_menu_brand_name' ) ? authica_admin_menu_brand_name() : __( 'Authica', 'authica' ) );
+    $settings_title = ( authica_whitelabel_enabled() ? __( 'Login Security Settings', 'authica' ) : __( 'Authica Settings', 'authica' ) );
     add_theme_page(
-        __( 'Authica Settings', 'authica' ),
-        __( 'Authica', 'authica' ),
+        $settings_title,
+        $brand,
         'manage_options',
         'authica-form-appearance',
         'authica_redirect_to_customizer'
     );
     add_menu_page(
-        'Authica',
-        'Authica',
+        $brand,
+        $brand,
         'manage_options',
         'authica',
         'authica_about_page',

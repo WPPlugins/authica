@@ -786,6 +786,133 @@ function authica_about_page() {
 	$plan     = $is_pro ? authica_get_license_plan() : 'free'; // 'free'|'single'|'5-sites'|'agency'.
 	$wl       = authica_whitelabel_enabled();
 	$licensee = (string) get_option( 'authica_license_customer', '' ); // fill from license SDK later.
+	$is_agency = ( 'agency' === $plan );
+
+	$agency_notes_raw        = get_option( 'authica_agency_site_notes', '' );
+	$agency_note_max_length = 2000;
+	$agency_notes            = array(
+		'1' => '',
+		'2' => '',
+		'3' => '',
+		'4' => '',
+	);
+	$dashboard_tabs      = $is_agency ? array( '1', '2', '3', '4' ) : array( 'i', '1', '2', '3', '4' );
+	$default_active_tab  = $is_agency ? '1' : 'i';
+	$agency_notes_active = $default_active_tab;
+	$notes_saved         = false;
+
+	if ( is_array( $agency_notes_raw ) ) {
+		if ( isset( $agency_notes_raw['slots'] ) && is_array( $agency_notes_raw['slots'] ) ) {
+			foreach ( array_keys( $agency_notes ) as $slot_key ) {
+				if ( isset( $agency_notes_raw['slots'][ $slot_key ] ) ) {
+					$agency_notes[ $slot_key ] = (string) $agency_notes_raw['slots'][ $slot_key ];
+				}
+			}
+		}
+
+		if ( $is_agency && isset( $agency_notes_raw['active'] ) && in_array( (string) $agency_notes_raw['active'], $dashboard_tabs, true ) ) {
+			$agency_notes_active = (string) $agency_notes_raw['active'];
+		}
+	} elseif ( is_string( $agency_notes_raw ) && '' !== $agency_notes_raw ) {
+		$agency_notes['1'] = $agency_notes_raw;
+	}
+
+	if (
+		isset( $_POST['authica_agency_notes_nonce'] )
+		&& current_user_can( 'manage_options' )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['authica_agency_notes_nonce'] ) ), 'authica_save_agency_notes' )
+	) {
+		$posted_active = isset( $_POST['authica_agency_site_notes_active'] ) ? sanitize_key( wp_unslash( $_POST['authica_agency_site_notes_active'] ) ) : $default_active_tab;
+		if ( ! in_array( $posted_active, $dashboard_tabs, true ) ) {
+			$posted_active = $default_active_tab;
+		}
+
+        $used_payload = false;
+
+        if ( isset( $_POST['authica_agency_site_notes_payload'] ) ) {
+            // JSON payload is decoded first; individual values are sanitized after decoding.
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            $payload_raw = wp_unslash( $_POST['authica_agency_site_notes_payload'] );
+
+            if ( is_string( $payload_raw ) && '' !== $payload_raw ) {
+                $payload = json_decode( $payload_raw, true );
+
+                if ( is_array( $payload ) ) {
+                    if ( isset( $payload['active'] ) ) {
+                        $maybe_active = sanitize_key( (string) $payload['active'] );
+
+                        if ( in_array( $maybe_active, $dashboard_tabs, true ) ) {
+                            $posted_active = $maybe_active;
+                        }
+                    }
+
+                    if ( isset( $payload['slots'] ) && is_array( $payload['slots'] ) ) {
+                        foreach ( array_keys( $agency_notes ) as $slot_key ) {
+                            if ( array_key_exists( $slot_key, $payload['slots'] ) ) {
+                                $slot_value = sanitize_textarea_field( (string) $payload['slots'][ $slot_key ] );
+                                if ( function_exists( 'mb_substr' ) ) {
+                                    $slot_value = mb_substr( $slot_value, 0, $agency_note_max_length );
+                                } else {
+                                    $slot_value = substr( $slot_value, 0, $agency_note_max_length );
+                                }
+                                $agency_notes[ $slot_key ] = $slot_value;
+                            }
+                        }
+
+                        $used_payload = true;
+                    }
+                }
+            }
+        }
+
+        if ( ! $used_payload ) {
+            $posted_slots = array();
+
+            if ( isset( $_POST['authica_agency_site_notes_slots'] ) && is_array( $_POST['authica_agency_site_notes_slots'] ) ) {
+                // Posted slots are sanitized as an array before use.
+                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                $posted_slots = map_deep( wp_unslash( $_POST['authica_agency_site_notes_slots'] ), 'sanitize_textarea_field' );
+            }
+
+            foreach ( array_keys( $agency_notes ) as $slot_key ) {
+                if ( isset( $posted_slots[ $slot_key ] ) ) {
+                    $slot_value = $posted_slots[ $slot_key ];
+                    if ( function_exists( 'mb_substr' ) ) {
+                        $slot_value = mb_substr( $slot_value, 0, $agency_note_max_length );
+                    } else {
+                        $slot_value = substr( $slot_value, 0, $agency_note_max_length );
+                    }
+                    $agency_notes[ $slot_key ] = $slot_value;
+                }
+            }
+
+            if ( isset( $_POST['authica_agency_site_notes_editor'] ) ) {
+                if ( array_key_exists( $posted_active, $agency_notes ) ) {
+                    $slot_value = sanitize_textarea_field(
+                        wp_unslash( $_POST['authica_agency_site_notes_editor'] )
+                    );
+                    if ( function_exists( 'mb_substr' ) ) {
+                        $slot_value = mb_substr( $slot_value, 0, $agency_note_max_length );
+                    } else {
+                        $slot_value = substr( $slot_value, 0, $agency_note_max_length );
+                    }
+                    $agency_notes[ $posted_active ] = $slot_value;
+                }
+            }
+        }
+
+		$agency_notes_active = $posted_active;
+
+		update_option(
+			'authica_agency_site_notes',
+			array(
+				'slots'  => $agency_notes,
+				'active' => $agency_notes_active,
+			),
+			false
+		);
+		$notes_saved = true;
+	}
 
 	// Assets (hide logo in whitelabel).
 	$logo_url = $wl ? '' : AUTHICA_URL . 'assets/images/authicashield.png';
@@ -1162,7 +1289,6 @@ function authica_about_page() {
 
 	?>
 	<div class="wrap authica-admin-wrap authica-saas-admin <?php echo esc_attr( $is_pro ? 'is-pro' : 'is-free' ); ?>">
-
 		<!-- SaaS Header -->
 		<div class="authica-saas-header">
 			<div class="authica-saas-header__left">
@@ -1178,7 +1304,7 @@ function authica_about_page() {
 				<div class="authica-saas-header__copy">
                     <h1 class="authica-saas-title">
                         <?php if ( $wl ) : ?>
-                            <?php echo esc_html__( 'Login Security', 'authica' ); ?>
+							<span class="authica-brand-word authica-brand-word--wl"><?php echo esc_html__( 'Login Security', 'authica' ); ?></span>
                         <?php else : ?>
                             <span class="authica-brand-word"><?php echo esc_html__( 'Authica', 'authica' ); ?></span><span class="authica-tm" aria-hidden="true">™</span>
                         <?php endif; ?>
@@ -2014,75 +2140,362 @@ function authica_about_page() {
 
 			<!-- RIGHT SIDE TEXT COLUMN -->
 			<aside class="authica-saas-side" aria-label="<?php esc_attr_e( 'Authica sidebar', 'authica' ); ?>">
+				<section class="authica-saas-side__section authica-saas-side__section--notes authica-saas-side__section--last">
+					<form method="post" class="authica-saas-side__notes-form" data-authica-notes-form="1" autocomplete="off" data-has-info-tab="<?php echo $is_agency ? '0' : '1'; ?>" data-max-length="<?php echo esc_attr( $agency_note_max_length ); ?>">
+						<?php wp_nonce_field( 'authica_save_agency_notes', 'authica_agency_notes_nonce' ); ?>
+						<label class="screen-reader-text" for="authica-agency-site-notes"><?php esc_html_e( 'Site Notes', 'authica' ); ?></label>
+						<input type="hidden" name="authica_agency_site_notes_active" value="<?php echo esc_attr( $agency_notes_active ); ?>" class="authica-saas-side__notes-active" data-initial-active="<?php echo esc_attr( $agency_notes_active ); ?>">
+						<input type="hidden" name="authica_agency_site_notes_payload" value="" class="authica-saas-side__notes-payload">
+						<?php foreach ( array( '1', '2', '3', '4' ) as $slot_key ) : ?>
+							<input
+								type="hidden"
+								name="authica_agency_site_notes_slots[<?php echo esc_attr( $slot_key ); ?>]"
+								value="<?php echo esc_attr( isset( $agency_notes[ $slot_key ] ) ? (string) $agency_notes[ $slot_key ] : '' ); ?>"
+								class="authica-saas-side__notes-slot"
+								data-slot="<?php echo esc_attr( $slot_key ); ?>"
+								data-initial-value="<?php echo esc_attr( isset( $agency_notes[ $slot_key ] ) ? (string) $agency_notes[ $slot_key ] : '' ); ?>"
+								autocomplete="off"
+							>
+						<?php endforeach; ?>
 
-				<?php if ( ! $wl && 'agency' !== $plan ) : ?>
-					<?php $creator_url = (string) apply_filters( 'authica_creator_program_url', 'https://authica.net/creator-program/' ); ?>
+						<?php if ( ! $is_agency ) : ?>
+							<div class="authica-saas-side__info-box<?php echo ( 'i' === $agency_notes_active ) ? ' is-active' : ''; ?>" data-authica-notes-info<?php echo ( 'i' === $agency_notes_active ) ? '' : ' hidden'; ?>>
+								<?php if ( ! $wl && 'agency' !== $plan ) : ?>
+									<?php $creator_url = (string) apply_filters( 'authica_creator_program_url', 'https://authica.net/creator-program/' ); ?>
+									<div class="authica-saas-side__info-group">
+										<div class="authica-saas-side__info-title"><?php esc_html_e( 'Creator Program', 'authica' ); ?></div>
+										<p class="authica-saas-side__info-text"><?php esc_html_e( 'We’re inviting WordPress creators to publish an honest Authica walkthrough on YouTube.', 'authica' ); ?></p>
+										<p class="authica-saas-side__info-links"><a href="<?php echo esc_url( $creator_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Find out more →', 'authica' ); ?></a></p>
+									</div>
+								<?php endif; ?>
 
-					<section class="authica-saas-side__section authica-saas-side__section--creator">
-						<h3 class="authica-saas-side__title"><?php esc_html_e( 'Creator Program', 'authica' ); ?></h3>
-						<p class="authica-saas-side__text">
-							<?php esc_html_e( 'We’re inviting WordPress creators to publish an honest Authica walkthrough on YouTube.', 'authica' ); ?>
-						</p>
-						<p class="authica-saas-side__text">
-							<a href="<?php echo esc_url( $creator_url ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php esc_html_e( 'Find out more →', 'authica' ); ?>
-							</a>
-						</p>
-					</section>
-				<?php endif; ?>
+								<?php if ( ! $wl ) : ?>
+									<div class="authica-saas-side__info-group">
+										<div class="authica-saas-side__info-title"><?php esc_html_e( 'Help others discover Authica!', 'authica' ); ?></div>
+										<p class="authica-saas-side__info-text"><?php esc_html_e( 'If Authica helps you, a quick note goes a long way:', 'authica' ); ?></p>
+										<div class="authica-saas-side__info-links">
+											<a href="https://wordpress.org/plugins/authica/#reviews" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Leave a five-star review on WordPress.org', 'authica' ); ?>">
+												<?php
+												/* translators: %s: five star rating (★★★★★). */
+												printf( esc_html__( 'Leave a %s review', 'authica' ), '★★★★★' );
+												?>
+											</a>
+											<a href="https://wordpress.org/support/plugin/authica/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Report an issue', 'authica' ); ?></a>
+											<a href="https://authica.net/contact/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Request a feature', 'authica' ); ?></a>
+										</div>
+									</div>
+								<?php endif; ?>
 
-				<?php if ( ! $wl ) : ?>
-					<section class="authica-saas-side__section">
-						<h3 class="authica-saas-side__title"><?php esc_html_e( 'Help others discover Authica!', 'authica' ); ?></h3>
-						<p class="authica-saas-side__text">
-							<?php esc_html_e( 'If Authica helps you, a quick note goes a long way:', 'authica' ); ?>
-						</p>
-						<p class="authica-saas-side__links">
-							<a href="https://wordpress.org/plugins/authica/#reviews" target="_blank" rel="noopener noreferrer"
-								aria-label="<?php esc_attr_e( 'Leave a five-star review on WordPress.org', 'authica' ); ?>">
-								<?php
-								/* translators: %s: five star rating (★★★★★). */
-								printf( esc_html__( 'Leave a %s review', 'authica' ), '★★★★★' );
-								?>
-							</a><br>
-							<a href="https://wordpress.org/support/plugin/authica/" target="_blank" rel="noopener noreferrer">
-								<?php esc_html_e( 'Report an issue', 'authica' ); ?>
-							</a><br>
-							<a href="https://authica.net/contact/" target="_blank" rel="noopener noreferrer">
-								<?php esc_html_e( 'Request a feature', 'authica' ); ?>
-							</a>
-						</p>
-					</section>
-				<?php endif; ?>
+								<div class="authica-saas-side__info-group">
+									<div class="authica-saas-side__info-title"><?php esc_html_e( 'Coming Soon', 'authica' ); ?></div>
+									<p class="authica-saas-side__info-text"><?php esc_html_e( 'We’re actively building more security and control features.', 'authica' ); ?></p>
+									<p class="authica-saas-side__info-text">
+										<?php esc_html_e( 'Have a request? We’d love to hear it!', 'authica' ); ?>
+										<?php if ( ! $wl ) : ?>
+											<br><a href="<?php echo esc_url( 'https://authica.net/contact/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Contact us.', 'authica' ); ?></a>
+										<?php endif; ?>
+									</p>
+								</div>
 
-				<section class="authica-saas-side__section">
-					<h3 class="authica-saas-side__title"><?php esc_html_e( 'Coming Soon', 'authica' ); ?></h3>
-					<p class="authica-saas-side__text">
-						<?php esc_html_e( 'We’re actively building more security and control features.', 'authica' ); ?>
-					</p>
-					<p class="authica-saas-side__text">
-						<?php esc_html_e( 'Have a request? We’d love to hear it!', 'authica' ); ?>
-						<?php if ( ! $wl ) : ?>
-							<br><a href="<?php echo esc_url( 'https://authica.net/contact/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Contact us.', 'authica' ); ?></a>
+								<div class="authica-saas-side__info-group">
+									<div class="authica-saas-side__info-title"><?php esc_html_e( 'Resources', 'authica' ); ?></div>
+									<?php if ( ! $wl ) : ?>
+										<div class="authica-saas-side__info-links authica-saas-side__info-links--row">
+											<a href="<?php echo esc_url( 'https://authica.net' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Website', 'authica' ); ?></a>
+											<a href="<?php echo esc_url( 'https://authica.net/documentation/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'authica' ); ?></a>
+											<a href="<?php echo esc_url( 'https://authica.net/contact/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support', 'authica' ); ?></a>
+										</div>
+									<?php else : ?>
+										<p class="authica-saas-side__info-text"><?php esc_html_e( 'Contact your site provider for support.', 'authica' ); ?></p>
+									<?php endif; ?>
+								</div>
+							</div>
 						<?php endif; ?>
-					</p>
-				</section>
 
-				<section class="authica-saas-side__section authica-saas-side__section--last">
-					<h3 class="authica-saas-side__title"><?php esc_html_e( 'Resources', 'authica' ); ?></h3>
-
-					<?php if ( ! $wl ) : ?>
-						<div class="authica-saas-side__two-col">
-							<a href="<?php echo esc_url( 'https://authica.net' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Website', 'authica' ); ?></a>
-							<a href="<?php echo esc_url( 'https://authica.net/documentation/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation', 'authica' ); ?></a>
-							<a href="<?php echo esc_url( 'https://authica.net/contact/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Support', 'authica' ); ?></a>
-							<a href="<?php echo esc_url( 'https://wordpress.org/plugins/authica/#developers' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Changelog', 'authica' ); ?></a>
+						<textarea
+							id="authica-agency-site-notes"
+							name="authica_agency_site_notes_editor"
+							class="authica-saas-side__notes<?php echo ( ! $is_agency && 'i' === $agency_notes_active ) ? ' is-hidden' : ''; ?>"
+							rows="9"
+							autocomplete="off"
+							spellcheck="false"
+							placeholder="<?php echo esc_attr__( 'Site notes and reminders.', 'authica' ); ?>"
+							<?php echo ( ! $is_agency && 'i' === $agency_notes_active ) ? ' disabled' : ''; ?>
+						><?php echo esc_textarea( isset( $agency_notes[ $agency_notes_active ] ) ? $agency_notes[ $agency_notes_active ] : '' ); ?></textarea>
+						<div class="authica-saas-side__toolbar">
+							<div class="authica-saas-side__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Site note tabs', 'authica' ); ?>">
+								<?php if ( ! $is_agency ) : ?>
+									<button
+										type="button"
+										class="authica-saas-side__tab authica-saas-side__tab--info<?php echo ( 'i' === $agency_notes_active ) ? ' is-active' : ''; ?>"
+										data-slot="i"
+										role="tab"
+										aria-selected="<?php echo ( 'i' === $agency_notes_active ) ? 'true' : 'false'; ?>"
+										aria-label="<?php esc_attr_e( 'Info', 'authica' ); ?>"
+									>
+										<span class="authica-saas-side__tab-info-glyph" aria-hidden="true">i</span>
+										<span class="screen-reader-text"><?php esc_html_e( 'Info', 'authica' ); ?></span>
+									</button>
+								<?php endif; ?>
+								<?php foreach ( array( '1', '2', '3', '4' ) as $slot_key ) : ?>
+									<button
+										type="button"
+										class="authica-saas-side__tab<?php echo ( $agency_notes_active === $slot_key ) ? ' is-active' : ''; ?>"
+										data-slot="<?php echo esc_attr( $slot_key ); ?>"
+										role="tab"
+										aria-selected="<?php echo ( $agency_notes_active === $slot_key ) ? 'true' : 'false'; ?>"
+									>
+										<?php echo esc_html( $slot_key ); ?>
+									</button>
+								<?php endforeach; ?>
+							</div>
+							<button type="submit" class="button button-primary authica-saas-side__save" data-label-default="<?php echo esc_attr__( 'Save Notes', 'authica' ); ?>" data-label-saving="<?php echo esc_attr__( 'Saving...', 'authica' ); ?>" data-label-saved="<?php echo esc_attr__( 'Saved', 'authica' ); ?>" data-label-too-long="<?php echo esc_attr__( 'Too Long', 'authica' ); ?>"<?php echo ( ! $is_agency && 'i' === $agency_notes_active ) ? ' disabled aria-disabled="true"' : ''; ?>><?php esc_html_e( 'Save Notes', 'authica' ); ?></button>
 						</div>
-					<?php else : ?>
-						<p class="authica-saas-side__text"><?php esc_html_e( 'Contact your site provider for support.', 'authica' ); ?></p>
-					<?php endif; ?>
-				</section>
+						<div class="authica-saas-side__notes-status" aria-live="polite"></div>
+					</form>
+					<script>
+					(function () {
+						var form = document.querySelector('[data-authica-notes-form="1"]');
+						if (!form) {
+							return;
+						}
 
+						var editor = form.querySelector('#authica-agency-site-notes');
+						var infoBox = form.querySelector('[data-authica-notes-info]');
+						var hasInfoTab = !!infoBox;
+						var activeInput = form.querySelector('.authica-saas-side__notes-active');
+						var payloadInput = form.querySelector('.authica-saas-side__notes-payload');
+						var tabButtons = form.querySelectorAll('.authica-saas-side__tab');
+						var saveButton = form.querySelector('.authica-saas-side__save');
+						var statusNode = form.querySelector('.authica-saas-side__notes-status');
+						var maxLength = parseInt(form.getAttribute('data-max-length'), 10) || 2000;
+						var slotInputs = {};
+						var slotState = {};
+						var defaultActive = hasInfoTab ? 'i' : '1';
+						var initialActive = activeInput.getAttribute('data-initial-active') || activeInput.value || defaultActive;
+
+						var hydrateFromDom = function () {
+							slotInputs = {};
+							slotState = {};
+							form.querySelectorAll('.authica-saas-side__notes-slot').forEach(function (input) {
+								var slot = input.getAttribute('data-slot');
+								var initialValue = input.getAttribute('data-initial-value') || input.defaultValue || '';
+								slotInputs[slot] = input;
+								slotState[slot] = initialValue;
+								input.value = initialValue;
+							});
+
+							initialActive = activeInput.getAttribute('data-initial-active') || activeInput.value || defaultActive;
+							if ('i' !== initialActive && !slotInputs[initialActive]) {
+								initialActive = defaultActive;
+							}
+							if (!hasInfoTab && 'i' === initialActive) {
+								initialActive = '1';
+							}
+						};
+
+						var updatePayload = function () {
+							if (!payloadInput) {
+								return;
+							}
+
+							payloadInput.value = window.JSON.stringify({
+								slots: slotState,
+								active: activeInput.value || initialActive || defaultActive
+							});
+						};
+
+						var getLength = function (value) {
+							return Array.from(String(value || '')).length;
+						};
+
+						var getOversizedSlots = function () {
+							return Object.keys(slotState).filter(function (slot) {
+								return getLength(slotState[slot]) > maxLength;
+							});
+						};
+
+						var updateStatus = function () {
+							if (!statusNode || !editor) {
+								return;
+							}
+
+							var activeSlot = activeInput.value;
+							var currentLength = activeSlot !== 'i' ? getLength(editor.value) : 0;
+							var oversizedSlots = getOversizedSlots();
+							var isTooLong = oversizedSlots.length > 0;
+							var activeTooLong = oversizedSlots.indexOf(activeSlot) !== -1;
+
+							statusNode.classList.toggle('is-too-long', isTooLong);
+
+							if (activeSlot === 'i') {
+								statusNode.textContent = '';
+								return;
+							}
+
+							if (activeTooLong) {
+								statusNode.textContent = 'This note is too long.';
+							} else if (isTooLong) {
+								statusNode.textContent = 'Another note tab is too long.';
+							} else {
+								statusNode.textContent = '';
+							}
+						};
+
+						var setSaveEnabled = function (enabled) {
+							if (!saveButton) {
+								return;
+							}
+
+							var isTooLong = getOversizedSlots().length > 0;
+
+							saveButton.disabled = !enabled || isTooLong;
+							saveButton.classList.toggle('is-too-long', isTooLong);
+
+							if (enabled && !isTooLong) {
+								saveButton.removeAttribute('aria-disabled');
+								saveButton.textContent = saveButton.getAttribute('data-label-default') || saveButton.textContent;
+							} else {
+								saveButton.setAttribute('aria-disabled', 'true');
+								saveButton.classList.remove('is-saving');
+								saveButton.classList.remove('is-saved');
+								saveButton.textContent = isTooLong ? (saveButton.getAttribute('data-label-too-long') || 'Too Long') : (saveButton.getAttribute('data-label-default') || saveButton.textContent);
+							}
+
+							updateStatus();
+						};
+
+						var renderActive = function (slot) {
+							var isInfo = hasInfoTab && slot === 'i';
+							activeInput.value = slot;
+
+							if (infoBox) {
+								infoBox.hidden = !isInfo;
+								infoBox.classList.toggle('is-active', isInfo);
+							}
+
+							if (editor) {
+								editor.classList.toggle('is-hidden', isInfo);
+								editor.disabled = isInfo;
+
+								if (!isInfo && slotInputs[slot]) {
+									editor.value = slotState[slot] || '';
+									editor.defaultValue = slotState[slot] || '';
+								} else if (isInfo) {
+									editor.value = '';
+									editor.defaultValue = '';
+								}
+							}
+
+							setSaveEnabled(!isInfo);
+							updatePayload();
+							updateStatus();
+
+							tabButtons.forEach(function (button) {
+								var isActive = button.getAttribute('data-slot') === slot;
+								button.classList.toggle('is-active', isActive);
+								button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+							});
+						};
+
+						var syncCurrentEditor = function () {
+							var slot = activeInput.value;
+							if (slotInputs[slot] && editor) {
+								slotState[slot] = editor.value;
+								slotInputs[slot].value = editor.value;
+								updatePayload();
+								setSaveEnabled(slot !== 'i');
+							} else {
+								updateStatus();
+							}
+						};
+
+						var setActive = function (slot) {
+							if ('i' !== slot && !slotInputs[slot]) {
+								return;
+							}
+
+							syncCurrentEditor();
+							renderActive(slot);
+						};
+
+						var resetToServerState = function () {
+							form.reset();
+							hydrateFromDom();
+							renderActive(initialActive);
+						};
+
+						hydrateFromDom();
+						renderActive(initialActive);
+						if (editor) {
+							editor.addEventListener('input', syncCurrentEditor);
+						}
+						window.requestAnimationFrame(resetToServerState);
+						window.setTimeout(resetToServerState, 0);
+						window.addEventListener('pageshow', function () {
+							window.setTimeout(resetToServerState, 0);
+						});
+
+						tabButtons.forEach(function (button) {
+							button.addEventListener('click', function () {
+								setActive(button.getAttribute('data-slot'));
+							});
+						});
+
+						var defaultButtonText = saveButton ? (saveButton.getAttribute('data-label-default') || saveButton.textContent) : '';
+						var savingButtonText = saveButton ? (saveButton.getAttribute('data-label-saving') || 'Saving...') : 'Saving...';
+						var savedButtonText = saveButton ? (saveButton.getAttribute('data-label-saved') || 'Saved') : 'Saved';
+						var savedTimeout = null;
+
+						form.addEventListener('submit', function (event) {
+							event.preventDefault();
+							syncCurrentEditor();
+
+							if (!saveButton || saveButton.disabled) {
+								return;
+							}
+
+							if (savedTimeout) {
+								window.clearTimeout(savedTimeout);
+								savedTimeout = null;
+							}
+
+							saveButton.classList.remove('is-saved');
+							saveButton.classList.add('is-saving');
+							saveButton.textContent = savingButtonText;
+
+							window.fetch(window.location.href, {
+								method: 'POST',
+								body: new window.FormData(form),
+								credentials: 'same-origin'
+							}).then(function (response) {
+								if (!response.ok) {
+									throw new Error('Save failed');
+								}
+								return response.text();
+							}).then(function () {
+								Object.keys(slotInputs).forEach(function (slot) {
+									var value = slotState[slot] || '';
+									slotInputs[slot].value = value;
+									slotInputs[slot].setAttribute('data-initial-value', value);
+								});
+								activeInput.setAttribute('data-initial-active', activeInput.value);
+								saveButton.classList.remove('is-saving');
+								saveButton.classList.add('is-saved');
+								saveButton.textContent = savedButtonText;
+								savedTimeout = window.setTimeout(function () {
+									saveButton.classList.remove('is-saved');
+									saveButton.textContent = defaultButtonText;
+								}, 3000);
+							}).catch(function () {
+								saveButton.classList.remove('is-saving');
+								saveButton.classList.remove('is-saved');
+								saveButton.textContent = defaultButtonText;
+							});
+						});
+					})();
+					</script>
+				</section>
 			</aside>
 			<!-- /RIGHT SIDE -->
 
