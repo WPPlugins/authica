@@ -246,15 +246,6 @@ function authica_captcha_page() {
 												<?php esc_html_e( 'Press "Check keys" to render a non-interactive Turnstile widget and validate this Site Key + Secret Key pair.', 'authica' ); ?>
 											</p>
 										</div>
-
-										<div class="authica-keys-right">
-											<?php $authica_keys_scale = 1.0; ?>
-											<div id="authica-keys-scale-outer" style="width: <?php echo esc_attr( (string) ceil( 300 * $authica_keys_scale ) ); ?>px; height: <?php echo esc_attr( (string) ceil( 65 * $authica_keys_scale ) ); ?>px;">
-												<div id="authica-keys-scale-wrap" style="transform: scale(<?php echo esc_attr( sprintf( '%.2f', $authica_keys_scale ) ); ?>); transform-origin: 0 0;">
-													<div id="authica-keys-test-widget"></div>
-												</div>
-											</div>
-										</div>
 									</div>
 
 								</td>
@@ -275,6 +266,39 @@ function authica_captcha_page() {
 							<tr>
 								<th scope="row"><label for="authica_turnstile_size"><?php esc_html_e( 'Captcha Size', 'authica' ); ?></label></th>
 								<td>
+									<?php $authica_keys_scale = 1.0; ?>
+									<div class="authica-turnstile-preview-block">
+										<div id="authica-keys-scale-outer" class="authica-turnstile-preview-shell" data-theme="light" style="width: <?php echo esc_attr( (string) ceil( 300 * $authica_keys_scale ) ); ?>px; height: <?php echo esc_attr( (string) ceil( 65 * $authica_keys_scale ) ); ?>px;">
+											<div id="authica-keys-scale-wrap" style="transform: scale(<?php echo esc_attr( sprintf( '%.2f', $authica_keys_scale ) ); ?>); transform-origin: 0 0;">
+												<div id="authica-keys-test-widget" class="authica-turnstile-preview-widget">
+													<div class="authica-turnstile-mock" aria-hidden="true">
+														<div class="authica-turnstile-mock__inner">
+															<div class="authica-turnstile-mock__left">
+																<span class="authica-turnstile-mock__checkbox">
+																	<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+																		<path d="M5.5 10.2l2.6 2.8 6.4-6.5" />
+																	</svg>
+																</span>
+																<span class="authica-turnstile-mock__text">
+																	<span class="authica-turnstile-mock__title"><?php esc_html_e( 'Verifying you are human', 'authica' ); ?></span>
+																	<span class="authica-turnstile-mock__line"></span>
+																</span>
+															</div>
+															<div class="authica-turnstile-mock__right">
+																<svg class="authica-turnstile-mock__logo" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+																	<path d="M14 2.5l8 3.2v6.3c0 6.1-3.6 10.6-8 13.5-4.4-2.9-8-7.4-8-13.5V5.7l8-3.2z" />
+																	<path d="M14 7.2l3.8 1.5v3.2c0 3.1-1.7 5.7-3.8 7.3-2.1-1.6-3.8-4.2-3.8-7.3V8.7L14 7.2z" />
+																</svg>
+																<span class="authica-turnstile-mock__brand"><?php esc_html_e( 'Turnstile', 'authica' ); ?></span>
+																<span class="authica-turnstile-mock__sub"><?php esc_html_e( 'Preview', 'authica' ); ?></span>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
 									<div class="authica-saas-inline">
 										<input type="range" id="authica_turnstile_size" min="70" max="120" step="1" value="100" disabled aria-disabled="true">
 										<span class="authica-saas-unit">100%</span>
@@ -296,7 +320,8 @@ function authica_captcha_page() {
 
 					<p class="description authica-desc-wide" style="margin:0 0 12px 0;">
 						<?php esc_html_e( 'Limit access by visitor country (ISO codes like US, CA, GB).', 'authica' ); ?><br />
-						<?php esc_html_e( 'Authica can enforce these rules locally in WordPress (recommended when your site is behind Cloudflare so it can read the visitor country header).', 'authica' ); ?><br />
+						<?php esc_html_e( 'Authica can display country prefixes and improve GEO-aware features when your site is behind the Cloudflare proxy and the CF-IPCountry header is available.', 'authica' ); ?><br />
+						<?php esc_html_e( 'Authica can also enforce these rules locally in WordPress by reading the visitor country header.', 'authica' ); ?><br />
 						<?php esc_html_e( 'For best protection and to reduce server load, you can also deploy the generated expression as a Cloudflare WAF Custom Rule — Cloudflare will then stop traffic at the edge before it reaches WordPress.', 'authica' ); ?><br />
 						<a href="https://dash.cloudflare.com/?to=/%3Aaccount/%3Azone/security/security-rules" target="_blank" rel="noopener noreferrer">
 							<?php esc_html_e( 'Open Cloudflare → Security rules (Custom rules)', 'authica' ); ?>
@@ -401,7 +426,7 @@ function authica_captcha_page() {
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Cloudflare rule expression (optional)', 'authica' ); ?></th>
 								<td>
-									<textarea class="large-text authica-saas-input" rows="4" readonly><?php echo esc_textarea( $demo_cf_expr ); ?></textarea>
+									<textarea class="large-text authica-saas-input" rows="4" readonly disabled="disabled" aria-disabled="true"><?php echo esc_textarea( $demo_cf_expr ); ?></textarea>
 
 									<p class="description"><?php esc_html_e( 'Paste this into Cloudflare WAF / Custom Rules as the expression, then deploy it as a Custom Rule.', 'authica' ); ?></p>
 

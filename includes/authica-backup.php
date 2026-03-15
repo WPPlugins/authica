@@ -289,6 +289,14 @@ add_action(
 			'authica_alerts_enabled',
 			'authica_alerts_email',
 			'authica_alerts_ip_block_threshold',
+			'authica_alerts_login_failed_threshold',
+			'authica_alerts_username_attack_threshold',
+			'authica_alerts_geo_block_threshold',
+			'authica_alerts_brute_lockout_threshold',
+			'authica_alerts_new_admin_country',
+			'authica_digest_enabled',
+			'authica_digest_frequency',
+			'authica_digest_email',
 
 			// Emergency Lockout (Pro).
 			'authica_emergency_lockout',
@@ -899,6 +907,32 @@ add_action(
 			'authica_alerts_ip_block_threshold' => static function( $v ) {
 				$v = (int) absint( $v );
 				return max( 3, min( 1000, $v ) );
+			},
+			'authica_alerts_login_failed_threshold' => static function( $v ) {
+				$v = (int) absint( $v );
+				return max( 2, min( 1000, $v ) );
+			},
+			'authica_alerts_username_attack_threshold' => static function( $v ) {
+				$v = (int) absint( $v );
+				return max( 2, min( 1000, $v ) );
+			},
+			'authica_alerts_geo_block_threshold' => static function( $v ) {
+				$v = (int) absint( $v );
+				return max( 2, min( 1000, $v ) );
+			},
+			'authica_alerts_brute_lockout_threshold' => static function( $v ) {
+				$v = (int) absint( $v );
+				return max( 2, min( 1000, $v ) );
+			},
+			'authica_alerts_new_admin_country' => $sanitize_bool,
+			'authica_digest_enabled' => $sanitize_bool,
+			'authica_digest_frequency' => static function( $v ) {
+				$v = sanitize_key( (string) $v );
+				return in_array( $v, array( 'daily', 'weekly' ), true ) ? $v : 'daily';
+			},
+			'authica_digest_email' => static function( $v ) {
+				$v = sanitize_email( (string) $v );
+				return is_email( $v ) ? $v : '';
 			},
 
 			// Emergency Lockout.

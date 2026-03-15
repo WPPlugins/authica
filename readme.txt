@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,12 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 2.4.3 =
+Released: 2026-03-15
+* Moved the Turnstile widget placeholder above the Captcha Size slider.
+* Redesigned the Logging & Alerts area, improved Recent Activity filtering, new Reports and Exports tabs, cleaner table/layout styling, and full Backup & Restore support.
+* General improvements and bug fixes.
 
 = 2.4.2 =
 Released: 2026-03-12

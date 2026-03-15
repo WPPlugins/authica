@@ -63,6 +63,69 @@ if ( ! function_exists( 'authica_demo_ipr_get_preview_page_count' ) ) {
 	}
 }
 
+
+if ( ! function_exists( 'authica_demo_ipr_is_exact_ip' ) ) {
+	/**
+	 * Check whether a pattern is a single exact IP (not CIDR).
+	 *
+	 * @param string $pattern Pattern or IP.
+	 * @return bool
+	 */
+	function authica_demo_ipr_is_exact_ip( $pattern ) {
+		$pattern = trim( (string) $pattern );
+
+		if ( '' === $pattern || false !== strpos( $pattern, '/' ) ) {
+			return false;
+		}
+
+		return (bool) filter_var( $pattern, FILTER_VALIDATE_IP );
+	}
+}
+
+if ( ! function_exists( 'authica_demo_ipr_normalize_country_code' ) ) {
+	/**
+	 * Normalize a demo country code for display.
+	 *
+	 * @param string $country Raw country code.
+	 * @return string
+	 */
+	function authica_demo_ipr_normalize_country_code( $country ) {
+		$country = strtoupper( trim( sanitize_text_field( (string) $country ) ) );
+		if ( ! preg_match( '/^[A-Z0-9]{2}$/', $country ) ) {
+			return '';
+		}
+
+		if ( in_array( $country, array( 'XX', 'ZZ' ), true ) ) {
+			return '';
+		}
+
+		return $country;
+	}
+}
+
+if ( ! function_exists( 'authica_demo_ipr_render_country_prefix' ) ) {
+	/**
+	 * Render a fake country prefix for a single exact preview IP.
+	 *
+	 * @param string $pattern Pattern or IP.
+	 * @param array  $country_map Prefetched map.
+	 * @return string
+	 */
+	function authica_demo_ipr_render_country_prefix( $pattern, array $country_map = array() ) {
+		$pattern = trim( (string) $pattern );
+		if ( '' === $pattern ) {
+			return '';
+		}
+
+		$cc = isset( $country_map[ $pattern ] ) ? authica_demo_ipr_normalize_country_code( (string) $country_map[ $pattern ] ) : '';
+		if ( '' === $cc ) {
+			return '';
+		}
+
+		return '<span class="authica-ipr-country-prefix" aria-hidden="true">' . esc_html( $cc ) . '</span>';
+	}
+}
+
 if ( ! function_exists( 'authica_demo_ipr_render_fixed_rows' ) ) {
 	/**
 	 * Render disabled Pro-style fixed rows for the demo IP Restriction tables.
@@ -74,10 +137,11 @@ if ( ! function_exists( 'authica_demo_ipr_render_fixed_rows' ) ) {
 	 * @param array  $opts        Optional arguments.
 	 */
 	function authica_demo_ipr_render_fixed_rows( $list, int $page_size = 50, int $columns = 2, string $textarea_id = '', array $opts = array() ): void {
-		$page_size  = max( 1, (int) $page_size );
-		$columns    = (int) $columns;
-		$is_deny    = ( $columns >= 5 );
-		$is_stealth = ! empty( $opts['stealth'] );
+		$page_size   = max( 1, (int) $page_size );
+		$columns     = (int) $columns;
+		$is_deny     = ( $columns >= 5 );
+		$is_stealth  = ! empty( $opts['stealth'] );
+		$country_map = isset( $opts['country_map'] ) && is_array( $opts['country_map'] ) ? $opts['country_map'] : array();
 
 		$entries = array();
 
@@ -159,13 +223,14 @@ if ( ! function_exists( 'authica_demo_ipr_render_fixed_rows' ) ) {
 					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">';
 					echo '  <input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" />';
 					echo '</td>';
-					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $pattern ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					$country_prefix = authica_demo_ipr_render_country_prefix( $pattern, $country_map );
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><div class="authica-ipr-ipfield' . ( '' !== $country_prefix ? ' has-country' : '' ) . '">' . wp_kses( $country_prefix, array( 'span' => array( 'class' => true, 'aria-hidden' => true ) ) ) . '<input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $pattern ) . '" disabled="disabled" aria-disabled="true" /></div></td>';
 					echo '<td data-colname="' . esc_attr__( 'Source', 'authica' ) . '">' . ( $is_brute ? esc_html__( 'Brute Force Protection', 'authica' ) : esc_html__( 'Manual / Import', 'authica' ) ) . '</td>';
 					echo '<td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">' . esc_html( $added_str ) . '</td>';
 					echo '<td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">' . esc_html( $expires_str ) . '</td>';
 				} elseif ( $is_edit ) {
 					echo '<td class="authica-ipr-col-actions authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
-					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><div class="authica-ipr-ipfield"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></div></td>';
 					echo '<td data-colname="' . esc_attr__( 'Source', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">&nbsp;</td>';
 				} else {
 					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">&nbsp;</td>';
@@ -185,12 +250,13 @@ if ( ! function_exists( 'authica_demo_ipr_render_fixed_rows' ) ) {
 					}
 
 					echo '<td class="authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
-					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input authica-stealth-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $ip ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					$country_prefix = authica_demo_ipr_render_country_prefix( $ip, $country_map );
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><div class="authica-ipr-ipfield' . ( '' !== $country_prefix ? ' has-country' : '' ) . '">' . wp_kses( $country_prefix, array( 'span' => array( 'class' => true, 'aria-hidden' => true ) ) ) . '<input type="text" class="authica-deny-input authica-stealth-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $ip ) . '" disabled="disabled" aria-disabled="true" /></div></td>';
 					echo '<td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">' . esc_html( $added_str ) . '</td>';
 					echo '<td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">' . esc_html( $expires_str ) . '</td>';
 				} elseif ( $is_edit ) {
 					echo '<td class="authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
-					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input authica-stealth-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><div class="authica-ipr-ipfield"><input type="text" class="authica-deny-input authica-stealth-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></div></td>';
 					echo '<td data-colname="' . esc_attr__( 'Added on', 'authica' ) . '">&nbsp;</td><td data-colname="' . esc_attr__( 'Auto-expires', 'authica' ) . '">&nbsp;</td>';
 				} else {
 					echo '<td class="authica-ipr-col-check">&nbsp;</td>';
@@ -202,10 +268,11 @@ if ( ! function_exists( 'authica_demo_ipr_render_fixed_rows' ) ) {
 					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">';
 					echo '  <input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" />';
 					echo '</td>';
-					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $pattern ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					$country_prefix = authica_demo_ipr_render_country_prefix( $pattern, $country_map );
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><div class="authica-ipr-ipfield' . ( '' !== $country_prefix ? ' has-country' : '' ) . '">' . wp_kses( $country_prefix, array( 'span' => array( 'class' => true, 'aria-hidden' => true ) ) ) . '<input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="' . esc_attr( $pattern ) . '" disabled="disabled" aria-disabled="true" /></div></td>';
 				} elseif ( $is_edit ) {
 					echo '<td class="authica-ipr-col-actions authica-ipr-col-check"><input type="checkbox" class="authica-ipr-check" disabled="disabled" aria-disabled="true" /></td>';
-					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></td>';
+					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '"><div class="authica-ipr-ipfield"><input type="text" class="authica-deny-input" data-authica-list="' . esc_attr( $textarea_id ) . '" value="" placeholder="' . esc_attr__( 'Enter IP address...', 'authica' ) . '" disabled="disabled" aria-disabled="true" /></div></td>';
 				} else {
 					echo '<td class="authica-ipr-col-actions authica-ipr-col-check">&nbsp;</td>';
 					echo '<td data-colname="' . esc_attr__( 'IP / CIDR', 'authica' ) . '">&nbsp;</td>';
@@ -245,6 +312,12 @@ function authica_ip_restriction_page() {
 		'2001:db8:100::/48',
 	);
 	$allow_raw  = implode( "\n", $allow_rows );
+	$allow_country_map = array(
+		'203.0.113.25'    => 'US',
+		'203.0.113.0/24'  => 'US',
+		'198.51.100.42'   => 'CA',
+		'2001:db8:100::/48' => 'CA',
+	);
 
 	$deny_patterns = array(
 		'198.51.100.77',
@@ -253,6 +326,12 @@ function authica_ip_restriction_page() {
 		'2001:db8:200::25',
 	);
 	$deny_raw      = implode( "\n", $deny_patterns );
+	$deny_country_map = array(
+		'198.51.100.77'    => 'BR',
+		'198.51.100.0/24'  => 'BR',
+		'203.0.113.190'    => 'NL',
+		'2001:db8:200::25' => 'DE',
+	);
 
 	$brute_meta = array(
 		'198.51.100.77'   => array(
@@ -271,6 +350,12 @@ function authica_ip_restriction_page() {
 
 	$retention_hours = 24;
 	$default_hours   = 24;
+
+	$stealth_country_map = array(
+		'203.0.113.88'    => 'FR',
+		'198.51.100.201'  => 'GB',
+		'2001:db8:404::9' => 'SE',
+	);
 
 	$stealth_rows = array(
 		'203.0.113.88'    => array(
@@ -648,7 +733,7 @@ function authica_ip_restriction_page() {
 									</tr>
 								</thead>
 								<tbody>
-									<?php authica_demo_ipr_render_fixed_rows( $allow_rows, 50, 2, 'authica_ip_allow_list' ); ?>
+									<?php authica_demo_ipr_render_fixed_rows( $allow_rows, 50, 2, 'authica_ip_allow_list', array( 'country_map' => $allow_country_map ) ); ?>
 								</tbody>
 							</table>
 						</div>
@@ -749,6 +834,7 @@ function authica_ip_restriction_page() {
 										'authica_ip_deny_list',
 										array(
 											'retention_hours' => $retention_hours,
+							'country_map'     => $deny_country_map,
 										)
 									);
 									?>
@@ -825,7 +911,7 @@ function authica_ip_restriction_page() {
 									</tr>
 								</thead>
 								<tbody>
-									<?php authica_demo_ipr_render_fixed_rows( $stealth_rows, 50, 4, 'authica_ip_stealth_list', array( 'stealth' => true, 'default_hours' => $default_hours ) ); ?>
+									<?php authica_demo_ipr_render_fixed_rows( $stealth_rows, 50, 4, 'authica_ip_stealth_list', array( 'stealth' => true, 'default_hours' => $default_hours, 'country_map' => $stealth_country_map ) ); ?>
 								</tbody>
 							</table>
 						</div>
