@@ -31,7 +31,7 @@
        url("../fonts/authica-brand.woff") format("woff");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 .authica-saas-admin .authica-saas-title .authica-brand-word,
@@ -535,6 +535,7 @@
 
 .wrap.authica-saas-admin .authica-saas-side__info-box.is-active{
 	display: block;
+	margin: 5px 10px 0 10px;
 }
 
 .wrap.authica-saas-admin .authica-saas-side__info-group + .authica-saas-side__info-group{
@@ -596,7 +597,7 @@
 }
 
 .wrap.authica-saas-admin .authica-saas-side__toolbar{
-	margin-top: 10px;
+	margin: 10px 10px 0 10px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;

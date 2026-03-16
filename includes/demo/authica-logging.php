@@ -23,6 +23,14 @@ add_action(
 );
 
 add_action(
+	'admin_menu',
+	function () {
+		remove_submenu_page( 'authica', 'authica-logging' );
+	},
+	999
+);
+
+add_action(
 	'admin_enqueue_scripts',
 	function ( $hook ) {
 		unset( $hook );

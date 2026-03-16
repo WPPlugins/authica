@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,12 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 2.4.4 =
+Released: 2026-03-16
+* Removed Logging & Alerts from the left WordPress admin menu.
+* CSS admin fixes.
+* General improvements and bug fixes.
 
 = 2.4.3 =
 Released: 2026-03-15
