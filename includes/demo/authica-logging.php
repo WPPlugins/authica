@@ -23,11 +23,14 @@ add_action(
 );
 
 add_action(
-	'admin_menu',
+	'admin_head',
 	function () {
-		remove_submenu_page( 'authica', 'authica-logging' );
-	},
-	999
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		echo '<style>#adminmenu a[href="admin.php?page=authica-logging"]{display:none !important;}</style>';
+	}
 );
 
 add_action(
