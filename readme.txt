@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.4.5
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,11 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.0.0 =
+Released: 2026-04-06
+* Introduced the all-new Authica UI across the plugin, with a unified design system, shared UI library, improved consistency, and a more polished admin experience.
+* General improvements and bug fixes.
 
 = 2.4.5 =
 Released: 2026-03-16

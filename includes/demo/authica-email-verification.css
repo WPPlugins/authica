@@ -1,0 +1,479 @@
+body.authica-admin-ui-page,
+body.authica-admin-ui-page #wpcontent,
+body.authica-admin-ui-page #wpbody,
+body.authica-admin-ui-page #wpbody-content,
+body.authica-admin-ui-page #wpfooter{
+	background: var(--authica-admin-page-bg) !important;
+}
+
+body.authica-admin-ui-page #wpbody-content{
+	padding-bottom: 24px;
+}
+
+
+body.authica-admin-ui-page #wpfooter,
+body.authica-admin-ui-page #wpfooter p,
+body.authica-admin-ui-page #wpfooter a,
+body.authica-admin-ui-page #wpfooter #footer-left,
+body.authica-admin-ui-page #wpfooter #footer-upgrade{
+	font-size: var(--authica-ui-type-body-size, 13px);
+	line-height: var(--authica-ui-type-body-line, 1.45);
+	font-weight: var(--authica-ui-type-body-weight, 400);
+	color: var(--authica-admin-muted) !important;
+}
+
+body.authica-admin-ui-page #wpfooter a{
+	color: var(--authica-admin-accent) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification *{
+	box-sizing: border-box;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification{
+	margin: 0;
+	padding: 40px 40px 30px 20px;
+	background: transparent !important;
+	--authica-content-max: 1100px;
+	--authica-ui-space-y-table: 7px;
+}
+
+:is(
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-stack,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-cta,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification > .notice
+){
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead .authica-ui-page-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead__subtitle{
+	margin: 6px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead__callout{
+	margin-top: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead__actions{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 15px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-back-button{
+	flex: 0 0 30px;
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-stack{
+	display: grid;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-card,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-card .authica-ui-card__body{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-card .authica-ui-card__head{
+	margin-bottom: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-card .authica-ui-card__title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-form{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-field{
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	column-gap: 18px;
+	align-items: start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-field--toggle{
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-field__label{
+	display: block;
+	margin: 0;
+	padding-top: 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-field--toggle .authica-email-verification-field__label{
+	padding-top: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-field__control{
+	min-width: 0;
+	max-width: 620px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-field__help{
+	margin: 8px 0 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-inline-control{
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-numberbox{
+	flex: 0 0 80px;
+	width: 80px;
+	min-width: 80px;
+	max-width: 80px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-toggle{
+	display: inline-flex;
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-card--table{
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell{
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	overflow: hidden;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__actions-col,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__actions-cell{
+	width: 60px;
+	min-width: 60px;
+	max-width: 60px;
+	position: relative;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__actions-cell{
+	z-index: 1;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__actions-cell:has(.authica-email-verification-menu.authica-is-open){
+	z-index: 120;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu{
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	justify-content: flex-end;
+	width: 100%;
+	isolation: isolate;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu.authica-is-open{
+	z-index: 200;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu .authica-ui-select-demo__menu{
+	left: auto;
+	right: 0;
+	width: max-content;
+	min-width: max-content;
+	max-width: none;
+	white-space: nowrap;
+	transform-origin: top right;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu__form{
+	margin: 0;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu__form .authica-ui-menu-demo__option--danger,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu__form .authica-ui-menu-demo__option--danger:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu__form .authica-ui-menu-demo__option--danger:focus-visible,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu__form .authica-ui-menu-demo__option--danger.authica-is-hover{
+	color: #ef4444 !important;
+	-webkit-text-fill-color: #ef4444 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__empty{
+	margin: 10px 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-toolbar{
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 12px;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-toolbar__right{
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	flex-wrap: nowrap;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagesize-wrap{
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	white-space: nowrap;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagesize{
+	position: relative;
+	display: inline-flex;
+	align-items: stretch;
+	width: 80px;
+	min-width: 80px;
+	max-width: 80px;
+	height: 30px;
+	vertical-align: middle;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-nav{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pageinfo{
+	min-width: 36px;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-cta{
+	display: flex;
+	justify-content: flex-start;
+	margin-top: 16px;
+}
+
+body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification > .notice{
+	margin-top: 0;
+	margin-bottom: 16px;
+}
+
+@media (max-width: 1260px){
+	:is(
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-stack,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-cta,
+		body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification > .notice
+	){
+		width: min(var(--authica-content-max, 1100px), calc(100% - 40px));
+	}
+}
+
+@media (max-width: 900px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-field{
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 8px;
+	}
+}
+
+@media (max-width: 782px){
+	body.authica-admin-ui-page #wpcontent,
+	body.authica-admin-ui-page #wpfooter{
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification{
+		padding: 20px 10px 0 10px;
+	}
+
+	:is(
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-stack,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-cta,
+		body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification > .notice
+	){
+		width: 100% !important;
+		max-width: none !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead{
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: start;
+		column-gap: 12px;
+		row-gap: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead__actions{
+		justify-content: flex-end;
+		align-self: start;
+		margin-top: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagehead__subtitle{
+		margin-bottom: 14px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-toolbar__right{
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		margin-left: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell thead{
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell table,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tr,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell td{
+		display: block;
+		width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tr{
+		padding: 8px 0 0;
+		border-top: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell td{
+		height: auto !important;
+		min-height: 0 !important;
+		padding: 6px 12px;
+		text-align: left !important;
+		vertical-align: top;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell td::before{
+		display: block;
+		margin: 0 0 2px;
+		text-transform: uppercase;
+		color: var(--authica-admin-secondary);
+		opacity: .82;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(1)::before{ content: "Username"; }
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(2)::before{ content: "Email"; }
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(3)::before{ content: "Registered"; }
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(4)::before{ content: "Actions"; }
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(3){
+		overflow-wrap: normal;
+		word-break: normal;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(3) .authica-email-verification-registered-value{
+		display: block;
+		line-height: 1.6;
+		padding-bottom: 0;
+		overflow: visible;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(4){
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		align-content: start;
+		row-gap: 12px;
+		padding-top: 12px;
+		padding-bottom: 10px;
+		line-height: normal;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(3){
+		white-space: nowrap;
+		overflow-wrap: normal;
+		word-break: normal;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__actions-col,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__actions-cell{
+		width: 100%;
+		min-width: 0;
+		max-width: none;
+		text-align: left;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu{
+		display: inline-flex;
+		justify-content: flex-start;
+		align-items: flex-start;
+		width: auto;
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+		line-height: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-menu .authica-ui-select-demo__menu{
+		left: 0;
+		right: auto;
+		transform-origin: top left;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table__actions-cell{
+		padding-bottom: 10px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-table-shell tbody td:nth-child(4)::before{
+		margin: 0;
+		line-height: 1.2;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagesize-label{
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--email-verification .authica-email-verification-pagesize-wrap{
+		gap: 0;
+	}
+}
+

@@ -31,6 +31,16 @@ add_action(
 			return;
 		}
 
+		$style_path = plugin_dir_path( __FILE__ ) . 'authica-login-methods.css';
+		if ( file_exists( $style_path ) ) {
+			wp_enqueue_style(
+				'authica-admin-login-methods-demo',
+				plugin_dir_url( __FILE__ ) . 'authica-login-methods.css',
+				array( 'authica-ui-elements' ),
+				(string) filemtime( $style_path )
+			);
+		}
+
 		$js_path = plugin_dir_path( __FILE__ ) . 'authica-login-methods.js';
 		if ( ! file_exists( $js_path ) ) {
 			return;
@@ -39,7 +49,7 @@ add_action(
 		wp_enqueue_script(
 			'authica-admin-login-methods-demo',
 			plugin_dir_url( __FILE__ ) . 'authica-login-methods.js',
-			array(),
+			array( 'authica-ui-elements' ),
 			(string) filemtime( $js_path ),
 			true
 		);
@@ -204,6 +214,102 @@ add_action(
 // -------------------------------
 // Render (visual-only, disabled UI)
 // -------------------------------
+
+// -------------------------------
+// Shared UI helpers
+// -------------------------------
+if ( ! function_exists( 'authica_login_methods_render_checkbox' ) ) {
+	/**
+	 * Render a shared UI checkbox/toggle control.
+	 *
+	 * @param array<string, mixed> $args Checkbox config.
+	 * @return void
+	 */
+	function authica_login_methods_render_checkbox( array $args ): void {
+		$checked       = ! empty( $args['checked'] );
+		$disabled      = ! empty( $args['disabled'] );
+		$id            = isset( $args['id'] ) ? (string) $args['id'] : '';
+		$name          = isset( $args['name'] ) ? (string) $args['name'] : '';
+		$value         = isset( $args['value'] ) ? (string) $args['value'] : '1';
+		$text          = isset( $args['text'] ) ? (string) $args['text'] : '';
+		$screen_reader = ! empty( $args['screen_reader'] );
+		$extra_classes = isset( $args['extra_classes'] ) && is_array( $args['extra_classes'] ) ? $args['extra_classes'] : array();
+		$input_classes = isset( $args['input_classes'] ) && is_array( $args['input_classes'] ) ? $args['input_classes'] : array();
+		$token         = $disabled
+			? ( $checked ? 'authica-ui-checkbox-30-checked-disabled' : 'authica-ui-checkbox-30-unchecked-disabled' )
+			: ( $checked ? 'authica-ui-checkbox-30-checked' : 'authica-ui-checkbox-30-unchecked' );
+		?>
+		<label class="<?php echo esc_attr( authica_ui_token_class( $token, array_merge( array( 'authica-login-methods-checkbox' ), $disabled ? array( 'authica-is-disabled' ) : array(), $extra_classes ) ) ); ?>" data-authica-ui-token="<?php echo esc_attr( $token ); ?>">
+			<input<?php echo '' !== $id ? ' id="' . esc_attr( $id ) . '"' : ''; ?> type="checkbox"<?php echo '' !== $name ? ' name="' . esc_attr( $name ) . '"' : ''; ?> value="<?php echo esc_attr( $value ); ?>" class="<?php echo esc_attr( implode( ' ', array_filter( array_map( 'trim', $input_classes ) ) ) ); ?>" <?php checked( $checked ); ?><?php echo $disabled ? ' disabled="disabled" aria-disabled="true"' : ''; ?> />
+			<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+			<span class="authica-ui-check-control__text<?php echo $screen_reader ? ' screen-reader-text' : ''; ?>"><?php echo esc_html( $text ); ?></span>
+		</label>
+		<?php
+	}
+}
+
+if ( ! function_exists( 'authica_login_methods_render_textbox' ) ) {
+	/**
+	 * Render a shared UI textbox shell.
+	 *
+	 * @param array<string, mixed> $args Textbox config.
+	 * @return void
+	 */
+	function authica_login_methods_render_textbox( array $args ): void {
+		$type             = isset( $args['type'] ) ? (string) $args['type'] : 'text';
+		$id               = isset( $args['id'] ) ? (string) $args['id'] : '';
+		$name             = isset( $args['name'] ) ? (string) $args['name'] : '';
+		$value            = isset( $args['value'] ) ? (string) $args['value'] : '';
+		$placeholder      = isset( $args['placeholder'] ) ? (string) $args['placeholder'] : '';
+		$disabled         = ! empty( $args['disabled'] );
+		$readonly         = ! empty( $args['readonly'] );
+		$autocomplete     = isset( $args['autocomplete'] ) ? (string) $args['autocomplete'] : '';
+		$spellcheck       = isset( $args['spellcheck'] ) ? (string) $args['spellcheck'] : '';
+		$extra_classes    = isset( $args['extra_classes'] ) && is_array( $args['extra_classes'] ) ? $args['extra_classes'] : array();
+		$wrapper_classes  = isset( $args['wrapper_classes'] ) && is_array( $args['wrapper_classes'] ) ? $args['wrapper_classes'] : array();
+		$data_attrs       = isset( $args['data_attrs'] ) && is_array( $args['data_attrs'] ) ? $args['data_attrs'] : array();
+		$token            = $disabled ? 'authica-ui-textbox-30-disabled' : 'authica-ui-textbox-30';
+		$wrapper_classes  = array_merge( array( 'authica-ui-control-shell', 'authica-ui-textbox-shell', 'authica-login-methods-textbox-shell' ), $disabled ? array( 'authica-is-disabled' ) : array(), $wrapper_classes );
+		$wrapper_class    = implode( ' ', array_filter( array_unique( array_map( 'trim', $wrapper_classes ) ) ) );
+		$input_class      = authica_ui_token_class( $token, array_merge( array( 'authica-login-methods-textbox' ), $extra_classes ) );
+		?>
+		<span class="<?php echo esc_attr( $wrapper_class ); ?>" data-authica-ui-token="<?php echo esc_attr( $token ); ?>">
+			<input<?php echo '' !== $id ? ' id="' . esc_attr( $id ) . '"' : ''; ?> type="<?php echo esc_attr( $type ); ?>"<?php echo '' !== $name ? ' name="' . esc_attr( $name ) . '"' : ''; ?> value="<?php echo esc_attr( $value ); ?>" class="<?php echo esc_attr( $input_class ); ?>" data-authica-ui-token="<?php echo esc_attr( $token ); ?>"<?php echo '' !== $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : ''; ?><?php echo '' !== $autocomplete ? ' autocomplete="' . esc_attr( $autocomplete ) . '"' : ''; ?><?php echo '' !== $spellcheck ? ' spellcheck="' . esc_attr( $spellcheck ) . '"' : ''; ?><?php echo $readonly ? ' readonly="readonly"' : ''; ?><?php echo $disabled ? ' disabled="disabled" aria-disabled="true"' : ''; ?><?php foreach ( $data_attrs as $data_key => $data_value ) : ?> <?php echo esc_attr( (string) $data_key ); ?>="<?php echo esc_attr( (string) $data_value ); ?>"<?php endforeach; ?> />
+		</span>
+		<?php
+	}
+}
+
+if ( ! function_exists( 'authica_login_methods_render_textarea' ) ) {
+	/**
+	 * Render a shared UI textarea shell.
+	 *
+	 * @param array<string, mixed> $args Textarea config.
+	 * @return void
+	 */
+	function authica_login_methods_render_textarea( array $args ): void {
+		$id              = isset( $args['id'] ) ? (string) $args['id'] : '';
+		$name            = isset( $args['name'] ) ? (string) $args['name'] : '';
+		$value           = isset( $args['value'] ) ? (string) $args['value'] : '';
+		$rows            = isset( $args['rows'] ) ? (int) $args['rows'] : 4;
+		$placeholder     = isset( $args['placeholder'] ) ? (string) $args['placeholder'] : '';
+		$disabled        = ! empty( $args['disabled'] );
+		$readonly        = ! empty( $args['readonly'] );
+		$extra_classes   = isset( $args['extra_classes'] ) && is_array( $args['extra_classes'] ) ? $args['extra_classes'] : array();
+		$wrapper_classes = isset( $args['wrapper_classes'] ) && is_array( $args['wrapper_classes'] ) ? $args['wrapper_classes'] : array();
+		$token           = $disabled ? 'authica-ui-textarea-70-disabled' : 'authica-ui-textarea-70';
+		$wrapper_classes = array_merge( array( 'authica-ui-control-shell', 'authica-ui-textarea-shell', 'authica-login-methods-textarea-shell' ), $disabled ? array( 'authica-is-disabled' ) : array(), $wrapper_classes );
+		$wrapper_class   = implode( ' ', array_filter( array_unique( array_map( 'trim', $wrapper_classes ) ) ) );
+		?>
+		<div class="<?php echo esc_attr( $wrapper_class ); ?>" data-authica-ui-resizable-textarea>
+			<textarea<?php echo '' !== $id ? ' id="' . esc_attr( $id ) . '"' : ''; ?><?php echo '' !== $name ? ' name="' . esc_attr( $name ) . '"' : ''; ?> rows="<?php echo esc_attr( (string) $rows ); ?>" class="<?php echo esc_attr( authica_ui_token_class( $token, $extra_classes ) ); ?><?php echo $disabled ? ' authica-is-disabled' : ''; ?>" data-authica-ui-token="<?php echo esc_attr( $token ); ?>"<?php echo '' !== $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : ''; ?><?php echo $readonly ? ' readonly="readonly"' : ''; ?><?php echo $disabled ? ' disabled="disabled" aria-disabled="true"' : ''; ?>><?php echo esc_textarea( $value ); ?></textarea>
+			<span class="authica-ui-textarea-resize-handle" aria-hidden="true"></span>
+		</div>
+		<?php
+	}
+}
+
+
 function authica_social_login_placeholder_render(): void {
 
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -224,159 +330,167 @@ function authica_social_login_placeholder_render(): void {
 		$active_tab = 'social-login';
 	}
 
-	$catalog  = authica_social_login_placeholder_providers_catalog();
-	$back_url = admin_url( 'admin.php?page=authica-dashboard' );
-	$wp_roles = wp_roles();
+	$catalog      = authica_social_login_placeholder_providers_catalog();
+	$skip_preload = '1' === (string) filter_input( INPUT_GET, 'authica_skip_preload', FILTER_UNSAFE_RAW );
+	$back_url     = admin_url( 'admin.php?page=authica-dashboard' );
+	$page_base    = admin_url( 'admin.php?page=' . AUTHICA_SOCIAL_LOGIN_SLUG );
+	$wp_roles             = wp_roles();
 	$role_map = is_object( $wp_roles ) && isset( $wp_roles->roles ) && is_array( $wp_roles->roles ) ? $wp_roles->roles : array();
 	?>
-	<div class="wrap authica-saas-admin authica-admin-wrap is-free authica-saas-page authica-saas-page--social-login authica-saas-page--demo">
+	<div class="<?php echo esc_attr( implode( ' ', array_filter( array(
+		'wrap',
+		'authica-admin-wrap',
+		'authica-saas-admin',
+		'authica-ui-scope',
+		'authica-saas-page',
+		'authica-saas-page--login-methods',
+		$skip_preload ? 'authica-dashboard-ready' : 'authica-dashboard-preload',
+		'authica-saas-page--demo',
+		'is-free',
+	) ) ) ); ?>">
 
-		<div class="authica-saas-header authica-saas-pagehead">
-			<div class="authica-saas-header__left authica-saas-pagehead__left">
-				<div class="authica-saas-pagehead__text">
-					<h1 class="authica-saas-pagehead__title authica-saas-title--lock">
-						<?php esc_html_e( 'Login Methods', 'authica' ); ?>
-						<span class="dashicons dashicons-lock authica-saas-title__lock" aria-hidden="true"></span>
-					</h1>
-					<p class="authica-saas-pagehead__subtitle">
-						<?php esc_html_e( 'Preview Social Login, Passkeys, and Magic Links in one place.', 'authica' ); ?>
-						<br>
-						<strong><?php esc_html_e( 'This is a Pro feature. The UI below is a preview and disabled in the Free version.', 'authica' ); ?></strong>
-					</p>
-				</div>
+		<div class="authica-login-methods-pagehead">
+			<div class="authica-saas-pagehead__text">
+				<h1 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-title' ) ); ?>"><?php esc_html_e( 'Login Methods', 'authica' ); ?></h1>
+				<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-subtitle', array( 'authica-login-methods-pagehead__subtitle' ) ) ); ?>"><?php esc_html_e( 'Preview Social Login, Passkeys, and Magic Links in one place.', 'authica' ); ?></p>
+				<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-login-methods-pagehead__callout' ) ) ); ?>
 			</div>
-
-			<div class="authica-saas-header__actions">
-				<a class="authica-saas-iconbtn authica-saas-iconbtn--back"
-					href="<?php echo esc_url( $back_url ); ?>"
-					aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
-					title="<?php echo esc_attr__( 'Back', 'authica' ); ?>">
-					<span class="dashicons dashicons-undo" aria-hidden="true"></span>
+			<div class="authica-login-methods-pagehead__actions authica-ui-elements-button-scope">
+				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-login-methods-back-button' ) ) ); ?>" href="<?php echo esc_url( $back_url ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
+					<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 				</a>
 			</div>
 		</div>
 
-		<div class="authica-saas-tabs">
-			<a class="authica-saas-tab <?php echo ( 'social-login' === $active_tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . AUTHICA_SOCIAL_LOGIN_SLUG . '&tab=social-login' ) ); ?>"><?php esc_html_e( 'Social Login', 'authica' ); ?></a>
-			<a class="authica-saas-tab <?php echo ( 'passkeys' === $active_tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . AUTHICA_SOCIAL_LOGIN_SLUG . '&tab=passkeys' ) ); ?>"><?php esc_html_e( 'Passkeys', 'authica' ); ?></a>
-			<a class="authica-saas-tab <?php echo ( 'magic-links' === $active_tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . AUTHICA_SOCIAL_LOGIN_SLUG . '&tab=magic-links' ) ); ?>"><?php esc_html_e( 'Magic Links', 'authica' ); ?></a>
+			<?php if ( ! $skip_preload ) : ?>
+		<script>
+		(function(){
+			var markReady = function(){
+				var root = document.querySelector('.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods');
+				if (!root) {
+					return;
+				}
+				root.classList.remove('authica-dashboard-preload');
+				root.classList.add('authica-dashboard-ready');
+			};
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', function(){
+					window.requestAnimationFrame(function(){
+						window.requestAnimationFrame(markReady);
+					});
+				});
+			} else {
+				window.requestAnimationFrame(function(){
+					window.requestAnimationFrame(markReady);
+				});
+			}
+		})();
+		</script>
+		<?php endif; ?>
+
+		<div class="authica-login-methods-tabs-row">
+			<nav class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-tabs-46', array( 'authica-login-methods-tabs' ) ) ); ?>" data-authica-ui-tabs data-authica-ui-tabs-lock-width="103" data-authica-ui-token="authica-ui-tabs-46" style="--authica-ui-tabs-item-min-width:103px;" aria-label="<?php echo esc_attr__( 'Login Methods tabs', 'authica' ); ?>">
+				<a class="authica-ui-tabs__item<?php echo ( 'social-login' === $active_tab ) ? ' authica-is-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'tab' => 'social-login', 'authica_skip_preload' => '1' ), $page_base ) ); ?>" aria-current="<?php echo ( 'social-login' === $active_tab ) ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><?php esc_html_e( 'Social Login', 'authica' ); ?></span></a>
+				<a class="authica-ui-tabs__item<?php echo ( 'passkeys' === $active_tab ) ? ' authica-is-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'tab' => 'passkeys', 'authica_skip_preload' => '1' ), $page_base ) ); ?>" aria-current="<?php echo ( 'passkeys' === $active_tab ) ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><?php esc_html_e( 'Passkeys', 'authica' ); ?></span></a>
+				<a class="authica-ui-tabs__item<?php echo ( 'magic-links' === $active_tab ) ? ' authica-is-active' : ''; ?>" href="<?php echo esc_url( add_query_arg( array( 'tab' => 'magic-links', 'authica_skip_preload' => '1' ), $page_base ) ); ?>" aria-current="<?php echo ( 'magic-links' === $active_tab ) ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><?php esc_html_e( 'Magic Links', 'authica' ); ?></span></a>
+			</nav>
 		</div>
 
-		<div class="authica-saas-stack">
-			<?php if ( 'social-login' === $active_tab ) : ?>
-				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-card--locked">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Social Login', 'authica' ); ?></h2>
-					<p class="authica-saas-help" style="margin-top:0;"><?php esc_html_e( 'Offer fast sign-in with trusted providers and control account creation for new provider users.', 'authica' ); ?></p>
-					<table class="form-table authica-saas-form-table" role="presentation">
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Enable Social Login', 'authica' ); ?></th>
+
+<div class="authica-saas-stack authica-login-methods-stack">
+	<?php
+	$provider_picker_options = array( 'all' => __( 'Show all providers', 'authica' ) );
+	foreach ( $catalog as $provider_key => $provider_def ) {
+		$provider_picker_options[ (string) $provider_key ] = (string) $provider_def['label'];
+	}
+	?>
+	<?php if ( 'social-login' === $active_tab ) : ?>
+		<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-login-methods-card', 'authica-login-methods-card--demo' ) ) ); ?>">
+			<div class="authica-ui-card__body">
+				<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Social Login', 'authica' ); ?></h2>
+
+				<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-card__intro' ) ) ); ?>"><?php esc_html_e( 'Offer fast sign-in with trusted providers and control account creation for new provider users.', 'authica' ); ?></p>
+				<table class="form-table authica-login-methods-form-table" role="presentation">
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Enable Social Login', 'authica' ); ?></span></th><td><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => __( 'Enable Social Login', 'authica' ), 'screen_reader' => true ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-toggle-row__text' ) ) ); ?>"><?php esc_html_e( 'Show provider icons below the login button', 'authica' ); ?></span></div><p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>"><?php esc_html_e( 'Icons appear only when Social Login is enabled and at least one provider is configured and switched on.', 'authica' ); ?></p></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Allow account creation', 'authica' ); ?></span></th><td><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => __( 'Allow account creation', 'authica' ), 'screen_reader' => true ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-toggle-row__text' ) ) ); ?>"><?php esc_html_e( 'Create a WordPress user if the email does not exist', 'authica' ); ?></span></div><p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>"><?php esc_html_e( 'If disabled, users must already have a matching account.', 'authica' ); ?></p></td></tr>
+					<tr>
+						<th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Providers', 'authica' ); ?></span></th>
+						<td>
+							<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-card__intro', 'authica-login-methods-card__intro--tight', 'authica-login-methods-provider-copy' ) ) ); ?>"><?php esc_html_e( 'Enable the providers you want, then paste the OAuth Client ID and Client Secret from each provider dashboard.', 'authica' ); ?><br /><?php esc_html_e( 'Use the dropdown to focus on one provider at a time instead of showing all provider settings at once.', 'authica' ); ?></p>
+							<div class="authica-login-methods-provider-picker-wrap"><?php authica_ui_render_selectbox( array( 'id' => 'authica-social-provider-picker', 'name' => 'authica_social_provider_picker', 'current' => 'google', 'options' => $provider_picker_options, 'include_native_select' => true, 'wrapper_classes' => array( 'authica-login-methods-provider-picker-selectbox' ), 'menu_id' => 'authica-social-provider-picker-menu-demo' ) ); ?></div>
+						</td>
+					</tr>
+				</table>
+				<table class="form-table authica-login-methods-form-table authica-login-methods-provider-table" role="presentation">
+					<?php foreach ( $catalog as $key => $def ) : ?>
+						<?php $label = (string) $def['label']; $cb = authica_social_login_placeholder_callback_url( (string) $key ); ?>
+						<tr class="authica-social-provider-row" data-provider-key="<?php echo esc_attr( (string) $key ); ?>" data-provider-enabled="0"<?php echo ( 'google' !== (string) $key ) ? ' style="display:none;"' : ''; ?>>
+							<th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label', 'authica-login-methods-field-label--empty' ) ) ); ?>"></span></th>
 							<td>
-								<label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" /><span><?php esc_html_e( 'Show provider icons below the login button', 'authica' ); ?></span></label>
-								<p class="description authica-saas-help"><?php esc_html_e( 'Icons appear only when Social Login is enabled and at least one provider is configured and switched on.', 'authica' ); ?></p>
+								<div class="authica-login-methods-toggle-row authica-login-methods-toggle-row--provider">
+									<?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => $label, 'screen_reader' => true ) ); ?>
+									<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-toggle-row__text' ) ) ); ?>"><?php echo esc_html( $label ); ?></span>
+								</div>
+								<div class="authica-login-methods-provider-fields"><?php authica_login_methods_render_textbox( array( 'disabled' => true, 'placeholder' => __( 'Client ID', 'authica' ) ) ); ?><?php if ( 'apple' === $key ) : ?><?php authica_login_methods_render_textbox( array( 'disabled' => true, 'placeholder' => __( 'Team ID', 'authica' ) ) ); ?><?php authica_login_methods_render_textbox( array( 'disabled' => true, 'placeholder' => __( 'Key ID', 'authica' ) ) ); ?><?php authica_login_methods_render_textarea( array( 'disabled' => true, 'rows' => 6, 'placeholder' => __( 'Private Key (.p8)', 'authica' ) ) ); ?><p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>"><?php esc_html_e( 'Apple requires a signed JWT client secret. Paste your .p8 private key exactly as provided by Apple.', 'authica' ); ?></p><?php else : ?><?php authica_login_methods_render_textbox( array( 'type' => 'password', 'disabled' => true, 'placeholder' => ( 'x' === $key ) ? __( 'Client Secret (optional)', 'authica' ) : __( 'Client Secret', 'authica' ) ) ); ?><?php endif; ?></div>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>"><span class="authica-login-methods-help-label"><?php esc_html_e( 'Callback / Redirect URI:', 'authica' ); ?></span> <code><?php echo esc_html( $cb ); ?></code></p>
+								<?php if ( ! empty( $def['setup_url'] ) ) : ?>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>">
+										<span class="authica-login-methods-help-label"><?php esc_html_e( 'Where to get Client ID & Secret:', 'authica' ); ?></span>
+										<a class="authica-login-methods-inline-link" href="<?php echo esc_url( (string) $def['setup_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+											<?php
+											$setup_label = ! empty( $def['setup_label'] ) ? (string) $def['setup_label'] : (string) $label;
+											/* translators: %s: social provider setup destination label. */
+											echo esc_html( sprintf( __( 'Open %s', 'authica' ), $setup_label ) );
+											?>
+										</a>
+									</p>
+								<?php endif; ?>
 							</td>
 						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Allow account creation', 'authica' ); ?></th>
-							<td>
-								<label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" /><span><?php esc_html_e( 'Create a WordPress user if the email does not exist', 'authica' ); ?></span></label>
-								<p class="description authica-saas-help"><?php esc_html_e( 'If disabled, users must already have a matching account.', 'authica' ); ?></p>
-							</td>
-						</tr>
-					</table>
+					<?php endforeach; ?>
+				</table>
+			</div>
+		</section>
+	<?php elseif ( 'passkeys' === $active_tab ) : ?>
+		<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-login-methods-card', 'authica-login-methods-card--demo' ) ) ); ?>">
+			<div class="authica-ui-card__body">
+				<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Passkeys', 'authica' ); ?></h2>
+				<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-card__intro' ) ) ); ?>"><?php esc_html_e( 'Prepare passwordless sign-in with passkey enrollment, device management, and fallback rules.', 'authica' ); ?></p>
+				<table class="form-table authica-login-methods-form-table" role="presentation">
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Enable Passkeys', 'authica' ); ?></span></th><td><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => __( 'Enable Passkeys', 'authica' ), 'screen_reader' => true ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-toggle-row__text' ) ) ); ?>"><?php esc_html_e( 'Show Passkeys as a login method in Authica', 'authica' ); ?></span></div></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Show Passkey button', 'authica' ); ?></span></th><td><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => true, 'text' => __( 'Show Passkey button', 'authica' ), 'screen_reader' => true ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-toggle-row__text' ) ) ); ?>"><?php esc_html_e( 'Display a dedicated “Sign in with Passkey” button on the login form', 'authica' ); ?></span></div></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Allow multiple devices', 'authica' ); ?></span></th><td><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => true, 'text' => __( 'Allow multiple devices', 'authica' ), 'screen_reader' => true ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-toggle-row__text' ) ) ); ?>"><?php esc_html_e( 'Let each user register more than one passkey device', 'authica' ); ?></span></div></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Enrollment safeguards', 'authica' ); ?></span></th><td><div class="authica-login-methods-option-stack"><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => __( 'Require verified email before passkey enrollment', 'authica' ) ) ); ?></div><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => true, 'text' => __( 'Require recent password confirmation before adding or removing devices', 'authica' ) ) ); ?></div></div></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Fallback methods', 'authica' ); ?></span></th><td><div class="authica-login-methods-option-stack"><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => true, 'text' => __( 'Allow password fallback after passkey enrollment', 'authica' ) ) ); ?></div><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => true, 'text' => __( 'Allow Magic Links as a recovery fallback', 'authica' ) ) ); ?></div></div></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Roles allowed', 'authica' ); ?></span></th><td><div class="authica-login-methods-role-checklist"><?php foreach ( $role_map as $role_key => $role_data ) : ?><div class="authica-login-methods-role-option"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => in_array( (string) $role_key, array( 'administrator', 'editor' ), true ), 'text' => translate_user_role( (string) $role_data['name'] ) ) ); ?></div><?php endforeach; ?></div></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Roles required', 'authica' ); ?></span></th><td><div class="authica-login-methods-role-checklist"><?php foreach ( $role_map as $role_key => $role_data ) : ?><div class="authica-login-methods-role-option"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => 'administrator' === (string) $role_key, 'text' => translate_user_role( (string) $role_data['name'] ) ) ); ?></div><?php endforeach; ?></div></td></tr>
+					<tr class="authica-login-methods-row--enrollment-grace"><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Enrollment grace period', 'authica' ); ?></span></th><td><div class="authica-login-methods-inline-control"><?php authica_ui_render_numberbox( array( 'value' => '14', 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-numberbox', 'authica-login-methods-numberbox--short' ) ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-inline-unit' ) ) ); ?>"><?php esc_html_e( 'days', 'authica' ); ?></span></div></td></tr>
+				</table>
+			</div>
+		</section>
+	<?php else : ?>
+		<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-login-methods-card', 'authica-login-methods-card--demo' ) ) ); ?>">
+			<div class="authica-ui-card__body">
+				<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Magic Links', 'authica' ); ?></h2>
+				<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-card__intro' ) ) ); ?>"><?php esc_html_e( 'Generate passwordless sign-in links for selected users and control default policy, validity, and per-user overrides.', 'authica' ); ?></p>
+				<table class="form-table authica-login-methods-form-table" role="presentation">
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Enable Magic Links', 'authica' ); ?></span></th><td><div class="authica-login-methods-toggle-row"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'checked' => true, 'text' => __( 'Enable Magic Links', 'authica' ), 'screen_reader' => true ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-toggle-row__text' ) ) ); ?>"><?php esc_html_e( 'Allow passwordless sign-in links for selected users', 'authica' ); ?></span></div><p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>"><?php esc_html_e( 'Links are generated from the table below. Default policy and validity can be overridden per user.', 'authica' ); ?></p></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Default link policy', 'authica' ); ?></span></th><td><?php authica_ui_render_selectbox( array( 'current' => 'one_time', 'options' => array( 'one_time' => __( 'One-time (single use)', 'authica' ), 'multi_use' => __( 'Multi-use (reusable until expiry)', 'authica' ) ), 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-selectbox', 'authica-auto-login-default-policy' ), 'wrapper_data_attr' => 'data-authica-ui-dropdown-fixed', 'menu_id' => 'authica-auto-login-mode-menu-demo' ) ); ?><p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>"><?php esc_html_e( 'One-time links are invalidated after a successful login. Multi-use links can be used repeatedly until they expire or you generate a new one.', 'authica' ); ?></p></td></tr>
+					<tr><th scope="row"><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-field-label' ) ) ); ?>"><?php esc_html_e( 'Default link validity', 'authica' ); ?></span></th><td><div class="authica-login-methods-inline-control"><?php authica_ui_render_numberbox( array( 'value' => '15', 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-numberbox', 'authica-auto-login-default-validity' ) ) ); ?><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-inline-unit' ) ) ); ?>"><?php esc_html_e( 'days', 'authica' ); ?></span></div><p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-field-help' ) ) ); ?>"><?php esc_html_e( 'Set to 0 for never expires (multi-use only). One-time links always expire.', 'authica' ); ?></p></td></tr>
+				</table>
+				<div class="authica-login-methods-section-head authica-login-methods-section-head--top-gap"><h3 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-login-methods-section-title' ) ) ); ?>"><?php esc_html_e( 'Enabled users', 'authica' ); ?></h3></div>
+				<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-login-methods-card__intro', 'authica-login-methods-card__intro--tight' ) ) ); ?>"><?php esc_html_e( 'Enable selected users and generate a sign-in link when you need passwordless access.', 'authica' ); ?></p>
+				<div class="authica-login-methods-disabled-region authica-is-disabled" aria-disabled="true">
+					<div class="authica-login-methods-toolbar authica-ipr-toolbar authica-ipr-toolbar--top authica-ui-elements-button-scope authica-is-disabled" data-table="authica-auto-login-table-demo" aria-disabled="true"><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-ipr-btn' ) ) ); ?>" disabled aria-disabled="true"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-plus"></span></span><span class="authica-ui-btn__label"><?php esc_html_e( 'Add', 'authica' ); ?></span></button><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-ipr-btn' ) ) ); ?>" disabled aria-disabled="true"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-trash"></span></span><span class="authica-ui-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span></button><div class="authica-login-methods-userselect-wrap"><?php authica_ui_render_selectbox( array( 'current' => '0', 'options' => array( '0' => __( 'Select a user…', 'authica' ), '1' => __( 'Olivia Carter — olivia@example.com', 'authica' ), '2' => __( 'Noah Bennett — noah@example.com', 'authica' ), '3' => __( 'Support Team — support@example.com', 'authica' ), '4' => __( 'Store Manager — store@example.com', 'authica' ) ), 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-userselect' ), 'menu_id' => 'authica-auto-login-userselect-menu-demo' ) ); ?></div></div>
+					<div class="authica-ui-table-shell authica-login-methods-table-shell authica-login-methods-table-shell--disabled authica-is-disabled" aria-disabled="true"><table id="authica-auto-login-table-demo" class="authica-ui-table authica-auto-login-table authica-is-disabled"><thead><tr><th class="authica-login-methods-col-check"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => __( 'Select all', 'authica' ), 'screen_reader' => true ) ); ?></th><th class="authica-login-methods-col-user"><?php esc_html_e( 'User', 'authica' ); ?></th><th class="authica-login-methods-col-policy"><?php esc_html_e( 'Policy', 'authica' ); ?></th><th class="authica-login-methods-col-days"><?php esc_html_e( 'Days', 'authica' ); ?></th><th class="authica-login-methods-col-current"><?php esc_html_e( 'Current link', 'authica' ); ?></th><th class="authica-login-methods-col-expires"><?php esc_html_e( 'Expires', 'authica' ); ?></th><th class="authica-login-methods-col-last"><?php esc_html_e( 'Last used', 'authica' ); ?></th><th class="authica-login-methods-col-actions"><?php esc_html_e( 'Actions', 'authica' ); ?></th></tr></thead><tbody><tr><td class="authica-login-methods-col-check"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => __( 'Select user', 'authica' ), 'screen_reader' => true ) ); ?></td><td><strong class="authica-login-methods-user-name"><?php esc_html_e( 'Olivia Carter', 'authica' ); ?></strong><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-user-email' ) ) ); ?>">olivia@example.com</span></td><td><?php authica_ui_render_selectbox( array( 'current' => 'one_time', 'options' => array( 'one_time' => __( 'One-time', 'authica' ), 'multi_use' => __( 'Multi-use', 'authica' ) ), 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-table-selectbox' ), 'wrapper_data_attr' => 'data-authica-ui-dropdown-fixed', 'menu_id' => 'authica-demo-policy-1' ) ); ?></td><td><?php authica_ui_render_numberbox( array( 'value' => '7', 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-table-numberbox' ) ) ); ?></td><td><?php esc_html_e( 'One-time', 'authica' ); ?></td><td>Mar 14, 2026 9:30 am</td><td>—</td><td class="authica-login-methods-action-menu-cell"><div class="authica-ui-control-shell authica-ui-menu-demo authica-ui-select-demo authica-login-methods-action-menu authica-is-disabled" data-authica-ui-dropdown data-authica-ui-menu-popup="1" data-authica-ui-dropdown-fixed="1" data-authica-ui-popup-align="right" data-authica-ui-token="authica-ui-menu-button-30-disabled"><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-menu-button-30-disabled', array( 'authica-ui-dropdown-trigger' ) ) ); ?>" title="<?php esc_attr_e( 'Actions', 'authica' ); ?>" aria-label="<?php esc_attr_e( 'Actions', 'authica' ); ?>" aria-haspopup="menu" aria-expanded="false" disabled aria-disabled="true"><span class="authica-ui-menu-btn__line"></span><span class="authica-ui-menu-btn__line"></span><span class="authica-ui-menu-btn__line"></span></button><div class="authica-ui-select-demo__menu authica-login-methods-actions-menu" role="menu" hidden><button type="button" class="authica-ui-select-demo__option authica-ui-menu-demo__option" role="menuitem" disabled aria-disabled="true" tabindex="-1"><?php esc_html_e( 'Generate link', 'authica' ); ?></button><button type="button" class="authica-ui-select-demo__option authica-ui-menu-demo__option authica-ui-menu-demo__option--danger" role="menuitem" disabled aria-disabled="true" tabindex="-1"><?php esc_html_e( 'Delete link', 'authica' ); ?></button></div></div></td></tr><tr><td class="authica-login-methods-col-check"><?php authica_login_methods_render_checkbox( array( 'disabled' => true, 'text' => __( 'Select user', 'authica' ), 'screen_reader' => true ) ); ?></td><td><strong class="authica-login-methods-user-name"><?php esc_html_e( 'Noah Bennett', 'authica' ); ?></strong><span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-login-methods-user-email' ) ) ); ?>">noah@example.com</span></td><td><?php authica_ui_render_selectbox( array( 'current' => 'multi_use', 'options' => array( 'one_time' => __( 'One-time', 'authica' ), 'multi_use' => __( 'Multi-use', 'authica' ) ), 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-table-selectbox' ), 'wrapper_data_attr' => 'data-authica-ui-dropdown-fixed', 'menu_id' => 'authica-demo-policy-2' ) ); ?></td><td><?php authica_ui_render_numberbox( array( 'value' => '30', 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-table-numberbox' ) ) ); ?></td><td><?php esc_html_e( 'Multi-use', 'authica' ); ?></td><td>Apr 6, 2026 4:00 pm</td><td><span class="authica-login-methods-datetime"><span class="authica-login-methods-datetime__date">Mar 8, 2026</span><span class="authica-login-methods-datetime__time">6:42 pm</span></span></td><td class="authica-login-methods-action-menu-cell"><div class="authica-ui-control-shell authica-ui-menu-demo authica-ui-select-demo authica-login-methods-action-menu authica-is-disabled" data-authica-ui-dropdown data-authica-ui-menu-popup="1" data-authica-ui-dropdown-fixed="1" data-authica-ui-popup-align="right" data-authica-ui-token="authica-ui-menu-button-30-disabled"><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-menu-button-30-disabled', array( 'authica-ui-dropdown-trigger' ) ) ); ?>" title="<?php esc_attr_e( 'Actions', 'authica' ); ?>" aria-label="<?php esc_attr_e( 'Actions', 'authica' ); ?>" aria-haspopup="menu" aria-expanded="false" disabled aria-disabled="true"><span class="authica-ui-menu-btn__line"></span><span class="authica-ui-menu-btn__line"></span><span class="authica-ui-menu-btn__line"></span></button><div class="authica-ui-select-demo__menu authica-login-methods-actions-menu" role="menu" hidden><button type="button" class="authica-ui-select-demo__option authica-ui-menu-demo__option" role="menuitem" disabled aria-disabled="true" tabindex="-1"><?php esc_html_e( 'Generate link', 'authica' ); ?></button><button type="button" class="authica-ui-select-demo__option authica-ui-menu-demo__option authica-ui-menu-demo__option--danger" role="menuitem" disabled aria-disabled="true" tabindex="-1"><?php esc_html_e( 'Delete link', 'authica' ); ?></button></div></div></td></tr></tbody></table></div>
+					<div class="authica-ipr-toolbar authica-ipr-toolbar--bottom authica-login-methods-toolbar authica-ui-elements-button-scope authica-is-disabled" data-table="authica-auto-login-table-demo" aria-disabled="true"><div class="authica-ipr-toolbar__right" data-table="authica-auto-login-table-demo"><label class="authica-login-methods-pagesize-wrap"><span class="authica-ipr-pagesize-label"><?php esc_html_e( 'Show', 'authica' ); ?></span><?php authica_ui_render_selectbox( array( 'current' => '50', 'options' => array( '10' => '10', '20' => '20', '50' => '50', '100' => '100' ), 'disabled' => true, 'wrapper_classes' => array( 'authica-login-methods-pagesize-select' ), 'menu_id' => 'authica-demo-pagesize' ) ); ?></label><div class="authica-ipr-nav"><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-ipr-prev' ) ) ); ?>" disabled aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( 'Previous', 'authica' ); ?></span></button><span class="authica-ipr-pageinfo">1/1</span><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-ipr-next' ) ) ); ?>" disabled aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( 'Next', 'authica' ); ?></span></button></div></div></div>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+</div>
 
-					<h2 class="authica-saas-h2" style="margin-top:24px;"><?php esc_html_e( 'Providers', 'authica' ); ?></h2>
-					<p class="authica-saas-help" style="margin-top:0;">
-						<?php esc_html_e( 'Enable the providers you want, then paste the OAuth Client ID and Client Secret from each provider dashboard.', 'authica' ); ?><br />
-						<?php esc_html_e( 'Use the dropdown to focus on one provider at a time instead of showing all provider settings at once.', 'authica' ); ?>
-					</p>
-					<?php
-					$initial_provider_picker = 'all';
-					$tmp_provider_picker     = filter_input( INPUT_POST, 'authica_social_provider_picker', FILTER_UNSAFE_RAW );
-					if ( is_string( $tmp_provider_picker ) && '' !== $tmp_provider_picker ) {
-						$tmp_provider_picker = sanitize_key( $tmp_provider_picker );
-						if ( 'all' === $tmp_provider_picker || isset( $catalog[ $tmp_provider_picker ] ) ) {
-							$initial_provider_picker = $tmp_provider_picker;
-						}
-					}
-					if ( 'all' === $initial_provider_picker && ! empty( $catalog ) ) {
-						$provider_keys = array_keys( $catalog );
-						$initial_provider_picker = (string) reset( $provider_keys );
-					}
-					?>
-					<div class="authica-social-provider-picker-wrap" style="margin:18px 0 18px;">
-						<select id="authica-social-provider-picker" name="authica_social_provider_picker" class="regular-text authica-saas-input" style="width:auto;max-width:100%;min-width:320px;">
-							<option value="all" <?php selected( 'all', $initial_provider_picker ); ?>><?php esc_html_e( 'Show all providers', 'authica' ); ?></option>
-							<?php foreach ( $catalog as $provider_key => $provider_def ) : ?>
-								<option value="<?php echo esc_attr( (string) $provider_key ); ?>" <?php selected( (string) $provider_key, $initial_provider_picker ); ?>><?php echo esc_html( (string) $provider_def['label'] ); ?></option>
-							<?php endforeach; ?>
-						</select>
-					</div>
-					<table class="form-table authica-saas-form-table" role="presentation">
-						<?php foreach ( $catalog as $key => $def ) : ?>
-							<?php $label = (string) $def['label']; $cb = authica_social_login_placeholder_callback_url( (string) $key ); ?>
-							<tr class="authica-social-provider-row" data-provider-key="<?php echo esc_attr( (string) $key ); ?>" data-provider-enabled="0"<?php echo ( 'all' !== $initial_provider_picker && (string) $key !== $initial_provider_picker ) ? ' style="display:none;"' : ''; ?>>
-								<th scope="row"><?php echo esc_html( $label ); ?></th>
-								<td>
-									<label class="authica-saas-checkline" style="margin-bottom:10px;"><input type="checkbox" disabled aria-disabled="true" /><span><?php esc_html_e( 'Enabled', 'authica' ); ?></span></label>
-									<div class="authica-saas-grid" style="grid-template-columns: 1fr; gap: 10px;">
-										<input type="text" class="regular-text authica-saas-input" disabled aria-disabled="true" placeholder="<?php esc_attr_e( 'Client ID', 'authica' ); ?>" />
-										<?php if ( 'apple' === $key ) : ?>
-											<input type="text" class="regular-text authica-saas-input" disabled aria-disabled="true" placeholder="<?php esc_attr_e( 'Team ID', 'authica' ); ?>" />
-											<input type="text" class="regular-text authica-saas-input" disabled aria-disabled="true" placeholder="<?php esc_attr_e( 'Key ID', 'authica' ); ?>" />
-											<textarea class="large-text authica-saas-input" disabled aria-disabled="true" rows="6" placeholder="<?php esc_attr_e( 'Private Key (.p8)', 'authica' ); ?>"></textarea>
-										<?php else : ?>
-											<input type="password" class="regular-text authica-saas-input" disabled aria-disabled="true" placeholder="<?php echo esc_attr( ( 'x' === $key ) ? __( 'Client Secret (optional)', 'authica' ) : __( 'Client Secret', 'authica' ) ); ?>" />
-										<?php endif; ?>
-									</div>
-									<p class="description authica-saas-help" style="margin-top:10px;"><?php esc_html_e( 'Callback / Redirect URI:', 'authica' ); ?> <code><?php echo esc_html( $cb ); ?></code></p>
-								</td>
-							</tr>
-						<?php endforeach; ?>
-					</table>
-				</div>
-			<?php elseif ( 'passkeys' === $active_tab ) : ?>
-				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-card--locked">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Passkeys', 'authica' ); ?></h2>
-					<p class="authica-saas-help" style="margin-top:0;"><?php esc_html_e( 'Prepare passwordless sign-in with passkey enrollment, device management, and fallback rules.', 'authica' ); ?></p>
-					<table class="form-table authica-saas-form-table" role="presentation">
-						<tr><th scope="row"><?php esc_html_e( 'Enable Passkeys', 'authica' ); ?></th><td><label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" /><span><?php esc_html_e( 'Show Passkeys as a login method in Authica', 'authica' ); ?></span></label></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Show Passkey button', 'authica' ); ?></th><td><label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" checked /><span><?php esc_html_e( 'Display a dedicated “Sign in with Passkey” button on the login form', 'authica' ); ?></span></label></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Allow multiple devices', 'authica' ); ?></th><td><label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" checked /><span><?php esc_html_e( 'Let each user register more than one passkey device', 'authica' ); ?></span></label></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Enrollment safeguards', 'authica' ); ?></th><td><label class="authica-saas-checkline" style="margin-bottom:8px;"><input type="checkbox" disabled aria-disabled="true" /><span><?php esc_html_e( 'Require verified email before passkey enrollment', 'authica' ); ?></span></label><label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" checked /><span><?php esc_html_e( 'Require recent password confirmation before adding or removing devices', 'authica' ); ?></span></label></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Fallback methods', 'authica' ); ?></th><td><label class="authica-saas-checkline" style="margin-bottom:8px;"><input type="checkbox" disabled aria-disabled="true" checked /><span><?php esc_html_e( 'Allow password fallback after passkey enrollment', 'authica' ); ?></span></label><label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" checked /><span><?php esc_html_e( 'Allow Magic Links as a recovery fallback', 'authica' ); ?></span></label></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Roles allowed', 'authica' ); ?></th><td><select id="authica-passkeys-roles-allowed-preview" class="regular-text authica-saas-input" multiple size="5" disabled aria-disabled="true"><?php foreach ( $role_map as $role_data ) : ?><option><?php echo esc_html( translate_user_role( (string) $role_data['name'] ) ); ?></option><?php endforeach; ?></select><div class="authica-passkeys-select-tools"><button type="button" class="button-link" disabled aria-disabled="true"><?php esc_html_e( 'Clear selection', 'authica' ); ?></button><span class="authica-saas-unit"><?php esc_html_e( 'Use Ctrl/Cmd-click to toggle individual roles in Pro.', 'authica' ); ?></span></div><p class="description authica-saas-help"><?php esc_html_e( 'Leave empty to allow passkeys for all roles.', 'authica' ); ?></p></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Roles required', 'authica' ); ?></th><td><select id="authica-passkeys-roles-required-preview" class="regular-text authica-saas-input" multiple size="5" disabled aria-disabled="true"><?php foreach ( $role_map as $role_data ) : ?><option><?php echo esc_html( translate_user_role( (string) $role_data['name'] ) ); ?></option><?php endforeach; ?></select><div class="authica-passkeys-select-tools"><button type="button" class="button-link" disabled aria-disabled="true"><?php esc_html_e( 'Clear selection', 'authica' ); ?></button><span class="authica-saas-unit"><?php esc_html_e( 'Use Ctrl/Cmd-click to toggle individual roles in Pro.', 'authica' ); ?></span></div><p class="description authica-saas-help"><?php esc_html_e( 'Use this to prepare future passkey enrollment requirements for high-trust roles.', 'authica' ); ?></p></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Enrollment grace period', 'authica' ); ?></th><td><input type="number" class="small-text authica-saas-input authica-saas-input--num" disabled aria-disabled="true" value="14" /></td></tr>
-					</table>
-				</div>
-				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-card--locked">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Enrolled Users & Devices', 'authica' ); ?></h2>
-					<p class="authica-saas-help" style="margin:0;"><?php esc_html_e( 'Users enrolled: 0', 'authica' ); ?></p>
-					<p class="authica-saas-help" style="margin:0;"><?php esc_html_e( 'Devices registered: 0', 'authica' ); ?></p>
-				</div>
-			<?php else : ?>
-				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-card--locked">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Magic Links', 'authica' ); ?></h2>
-					<p class="authica-saas-help" style="margin-top:0;"><?php esc_html_e( 'Generate passwordless sign-in links for selected users and control default policy, validity, and per-user overrides.', 'authica' ); ?></p>
-					<table class="form-table authica-saas-form-table" role="presentation">
-						<tr><th scope="row"><?php esc_html_e( 'Enable Magic Links', 'authica' ); ?></th><td><label class="authica-saas-checkline"><input type="checkbox" disabled aria-disabled="true" /><span><?php esc_html_e( 'Allow passwordless sign-in links for selected users', 'authica' ); ?></span></label></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Default link policy', 'authica' ); ?></th><td><select class="regular-text authica-saas-input authica-auto-login-default-policy" disabled aria-disabled="true"><option><?php esc_html_e( 'One-time (single use)', 'authica' ); ?></option><option><?php esc_html_e( 'Multi-use (reusable until expiry)', 'authica' ); ?></option></select></td></tr>
-						<tr><th scope="row"><?php esc_html_e( 'Default link validity (days)', 'authica' ); ?></th><td><input type="number" class="small-text authica-saas-input authica-auto-login-default-validity" disabled aria-disabled="true" value="15" /></td></tr>
-					</table>
-					<div class="authica-saas-actions authica-ipr-toolbar authica-ipr-toolbar--top" data-table="authica-auto-login-table-demo"><button type="button" class="button authica-ipr-btn" disabled aria-disabled="true"><span class="dashicons dashicons-plus" aria-hidden="true"></span><span class="authica-ipr-btn__label"><?php esc_html_e( 'Add', 'authica' ); ?></span></button><button type="button" class="button authica-ipr-btn" disabled aria-disabled="true"><span class="dashicons dashicons-trash" aria-hidden="true"></span><span class="authica-ipr-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span></button><select class="authica-saas-input authica-auto-login-userselect" disabled aria-disabled="true"><option><?php esc_html_e( 'Select a user…', 'authica' ); ?></option><option><?php esc_html_e( 'Olivia Carter — olivia@example.com', 'authica' ); ?></option><option><?php esc_html_e( 'Noah Bennett — noah@example.com', 'authica' ); ?></option><option><?php esc_html_e( 'Support Team — support@example.com', 'authica' ); ?></option><option><?php esc_html_e( 'Store Manager — store@example.com', 'authica' ); ?></option></select></div>
-					<table id="authica-auto-login-table-demo" class="widefat striped authica-saas-table authica-ipr-table authica-auto-login-table"><thead><tr><th class="authica-ipr-col-check"><input type="checkbox" disabled aria-disabled="true" /></th><th><?php esc_html_e( 'User', 'authica' ); ?></th><th><?php esc_html_e( 'Policy', 'authica' ); ?></th><th><?php esc_html_e( 'Days', 'authica' ); ?></th><th><?php esc_html_e( 'Current link', 'authica' ); ?></th><th><?php esc_html_e( 'Expires', 'authica' ); ?></th><th><?php esc_html_e( 'Last used', 'authica' ); ?></th><th class="authica-al-actions-col"><?php esc_html_e( 'Actions', 'authica' ); ?></th></tr></thead><tbody><tr><td class="authica-ipr-col-check"><input type="checkbox" disabled aria-disabled="true" /></td><td data-label="<?php esc_attr_e( 'User', 'authica' ); ?>"><strong><?php esc_html_e( 'Olivia Carter', 'authica' ); ?></strong><br><span class="description">olivia@example.com</span></td><td data-label="<?php esc_attr_e( 'Policy', 'authica' ); ?>"><?php esc_html_e( 'One-time', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Days', 'authica' ); ?>">7</td><td data-label="<?php esc_attr_e( 'Current link', 'authica' ); ?>"><?php esc_html_e( 'One-time', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Expires', 'authica' ); ?>">Mar 14, 2026 9:30 am</td><td data-label="<?php esc_attr_e( 'Last used', 'authica' ); ?>">—</td><td class="authica-al-actions-cell" data-label="<?php esc_attr_e( 'Actions', 'authica' ); ?>"><div class="authica-al-actions"><button type="button" class="authica-al-actions-toggle" aria-haspopup="true" aria-expanded="false"><span class="dashicons dashicons-menu" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'authica' ); ?></span></button><div class="authica-al-actions-menu" role="menu"><button type="button" class="authica-al-actions-item" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Generate link', 'authica' ); ?></button><button type="button" class="authica-al-actions-item is-danger" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Delete link', 'authica' ); ?></button></div></div></td></tr><tr><td class="authica-ipr-col-check"><input type="checkbox" disabled aria-disabled="true" /></td><td data-label="<?php esc_attr_e( 'User', 'authica' ); ?>"><strong><?php esc_html_e( 'Noah Bennett', 'authica' ); ?></strong><br><span class="description">noah@example.com</span></td><td data-label="<?php esc_attr_e( 'Policy', 'authica' ); ?>"><?php esc_html_e( 'Multi-use', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Days', 'authica' ); ?>">30</td><td data-label="<?php esc_attr_e( 'Current link', 'authica' ); ?>"><?php esc_html_e( 'Multi-use', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Expires', 'authica' ); ?>">Apr 6, 2026 4:00 pm</td><td data-label="<?php esc_attr_e( 'Last used', 'authica' ); ?>">Mar 8, 2026 6:42 pm</td><td class="authica-al-actions-cell" data-label="<?php esc_attr_e( 'Actions', 'authica' ); ?>"><div class="authica-al-actions"><button type="button" class="authica-al-actions-toggle" aria-haspopup="true" aria-expanded="false"><span class="dashicons dashicons-menu" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'authica' ); ?></span></button><div class="authica-al-actions-menu" role="menu"><button type="button" class="authica-al-actions-item" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Generate link', 'authica' ); ?></button><button type="button" class="authica-al-actions-item is-danger" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Delete link', 'authica' ); ?></button></div></div></td></tr><tr><td class="authica-ipr-col-check"><input type="checkbox" disabled aria-disabled="true" /></td><td data-label="<?php esc_attr_e( 'User', 'authica' ); ?>"><strong><?php esc_html_e( 'Support Team', 'authica' ); ?></strong><br><span class="description">support@example.com</span></td><td data-label="<?php esc_attr_e( 'Policy', 'authica' ); ?>"><?php esc_html_e( 'One-time', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Days', 'authica' ); ?>">3</td><td data-label="<?php esc_attr_e( 'Current link', 'authica' ); ?>"><?php esc_html_e( 'One-time', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Expires', 'authica' ); ?>">Mar 11, 2026 1:15 pm</td><td data-label="<?php esc_attr_e( 'Last used', 'authica' ); ?>">—</td><td class="authica-al-actions-cell" data-label="<?php esc_attr_e( 'Actions', 'authica' ); ?>"><div class="authica-al-actions"><button type="button" class="authica-al-actions-toggle" aria-haspopup="true" aria-expanded="false"><span class="dashicons dashicons-menu" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'authica' ); ?></span></button><div class="authica-al-actions-menu" role="menu"><button type="button" class="authica-al-actions-item" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Generate link', 'authica' ); ?></button><button type="button" class="authica-al-actions-item is-danger" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Delete link', 'authica' ); ?></button></div></div></td></tr><tr><td class="authica-ipr-col-check"><input type="checkbox" disabled aria-disabled="true" /></td><td data-label="<?php esc_attr_e( 'User', 'authica' ); ?>"><strong><?php esc_html_e( 'Store Manager', 'authica' ); ?></strong><br><span class="description">store@example.com</span></td><td data-label="<?php esc_attr_e( 'Policy', 'authica' ); ?>"><?php esc_html_e( 'Multi-use', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Days', 'authica' ); ?>">14</td><td data-label="<?php esc_attr_e( 'Current link', 'authica' ); ?>"><?php esc_html_e( 'Multi-use', 'authica' ); ?></td><td data-label="<?php esc_attr_e( 'Expires', 'authica' ); ?>">Mar 22, 2026 11:00 am</td><td data-label="<?php esc_attr_e( 'Last used', 'authica' ); ?>">Mar 7, 2026 8:10 am</td><td class="authica-al-actions-cell" data-label="<?php esc_attr_e( 'Actions', 'authica' ); ?>"><div class="authica-al-actions"><button type="button" class="authica-al-actions-toggle" aria-haspopup="true" aria-expanded="false"><span class="dashicons dashicons-menu" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'authica' ); ?></span></button><div class="authica-al-actions-menu" role="menu"><button type="button" class="authica-al-actions-item" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Generate link', 'authica' ); ?></button><button type="button" class="authica-al-actions-item is-danger" role="menuitem" disabled aria-disabled="true"><?php esc_html_e( 'Delete link', 'authica' ); ?></button></div></div></td></tr></tbody></table>
-
-					<div class="authica-ipr-toolbar authica-ipr-toolbar--bottom" data-table="authica-auto-login-table-demo">
-						<div class="authica-ipr-toolbar__right" data-table="authica-auto-login-table-demo">
-							<label class="authica-ipr-pagesize-wrap"><span class="authica-ipr-pagesize-label"><?php esc_html_e( 'Show', 'authica' ); ?></span><select class="authica-ipr-pagesize" disabled aria-disabled="true"><option value="10">10</option><option value="20">20</option><option value="50" selected>50</option><option value="100">100</option></select></label>
-							<div class="authica-ipr-nav"><button type="button" class="button authica-ipr-prev" disabled aria-disabled="true"><?php esc_html_e( 'Previous', 'authica' ); ?></button><span class="authica-ipr-pageinfo">1/1</span><button type="button" class="button authica-ipr-next" disabled aria-disabled="true"><?php esc_html_e( 'Next', 'authica' ); ?></button></div>
-						</div>
-					</div>
-				</div>
-			<?php endif; ?>
-		</div>
-
-		<p class="authica-cta authica-saas-demo-cta"><a class="button button-primary button-hero" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>"><?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?></a></p>
+		<div class="authica-login-methods-cta authica-ui-elements-button-scope"><a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-46', array( 'authica-login-methods-demo-cta-button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>"><?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?></a></div>
 	</div>
 	<?php
 }

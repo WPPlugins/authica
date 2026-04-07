@@ -1,0 +1,1728 @@
+body.authica-admin-ui-page,
+body.authica-admin-ui-page #wpcontent,
+body.authica-admin-ui-page #wpbody,
+body.authica-admin-ui-page #wpbody-content,
+body.authica-admin-ui-page #wpfooter{
+	background: var(--authica-admin-page-bg) !important;
+}
+
+body.authica-admin-ui-page #wpbody-content{
+	padding-bottom: 24px;
+}
+
+
+body.authica-admin-ui-page #wpfooter,
+body.authica-admin-ui-page #wpfooter p,
+body.authica-admin-ui-page #wpfooter a,
+body.authica-admin-ui-page #wpfooter #footer-left,
+body.authica-admin-ui-page #wpfooter #footer-upgrade{
+	font-size: var(--authica-ui-type-body-size, 13px);
+	line-height: var(--authica-ui-type-body-line, 1.45);
+	font-weight: var(--authica-ui-type-body-weight, 400);
+	color: var(--authica-admin-muted) !important;
+}
+
+body.authica-admin-ui-page #wpfooter a{
+	color: var(--authica-admin-accent) !important;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods *{
+	box-sizing: border-box;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods{
+	margin: 0;
+	padding: 40px 40px 30px 20px;
+	background: transparent !important;
+	--authica-content-max: 1100px;
+	--authica-login-methods-form-label-width: 260px;
+	--authica-login-methods-form-label-gap: 20px;
+	--authica-login-methods-provider-picker-width: 200px;
+}
+
+:is(
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-tabs-row,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-stack,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-cta,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .notice,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .updated,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .error
+){
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tbody,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td:has(.authica-ui-select-demo.authica-is-open),
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell td:has(.authica-ui-select-demo.authica-is-open){
+	position: relative;
+	z-index: 200;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell{
+	position: relative;
+	z-index: 1;
+	overflow: visible;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell:has(.authica-login-methods-action-menu.authica-is-open){
+	z-index: 220;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu{
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu.authica-is-open{
+	z-index: 300;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-select-demo__menu{
+	left: auto;
+	right: 0;
+	width: max-content;
+	min-width: max-content;
+	max-width: none;
+	white-space: nowrap;
+	transform-origin: top right;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu__form{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:focus-visible,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger.authica-is-hover{
+	color: #ef4444 !important;
+	-webkit-text-fill-color: #ef4444 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-datetime{
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-last,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods td[data-label="Last used"]{
+	white-space: normal;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead .authica-ui-page-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__subtitle{
+	margin: 6px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods.authica-saas-page--demo .authica-login-methods-pagehead__callout{
+	margin-top: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__actions{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 15px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-back-button{
+	flex: 0 0 30px;
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-tabs-row{
+	margin: 0 auto 16px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-tabs{
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-stack,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form{
+	display: grid;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-card{
+	width: 100%;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-card__intro{
+	margin: 8px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-card__intro--tight{
+	margin-top: 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head{
+	margin-top: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head--top-gap{
+	margin-top: 26px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head--providers{
+	display: grid;
+	grid-template-columns: var(--authica-login-methods-form-label-width) minmax(0, 1fr);
+	column-gap: var(--authica-login-methods-form-label-gap);
+	align-items: start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head--providers .authica-login-methods-section-title{
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table{
+	width: 100%;
+	margin: 18px 0 0;
+	border-collapse: collapse;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+	padding: 0 0 18px;
+	vertical-align: top;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr:last-child th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr:last-child td{
+	padding-bottom: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th{
+	width: var(--authica-login-methods-form-label-width);
+	padding-right: var(--authica-login-methods-form-label-gap);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-field-label{
+	display: block;
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toggle-row,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-control{
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-control{
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toggle-row--provider{
+	margin-bottom: 12px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-table th.authica-login-methods-field-label--empty{
+	padding-top: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toggle-row__text{
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-field-help{
+	margin: 8px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-help-label{
+	font-weight: 500;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-selectbox .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect .authica-ui-selectbox{
+	width: min(var(--authica-login-methods-provider-picker-width), 100%);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-copy{
+	margin: 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-copy-shell{
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap{
+	margin-top: 12px;
+	margin-left: 0;
+	width: auto;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap > *{
+	width: var(--authica-login-methods-provider-picker-width) !important;
+	min-width: var(--authica-login-methods-provider-picker-width) !important;
+	max-width: var(--authica-login-methods-provider-picker-width) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-fields{
+	display: grid;
+	gap: 10px;
+	max-width: 700px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-textbox-shell input,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-selectbox .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-selectbox .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-select{
+	width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-textarea-shell textarea{
+	width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-option-stack{
+	display: grid;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-role-checklist{
+	display: grid;
+	grid-template-columns: repeat(3, minmax(180px, 220px));
+	gap: 10px 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short.authica-ui-numberbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short > input.authica-ui-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short > .authica-ui-numberbox-value{
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-auto-login-default-validity{
+	flex: 0 0 80px !important;
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-auto-login-default-policy,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-auto-login-default-policy .authica-ui-selectbox{
+	width: 250px !important;
+	min-width: 250px !important;
+	max-width: 250px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-unit{
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-generated-link-panel{
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid var(--authica-ui-control-border);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-generated-link-grid{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-copy-button{
+	width: 84px !important;
+	min-width: 84px !important;
+	max-width: 84px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-ipr-toolbar__right{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	justify-content: flex-end;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect-wrap{
+	min-width: 200px;
+	flex: 0 0 200px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-wrap{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-select{
+	width: 80px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-ipr-nav{
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell{
+	margin-top: 14px;
+	overflow: hidden;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-disabled-region,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-disabled-region *,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-disabled-region *::before,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-disabled-region *::after{
+	cursor: not-allowed !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table{
+	table-layout: fixed;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-check{
+	width: 56px;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-user{
+	width: auto;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-policy{
+	width: 190px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-days{
+	width: 94px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-current{
+	width: 124px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-expires{
+	width: 124px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-last{
+	width: 124px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-actions{
+	width: 90px;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell tbody td{
+	height: auto;
+	min-height: 40px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: middle;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-user-name{
+	display: block;
+	font-weight: 600;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-user-email{
+	display: block;
+	margin-top: 2px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox.authica-ui-numberbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox > input.authica-ui-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox > .authica-ui-numberbox-value{
+	width: 94px !important;
+	min-width: 94px !important;
+	max-width: 94px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-empty{
+	margin: 10px 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-actions{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 12px;
+	padding-top: 18px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-save-button{
+	flex: 0 0 110px;
+	width: 110px !important;
+	min-width: 110px !important;
+	max-width: 110px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-cta{
+	display: flex;
+	justify-content: flex-start;
+	margin-top: 8px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-demo-cta-button{
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-link{
+	color: var(--authica-admin-accent);
+	text-decoration: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-link:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-link:focus-visible{
+	text-decoration: underline;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tbody,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td:has(.authica-ui-select-demo.authica-is-open),
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell td:has(.authica-ui-select-demo.authica-is-open){
+	position: relative;
+	z-index: 200;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell{
+	position: relative;
+	z-index: 1;
+	overflow: visible;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell:has(.authica-login-methods-action-menu.authica-is-open){
+	z-index: 220;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu{
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu.authica-is-open{
+	z-index: 300;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-select-demo__menu{
+	left: auto;
+	right: 0;
+	width: max-content;
+	min-width: max-content;
+	max-width: none;
+	white-space: nowrap;
+	transform-origin: top right;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu__form{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:focus-visible,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger.authica-is-hover{
+	color: #ef4444 !important;
+	-webkit-text-fill-color: #ef4444 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-datetime{
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-last,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods td[data-label="Last used"]{
+	white-space: normal;
+}
+
+body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .notice,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .updated,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .error
+){
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead .authica-ui-page-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__subtitle{
+	margin: 6px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods.authica-saas-page--demo .authica-login-methods-pagehead__callout{
+	margin-top: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__actions{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 15px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-back-button{
+	flex: 0 0 30px;
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-tabs-row{
+	margin: 0 auto 16px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-tabs{
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-stack,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form{
+	display: grid;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-card{
+	width: 100%;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-card__intro{
+	margin: 8px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-card__intro--tight{
+	margin-top: 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head{
+	margin-top: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head--top-gap{
+	margin-top: 26px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head--providers{
+	display: grid;
+	grid-template-columns: var(--authica-login-methods-form-label-width) minmax(0, 1fr);
+	column-gap: var(--authica-login-methods-form-label-gap);
+	align-items: start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head--providers .authica-login-methods-section-title{
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table{
+	width: 100%;
+	margin: 18px 0 0;
+	border-collapse: collapse;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+	padding: 0 0 18px;
+	vertical-align: top;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr:last-child th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr:last-child td{
+	padding: 8px 0 0 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th{
+	width: var(--authica-login-methods-form-label-width);
+	padding-right: var(--authica-login-methods-form-label-gap);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-field-label{
+	display: block;
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toggle-row,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-control{
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-control{
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toggle-row--provider{
+	margin-bottom: 12px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-table th.authica-login-methods-field-label--empty{
+	padding-top: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toggle-row__text{
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-field-help{
+	margin: 8px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-help-label{
+	font-weight: 500;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-selectbox .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect .authica-ui-selectbox{
+	width: min(var(--authica-login-methods-provider-picker-width), 100%);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-copy{
+	margin: 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-copy-shell{
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap{
+	margin-top: 12px;
+	margin-left: 0;
+	width: auto;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap > *{
+	width: var(--authica-login-methods-provider-picker-width) !important;
+	min-width: var(--authica-login-methods-provider-picker-width) !important;
+	max-width: var(--authica-login-methods-provider-picker-width) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-fields{
+	display: grid;
+	gap: 10px;
+	max-width: 700px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-textbox-shell input,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-selectbox .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-selectbox .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-select{
+	width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-textarea-shell textarea{
+	width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-option-stack{
+	display: grid;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-role-checklist{
+	display: grid;
+	grid-template-columns: repeat(3, minmax(180px, 220px));
+	gap: 10px 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short.authica-ui-numberbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short > input.authica-ui-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-numberbox--short > .authica-ui-numberbox-value{
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-auto-login-default-validity{
+	flex: 0 0 80px !important;
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-auto-login-default-policy,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-auto-login-default-policy .authica-ui-selectbox{
+	width: 250px !important;
+	min-width: 250px !important;
+	max-width: 250px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-unit{
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-generated-link-panel{
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid var(--authica-ui-control-border);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-generated-link-grid{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-copy-button{
+	width: 84px !important;
+	min-width: 84px !important;
+	max-width: 84px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-ipr-toolbar__right{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	justify-content: flex-end;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect-wrap{
+	min-width: 200px;
+	flex: 0 0 200px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-wrap{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-select{
+	width: 80px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-ipr-nav{
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell{
+	margin-top: 14px;
+	overflow: hidden;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table{
+	table-layout: fixed;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-check{
+	width: 56px;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-user{
+	width: auto;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-policy{
+	width: 190px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-days{
+	width: 94px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-current{
+	width: 124px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-expires{
+	width: 124px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-last{
+	width: 124px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-actions{
+	width: 90px;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell tbody td{
+	height: auto;
+	min-height: 40px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: middle;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-user-name{
+	display: block;
+	font-weight: 600;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-user-email{
+	display: block;
+	margin-top: 2px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox.authica-ui-numberbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox > input.authica-ui-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox > .authica-ui-numberbox-value{
+	width: 94px !important;
+	min-width: 94px !important;
+	max-width: 94px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-empty{
+	margin: 10px 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-actions{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 12px;
+	padding-top: 18px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-save-button{
+	flex: 0 0 110px;
+	width: 110px !important;
+	min-width: 110px !important;
+	max-width: 110px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-cta{
+	display: flex;
+	justify-content: flex-start;
+	margin-top: 8px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-demo-cta-button{
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-link{
+	color: var(--authica-admin-accent);
+	text-decoration: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-link:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-inline-link:focus-visible{
+	text-decoration: underline;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-cell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions{
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-cell{
+	position: relative;
+	z-index: 1;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-cell:has(.authica-al-actions.is-open){
+	z-index: 120;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-toggle{
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-menu{
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	min-width: 170px;
+	padding: 6px;
+	border: 1px solid var(--authica-ui-control-border);
+	border-radius: var(--authica-admin-radius-tl) var(--authica-admin-radius-tr) var(--authica-admin-radius-br) var(--authica-admin-radius-bl);
+	background: var(--authica-ui-secondary);
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+	display: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions.is-open .authica-al-actions-menu{
+	display: grid;
+	gap: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions.is-up .authica-al-actions-menu{
+	top: auto;
+	bottom: calc(100% + 6px);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions.is-left .authica-al-actions-menu{
+	left: 0;
+	right: auto;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-item{
+	display: block;
+	width: 100%;
+	padding: 8px 10px;
+	text-align: left;
+	border: 0;
+	border-radius: calc(var(--authica-admin-radius-tl) - 2px);
+	background: transparent;
+	color: var(--authica-ui-control-text);
+	font-size: var(--authica-ui-type-body-size);
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-item:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-item:focus-visible{
+	background: var(--authica-ui-table-row-alt-bg);
+	outline: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-item.is-danger{
+	color: var(--authica-admin-accent);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions-item:disabled{
+	cursor: not-allowed;
+	opacity: 0.65;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tbody,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td:has(.authica-ui-select-demo.authica-is-open),
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell td:has(.authica-ui-select-demo.authica-is-open){
+	position: relative;
+	z-index: 200;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell{
+	position: relative;
+	z-index: 1;
+	overflow: visible;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell:has(.authica-login-methods-action-menu.authica-is-open){
+	z-index: 220;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu{
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu.authica-is-open{
+	z-index: 300;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-select-demo__menu{
+	left: auto;
+	right: 0;
+	width: max-content;
+	min-width: max-content;
+	max-width: none;
+	white-space: nowrap;
+	transform-origin: top right;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu__form{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:focus-visible,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger.authica-is-hover{
+	color: #ef4444 !important;
+	-webkit-text-fill-color: #ef4444 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-datetime{
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-last,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods td[data-label="Last used"]{
+	white-space: normal;
+}
+
+body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .notice,
+body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .updated,
+body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .error{
+	margin-top: 0 !important;
+	margin-bottom: 16px !important;
+}
+
+@media (max-width: 960px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tbody,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+		display: block;
+		width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th{
+		padding: 0 0 8px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+		padding-top: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-generated-link-grid{
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 782px){
+	body.authica-admin-ui-page #wpcontent,
+	body.authica-admin-ui-page #wpfooter{
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods{
+		padding: 20px 10px 0 10px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-section-head--providers{
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 8px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-provider-picker-wrap > *{
+		width: 100% !important;
+		min-width: 0 !important;
+		max-width: 100% !important;
+	}
+
+	:is(
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-tabs-row,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-stack,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-cta,
+		
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tbody,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table tr,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-form-table td:has(.authica-ui-select-demo.authica-is-open),
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell td:has(.authica-ui-select-demo.authica-is-open){
+	position: relative;
+	z-index: 200;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell{
+	position: relative;
+	z-index: 1;
+	overflow: visible;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu-cell:has(.authica-login-methods-action-menu.authica-is-open){
+	z-index: 220;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu{
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu.authica-is-open{
+	z-index: 300;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-select-demo__menu{
+	left: auto;
+	right: 0;
+	width: max-content;
+	min-width: max-content;
+	max-width: none;
+	white-space: nowrap;
+	transform-origin: top right;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu__form{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger:focus-visible,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-menu-demo__option--danger.authica-is-hover{
+	color: #ef4444 !important;
+	-webkit-text-fill-color: #ef4444 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-datetime{
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-last,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods td[data-label="Last used"]{
+	white-space: normal;
+}
+
+body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .notice,
+		body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .updated,
+		body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods > .error
+	){
+		width: 100%;
+		max-width: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead{
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 12px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__actions{
+		justify-content: flex-start;
+		margin-top: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-role-checklist{
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-tabs{
+		width: fit-content;
+		max-width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-ipr-toolbar__right,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-ipr-nav{
+		justify-content: flex-start;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect-wrap{
+		min-width: 0;
+		flex-basis: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell{
+		overflow-x: auto;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table{
+		min-width: 884px;
+	}
+}
+
+
+body.authica-admin-ui-page .authica-login-methods-actions-menu.authica-ui-select-demo__menu{
+	background: color-mix(in srgb, var(--authica-admin-primary) 94%, white 6%) !important;
+	border: 1px solid color-mix(in srgb, var(--authica-admin-border-strong) 74%, var(--authica-admin-accent) 26%) !important;
+	box-shadow: none !important;
+}
+
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-select-demo__option,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option{
+	color: var(--authica-admin-secondary) !important;
+	background: transparent !important;
+}
+
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-select-demo__option:hover,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-select-demo__option:focus-visible,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-select-demo__option.authica-is-hover,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option:hover,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option:focus-visible,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option.authica-is-hover{
+	background: color-mix(in srgb, var(--authica-admin-primary) 88%, white 12%) !important;
+}
+
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option--danger,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option--danger:hover,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option--danger:focus-visible,
+body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-demo__option--danger.authica-is-hover{
+	color: #ef4444 !important;
+	-webkit-text-fill-color: #ef4444 !important;
+}
+
+
+/* ChatGPT patch: login methods table spacing + action menu top-layer overrides */
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-check{
+	width: 64px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table thead th.authica-login-methods-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table tbody td.authica-login-methods-col-check{
+	padding-right: 10px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table thead th.authica-login-methods-col-user,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table tbody td[data-label="User"]{
+	padding-left: 10px !important;
+}
+
+
+/* ChatGPT patch: bulk delete selection + spacing + days width */
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-check{
+	width: 74px !important;
+	min-width: 74px !important;
+	max-width: 74px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table thead th.authica-login-methods-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table tbody td.authica-login-methods-col-check{
+	padding-right: 12px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table thead th.authica-login-methods-col-user,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table tbody td[data-label="User"]{
+	padding-left: 12px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox.authica-ui-numberbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox > input.authica-ui-numberbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-numberbox > .authica-ui-numberbox-value{
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-col-check{
+	width: 70px !important;
+	min-width: 70px !important;
+	max-width: 70px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table thead th.authica-login-methods-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table tbody td.authica-login-methods-col-check{
+	padding-right: 10px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table thead th.authica-login-methods-col-user,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-ui-table tbody td[data-label="User"]{
+	padding-left: 10px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-user-name,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-user-email,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-datetime__date,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-datetime__time{
+	line-height: 1.25;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-user-email{
+	margin-top: 3px;
+}
+
+
+/* Login Methods: Magic Links sizing + spacing */
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-card__intro--tight + .authica-login-methods-toolbar{
+	margin-top: 20px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect-wrap{
+	width: 200px !important;
+	min-width: 200px !important;
+	max-width: 200px !important;
+	flex: 0 0 200px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect > .authica-ui-selectbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect > button{
+	width: 200px !important;
+	min-width: 200px !important;
+	max-width: 200px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-select{
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+}
+
+@media (max-width: 782px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect-wrap,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect .authica-ui-selectbox,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect > .authica-ui-selectbox,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect > button{
+		width: 200px !important;
+		min-width: 200px !important;
+		max-width: 100% !important;
+		flex: 0 0 200px !important;
+	}
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods.authica-saas-page--demo .authica-login-methods-cta{
+	margin-top: 16px;
+}
+
+/* Login Methods: mobile header + passkeys grace row spacing */
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-row--enrollment-grace th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-row--enrollment-grace td{
+	padding-bottom: 10px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-wrap{
+	flex: 0 0 auto;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagesize-select{
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+	flex: 0 0 80px !important;
+}
+
+@media (max-width: 782px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead{
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 10px;
+		row-gap: 8px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__actions{
+		justify-content: flex-end;
+		align-self: start;
+		margin-top: 3px;
+	}
+}
+
+/* Login Methods: switch Magic Links table to stacked mobile rows earlier */
+@media (max-width: 1400px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell{
+		overflow: visible;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table{
+		min-width: 0 !important;
+		table-layout: auto;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table thead{
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tr,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table td{
+		display: block;
+		width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody tr{
+		padding: 10px 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody tr + tr{
+		border-top: 1px solid var(--authica-ui-control-border);
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td{
+		min-height: 0;
+		height: auto;
+		padding: 8px 14px !important;
+		white-space: normal;
+		text-align: left !important;
+		vertical-align: top;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td::before{
+		content: attr(data-label);
+		display: block;
+		margin-bottom: 2px;
+		font-size: 12px;
+		opacity: 0.75;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td.authica-login-methods-col-check::before{
+		content: '';
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td.authica-login-methods-col-check{
+		padding-bottom: 4px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td.authica-login-methods-action-menu-cell,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td[data-label="Actions"]{
+		text-align: left !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-al-actions{
+		justify-content: flex-start;
+	}
+}
+
+/* Login Methods: mobile user picker + stacked row refinements */
+@media (max-width: 782px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect-wrap,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect .authica-ui-selectbox,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect > .authica-ui-selectbox,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-userselect > button{
+		width: 100% !important;
+		min-width: 0 !important;
+		max-width: 100% !important;
+		flex: 1 1 100% !important;
+	}
+}
+
+@media (max-width: 1400px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td[data-label="Last used"] .authica-login-methods-datetime{
+		display: inline-flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-action-menu .authica-ui-select-demo__menu{
+		left: 0 !important;
+		right: auto !important;
+		transform-origin: top left !important;
+	}
+}
+
+/* Login Methods: mobile back button align with title row */
+@media (max-width: 782px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__actions{
+		align-self: start;
+		justify-content: flex-end;
+		margin-top: 14px !important;
+	}
+}
+
+/* Login Methods: stacked Magic Links rows use full-row zebra backgrounds on mobile/tablet */
+@media (max-width: 1400px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell{
+		overflow: hidden !important;
+		clip-path: inset(0 round var(--authica-admin-radius-tl) var(--authica-admin-radius-tr) var(--authica-admin-radius-br) var(--authica-admin-radius-bl));
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table{
+		min-width: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody tr{
+		padding: 10px 0;
+		border-top: 0 !important;
+		background: var(--authica-ui-primary) !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody tr:nth-child(even){
+		background: var(--authica-ui-table-row-alt-bg) !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody tr + tr{
+		border-top: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell .authica-auto-login-table tbody td{
+		background: transparent !important;
+		border-top: 0 !important;
+		border-bottom: 0 !important;
+	}
+}
+
+/* Login Methods: mobile footer toolbar right-aligned with hidden Show label */
+@media (max-width: 782px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar{
+		justify-content: flex-end !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar .authica-ipr-toolbar__right{
+		width: 100%;
+		justify-content: flex-end !important;
+		margin-left: auto;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar .authica-ipr-nav{
+		justify-content: flex-end !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar .authica-login-methods-pagesize-wrap{
+		margin-left: auto;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-toolbar .authica-ipr-pagesize-label{
+		display: none !important;
+	}
+}
+
+
+/* DEMO Magic Links: make the disabled region read fully non-interactive. */
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods [data-table="authica-auto-login-table-demo"],
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods [data-table="authica-auto-login-table-demo"] *,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods #authica-auto-login-table-demo,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods #authica-auto-login-table-demo *{
+	cursor: not-allowed !important;
+}

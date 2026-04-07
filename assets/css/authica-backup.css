@@ -1,0 +1,317 @@
+body.authica-admin-ui-page,
+body.authica-admin-ui-page #wpcontent,
+body.authica-admin-ui-page #wpbody,
+body.authica-admin-ui-page #wpbody-content,
+body.authica-admin-ui-page #wpfooter{
+	background: var(--authica-admin-page-bg) !important;
+}
+
+body.authica-admin-ui-page #wpbody-content{
+	padding-bottom: 24px;
+}
+
+body.authica-admin-ui-page #wpfooter,
+body.authica-admin-ui-page #wpfooter p,
+body.authica-admin-ui-page #wpfooter a,
+body.authica-admin-ui-page #wpfooter #footer-left,
+body.authica-admin-ui-page #wpfooter #footer-upgrade{
+	font-size: var(--authica-ui-type-body-size, 13px);
+	line-height: var(--authica-ui-type-body-line, 1.45);
+	font-weight: var(--authica-ui-type-body-weight, 400);
+	color: var(--authica-admin-muted) !important;
+}
+
+body.authica-admin-ui-page #wpfooter a{
+	color: var(--authica-admin-accent) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup *{
+	box-sizing: border-box;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup{
+	margin: 0;
+	padding: 40px 40px 30px 20px;
+	background: transparent !important;
+	--authica-content-max: 1180px;
+}
+
+:is(
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-grid,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup > .notice
+){
+	width: min(var(--authica-content-max, 1180px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1180px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead .authica-ui-page-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead__subtitle{
+	margin: 6px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead__actions{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 15px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-back-button{
+	flex: 0 0 30px;
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-notice{
+	margin: 0 0 16px 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-grid{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	align-items: stretch;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card .authica-ui-card__body{
+	height: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card .authica-ui-card__body{
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 18px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card--stacked .authica-ui-card__body{
+	display: grid;
+	gap: 34px;
+	justify-content: initial;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-section{
+	display: grid;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-section + .authica-backup-section{
+	padding-top: 2px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card__head{
+	display: grid;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card .authica-ui-card__title,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card__intro{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-form{
+	display: grid;
+	gap: 14px;
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-actions{
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-restore-row{
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 10px;
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-file-input{
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	border: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-file-display{
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: default;
+	user-select: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button{
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button--download{
+	width: 168px !important;
+	min-width: 168px !important;
+	max-width: 168px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button--browse{
+	width: 118px !important;
+	min-width: 118px !important;
+	max-width: 118px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button--restore{
+	width: 152px !important;
+	min-width: 152px !important;
+	max-width: 152px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger{
+	width: 168px !important;
+	min-width: 168px !important;
+	max-width: 168px !important;
+	background: #cf2f45 !important;
+	background-image: none !important;
+	border-color: #a91f32 !important;
+	color: #ffffff !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger:hover:not(:disabled),
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger:focus-visible:not(:disabled){
+	background: #de3c53 !important;
+	background-image: none !important;
+	border-color: #b62438 !important;
+	color: #ffffff !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger:active:not(:disabled){
+	background: #bc2940 !important;
+	background-image: none !important;
+	border-color: #971b2d !important;
+	color: #ffffff !important;
+}
+
+body.authica-admin-ui-mode-dark .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger{
+	background: #9e2336 !important;
+	background-image: none !important;
+	border-color: #a92c42 !important;
+	color: #fff7f8 !important;
+}
+
+body.authica-admin-ui-mode-dark .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger:hover:not(:disabled),
+body.authica-admin-ui-mode-dark .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger:focus-visible:not(:disabled){
+	background: #b4293f !important;
+	background-image: none !important;
+	border-color: #b4293f !important;
+	color: #ffffff !important;
+}
+
+body.authica-admin-ui-mode-dark .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup :is(button, .authica-ui-btn).authica-backup-button--danger:active:not(:disabled){
+	background: #8f1f31 !important;
+	background-image: none !important;
+	border-color: #8f1f31 !important;
+	color: #ffffff !important;
+}
+
+@media (max-width: 1200px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-grid{
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 782px){
+	body.authica-admin-ui-page #wpcontent,
+	body.authica-admin-ui-page #wpfooter{
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup{
+		padding: 20px 10px 0 10px;
+	}
+
+	:is(
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-grid,
+		body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup > .notice
+	){
+		width: 100% !important;
+		max-width: none !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead{
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 12px;
+		row-gap: 0;
+		margin-bottom: 18px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead__actions{
+		order: 0;
+		margin-top: 0;
+		margin-bottom: 0;
+		justify-content: flex-end;
+		align-self: start;
+	}
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-card--stacked .authica-ui-card__body{
+		gap: 28px;
+	}
+
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-restore-row{
+		grid-template-columns: 1fr;
+		align-items: stretch;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-file-display-shell,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button--download,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button--browse,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button--restore,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-button--danger,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-ui-btn.authica-backup-button--danger{
+		width: 100% !important;
+		min-width: 0 !important;
+		max-width: none !important;
+	}
+}

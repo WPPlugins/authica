@@ -1,8 +1,73 @@
 (function () {
 	'use strict';
 
-	var scopeSelector = '.wrap.authica-saas-page--social-login';
+	var scopeSelector = '.wrap.authica-saas-admin.authica-saas-page--login-methods';
 	var bound = false;
+
+	function markReady() {
+		var root = document.querySelector(scopeSelector);
+
+		if (!root) {
+			return;
+		}
+
+		root.classList.remove('authica-dashboard-preload');
+		root.classList.add('authica-dashboard-ready');
+	}
+
+	function queueReady() {
+		window.requestAnimationFrame(function () {
+			window.requestAnimationFrame(markReady);
+		});
+	}
+
+	function removeSkipPreloadParam() {
+		var url;
+
+		if (!window.history || typeof window.history.replaceState !== 'function') {
+			return;
+		}
+
+		try {
+			url = new window.URL(window.location.href);
+		} catch (error) {
+			return;
+		}
+
+		if (url.searchParams.get('authica_skip_preload') !== '1') {
+			return;
+		}
+
+		url.searchParams.delete('authica_skip_preload');
+		window.history.replaceState({}, document.title, url.toString());
+	}
+
+	function initProviderPicker() {
+		var picker = document.getElementById('authica-social-provider-picker');
+		var rows;
+
+		if (!picker) {
+			return;
+		}
+
+		rows = Array.prototype.slice.call(document.querySelectorAll(scopeSelector + ' .authica-social-provider-row'));
+		if (!rows.length) {
+			return;
+		}
+
+		function applyFilter(value) {
+			rows.forEach(function (row) {
+				var key = String(row.getAttribute('data-provider-key') || '');
+				row.style.display = ('all' === value || key === value) ? '' : 'none';
+			});
+		}
+
+		picker.addEventListener('change', function () {
+			applyFilter(String(picker.value || 'all'));
+		});
+
+		applyFilter(String(picker.value || 'all'));
+	}
 
 	function getWraps() {
 		return Array.prototype.slice.call(document.querySelectorAll(scopeSelector + ' .authica-al-actions'));
@@ -45,6 +110,32 @@
 		}
 	}
 
+	function syncMagicLinksActionMenuAlignment() {
+		var align = window.matchMedia('(max-width: 1400px)').matches ? 'left' : 'right';
+
+		Array.prototype.slice.call(document.querySelectorAll(scopeSelector + ' .authica-login-methods-action-menu[data-authica-ui-dropdown]')).forEach(function (dropdown) {
+			var trigger = dropdown.querySelector('.authica-ui-dropdown-trigger, .authica-ui-menu-btn');
+			var menu = dropdown._authicaUiPortaledMenu || dropdown.querySelector('.authica-ui-select-demo__menu');
+			var rect;
+			var menuWidth;
+			var left;
+
+			dropdown.setAttribute('data-authica-ui-popup-align', align);
+
+			if (!dropdown.classList.contains('authica-is-open') || !trigger || !menu) {
+				return;
+			}
+
+			rect = trigger.getBoundingClientRect();
+			menuWidth = Math.round(menu.offsetWidth || menu.getBoundingClientRect().width || 0);
+			left = 'left' === align ? Math.round(rect.left) : Math.round(rect.right - menuWidth);
+
+			menu.style.setProperty('right', 'auto', 'important');
+			menu.style.setProperty('left', left + 'px', 'important');
+			menu.style.setProperty('transform-origin', 'left' === align ? 'top left' : 'top right', 'important');
+		});
+	}
+
 	function onDocumentClick(event) {
 		var toggle = event.target.closest(scopeSelector + ' .authica-al-actions-toggle');
 		if (toggle) {
@@ -83,6 +174,7 @@
 				positionMenu(wrap);
 			}
 		});
+		syncMagicLinksActionMenuAlignment();
 	}
 
 	function init() {
@@ -94,6 +186,12 @@
 		}
 
 		bound = true;
+		stabilizeViewportWidth();
+		initTabsWidthLock();
+		queueReady();
+		removeSkipPreloadParam();
+		initProviderPicker();
+		syncMagicLinksActionMenuAlignment();
 		document.addEventListener('click', onDocumentClick);
 		document.addEventListener('keydown', onKeydown);
 		window.addEventListener('resize', onViewportChange);

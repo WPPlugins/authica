@@ -1,102 +1,152 @@
 (function () {
 	'use strict';
 
-	var scopeSelector = '.wrap.authica-saas-page--email-verification';
-	var bound = false;
+	var scopeSelector = '.wrap.authica-saas-admin.authica-saas-page--email-verification';
+	var saveButtonSelector = '.authica-email-verification-save-button';
+	var formSelector = '.authica-email-verification-form';
 
-	function getWraps() {
-		return Array.prototype.slice.call(document.querySelectorAll(scopeSelector + ' .authica-al-actions'));
-	}
+	function markReady() {
+		var root = document.querySelector(scopeSelector);
 
-	function closeAll(exceptWrap) {
-		getWraps().forEach(function (wrap) {
-			if (exceptWrap && wrap === exceptWrap) {
-				return;
-			}
-			wrap.classList.remove('is-open', 'is-left');
-			var toggle = wrap.querySelector('.authica-al-actions-toggle');
-			if (toggle) {
-				toggle.setAttribute('aria-expanded', 'false');
-			}
-		});
-	}
-
-	function positionMenu(wrap) {
-		var menu = wrap.querySelector('.authica-al-actions-menu');
-		var toggle = wrap.querySelector('.authica-al-actions-toggle');
-		if (!menu || !toggle) {
+		if (!root) {
 			return;
 		}
 
-		wrap.classList.remove('is-left');
+		root.classList.remove('authica-dashboard-preload');
+		root.classList.add('authica-dashboard-ready');
+	}
 
-		var menuRect = menu.getBoundingClientRect();
-		var toggleRect = toggle.getBoundingClientRect();
-		var menuW = menuRect.width || menu.offsetWidth || 0;
-		var viewportW = window.innerWidth || document.documentElement.clientWidth || 0;
+	function queueReady() {
+		window.requestAnimationFrame(function () {
+			window.requestAnimationFrame(markReady);
+		});
+	}
 
-		if ((toggleRect.right - menuW) < 12 || menuRect.right > (viewportW - 12)) {
-			wrap.classList.add('is-left');
+	function getButtonLabel(button) {
+		if (!button) {
+			return null;
+		}
+
+		return button.querySelector('.authica-ui-btn__label') || button;
+	}
+
+	function setButtonText(button, text) {
+		var label = getButtonLabel(button);
+
+		if (label) {
+			label.textContent = text;
 		}
 	}
 
-	function onDocumentClick(event) {
-		var toggle = event.target.closest(scopeSelector + ' .authica-al-actions-toggle');
-		if (toggle) {
+
+	function syncActionMenuAlignment() {
+		var root = document.querySelector(scopeSelector);
+		var align = window.matchMedia('(max-width: 782px)').matches ? 'left' : 'right';
+		var didChange = false;
+
+		if (!root) {
+			return;
+		}
+
+		root.querySelectorAll('.authica-email-verification-menu[data-authica-ui-dropdown]').forEach(function (dropdown) {
+			if (dropdown.getAttribute('data-authica-ui-popup-align') !== align) {
+				dropdown.setAttribute('data-authica-ui-popup-align', align);
+				didChange = true;
+			}
+		});
+
+		if (didChange) {
+			window.dispatchEvent(new window.Event('resize'));
+		}
+	}
+
+	function initActionMenuAlignment() {
+		syncActionMenuAlignment();
+		window.addEventListener('resize', syncActionMenuAlignment);
+	}
+
+	function initSaveButtonBehavior() {
+		var root = document.querySelector(scopeSelector);
+		var form;
+		var saveButton;
+		var defaultText;
+		var savingText;
+		var savedText;
+		var savedTimeout = null;
+
+		if (!root) {
+			return;
+		}
+
+		form = root.querySelector(formSelector);
+		saveButton = root.querySelector(saveButtonSelector);
+
+		if (!form || !saveButton) {
+			return;
+		}
+
+		defaultText = saveButton.getAttribute('data-label-default') || 'Save Changes';
+		savingText = saveButton.getAttribute('data-label-saving') || 'Saving...';
+		savedText = saveButton.getAttribute('data-label-saved') || 'Saved';
+
+		form.addEventListener('submit', function (event) {
+			var formAction;
+			var formData;
+
 			event.preventDefault();
-			event.stopPropagation();
 
-			var wrap = toggle.closest('.authica-al-actions');
-			if (!wrap) {
+			if (saveButton.disabled) {
 				return;
 			}
 
-			var isOpen = wrap.classList.contains('is-open');
-			closeAll();
-			if (!isOpen) {
-				wrap.classList.add('is-open');
-				toggle.setAttribute('aria-expanded', 'true');
-				positionMenu(wrap);
+			if (savedTimeout) {
+				window.clearTimeout(savedTimeout);
+				savedTimeout = null;
 			}
-			return;
-		}
 
-		if (!event.target.closest(scopeSelector + ' .authica-al-actions')) {
-			closeAll();
-		}
-	}
+			formAction = form.getAttribute('action') || window.location.href;
+			formData = new window.FormData(form);
 
-	function onKeydown(event) {
-		if ('Escape' === event.key) {
-			closeAll();
-		}
-	}
+			saveButton.classList.remove('is-saved');
+			saveButton.classList.add('is-saving');
+			setButtonText(saveButton, savingText);
 
-	function onViewportChange() {
-		getWraps().forEach(function (wrap) {
-			if (wrap.classList.contains('is-open')) {
-				positionMenu(wrap);
-			}
+			window.fetch(formAction, {
+				method: 'POST',
+				body: formData,
+				credentials: 'same-origin'
+			}).then(function (response) {
+				if (!response.ok) {
+					throw new Error('Save failed');
+				}
+
+				return response.text();
+			}).then(function () {
+				saveButton.classList.remove('is-saving');
+				saveButton.classList.add('is-saved');
+				setButtonText(saveButton, savedText);
+
+				savedTimeout = window.setTimeout(function () {
+					saveButton.classList.remove('is-saved');
+					setButtonText(saveButton, defaultText);
+				}, 3000);
+			}).catch(function () {
+				saveButton.classList.remove('is-saving');
+				saveButton.classList.remove('is-saved');
+				setButtonText(saveButton, defaultText);
+			});
 		});
-	}
-
-	function init() {
-		if (bound) {
-			return;
-		}
-		if (!document.querySelector(scopeSelector)) {
-			return;
-		}
-
-		bound = true;
-		document.addEventListener('click', onDocumentClick);
-		document.addEventListener('keydown', onKeydown);
-		window.addEventListener('resize', onViewportChange);
 	}
 
 	if ('loading' === document.readyState) {
-		document.addEventListener('DOMContentLoaded', init);
+		document.addEventListener('DOMContentLoaded', function () {
+			queueReady();
+			initActionMenuAlignment();
+			initSaveButtonBehavior();
+		});
 	} else {
-		init();
+		queueReady();
+		initActionMenuAlignment();
+		initSaveButtonBehavior();
 	}
 })();

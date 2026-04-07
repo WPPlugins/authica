@@ -4,6 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+
+$authica_ui_dev_library = __DIR__ . '/ui-core/authica-ui-library.php';
+if ( file_exists( $authica_ui_dev_library ) ) {
+	require_once $authica_ui_dev_library;
+}
+
 /**
  * Helpers: Pro state, plan, and whitelabel flag
  * - Plan comes from an option for now (wire it to your license vendor later).
@@ -89,6 +95,439 @@ if ( ! function_exists( 'authica_saas_render_card_line' ) ) {
 		}
 
 		echo esc_html( $line );
+	}
+}
+
+
+if ( ! function_exists( 'authica_dashboard_ui_token_class' ) ) {
+	function authica_dashboard_ui_token_class( string $token, array $extra_classes = array(), array $prepend_classes = array() ): string {
+		if ( function_exists( 'authica_ui_token_class' ) ) {
+			return authica_ui_token_class( $token, $extra_classes, $prepend_classes );
+		}
+
+		$classes = array_merge( $prepend_classes, array( $token ), $extra_classes );
+		$classes = array_map( 'trim', $classes );
+		$classes = array_filter( $classes );
+		$classes = array_unique( $classes );
+
+		return implode( ' ', $classes );
+	}
+}
+
+
+
+if ( ! function_exists( 'authica_dashboard_card_token' ) ) {
+	function authica_dashboard_card_token( string $accent = 'plain' ): string {
+		switch ( $accent ) {
+			case 'is-green':
+				return 'authica-ui-card-status-g';
+			case 'is-red':
+				return 'authica-ui-card-status-r';
+			case 'is-neutral':
+				return 'authica-ui-card-status-y';
+			case 'is-muted':
+			case 'plain':
+			default:
+				return 'authica-ui-card-regular';
+		}
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_card_class' ) ) {
+	function authica_dashboard_card_class( string $accent = 'plain', array $extra_classes = array() ): string {
+		return authica_dashboard_ui_token_class( authica_dashboard_card_token( $accent ), $extra_classes, array( 'authica-dashboard-card' ) );
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_render_pill' ) ) {
+	function authica_dashboard_render_pill( string $token_class, string $label ): void {
+		$classes = array( 'authica-ui-pill' );
+
+		if ( false !== strpos( $token_class, 'primary' ) ) {
+			$classes[] = 'authica-ui-pill--primary';
+		} else {
+			$classes[] = 'authica-ui-pill--secondary';
+		}
+		?>
+		<span class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" data-authica-ui-token="<?php echo esc_attr( $token_class ); ?>">
+			<span class="authica-ui-pill__label"><?php echo esc_html( $label ); ?></span>
+		</span>
+		<?php
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_render_selectbox' ) ) {
+	/**
+	 * @param array<string, mixed> $args Selectbox config.
+	 */
+	function authica_dashboard_render_selectbox( array $args ): void {
+		if ( ! function_exists( 'authica_ui_render_selectbox' ) ) {
+			return;
+		}
+
+		authica_ui_render_selectbox(
+			array(
+				'token_class'           => 'authica-ui-selectbox-30',
+				'name'                  => isset( $args['name'] ) ? (string) $args['name'] : '',
+				'current'               => isset( $args['current'] ) ? (string) $args['current'] : '',
+				'options'               => isset( $args['options'] ) && is_array( $args['options'] ) ? $args['options'] : array(),
+				'menu_id'               => isset( $args['menu_id'] ) ? (string) $args['menu_id'] : '',
+				'include_native_select' => true,
+				'select_data_attr'      => isset( $args['select_data_attr'] ) ? (string) $args['select_data_attr'] : '',
+				'wrapper_data_attr'     => isset( $args['wrapper_data_attr'] ) ? (string) $args['wrapper_data_attr'] : '',
+				'wrapper_classes'       => array( 'authica-dashboard-select' ),
+			)
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_render_numberbox' ) ) {
+	/**
+	 * @param array<string, mixed> $args Numberbox config.
+	 */
+	function authica_dashboard_render_numberbox( array $args ): void {
+		if ( ! function_exists( 'authica_ui_render_numberbox' ) ) {
+			return;
+		}
+
+		authica_ui_render_numberbox(
+			array(
+				'token_class'     => 'authica-ui-numberbox-30',
+				'name'            => isset( $args['name'] ) ? (string) $args['name'] : '',
+				'value'           => isset( $args['value'] ) ? (string) (int) $args['value'] : '0',
+				'min'             => isset( $args['min'] ) ? (string) (int) $args['min'] : '0',
+				'max'             => isset( $args['max'] ) ? (string) (int) $args['max'] : '48',
+				'step'            => isset( $args['step'] ) ? (string) (int) $args['step'] : '1',
+				'id'              => isset( $args['id'] ) ? (string) $args['id'] : '',
+				'data_attr_name'  => isset( $args['data_attr_name'] ) ? (string) $args['data_attr_name'] : '',
+				'data_attr_value' => isset( $args['data_attr_value'] ) ? (string) $args['data_attr_value'] : '',
+				'wrapper_classes' => array( 'authica-dashboard-numberbox' ),
+			)
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_get_preset_palette_map' ) ) {
+	function authica_admin_ui_get_preset_palette_map(): array {
+		return array(
+			'light' => array(
+				'default' => array(
+					'primary'   => '#ffffff',
+					'secondary' => '#0f172a',
+					'accent'    => '#2563eb',
+				),
+				'amber'   => array( 'primary' => '#fff8eb', 'secondary' => '#3f2400', 'accent' => '#f59e0b' ),
+				'blue'    => array( 'primary' => '#f4f8ff', 'secondary' => '#0f1f3d', 'accent' => '#2563eb' ),
+				'cyan'    => array( 'primary' => '#eefcff', 'secondary' => '#07303a', 'accent' => '#06b6d4' ),
+				'emerald' => array( 'primary' => '#f1fdf8', 'secondary' => '#073b2a', 'accent' => '#10b981' ),
+				'fuchsia' => array( 'primary' => '#fff4fe', 'secondary' => '#42103c', 'accent' => '#d946ef' ),
+				'green'   => array( 'primary' => '#f4fdf4', 'secondary' => '#14371f', 'accent' => '#22c55e' ),
+				'indigo'  => array( 'primary' => '#f5f6ff', 'secondary' => '#1c1d5a', 'accent' => '#6366f1' ),
+				'lime'    => array( 'primary' => '#fbffe9', 'secondary' => '#314013', 'accent' => '#84cc16' ),
+				'orange'  => array( 'primary' => '#fff5ef', 'secondary' => '#47210c', 'accent' => '#f97316' ),
+				'pink'    => array( 'primary' => '#fff3f9', 'secondary' => '#4a1631', 'accent' => '#ec4899' ),
+			),
+			'dark'  => array(
+				'default' => array(
+					'primary'   => '#111827',
+					'secondary' => '#e5eefc',
+					'accent'    => '#60a5fa',
+				),
+				'amber'   => array( 'primary' => '#1f1708', 'secondary' => '#fef3c7', 'accent' => '#f59e0b' ),
+				'blue'    => array( 'primary' => '#0f172f', 'secondary' => '#dbeafe', 'accent' => '#3b82f6' ),
+				'cyan'    => array( 'primary' => '#091e24', 'secondary' => '#cffafe', 'accent' => '#06b6d4' ),
+				'emerald' => array( 'primary' => '#071d16', 'secondary' => '#d1fae5', 'accent' => '#10b981' ),
+				'fuchsia' => array( 'primary' => '#231026', 'secondary' => '#fae8ff', 'accent' => '#d946ef' ),
+				'green'   => array( 'primary' => '#0f1f14', 'secondary' => '#dcfce7', 'accent' => '#22c55e' ),
+				'indigo'  => array( 'primary' => '#151632', 'secondary' => '#e0e7ff', 'accent' => '#818cf8' ),
+				'lime'    => array( 'primary' => '#1a2109', 'secondary' => '#ecfccb', 'accent' => '#84cc16' ),
+				'orange'  => array( 'primary' => '#23130a', 'secondary' => '#ffedd5', 'accent' => '#f97316' ),
+				'pink'    => array( 'primary' => '#27111c', 'secondary' => '#fce7f3', 'accent' => '#ec4899' ),
+			),
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_get_defaults' ) ) {
+	function authica_admin_ui_get_defaults(): array {
+		$presets = authica_admin_ui_get_preset_palette_map();
+		$base    = $presets['light']['default'];
+
+		return array(
+			'mode'          => 'light',
+			'auto_daylight' => 0,
+			'preset'        => 'default',
+			'primary'       => $base['primary'],
+			'secondary'     => $base['secondary'],
+			'accent'        => $base['accent'],
+			'radius_tl'     => 16,
+			'radius_tr'     => 16,
+			'radius_br'     => 16,
+			'radius_bl'     => 16,
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_normalize_hex' ) ) {
+	function authica_admin_ui_normalize_hex( string $hex, string $fallback ): string {
+		$hex = trim( $hex );
+
+		if ( preg_match( '/^#?[a-f0-9]{3}$/i', $hex ) ) {
+			$hex = ltrim( $hex, '#' );
+			return '#' . strtolower( $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2] );
+		}
+
+		if ( preg_match( '/^#?[a-f0-9]{6}$/i', $hex ) ) {
+			return '#' . strtolower( ltrim( $hex, '#' ) );
+		}
+
+		return $fallback;
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_hex_to_rgb' ) ) {
+	function authica_admin_ui_hex_to_rgb( string $hex ): array {
+		$hex = authica_admin_ui_normalize_hex( $hex, '#000000' );
+		$hex = ltrim( $hex, '#' );
+
+		return array(
+			hexdec( substr( $hex, 0, 2 ) ),
+			hexdec( substr( $hex, 2, 2 ) ),
+			hexdec( substr( $hex, 4, 2 ) ),
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_hex_to_rgb_string' ) ) {
+	function authica_admin_ui_hex_to_rgb_string( string $hex ): string {
+		return implode( ', ', authica_admin_ui_hex_to_rgb( $hex ) );
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_rgba' ) ) {
+	function authica_admin_ui_rgba( string $hex, float $opacity ): string {
+		$rgb     = authica_admin_ui_hex_to_rgb( $hex );
+		$opacity = max( 0, min( 1, $opacity ) );
+
+		return sprintf(
+			'rgba(%1$d, %2$d, %3$d, %4$s)',
+			$rgb[0],
+			$rgb[1],
+			$rgb[2],
+			rtrim( rtrim( number_format( $opacity, 3, '.', '' ), '0' ), '.' )
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_mix_hex' ) ) {
+	function authica_admin_ui_mix_hex( string $base_hex, string $mix_hex, float $ratio ): string {
+		$ratio    = max( 0, min( 1, $ratio ) );
+		$base_rgb = authica_admin_ui_hex_to_rgb( $base_hex );
+		$mix_rgb  = authica_admin_ui_hex_to_rgb( $mix_hex );
+		$out      = array();
+
+		for ( $i = 0; $i < 3; $i++ ) {
+			$out[ $i ] = (int) round( ( $base_rgb[ $i ] * ( 1 - $ratio ) ) + ( $mix_rgb[ $i ] * $ratio ) );
+		}
+
+		return sprintf( '#%02x%02x%02x', $out[0], $out[1], $out[2] );
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_luminance' ) ) {
+	function authica_admin_ui_luminance( string $hex ): float {
+		$rgb      = authica_admin_ui_hex_to_rgb( $hex );
+		$channels = array();
+
+		foreach ( $rgb as $channel ) {
+			$channel   /= 255;
+			$channels[] = ( $channel <= 0.03928 ) ? ( $channel / 12.92 ) : pow( ( ( $channel + 0.055 ) / 1.055 ), 2.4 );
+		}
+
+		return ( 0.2126 * $channels[0] ) + ( 0.7152 * $channels[1] ) + ( 0.0722 * $channels[2] );
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_sanitize_settings' ) ) {
+	function authica_admin_ui_sanitize_settings( $raw ): array {
+		$defaults        = authica_admin_ui_get_defaults();
+		$presets         = authica_admin_ui_get_preset_palette_map();
+		$allowed_modes   = array_keys( $presets );
+		$allowed_presets = array_keys( $presets['light'] );
+		$settings        = is_array( $raw ) ? $raw : array();
+		$mode            = isset( $settings['mode'] ) ? sanitize_key( (string) $settings['mode'] ) : $defaults['mode'];
+		$preset          = isset( $settings['preset'] ) ? sanitize_key( (string) $settings['preset'] ) : $defaults['preset'];
+
+		if ( ! in_array( $mode, $allowed_modes, true ) ) {
+			$mode = $defaults['mode'];
+		}
+
+		if ( ! in_array( $preset, $allowed_presets, true ) && 'custom' !== $preset ) {
+			$preset = $defaults['preset'];
+		}
+
+		$clean = array(
+			'mode'          => $mode,
+			'auto_daylight' => ! empty( $settings['auto_daylight'] ) ? 1 : 0,
+			'preset'        => $preset,
+		);
+
+		foreach ( array( 'radius_tl', 'radius_tr', 'radius_br', 'radius_bl' ) as $radius_key ) {
+			$clean[ $radius_key ] = isset( $settings[ $radius_key ] ) ? max( 0, min( 48, absint( $settings[ $radius_key ] ) ) ) : $defaults[ $radius_key ];
+		}
+
+		if ( 'custom' !== $preset && isset( $presets[ $mode ][ $preset ] ) ) {
+			$clean['primary']   = $presets[ $mode ][ $preset ]['primary'];
+			$clean['secondary'] = $presets[ $mode ][ $preset ]['secondary'];
+			$clean['accent']    = $presets[ $mode ][ $preset ]['accent'];
+		} else {
+			$clean['primary']   = authica_admin_ui_normalize_hex( isset( $settings['primary'] ) ? (string) $settings['primary'] : $defaults['primary'], $defaults['primary'] );
+			$clean['secondary'] = authica_admin_ui_normalize_hex( isset( $settings['secondary'] ) ? (string) $settings['secondary'] : $defaults['secondary'], $defaults['secondary'] );
+			$clean['accent']    = authica_admin_ui_normalize_hex( isset( $settings['accent'] ) ? (string) $settings['accent'] : $defaults['accent'], $defaults['accent'] );
+		}
+
+		return $clean;
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_get_settings' ) ) {
+	function authica_admin_ui_get_settings(): array {
+		$stored = get_option( 'authica_admin_ui_settings', array() );
+		return authica_admin_ui_sanitize_settings( is_array( $stored ) ? $stored : array() );
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_get_effective_mode' ) ) {
+	function authica_admin_ui_get_effective_mode( ?array $settings = null ): string {
+		$settings = is_array( $settings ) ? authica_admin_ui_sanitize_settings( $settings ) : authica_admin_ui_get_settings();
+
+		if ( empty( $settings['auto_daylight'] ) ) {
+			return ( 'dark' === $settings['mode'] ) ? 'dark' : 'light';
+		}
+
+		$timestamp = function_exists( 'current_time' ) ? (int) current_time( 'timestamp' ) : time();
+		$hour      = (int) gmdate( 'G', $timestamp );
+
+		return ( $hour >= 7 && $hour < 19 ) ? 'light' : 'dark';
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_get_runtime_tokens' ) ) {
+	function authica_admin_ui_get_runtime_tokens( ?array $settings = null ): array {
+		$settings        = is_array( $settings ) ? authica_admin_ui_sanitize_settings( $settings ) : authica_admin_ui_get_settings();
+		$effective_mode  = authica_admin_ui_get_effective_mode( $settings );
+		$primary         = $settings['primary'];
+		$secondary       = $settings['secondary'];
+		$accent          = $settings['accent'];
+
+		if ( 'custom' !== $settings['preset'] ) {
+			$presets = authica_admin_ui_get_preset_palette_map();
+			if ( isset( $presets[ $effective_mode ][ $settings['preset'] ] ) ) {
+				$primary   = $presets[ $effective_mode ][ $settings['preset'] ]['primary'];
+				$secondary = $presets[ $effective_mode ][ $settings['preset'] ]['secondary'];
+				$accent    = $presets[ $effective_mode ][ $settings['preset'] ]['accent'];
+			}
+		}
+
+		$is_dark         = 'dark' === $effective_mode;
+		$luma            = authica_admin_ui_luminance( $primary );
+		$page_bg         = $is_dark
+			? ( ( $luma <= 0.05 ) ? authica_admin_ui_mix_hex( $primary, '#ffffff', 0.20 ) : authica_admin_ui_mix_hex( $primary, '#000000', 0.20 ) )
+			: authica_admin_ui_mix_hex( authica_admin_ui_mix_hex( $primary, $accent, 0.10 ), '#000000', 0.15 );
+		$elevated        = $is_dark ? authica_admin_ui_mix_hex( $primary, '#ffffff', 0.06 ) : authica_admin_ui_mix_hex( $primary, '#ffffff', 0.24 );
+		$shade           = $is_dark ? authica_admin_ui_mix_hex( $primary, '#000000', 0.26 ) : authica_admin_ui_mix_hex( $primary, '#000000', 0.08 );
+		$input_bg        = $is_dark ? authica_admin_ui_mix_hex( $primary, '#ffffff', 0.04 ) : authica_admin_ui_mix_hex( $primary, '#ffffff', 0.54 );
+		$accent_soft     = authica_admin_ui_mix_hex( $accent, $primary, 0.82 );
+		$accent_contrast = authica_admin_ui_luminance( $accent ) > 0.56 ? '#111827' : '#ffffff';
+		$control_radius  = (int) round( ( $settings['radius_tl'] + $settings['radius_tr'] + $settings['radius_br'] + $settings['radius_bl'] ) / 4 );
+
+		return array(
+			'primary'          => $primary,
+			'primary_rgb'      => authica_admin_ui_hex_to_rgb_string( $primary ),
+			'primary_elevated' => $elevated,
+			'card_shade'       => $shade,
+			'secondary'        => $secondary,
+			'secondary_rgb'    => authica_admin_ui_hex_to_rgb_string( $secondary ),
+			'accent'           => $accent,
+			'accent_rgb'       => authica_admin_ui_hex_to_rgb_string( $accent ),
+			'accent_soft'      => $accent_soft,
+			'accent_contrast'  => $accent_contrast,
+			'page_bg'          => $page_bg,
+			'input_bg'         => $input_bg,
+			'muted'            => authica_admin_ui_rgba( $secondary, $is_dark ? 0.74 : 0.68 ),
+			'border'           => authica_admin_ui_rgba( $secondary, $is_dark ? 0.18 : 0.12 ),
+			'border_strong'    => authica_admin_ui_rgba( $accent, $is_dark ? 0.34 : 0.26 ),
+			'shadow'           => sprintf( '0 2px 5px %s', authica_admin_ui_rgba( '#000000', $is_dark ? 0.26 : 0.10 ) ),
+			'control_shadow'   => sprintf( '0 2px 4px %s', authica_admin_ui_rgba( '#000000', $is_dark ? 0.20 : 0.08 ) ),
+			'hairline'         => authica_admin_ui_rgba( '#ffffff', $is_dark ? 0.08 : 0.55 ),
+			'mode'             => $effective_mode,
+			'stored_mode'      => $settings['mode'],
+			'auto_daylight'    => ! empty( $settings['auto_daylight'] ) ? 1 : 0,
+			'radius_tl'        => $settings['radius_tl'] . 'px',
+			'radius_tr'        => $settings['radius_tr'] . 'px',
+			'radius_br'        => $settings['radius_br'] . 'px',
+			'radius_bl'        => $settings['radius_bl'] . 'px',
+			'control_radius'   => max( 0, min( 22, $control_radius ) ) . 'px',
+		);
+	}
+}
+
+if ( ! function_exists( 'authica_admin_ui_get_inline_css_variables' ) ) {
+	function authica_admin_ui_get_inline_css_variables( ?array $settings = null ): string {
+		$tokens = authica_admin_ui_get_runtime_tokens( $settings );
+
+		return sprintf(
+			'body.authica-admin-ui-page, .wrap.authica-saas-admin{' .
+			'--authica-admin-primary:%1$s;' .
+			'--authica-admin-primary-rgb:%2$s;' .
+			'--authica-admin-primary-elevated:%3$s;' .
+			'--authica-admin-card-shade:%4$s;' .
+			'--authica-admin-secondary:%5$s;' .
+			'--authica-admin-secondary-rgb:%6$s;' .
+			'--authica-admin-accent:%7$s;' .
+			'--authica-admin-accent-rgb:%8$s;' .
+			'--authica-admin-accent-soft:%9$s;' .
+			'--authica-admin-accent-contrast:%10$s;' .
+			'--authica-admin-page-bg:%11$s;' .
+			'--authica-admin-input-bg:%12$s;' .
+			'--authica-admin-muted:%13$s;' .
+			'--authica-admin-border:%14$s;' .
+			'--authica-admin-border-strong:%15$s;' .
+			'--authica-admin-shadow:%16$s;' .
+			'--authica-admin-control-shadow:%17$s;' .
+			'--authica-admin-hairline:%18$s;' .
+			'--authica-admin-radius-tl:%19$s;' .
+			'--authica-admin-radius-tr:%20$s;' .
+			'--authica-admin-radius-br:%21$s;' .
+			'--authica-admin-radius-bl:%22$s;' .
+			'--authica-admin-control-radius:%23$s;' .
+			'color-scheme:%24$s;' .
+			'}',
+			esc_html( $tokens['primary'] ),
+			esc_html( $tokens['primary_rgb'] ),
+			esc_html( $tokens['primary_elevated'] ),
+			esc_html( $tokens['card_shade'] ),
+			esc_html( $tokens['secondary'] ),
+			esc_html( $tokens['secondary_rgb'] ),
+			esc_html( $tokens['accent'] ),
+			esc_html( $tokens['accent_rgb'] ),
+			esc_html( $tokens['accent_soft'] ),
+			esc_html( $tokens['accent_contrast'] ),
+			esc_html( $tokens['page_bg'] ),
+			esc_html( $tokens['input_bg'] ),
+			esc_html( $tokens['muted'] ),
+			esc_html( $tokens['border'] ),
+			esc_html( $tokens['border_strong'] ),
+			esc_html( $tokens['shadow'] ),
+			esc_html( $tokens['control_shadow'] ),
+			esc_html( $tokens['hairline'] ),
+			esc_html( $tokens['radius_tl'] ),
+			esc_html( $tokens['radius_tr'] ),
+			esc_html( $tokens['radius_br'] ),
+			esc_html( $tokens['radius_bl'] ),
+			esc_html( $tokens['control_radius'] ),
+			( 'dark' === $tokens['mode'] ) ? 'dark' : 'light'
+		);
 	}
 }
 
@@ -796,10 +1235,29 @@ function authica_about_page() {
 		'3' => '',
 		'4' => '',
 	);
-	$dashboard_tabs      = $is_agency ? array( '1', '2', '3', '4' ) : array( 'i', '1', '2', '3', '4' );
-	$default_active_tab  = $is_agency ? '1' : 'i';
-	$agency_notes_active = $default_active_tab;
-	$notes_saved         = false;
+	$visible_note_slots      = array( '1', '2', '3' );
+	$dashboard_tabs          = $is_agency ? array( '1', '2', '3', 's' ) : array( 'i', '1', '2', '3', 's' );
+	$default_active_tab      = $is_agency ? '1' : 'i';
+	$agency_notes_active     = $default_active_tab;
+	$notes_saved             = false;
+	$theme_settings            = authica_admin_ui_get_settings();
+	$theme_presets             = authica_admin_ui_get_preset_palette_map();
+	$theme_mode_options        = array( 'light' => __( 'Light', 'authica' ), 'dark' => __( 'Dark', 'authica' ) );
+	$theme_auto_checkbox_token = ! empty( $theme_settings['auto_daylight'] ) ? 'authica-ui-checkbox-30-checked' : 'authica-ui-checkbox-30-unchecked';
+	$theme_preset_options      = array(
+		'default' => __( 'Default', 'authica' ),
+		'amber'   => __( 'Amber', 'authica' ),
+		'blue'    => __( 'Blue', 'authica' ),
+		'cyan'    => __( 'Cyan', 'authica' ),
+		'emerald' => __( 'Emerald', 'authica' ),
+		'fuchsia' => __( 'Fuchsia', 'authica' ),
+		'green'   => __( 'Green', 'authica' ),
+		'indigo'  => __( 'Indigo', 'authica' ),
+		'lime'    => __( 'Lime', 'authica' ),
+		'orange'  => __( 'Orange', 'authica' ),
+		'pink'    => __( 'Pink', 'authica' ),
+		'custom'  => __( 'Custom', 'authica' ),
+	);
 
 	if ( is_array( $agency_notes_raw ) ) {
 		if ( isset( $agency_notes_raw['slots'] ) && is_array( $agency_notes_raw['slots'] ) ) {
@@ -810,7 +1268,7 @@ function authica_about_page() {
 			}
 		}
 
-		if ( $is_agency && isset( $agency_notes_raw['active'] ) && in_array( (string) $agency_notes_raw['active'], $dashboard_tabs, true ) ) {
+		if ( isset( $agency_notes_raw['active'] ) && in_array( (string) $agency_notes_raw['active'], $dashboard_tabs, true ) ) {
 			$agency_notes_active = (string) $agency_notes_raw['active'];
 		}
 	} elseif ( is_string( $agency_notes_raw ) && '' !== $agency_notes_raw ) {
@@ -903,6 +1361,12 @@ function authica_about_page() {
 
 		$agency_notes_active = $posted_active;
 
+		if ( isset( $_POST['authica_admin_ui'] ) && is_array( $_POST['authica_admin_ui'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized immediately by helper.
+			$theme_settings = authica_admin_ui_sanitize_settings( wp_unslash( $_POST['authica_admin_ui'] ) );
+			update_option( 'authica_admin_ui_settings', $theme_settings, false );
+		}
+
 		update_option(
 			'authica_agency_site_notes',
 			array(
@@ -915,7 +1379,7 @@ function authica_about_page() {
 	}
 
 	// Assets (hide logo in whitelabel).
-	$logo_url = $wl ? '' : AUTHICA_URL . 'assets/images/authicashield.png';
+	$show_logo = ! $wl;
 
 	// Version info (optional).
 	$authica_ver = defined( 'AUTHICA_VERSION' ) ? AUTHICA_VERSION : ( defined( 'AUTHICA_VER' ) ? AUTHICA_VER : '' );
@@ -1288,17 +1752,12 @@ function authica_about_page() {
     };
 
 	?>
-	<div class="wrap authica-admin-wrap authica-saas-admin <?php echo esc_attr( $is_pro ? 'is-pro' : 'is-free' ); ?>">
+	<div class="wrap authica-admin-wrap authica-saas-admin authica-ui-scope authica-dashboard-preload <?php echo esc_attr( $is_pro ? 'is-pro' : 'is-free' ); ?> <?php echo esc_attr( $wl ? 'authica-dashboard-no-attribution' : 'authica-dashboard-has-attribution' ); ?>">
 		<!-- SaaS Header -->
 		<div class="authica-saas-header">
 			<div class="authica-saas-header__left">
-				<?php if ( $logo_url ) : ?>
-					<img
-						src="<?php echo esc_url( $logo_url ); ?>"
-						alt="<?php esc_attr_e( 'Authica logo', 'authica' ); ?>"
-						class="authica-saas-logo"
-						draggable="false"
-					>
+				<?php if ( $show_logo ) : ?>
+					<span class="authica-saas-logo" aria-hidden="true"></span>
 				<?php endif; ?>
 
 				<div class="authica-saas-header__copy">
@@ -1311,47 +1770,46 @@ function authica_about_page() {
                     </h1>
 
 					<?php if ( ! $wl ) : ?>
-						<p class="authica-saas-subtitle">
+						<p class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-page-subtitle', array( 'authica-saas-subtitle' ) ) ); ?>">
 							<?php esc_html_e( 'Secure, stylish, and smart login for WordPress, built for great UX and stronger protection.', 'authica' ); ?>
 						</p>
 					<?php endif; ?>
 
 					<div class="authica-saas-badges">
-						<span class="authica-saas-badge <?php echo $is_pro ? 'is-pro' : 'is-free'; ?>">
-							<?php echo $is_pro ? esc_html__( 'PRO', 'authica' ) : esc_html__( 'FREE', 'authica' ); ?>
-						</span>
+						<?php authica_dashboard_render_pill( 'authica-ui-pill-primary-30', $is_pro ? __( 'PRO', 'authica' ) : __( 'FREE', 'authica' ) ); ?>
 
 						<?php if ( $is_pro ) : ?>
-							<span class="authica-saas-badge is-sites">
-								<?php echo esc_html( $site_limit_label ); ?>
-							</span>
+							<?php authica_dashboard_render_pill( 'authica-ui-pill-secondary-30', $site_limit_label ); ?>
 						<?php endif; ?>
 
 						<?php if ( $wl_label ) : ?>
-							<span class="authica-saas-badge <?php echo $wl ? 'is-wl-on' : 'is-wl-off'; ?>">
-								<?php echo esc_html( $wl_label ); ?>
-							</span>
+							<?php authica_dashboard_render_pill( 'authica-ui-pill-secondary-30', $wl_label ); ?>
 						<?php endif; ?>
 
 						<?php if ( $is_pro && '' !== trim( $licensee ) ) : ?>
-							<span class="authica-saas-badge is-licensee">
-								<?php
-								printf(
+							<?php
+							authica_dashboard_render_pill(
+								'authica-ui-pill-secondary-30',
+								sprintf(
 									/* translators: %s: licensee/customer name */
-									esc_html__( 'Licensed to: %s', 'authica' ),
-									esc_html( $licensee )
-								);
-								?>
-							</span>
+									__( 'Licensed to: %s', 'authica' ),
+									$licensee
+								)
+							);
+							?>
 						<?php endif; ?>
 
 						<?php if ( '' !== trim( (string) $authica_ver ) ) : ?>
-							<span class="authica-saas-badge is-version">
-								<?php
-								/* translators: %s: plugin version number */
-								printf( esc_html__( 'Version %s', 'authica' ), esc_html( (string) $authica_ver ) );
-								?>
-							</span>
+							<?php
+							authica_dashboard_render_pill(
+								'authica-ui-pill-secondary-30',
+								sprintf(
+									/* translators: %s: plugin version number */
+									__( 'Version %s', 'authica' ),
+									(string) $authica_ver
+								)
+							);
+							?>
 						<?php endif; ?>
 					</div>
 				</div>
@@ -1359,21 +1817,21 @@ function authica_about_page() {
 
 			<div class="authica-saas-header__actions" aria-label="<?php esc_attr_e( 'Authica actions', 'authica' ); ?>">
 				<a
-					class="authica-saas-iconbtn"
+					class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-header-action' ) ) ); ?>"
 					href="<?php echo esc_url( admin_url( 'admin.php?page=authica-account' ) ); ?>"
 					title="<?php esc_attr_e( 'Account', 'authica' ); ?>"
 					aria-label="<?php esc_attr_e( 'Account', 'authica' ); ?>"
-                    draggable="false"
+					draggable="false"
 				>
 					<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>
 				</a>
 
 				<a
-					class="authica-saas-iconbtn"
+					class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-dashboard-header-action' ) ) ); ?>"
 					href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>"
 					title="<?php esc_attr_e( 'Pricing', 'authica' ); ?>"
 					aria-label="<?php esc_attr_e( 'Pricing', 'authica' ); ?>"
-                    draggable="false"
+					draggable="false"
 				>
 					<span class="dashicons dashicons-cart" aria-hidden="true"></span>
 				</a>
@@ -1423,16 +1881,16 @@ function authica_about_page() {
             $email_accent = ! $is_pro ? 'is-neutral' : ( $email_on ? 'is-green' : 'is-red' );
             ?>
 
-            <div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $email_accent ); ?>">
-                <div class="authica-saas-card__head">
-                    <div class="authica-saas-card__title"><?php esc_html_e( 'Email Verification', 'authica' ); ?></div>
-                    <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-email_verification' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Email Verification', 'authica' ); ?>">
+            <div class="<?php echo esc_attr( authica_dashboard_card_class( $email_accent ) ); ?>">
+                <div class="authica-ui-card__head">
+                    <div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Email Verification', 'authica' ); ?></div>
+                    <a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-email_verification' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Email Verification', 'authica' ); ?>">
                         <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
-                <div class="authica-saas-card__body authica-saas-clamp">
+                <div class="authica-ui-card__body authica-saas-clamp">
                     <?php foreach ( $email_lines as $line ) : ?>
-                        <span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+                        <span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -1508,16 +1966,16 @@ function authica_about_page() {
 			$bp_accent = ! $is_pro ? 'is-neutral' : ( $bp_on ? 'is-green' : 'is-red' );
 			?>
 
-			<div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $bp_accent ); ?>">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Turnstile & Edge Security', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-captcha' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Turnstile & Edge Security', 'authica' ); ?>">
+			<div class="<?php echo esc_attr( authica_dashboard_card_class( $bp_accent ) ); ?>">
+				<div class="authica-ui-card__head">
+					<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Turnstile & Edge Security', 'authica' ); ?></div>
+					<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-captcha' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Turnstile & Edge Security', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
+				<div class="authica-ui-card__body authica-saas-clamp">
 					<?php foreach ( $bp_lines as $line ) : ?>
-						<span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+						<span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -1569,16 +2027,16 @@ function authica_about_page() {
 			$hide_accent = ! $is_pro ? 'is-neutral' : ( $hide_on ? 'is-green' : 'is-red' );
 			?>
 
-			<div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $hide_accent ); ?>">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Hide WP Login', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-hide-login' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Hide WP Login', 'authica' ); ?>">
+			<div class="<?php echo esc_attr( authica_dashboard_card_class( $hide_accent ) ); ?>">
+				<div class="authica-ui-card__head">
+					<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Hide WP Login', 'authica' ); ?></div>
+					<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-hide-login' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Hide WP Login', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
+				<div class="authica-ui-card__body authica-saas-clamp">
 					<?php foreach ( $hide_lines as $line ) : ?>
-						<span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+						<span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -1648,16 +2106,16 @@ function authica_about_page() {
             $redir_accent = $redirect_on ? 'is-green' : 'is-neutral';
             ?>
 
-            <div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $redir_accent ); ?>">
-                <div class="authica-saas-card__head">
-                    <div class="authica-saas-card__title"><?php esc_html_e( 'Redirect Rules', 'authica' ); ?></div>
-                    <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-redirects' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Redirect Rules', 'authica' ); ?>">
+            <div class="<?php echo esc_attr( authica_dashboard_card_class( $redir_accent ) ); ?>">
+                <div class="authica-ui-card__head">
+                    <div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Redirect Rules', 'authica' ); ?></div>
+                    <a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-redirects' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Redirect Rules', 'authica' ); ?>">
                         <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
-                <div class="authica-saas-card__body authica-saas-clamp">
+                <div class="authica-ui-card__body authica-saas-clamp">
                     <?php foreach ( $redir_lines as $line ) : ?>
-                        <span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+                        <span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -1776,16 +2234,16 @@ function authica_about_page() {
             $ip_accent = $ip_on ? 'is-green' : ( ! $is_pro ? 'is-neutral' : 'is-red' );
 			?>
 
-			<div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $ip_accent ); ?>">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'IP Restriction', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-ip_restriction' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open IP Restriction', 'authica' ); ?>">
+			<div class="<?php echo esc_attr( authica_dashboard_card_class( $ip_accent ) ); ?>">
+				<div class="authica-ui-card__head">
+					<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'IP Restriction', 'authica' ); ?></div>
+					<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-ip_restriction' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open IP Restriction', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
+				<div class="authica-ui-card__body authica-saas-clamp">
 					<?php foreach ( $ip_lines as $line ) : ?>
-						<span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+						<span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -1829,16 +2287,16 @@ function authica_about_page() {
             $brute_accent = $brute_on ? 'is-green' : ( ! $is_pro ? 'is-neutral' : 'is-red' );
             ?>
 
-            <div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $brute_accent ); ?>">
-                <div class="authica-saas-card__head">
-                    <div class="authica-saas-card__title"><?php esc_html_e( 'Brute Force Protection', 'authica' ); ?></div>
-                    <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-brute' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Brute Force Protection', 'authica' ); ?>">
+            <div class="<?php echo esc_attr( authica_dashboard_card_class( $brute_accent ) ); ?>">
+                <div class="authica-ui-card__head">
+                    <div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Brute Force Protection', 'authica' ); ?></div>
+                    <a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-brute' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Brute Force Protection', 'authica' ); ?>">
                         <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
-                <div class="authica-saas-card__body authica-saas-clamp">
+                <div class="authica-ui-card__body authica-saas-clamp">
                     <?php foreach ( $brute_lines as $line ) : ?>
-                        <span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+                        <span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -1924,16 +2382,16 @@ function authica_about_page() {
             $twofa_accent = $twofa_on ? 'is-green' : ( ! $is_pro ? 'is-neutral' : 'is-red' );
             ?>
 
-            <div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $twofa_accent ); ?>">
-                <div class="authica-saas-card__head">
-                    <div class="authica-saas-card__title"><?php esc_html_e( 'Two-Factor Authentication', 'authica' ); ?></div>
-                    <a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-2fa' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open 2FA (TOTP)', 'authica' ); ?>">
+            <div class="<?php echo esc_attr( authica_dashboard_card_class( $twofa_accent ) ); ?>">
+                <div class="authica-ui-card__head">
+                    <div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Two-Factor Authentication', 'authica' ); ?></div>
+                    <a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-2fa' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open 2FA (TOTP)', 'authica' ); ?>">
                         <span class="dashicons dashicons-external" aria-hidden="true"></span>
                     </a>
                 </div>
-                <div class="authica-saas-card__body authica-saas-clamp">
+                <div class="authica-ui-card__body authica-saas-clamp">
                     <?php foreach ( $twofa_lines as $line ) : ?>
-                        <span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+                        <span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -1957,16 +2415,16 @@ function authica_about_page() {
             $log_accent = ! $is_pro ? 'is-neutral' : ( $log_feature_on ? 'is-green' : 'is-neutral' );
 			?>
 
-			<div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $log_accent ); ?>">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Logging & Alerts', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-logging' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Logging & Alerts', 'authica' ); ?>">
+			<div class="<?php echo esc_attr( authica_dashboard_card_class( $log_accent ) ); ?>">
+				<div class="authica-ui-card__head">
+					<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Logging & Alerts', 'authica' ); ?></div>
+					<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-logging' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Logging & Alerts', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
+				<div class="authica-ui-card__body authica-saas-clamp">
 					<?php foreach ( $log_lines as $line ) : ?>
-						<span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+						<span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -1991,43 +2449,43 @@ function authica_about_page() {
 			$em_accent = $em_on ? 'is-red' : ( ! $is_pro ? 'is-neutral' : 'is-green' );
 			?>
 
-			<div class="authica-saas-card authica-saas-card--accent <?php echo esc_attr( $em_accent ); ?>">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Emergency Lockout', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-emergency_lockout' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Emergency Lockout', 'authica' ); ?>">
+			<div class="<?php echo esc_attr( authica_dashboard_card_class( $em_accent ) ); ?>">
+				<div class="authica-ui-card__head">
+					<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Emergency Lockout', 'authica' ); ?></div>
+					<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-emergency_lockout' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Emergency Lockout', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
+				<div class="authica-ui-card__body authica-saas-clamp">
 					<?php foreach ( $em_lines as $line ) : ?>
-						<span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+						<span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
 					<?php endforeach; ?>
 				</div>
 			</div>
 
 			<!-- 3 UTILITY CARDS (reversed gradient, no accent bar) -->
 
-			<div class="authica-saas-card authica-saas-card--plain authica-saas-card--appearance">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Appearance', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-customizer' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Appearance', 'authica' ); ?>">
+			<div class="<?php echo esc_attr( authica_dashboard_card_class( 'plain', array( 'authica-dashboard-card--appearance' ) ) ); ?>">
+				<div class="authica-ui-card__head">
+					<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Appearance', 'authica' ); ?></div>
+					<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-customizer' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Appearance', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
-					<span class="authica-saas-card__line"><?php esc_html_e( 'Style every part of the login page using WordPress Customizer with live preview and instant updates.', 'authica' ); ?></span>
+				<div class="authica-ui-card__body authica-saas-clamp">
+					<span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php esc_html_e( 'Style every part of the login page using WordPress Customizer with live preview and instant updates.', 'authica' ); ?></span>
 				</div>
 			</div>
 
-			<div class="authica-saas-card authica-saas-card--plain">
-				<div class="authica-saas-card__head">
-					<div class="authica-saas-card__title"><?php esc_html_e( 'Backup & Restore', 'authica' ); ?></div>
-					<a class="authica-saas-card__go" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-backup' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Backup & Restore', 'authica' ); ?>">
+			<div class="<?php echo esc_attr( authica_dashboard_card_class( 'plain' ) ); ?>">
+				<div class="authica-ui-card__head">
+					<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Backup & Restore', 'authica' ); ?></div>
+					<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-backup' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Backup & Restore', 'authica' ); ?>">
 						<span class="dashicons dashicons-external" aria-hidden="true"></span>
 					</a>
 				</div>
-				<div class="authica-saas-card__body authica-saas-clamp">
-					<span class="authica-saas-card__line"><?php esc_html_e( 'Save a backup of your settings and restore them anytime. Perfect for testing, recovery or migrations.', 'authica' ); ?></span>
+				<div class="authica-ui-card__body authica-saas-clamp">
+					<span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php esc_html_e( 'Save a backup of your settings and restore them anytime. Perfect for testing, recovery or migrations.', 'authica' ); ?></span>
 				</div>
 			</div>
             <?php
@@ -2118,11 +2576,11 @@ function authica_about_page() {
             $sl_lines = array_slice( $sl_lines, 0, 3 );
             ?>
 
-            <div class="authica-saas-card authica-saas-card--plain">
-                <div class="authica-saas-card__head">
-                    <div class="authica-saas-card__title"><?php echo esc_html( __( 'Login Methods', 'authica' ) ); ?></div>
+            <div class="<?php echo esc_attr( authica_dashboard_card_class( 'plain' ) ); ?>">
+                <div class="authica-ui-card__head">
+                    <div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php echo esc_html( __( 'Login Methods', 'authica' ) ); ?></div>
 
-                    <a class="authica-saas-card__go"
+                    <a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-card-link' ) ) ); ?>"
                         href="<?php echo esc_url( admin_url( 'admin.php?page=authica-social-login' ) ); ?>"
                         draggable="false"
                         aria-label="<?php echo esc_attr( __( 'Open Login Methods', 'authica' ) ); ?>">
@@ -2130,9 +2588,9 @@ function authica_about_page() {
                     </a>
                 </div>
 
-                <div class="authica-saas-card__body authica-saas-clamp">
+                <div class="authica-ui-card__body authica-saas-clamp">
                     <?php foreach ( $sl_lines as $line ) : ?>
-                        <span class="authica-saas-card__line"><?php authica_saas_render_card_line( (string) $line ); ?></span>
+                        <span class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-ui-card__line' ) ) ); ?>"><?php authica_saas_render_card_line( (string) $line ); ?></span>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -2141,12 +2599,12 @@ function authica_about_page() {
 			<!-- RIGHT SIDE TEXT COLUMN -->
 			<aside class="authica-saas-side" aria-label="<?php esc_attr_e( 'Authica sidebar', 'authica' ); ?>">
 				<section class="authica-saas-side__section authica-saas-side__section--notes authica-saas-side__section--last">
-					<form method="post" class="authica-saas-side__notes-form" data-authica-notes-form="1" autocomplete="off" data-has-info-tab="<?php echo $is_agency ? '0' : '1'; ?>" data-max-length="<?php echo esc_attr( $agency_note_max_length ); ?>">
+					<form method="post" class="authica-saas-side__notes-form" data-authica-notes-form="1" autocomplete="off" data-has-info-tab="<?php echo $is_agency ? '0' : '1'; ?>" data-max-length="<?php echo esc_attr( $agency_note_max_length ); ?>" data-initial-theme="<?php echo esc_attr( wp_json_encode( $theme_settings ) ); ?>">
 						<?php wp_nonce_field( 'authica_save_agency_notes', 'authica_agency_notes_nonce' ); ?>
 						<label class="screen-reader-text" for="authica-agency-site-notes"><?php esc_html_e( 'Site Notes', 'authica' ); ?></label>
 						<input type="hidden" name="authica_agency_site_notes_active" value="<?php echo esc_attr( $agency_notes_active ); ?>" class="authica-saas-side__notes-active" data-initial-active="<?php echo esc_attr( $agency_notes_active ); ?>">
 						<input type="hidden" name="authica_agency_site_notes_payload" value="" class="authica-saas-side__notes-payload">
-						<?php foreach ( array( '1', '2', '3', '4' ) as $slot_key ) : ?>
+						<?php foreach ( array_keys( $agency_notes ) as $slot_key ) : ?>
 							<input
 								type="hidden"
 								name="authica_agency_site_notes_slots[<?php echo esc_attr( $slot_key ); ?>]"
@@ -2159,14 +2617,16 @@ function authica_about_page() {
 						<?php endforeach; ?>
 
 						<?php if ( ! $is_agency ) : ?>
-							<div class="authica-saas-side__info-box<?php echo ( 'i' === $agency_notes_active ) ? ' is-active' : ''; ?>" data-authica-notes-info<?php echo ( 'i' === $agency_notes_active ) ? '' : ' hidden'; ?>>
+							<div class="authica-saas-side__info-box<?php echo ( 'i' === $agency_notes_active ) ? ' is-active authica-is-active' : ''; ?>" data-authica-notes-info<?php echo ( 'i' === $agency_notes_active ) ? '' : ' hidden'; ?>>
 								<?php if ( ! $wl && 'agency' !== $plan ) : ?>
 									<?php $creator_url = (string) apply_filters( 'authica_creator_program_url', 'https://authica.net/creator-program/' ); ?>
-									<div class="authica-saas-side__info-group">
-										<div class="authica-saas-side__info-title"><?php esc_html_e( 'Creator Program', 'authica' ); ?></div>
-										<p class="authica-saas-side__info-text"><?php esc_html_e( 'We’re inviting WordPress creators to publish an honest Authica walkthrough on YouTube.', 'authica' ); ?></p>
-										<p class="authica-saas-side__info-links"><a href="<?php echo esc_url( $creator_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Find out more →', 'authica' ); ?></a></p>
-									</div>
+                                    <div class="authica-saas-side__info-group">
+                                        <div class="authica-saas-side__info-title"><?php esc_html_e( 'Creator Program', 'authica' ); ?></div>
+                                        <p class="authica-saas-side__info-text"><?php esc_html_e( 'We’re inviting WordPress creators to publish an honest Authica walkthrough on YouTube.', 'authica' ); ?></p>
+                                        <div class="authica-saas-side__info-links">
+                                            <a href="<?php echo esc_url( $creator_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Find out more →', 'authica' ); ?></a>
+                                        </div>
+                                    </div>
 								<?php endif; ?>
 
 								<?php if ( ! $wl ) : ?>
@@ -2212,289 +2672,166 @@ function authica_about_page() {
 							</div>
 						<?php endif; ?>
 
-						<textarea
+						<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-regular', array( 'authica-saas-side__settings-box' ) ) ); ?><?php echo ( 's' === $agency_notes_active ) ? ' is-active authica-is-active' : ''; ?>" data-authica-notes-settings<?php echo ( 's' === $agency_notes_active ) ? '' : ' hidden'; ?>>
+							<div class="authica-ui-card__body authica-saas-side__settings-body">
+								<div class="authica-ui-card__head authica-saas-side__settings-head">
+									<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title', 'authica-saas-side__info-title' ) ) ); ?>"><?php esc_html_e( 'Admin Settings', 'authica' ); ?></div>
+								</div>
+
+								<div class="authica-saas-side__auto-theme-row">
+									<label class="<?php echo esc_attr( authica_dashboard_ui_token_class( $theme_auto_checkbox_token, array( 'authica-saas-side__auto-theme-toggle' ) ) ); ?>" data-authica-ui-token="<?php echo esc_attr( $theme_auto_checkbox_token ); ?>">
+										<input type="checkbox" name="authica_admin_ui[auto_daylight]" value="1" data-authica-theme-auto="1" <?php checked( ! empty( $theme_settings['auto_daylight'] ) ); ?> />
+										<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+										<span class="authica-ui-check-control__text"><?php esc_html_e( 'Automatic Light/Dark Mode', 'authica' ); ?></span>
+									</label>
+								</div>
+
+								<div class="authica-saas-side__settings-grid">
+									<label class="authica-saas-side__field">
+										<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Theme Mode', 'authica' ); ?></span>
+										<?php
+										authica_dashboard_render_selectbox(
+											array(
+												'name'              => 'authica_admin_ui[mode]',
+												'current'           => $theme_settings['mode'],
+												'options'           => $theme_mode_options,
+												'select_data_attr'  => 'data-authica-theme-mode',
+												'wrapper_data_attr' => 'data-authica-dashboard-theme-mode',
+												'menu_id'           => 'authica-dashboard-theme-mode-menu',
+											)
+										);
+										?>
+									</label>
+
+									<label class="authica-saas-side__field">
+										<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Palette', 'authica' ); ?></span>
+										<?php
+										authica_dashboard_render_selectbox(
+											array(
+												'name'              => 'authica_admin_ui[preset]',
+												'current'           => $theme_settings['preset'],
+												'options'           => $theme_preset_options,
+												'select_data_attr'  => 'data-authica-theme-preset',
+												'wrapper_data_attr' => 'data-authica-dashboard-theme-preset',
+												'menu_id'           => 'authica-dashboard-theme-preset-menu',
+											)
+										);
+										?>
+									</label>
+								</div>
+
+								<div class="authica-saas-side__swatches">
+									<label class="authica-saas-side__swatchfield">
+										<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Primary', 'authica' ); ?></span>
+										<div class="authica-saas-side__swatchcontrol">
+											<span class="authica-saas-side__swatchshell">
+												<input type="color" name="authica_admin_ui[primary]" value="<?php echo esc_attr( $theme_settings['primary'] ); ?>" data-authica-theme-color="primary">
+											</span>
+											<code class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>" data-authica-theme-value="primary"><?php echo esc_html( strtoupper( $theme_settings['primary'] ) ); ?></code>
+										</div>
+									</label>
+									<label class="authica-saas-side__swatchfield">
+										<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Secondary', 'authica' ); ?></span>
+										<div class="authica-saas-side__swatchcontrol">
+											<span class="authica-saas-side__swatchshell">
+												<input type="color" name="authica_admin_ui[secondary]" value="<?php echo esc_attr( $theme_settings['secondary'] ); ?>" data-authica-theme-color="secondary">
+											</span>
+											<code class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>" data-authica-theme-value="secondary"><?php echo esc_html( strtoupper( $theme_settings['secondary'] ) ); ?></code>
+										</div>
+									</label>
+									<label class="authica-saas-side__swatchfield">
+										<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Accent', 'authica' ); ?></span>
+										<div class="authica-saas-side__swatchcontrol">
+											<span class="authica-saas-side__swatchshell">
+												<input type="color" name="authica_admin_ui[accent]" value="<?php echo esc_attr( $theme_settings['accent'] ); ?>" data-authica-theme-color="accent">
+											</span>
+											<code class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>" data-authica-theme-value="accent"><?php echo esc_html( strtoupper( $theme_settings['accent'] ) ); ?></code>
+										</div>
+									</label>
+								</div>
+
+								<div class="authica-saas-side__info-group authica-saas-side__info-group--settings">
+									<div class="authica-saas-side__info-title <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Corner Radius', 'authica' ); ?></div>
+									<div class="authica-saas-side__radius-grid">
+										<label class="authica-saas-side__radiusfield">
+											<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Top Left', 'authica' ); ?></span>
+											<?php authica_dashboard_render_numberbox( array( 'name' => 'authica_admin_ui[radius_tl]', 'value' => $theme_settings['radius_tl'], 'min' => 0, 'max' => 48, 'step' => 1, 'data_attr_name' => 'data-authica-theme-radius', 'data_attr_value' => 'radius_tl', 'id' => 'authica-dashboard-radius-tl' ) ); ?>
+										</label>
+										<label class="authica-saas-side__radiusfield">
+											<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Top Right', 'authica' ); ?></span>
+											<?php authica_dashboard_render_numberbox( array( 'name' => 'authica_admin_ui[radius_tr]', 'value' => $theme_settings['radius_tr'], 'min' => 0, 'max' => 48, 'step' => 1, 'data_attr_name' => 'data-authica-theme-radius', 'data_attr_value' => 'radius_tr', 'id' => 'authica-dashboard-radius-tr' ) ); ?>
+										</label>
+										<label class="authica-saas-side__radiusfield">
+											<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Bottom Right', 'authica' ); ?></span>
+											<?php authica_dashboard_render_numberbox( array( 'name' => 'authica_admin_ui[radius_br]', 'value' => $theme_settings['radius_br'], 'min' => 0, 'max' => 48, 'step' => 1, 'data_attr_name' => 'data-authica-theme-radius', 'data_attr_value' => 'radius_br', 'id' => 'authica-dashboard-radius-br' ) ); ?>
+										</label>
+										<label class="authica-saas-side__radiusfield">
+											<span class="authica-saas-side__field-label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Bottom Left', 'authica' ); ?></span>
+											<?php authica_dashboard_render_numberbox( array( 'name' => 'authica_admin_ui[radius_bl]', 'value' => $theme_settings['radius_bl'], 'min' => 0, 'max' => 48, 'step' => 1, 'data_attr_name' => 'data-authica-theme-radius', 'data_attr_value' => 'radius_bl', 'id' => 'authica-dashboard-radius-bl' ) ); ?>
+										</label>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-regular', array( 'authica-saas-side__notes-box' ) ) ); ?><?php echo ( ( ! $is_agency && 'i' === $agency_notes_active ) || 's' === $agency_notes_active ) ? '' : ' is-active authica-is-active'; ?>" data-authica-notes-box<?php echo ( ( ! $is_agency && 'i' === $agency_notes_active ) || 's' === $agency_notes_active ) ? ' hidden' : ''; ?>>
+							<div class="authica-ui-card__body authica-saas-side__notes-box-body">
+								<textarea
 							id="authica-agency-site-notes"
 							name="authica_agency_site_notes_editor"
-							class="authica-saas-side__notes<?php echo ( ! $is_agency && 'i' === $agency_notes_active ) ? ' is-hidden' : ''; ?>"
+							class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-textarea-70', array( 'authica-dashboard-notes-editor', 'authica-ui-body' ) ) ); ?><?php echo ( ( ! $is_agency && 'i' === $agency_notes_active ) || 's' === $agency_notes_active ) ? ' is-hidden' : ''; ?>"
 							rows="9"
 							autocomplete="off"
 							spellcheck="false"
 							placeholder="<?php echo esc_attr__( 'Site notes and reminders.', 'authica' ); ?>"
-							<?php echo ( ! $is_agency && 'i' === $agency_notes_active ) ? ' disabled' : ''; ?>
+							<?php echo ( ( ! $is_agency && 'i' === $agency_notes_active ) || 's' === $agency_notes_active ) ? ' disabled' : ''; ?>
 						><?php echo esc_textarea( isset( $agency_notes[ $agency_notes_active ] ) ? $agency_notes[ $agency_notes_active ] : '' ); ?></textarea>
+							</div>
+						</div>
 						<div class="authica-saas-side__toolbar">
-							<div class="authica-saas-side__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Site note tabs', 'authica' ); ?>">
+							<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-tabs-30', array( 'authica-dashboard-toolbar-tabs' ), array( 'authica-saas-side__tabs' ) ) ); ?>" role="tablist" data-authica-ui-tabs="1" aria-label="<?php esc_attr_e( 'Dashboard utility tabs', 'authica' ); ?>">
 								<?php if ( ! $is_agency ) : ?>
 									<button
 										type="button"
-										class="authica-saas-side__tab authica-saas-side__tab--info<?php echo ( 'i' === $agency_notes_active ) ? ' is-active' : ''; ?>"
+										class="authica-saas-side__tab authica-ui-tabs__item authica-saas-side__tab--info<?php echo ( 'i' === $agency_notes_active ) ? ' authica-is-active' : ''; ?>"
 										data-slot="i"
 										role="tab"
 										aria-selected="<?php echo ( 'i' === $agency_notes_active ) ? 'true' : 'false'; ?>"
+										aria-pressed="<?php echo ( 'i' === $agency_notes_active ) ? 'true' : 'false'; ?>"
 										aria-label="<?php esc_attr_e( 'Info', 'authica' ); ?>"
 									>
-										<span class="authica-saas-side__tab-info-glyph" aria-hidden="true">i</span>
+										<span class="authica-ui-tabs__label authica-saas-side__tab-info-glyph" aria-hidden="true">i</span>
 										<span class="screen-reader-text"><?php esc_html_e( 'Info', 'authica' ); ?></span>
 									</button>
 								<?php endif; ?>
-								<?php foreach ( array( '1', '2', '3', '4' ) as $slot_key ) : ?>
+								<?php foreach ( $visible_note_slots as $slot_key ) : ?>
 									<button
 										type="button"
-										class="authica-saas-side__tab<?php echo ( $agency_notes_active === $slot_key ) ? ' is-active' : ''; ?>"
+										class="authica-saas-side__tab authica-ui-tabs__item<?php echo ( $agency_notes_active === $slot_key ) ? ' authica-is-active' : ''; ?>"
 										data-slot="<?php echo esc_attr( $slot_key ); ?>"
 										role="tab"
 										aria-selected="<?php echo ( $agency_notes_active === $slot_key ) ? 'true' : 'false'; ?>"
+										aria-pressed="<?php echo ( $agency_notes_active === $slot_key ) ? 'true' : 'false'; ?>"
 									>
-										<?php echo esc_html( $slot_key ); ?>
+										<span class="authica-ui-tabs__label"><?php echo esc_html( $slot_key ); ?></span>
 									</button>
 								<?php endforeach; ?>
+								<button
+									type="button"
+									class="authica-saas-side__tab authica-ui-tabs__item authica-saas-side__tab--settings<?php echo ( 's' === $agency_notes_active ) ? ' authica-is-active' : ''; ?>"
+									data-slot="s"
+									role="tab"
+									aria-selected="<?php echo ( 's' === $agency_notes_active ) ? 'true' : 'false'; ?>"
+									aria-pressed="<?php echo ( 's' === $agency_notes_active ) ? 'true' : 'false'; ?>"
+									aria-label="<?php esc_attr_e( 'Settings', 'authica' ); ?>"
+									>
+										<span class="authica-ui-tabs__label" aria-hidden="true"><span class="dashicons dashicons-admin-generic"></span></span>
+										<span class="screen-reader-text"><?php esc_html_e( 'Settings', 'authica' ); ?></span>
+									</button>
 							</div>
-							<button type="submit" class="button button-primary authica-saas-side__save" data-label-default="<?php echo esc_attr__( 'Save Notes', 'authica' ); ?>" data-label-saving="<?php echo esc_attr__( 'Saving...', 'authica' ); ?>" data-label-saved="<?php echo esc_attr__( 'Saved', 'authica' ); ?>" data-label-too-long="<?php echo esc_attr__( 'Too Long', 'authica' ); ?>"<?php echo ( ! $is_agency && 'i' === $agency_notes_active ) ? ' disabled aria-disabled="true"' : ''; ?>><?php esc_html_e( 'Save Notes', 'authica' ); ?></button>
+							<button type="submit" class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-dashboard-notes-save' ), array( 'authica-saas-side__save' ) ) ); ?>" data-label-default="<?php echo esc_attr__( 'Save Changes', 'authica' ); ?>" data-label-saving="<?php echo esc_attr__( 'Saving...', 'authica' ); ?>" data-label-saved="<?php echo esc_attr__( 'Saved', 'authica' ); ?>" data-label-too-long="<?php echo esc_attr__( 'Too Long', 'authica' ); ?>"><span class="authica-ui-btn__label"><?php esc_html_e( 'Save Changes', 'authica' ); ?></span></button>
 						</div>
 						<div class="authica-saas-side__notes-status" aria-live="polite"></div>
 					</form>
-					<script>
-					(function () {
-						var form = document.querySelector('[data-authica-notes-form="1"]');
-						if (!form) {
-							return;
-						}
-
-						var editor = form.querySelector('#authica-agency-site-notes');
-						var infoBox = form.querySelector('[data-authica-notes-info]');
-						var hasInfoTab = !!infoBox;
-						var activeInput = form.querySelector('.authica-saas-side__notes-active');
-						var payloadInput = form.querySelector('.authica-saas-side__notes-payload');
-						var tabButtons = form.querySelectorAll('.authica-saas-side__tab');
-						var saveButton = form.querySelector('.authica-saas-side__save');
-						var statusNode = form.querySelector('.authica-saas-side__notes-status');
-						var maxLength = parseInt(form.getAttribute('data-max-length'), 10) || 2000;
-						var slotInputs = {};
-						var slotState = {};
-						var defaultActive = hasInfoTab ? 'i' : '1';
-						var initialActive = activeInput.getAttribute('data-initial-active') || activeInput.value || defaultActive;
-
-						var hydrateFromDom = function () {
-							slotInputs = {};
-							slotState = {};
-							form.querySelectorAll('.authica-saas-side__notes-slot').forEach(function (input) {
-								var slot = input.getAttribute('data-slot');
-								var initialValue = input.getAttribute('data-initial-value') || input.defaultValue || '';
-								slotInputs[slot] = input;
-								slotState[slot] = initialValue;
-								input.value = initialValue;
-							});
-
-							initialActive = activeInput.getAttribute('data-initial-active') || activeInput.value || defaultActive;
-							if ('i' !== initialActive && !slotInputs[initialActive]) {
-								initialActive = defaultActive;
-							}
-							if (!hasInfoTab && 'i' === initialActive) {
-								initialActive = '1';
-							}
-						};
-
-						var updatePayload = function () {
-							if (!payloadInput) {
-								return;
-							}
-
-							payloadInput.value = window.JSON.stringify({
-								slots: slotState,
-								active: activeInput.value || initialActive || defaultActive
-							});
-						};
-
-						var getLength = function (value) {
-							return Array.from(String(value || '')).length;
-						};
-
-						var getOversizedSlots = function () {
-							return Object.keys(slotState).filter(function (slot) {
-								return getLength(slotState[slot]) > maxLength;
-							});
-						};
-
-						var updateStatus = function () {
-							if (!statusNode || !editor) {
-								return;
-							}
-
-							var activeSlot = activeInput.value;
-							var currentLength = activeSlot !== 'i' ? getLength(editor.value) : 0;
-							var oversizedSlots = getOversizedSlots();
-							var isTooLong = oversizedSlots.length > 0;
-							var activeTooLong = oversizedSlots.indexOf(activeSlot) !== -1;
-
-							statusNode.classList.toggle('is-too-long', isTooLong);
-
-							if (activeSlot === 'i') {
-								statusNode.textContent = '';
-								return;
-							}
-
-							if (activeTooLong) {
-								statusNode.textContent = 'This note is too long.';
-							} else if (isTooLong) {
-								statusNode.textContent = 'Another note tab is too long.';
-							} else {
-								statusNode.textContent = '';
-							}
-						};
-
-						var setSaveEnabled = function (enabled) {
-							if (!saveButton) {
-								return;
-							}
-
-							var isTooLong = getOversizedSlots().length > 0;
-
-							saveButton.disabled = !enabled || isTooLong;
-							saveButton.classList.toggle('is-too-long', isTooLong);
-
-							if (enabled && !isTooLong) {
-								saveButton.removeAttribute('aria-disabled');
-								saveButton.textContent = saveButton.getAttribute('data-label-default') || saveButton.textContent;
-							} else {
-								saveButton.setAttribute('aria-disabled', 'true');
-								saveButton.classList.remove('is-saving');
-								saveButton.classList.remove('is-saved');
-								saveButton.textContent = isTooLong ? (saveButton.getAttribute('data-label-too-long') || 'Too Long') : (saveButton.getAttribute('data-label-default') || saveButton.textContent);
-							}
-
-							updateStatus();
-						};
-
-						var renderActive = function (slot) {
-							var isInfo = hasInfoTab && slot === 'i';
-							activeInput.value = slot;
-
-							if (infoBox) {
-								infoBox.hidden = !isInfo;
-								infoBox.classList.toggle('is-active', isInfo);
-							}
-
-							if (editor) {
-								editor.classList.toggle('is-hidden', isInfo);
-								editor.disabled = isInfo;
-
-								if (!isInfo && slotInputs[slot]) {
-									editor.value = slotState[slot] || '';
-									editor.defaultValue = slotState[slot] || '';
-								} else if (isInfo) {
-									editor.value = '';
-									editor.defaultValue = '';
-								}
-							}
-
-							setSaveEnabled(!isInfo);
-							updatePayload();
-							updateStatus();
-
-							tabButtons.forEach(function (button) {
-								var isActive = button.getAttribute('data-slot') === slot;
-								button.classList.toggle('is-active', isActive);
-								button.setAttribute('aria-selected', isActive ? 'true' : 'false');
-							});
-						};
-
-						var syncCurrentEditor = function () {
-							var slot = activeInput.value;
-							if (slotInputs[slot] && editor) {
-								slotState[slot] = editor.value;
-								slotInputs[slot].value = editor.value;
-								updatePayload();
-								setSaveEnabled(slot !== 'i');
-							} else {
-								updateStatus();
-							}
-						};
-
-						var setActive = function (slot) {
-							if ('i' !== slot && !slotInputs[slot]) {
-								return;
-							}
-
-							syncCurrentEditor();
-							renderActive(slot);
-						};
-
-						var resetToServerState = function () {
-							form.reset();
-							hydrateFromDom();
-							renderActive(initialActive);
-						};
-
-						hydrateFromDom();
-						renderActive(initialActive);
-						if (editor) {
-							editor.addEventListener('input', syncCurrentEditor);
-						}
-						window.requestAnimationFrame(resetToServerState);
-						window.setTimeout(resetToServerState, 0);
-						window.addEventListener('pageshow', function () {
-							window.setTimeout(resetToServerState, 0);
-						});
-
-						tabButtons.forEach(function (button) {
-							button.addEventListener('click', function () {
-								setActive(button.getAttribute('data-slot'));
-							});
-						});
-
-						var defaultButtonText = saveButton ? (saveButton.getAttribute('data-label-default') || saveButton.textContent) : '';
-						var savingButtonText = saveButton ? (saveButton.getAttribute('data-label-saving') || 'Saving...') : 'Saving...';
-						var savedButtonText = saveButton ? (saveButton.getAttribute('data-label-saved') || 'Saved') : 'Saved';
-						var savedTimeout = null;
-
-						form.addEventListener('submit', function (event) {
-							event.preventDefault();
-							syncCurrentEditor();
-
-							if (!saveButton || saveButton.disabled) {
-								return;
-							}
-
-							if (savedTimeout) {
-								window.clearTimeout(savedTimeout);
-								savedTimeout = null;
-							}
-
-							saveButton.classList.remove('is-saved');
-							saveButton.classList.add('is-saving');
-							saveButton.textContent = savingButtonText;
-
-							window.fetch(window.location.href, {
-								method: 'POST',
-								body: new window.FormData(form),
-								credentials: 'same-origin'
-							}).then(function (response) {
-								if (!response.ok) {
-									throw new Error('Save failed');
-								}
-								return response.text();
-							}).then(function () {
-								Object.keys(slotInputs).forEach(function (slot) {
-									var value = slotState[slot] || '';
-									slotInputs[slot].value = value;
-									slotInputs[slot].setAttribute('data-initial-value', value);
-								});
-								activeInput.setAttribute('data-initial-active', activeInput.value);
-								saveButton.classList.remove('is-saving');
-								saveButton.classList.add('is-saved');
-								saveButton.textContent = savedButtonText;
-								savedTimeout = window.setTimeout(function () {
-									saveButton.classList.remove('is-saved');
-									saveButton.textContent = defaultButtonText;
-								}, 3000);
-							}).catch(function () {
-								saveButton.classList.remove('is-saving');
-								saveButton.classList.remove('is-saved');
-								saveButton.textContent = defaultButtonText;
-							});
-						});
-					})();
-					</script>
 				</section>
 			</aside>
 			<!-- /RIGHT SIDE -->
@@ -2512,18 +2849,18 @@ function authica_about_page() {
 		?>
 
 		<?php if ( $is_pro && $bp_on && $ts_analytics_on ) : ?>
-			<div class="authica-saas-analytics" id="authica-turnstile-analytics">
+			<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-regular', array( 'authica-saas-analytics', 'authica-dashboard-analytics', 'authica-dashboard-analytics--turnstile' ) ) ); ?>" id="authica-turnstile-analytics">
 				<div class="authica-ts-inner">
 					<div class="authica-ts-head">
 						<div class="authica-ts-head__copy">
-							<h2><?php esc_html_e( 'Turnstile Analytics', 'authica' ); ?></h2>
-							<p class="description authica-ts-head__desc">
+							<h2 class="authica-ts-head__title <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Turnstile Analytics', 'authica' ); ?></h2>
+							<p class="authica-ts-head__desc <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body' ) ); ?>">
 								<?php esc_html_e( 'Real Turnstile analytics pulled from Cloudflare (GraphQL).', 'authica' ); ?>
 							</p>
 						</div>
 
-						<button type="button" class="button" id="authica-turnstile-refresh">
-							<?php esc_html_e( 'Refresh', 'authica' ); ?>
+						<button type="button" class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-analytics-refresh' ) ) ); ?>" id="authica-turnstile-refresh">
+							<span class="authica-ui-btn__label"><?php esc_html_e( 'Refresh', 'authica' ); ?></span>
 						</button>
 					</div>
 
@@ -2557,12 +2894,12 @@ function authica_about_page() {
 						</div>
 					<?php else : ?>
 						<div class="authica-ts-meta">
-							<p class="description">
+							<p class="authica-ts-meta__item <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body' ) ); ?>">
 								<?php esc_html_e( 'Range:', 'authica' ); ?>
 								<strong id="authica-ts-range"><?php echo (int) $ts_analytics_days; ?></strong>
 							</p>
 
-							<p class="description">
+							<p class="authica-ts-meta__item <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body' ) ); ?>">
 								<?php esc_html_e( 'Last updated:', 'authica' ); ?>
 								<span id="authica-ts-updated">—</span>
 							</p>
@@ -2570,47 +2907,47 @@ function authica_about_page() {
 
 						<div class="authica-ts-kpis">
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'Issued', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Issued', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-total">—</div>
 							</div>
 
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'Visitor solved', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Visitor solved', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-solved">—</div>
 							</div>
 
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'API solved', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'API solved', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-api-solved">—</div>
 							</div>
 
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'Failures', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Failures', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-failed">—</div>
 							</div>
 
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'Siteverify failed', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Siteverify fail', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-siteverify-failed">—</div>
 							</div>
 
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'Unclassified', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Unclassified', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-unclassified">—</div>
 							</div>
 
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'Other', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Other', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-other">—</div>
 							</div>
 
 							<div class="authica-ts-kpi">
-								<div class="authica-ts-kpi__label"><?php esc_html_e( 'Solve rate', 'authica' ); ?></div>
+								<div class="authica-ts-kpi__label <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-label' ) ); ?>"><?php esc_html_e( 'Solve rate', 'authica' ); ?></div>
 								<div class="authica-ts-kpi__value" id="authica-ts-solve-rate">—</div>
 							</div>
 						</div>
 
-						<p class="description authica-ts-totals-desc">
+						<p class="authica-ts-totals-desc <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body' ) ); ?>">
 							<?php esc_html_e( 'Totals are aggregated across the selected range. The chart below shows daily totals by event bucket.', 'authica' ); ?>
 						</p>
 
@@ -2618,27 +2955,27 @@ function authica_about_page() {
 							<canvas id="authica-turnstile-chart" height="260"></canvas>
 						</div>
 
-						<h3 class="authica-ts-breakdown-title"><?php esc_html_e( 'Event breakdown', 'authica' ); ?></h3>
+						<h3 class="authica-ts-breakdown-title <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Event breakdown', 'authica' ); ?></h3>
 
-						<div class="authica-ts-breakdown-wrap">
-							<table class="widefat striped authica-ts-breakdown-table">
+						<div class="authica-ts-breakdown-wrap authica-ui-table-shell">
+							<table class="authica-ts-breakdown-table authica-ui-table">
 								<thead>
 									<tr>
-										<th><?php esc_html_e( 'Event type', 'authica' ); ?></th>
-										<th class="authica-ts-ta-right"><?php esc_html_e( 'Count', 'authica' ); ?></th>
-										<th class="authica-ts-ta-right"><?php esc_html_e( '% of issued', 'authica' ); ?></th>
-										<th class="authica-ts-ta-right"><?php esc_html_e( '% of failures', 'authica' ); ?></th>
+										<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Event type', 'authica' ); ?></th>
+										<th class="authica-ts-ta-right <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Count', 'authica' ); ?></th>
+										<th class="authica-ts-ta-right <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( '% of issued', 'authica' ); ?></th>
+										<th class="authica-ts-ta-right <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( '% of failures', 'authica' ); ?></th>
 									</tr>
 								</thead>
 								<tbody id="authica-ts-events">
 									<tr>
-										<td colspan="4" class="authica-ts-loading"><?php esc_html_e( 'Loading…', 'authica' ); ?></td>
+										<td colspan="4" class="authica-ts-loading <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body' ) ); ?>"><?php esc_html_e( 'Loading…', 'authica' ); ?></td>
 									</tr>
 								</tbody>
 							</table>
 						</div>
 
-						<p class="description authica-ts-note">
+						<p class="authica-ts-note <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body' ) ); ?>">
 							<?php esc_html_e( 'Note: Event types represent events (not unique challenges). A single Turnstile challenge can generate multiple events (issued, solved, siteverify), so percentages may overlap.', 'authica' ); ?>
 						</p>
 
@@ -2651,12 +2988,11 @@ function authica_about_page() {
 		<?php endif; ?>
 		<!-- /Turnstile Analytics -->
 
-	</div>
-
 	<?php if ( ! authica_whitelabel_enabled() ) : ?>
-		<p class="authica-saas-attribution">
+		<p class="authica-saas-attribution <?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body' ) ); ?>">
 			<?php echo esc_html__( 'Authica™ is a trademark claimed by Emil Simunovic', 'authica' ); ?>
 		</p>
 	<?php endif; ?>
+	</div>
 	<?php
 }

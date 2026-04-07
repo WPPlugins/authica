@@ -1,75 +1,129 @@
 <?php
-// Exit if accessed directly.
-if ( ! defined( 'ABSPATH' ) ) exit;
+defined( 'ABSPATH' ) || exit;
+
+$authica_ui_dev_library = dirname( __DIR__ ) . '/ui-core/authica-ui-library.php';
+if ( file_exists( $authica_ui_dev_library ) ) {
+	require_once $authica_ui_dev_library;
+}
 
 /**
- * Authica — Redirects (Demo)
- * File: includes/demo/authica-redirect.php
- *
- * • UI mirrors Pro, but inputs are disabled and there is no Save button.
- * • No login/logout redirect hooks are registered here.
- * • Left menu shows "(Pro)".
- * • A "Get Authica™ Pro" CTA appears beneath the cards.
+ * Authica — Redirect Rules (Demo)
+ * Visual-only Pro preview for the free build.
  */
 
-// -------------------------------
-// Constants
-// -------------------------------
 if ( ! defined( 'AUTHICA_REDIRECT_SLUG' ) ) {
 	define( 'AUTHICA_REDIRECT_SLUG', 'authica-redirects' );
 }
 
-// -------------------------------
-// Admin Page
-// -------------------------------
-// Register Redirect Rules under Authica (keeps it accessible by direct URL).
-add_action( 'admin_menu', function () {
-	add_submenu_page(
-		'authica',
-		__( 'Redirect after login / logout', 'authica' ),
-		__( 'Redirect Rules (Pro)', 'authica' ), // <- show (Pro) in left menu
-		'manage_options',
-		AUTHICA_REDIRECT_SLUG,
-		'authica_redirects_demo_page'
-	);
-}, 20);
+if ( ! function_exists( 'authica_redirect_demo_get_editable_roles_list' ) ) {
+	/**
+	 * Return editable roles in a stable order.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	function authica_redirect_demo_get_editable_roles_list() {
+		$roles = get_editable_roles();
+		$order = array( 'administrator', 'editor', 'author', 'contributor', 'subscriber', 'customer', 'shop_manager' );
 
-// Hide the submenu entry in the left menu UI (safe: does NOT break access).
-add_action( 'admin_head', function () {
-	if ( ! current_user_can( 'manage_options' ) ) {
+		uksort(
+			$roles,
+			static function ( $a, $b ) use ( $order ) {
+				$ia = array_search( $a, $order, true );
+				$ib = array_search( $b, $order, true );
+
+				if ( false === $ia && false === $ib ) {
+					return strcmp( $a, $b );
+				}
+
+				if ( false === $ia ) {
+					return 1;
+				}
+
+				if ( false === $ib ) {
+					return -1;
+				}
+
+				return $ia <=> $ib;
+			}
+		);
+
+		return $roles;
+	}
+}
+
+add_action(
+	'admin_menu',
+	function () {
+		add_submenu_page(
+			'authica',
+			__( 'Redirect Rules', 'authica' ),
+			__( 'Redirect Rules', 'authica' ) . ' ' . __( '(Pro)', 'authica' ),
+			'manage_options',
+			AUTHICA_REDIRECT_SLUG,
+			'authica_redirects_demo_page'
+		);
+	},
+	20
+);
+
+add_action(
+	'admin_head',
+	function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$href = 'admin.php?page=' . rawurlencode( AUTHICA_REDIRECT_SLUG );
+
+		echo '<style>#adminmenu a[href="' . esc_attr( $href ) . '"]{display:none !important;}</style>';
+	}
+);
+
+add_action( 'admin_enqueue_scripts', 'authica_redirect_demo_admin_enqueue' );
+
+/**
+ * Enqueue Redirect Rules demo assets.
+ *
+ * @param string $hook Current admin hook.
+ * @return void
+ */
+function authica_redirect_demo_admin_enqueue( $hook ) {
+	unset( $hook );
+
+	if ( ! function_exists( 'authica_is_admin_plugin_page' ) || ! authica_is_admin_plugin_page( AUTHICA_REDIRECT_SLUG ) ) {
 		return;
 	}
 
-	$slug = defined( 'AUTHICA_REDIRECT_SLUG' ) ? AUTHICA_REDIRECT_SLUG : 'authica-redirects';
-	$href = 'admin.php?page=' . rawurlencode( $slug );
+	$style_rel   = 'includes/demo/authica-redirect.css';
+	$style_path  = plugin_dir_path( AUTHICA_FILE ) . $style_rel;
+	$style_url   = plugin_dir_url( AUTHICA_FILE ) . $style_rel;
+	$script_rel  = 'includes/demo/authica-redirect.js';
+	$script_path = plugin_dir_path( AUTHICA_FILE ) . $script_rel;
+	$script_url  = plugin_dir_url( AUTHICA_FILE ) . $script_rel;
 
-	echo '<style>
-		#adminmenu a[href="' . esc_attr( $href ) . '"] { display:none !important; }
-	</style>';
-} );
-
-
-add_action( 'admin_enqueue_scripts', function( $hook ) {
-	unset( $hook );
-	if ( ! function_exists( 'authica_is_admin_plugin_page' ) || ! authica_is_admin_plugin_page( AUTHICA_REDIRECT_SLUG ) ) return;
-
-	$css_rel  = 'assets/css/authica-admin.css';
-	$css_path = plugin_dir_path( AUTHICA_FILE ) . $css_rel;
-	$css_url  = plugin_dir_url( AUTHICA_FILE ) . $css_rel;
-
-	if ( file_exists( $css_path ) ) {
-		wp_enqueue_style( 'authica-admin', $css_url, array(), (string) filemtime( $css_path ) );
+	if ( file_exists( $style_path ) ) {
+		wp_enqueue_style( 'authica-redirect-demo', $style_url, array( 'authica-ui-elements' ), (string) filemtime( $style_path ) );
 	}
-});
 
+	if ( file_exists( $script_path ) ) {
+		wp_enqueue_script( 'authica-redirect-demo', $script_url, array( 'authica-ui-elements' ), (string) filemtime( $script_path ), true );
+	}
+}
+
+/**
+ * Render Redirect Rules demo page.
+ *
+ * @return void
+ */
 function authica_redirects_demo_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You do not have permission to access this page.', 'authica' ) );
 	}
 
-	// Pull current values (for preview only). Defaults are just for display.
 	$rules = get_option( 'authica_redirect_rules', array() );
-	if ( ! is_array( $rules ) ) $rules = array();
+	if ( ! is_array( $rules ) ) {
+		$rules = array();
+	}
 
 	$rules = array_merge(
 		array(
@@ -85,172 +139,144 @@ function authica_redirects_demo_page() {
 		$rules['by_role'] = array();
 	}
 
-	$roles_list = get_editable_roles();
-
-	// Tab routing via ?tab=settings|roles
-    $active_tab = sanitize_key( (string) filter_input( INPUT_GET, 'tab', FILTER_UNSAFE_RAW ) );
-    $active_tab = $active_tab ? $active_tab : 'settings';
+	$roles_list                       = authica_redirect_demo_get_editable_roles_list();
+	$respect_requested_checked        = ! empty( $rules['respect_requested'] );
+	$respect_requested_checkbox_token = $respect_requested_checked ? 'authica-ui-checkbox-30-checked-disabled' : 'authica-ui-checkbox-30-unchecked-disabled';
+	$active_tab                       = sanitize_key( (string) filter_input( INPUT_GET, 'tab', FILTER_UNSAFE_RAW ) );
+	$active_tab                       = $active_tab ? $active_tab : 'settings';
 
 	if ( ! in_array( $active_tab, array( 'settings', 'roles' ), true ) ) {
 		$active_tab = 'settings';
 	}
 
-    $current_page = sanitize_key( (string) filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW ) );
-    $current_page = $current_page ? $current_page : AUTHICA_REDIRECT_SLUG;
+	$current_page = sanitize_key( (string) filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW ) );
+	$current_page = $current_page ? $current_page : AUTHICA_REDIRECT_SLUG;
 	$base_url     = admin_url( 'admin.php?page=' . rawurlencode( $current_page ) );
+	$skip_preload = '1' === (string) filter_input( INPUT_GET, 'authica_skip_preload', FILTER_UNSAFE_RAW );
+
+	$wrapper_classes = array(
+		'wrap',
+		'authica-admin-wrap',
+		'authica-saas-admin',
+		'authica-ui-scope',
+		'authica-saas-page',
+		'authica-saas-page--redirect',
+		'authica-saas-page--demo',
+	);
+
+	if ( ! $skip_preload ) {
+		$wrapper_classes[] = 'authica-dashboard-preload';
+	}
+
+	$wrapper_classes[] = 'is-free';
 	?>
-	<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo">
-
-		<div class="authica-saas-header authica-saas-pagehead">
-			<div class="authica-saas-header__left">
-				<div>
-                    <h1 class="authica-saas-pagehead__title authica-saas-title--lock">
-                        <?php esc_html_e( 'Redirect Rules', 'authica' ); ?>
-                        <span class="dashicons dashicons-lock authica-saas-title__lock" aria-hidden="true"></span>
-                    </h1>
-
-					<p class="authica-saas-pagehead__subtitle">
-						<?php esc_html_e( 'Control where users land after login or logout. You can map roles to custom URLs, define a fallback for everyone else, and choose whether to respect a safe redirect_to parameter.', 'authica' ); ?>
-						<br>
-						<strong>
-							<?php esc_html_e(
-								'This is a Pro feature. The UI below is a preview and disabled in the Free version.',
-								'authica'
-							); ?>
-						</strong>
-					</p>
-				</div>
+	<div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>">
+		<div class="authica-redirect-pagehead">
+			<div class="authica-saas-pagehead__text">
+				<h1 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-title' ) ); ?>"><?php esc_html_e( 'Redirect Rules', 'authica' ); ?></h1>
+				<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-subtitle' ) ); ?> authica-redirect-pagehead__subtitle"><?php esc_html_e( 'Control where users land after login or logout. You can map roles to custom URLs, define a fallback for everyone else, and choose whether to respect a safe redirect_to parameter.', 'authica' ); ?></p>
+				<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-redirect-pagehead__callout' ) ) ); ?>
 			</div>
-
-			<div class="authica-saas-header__actions">
-				<a class="authica-saas-iconbtn authica-saas-iconbtn--back"
-				   href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
-				   aria-label="<?php esc_attr_e( 'Back', 'authica' ); ?>">
-					<span class="dashicons dashicons-undo" aria-hidden="true"></span>
+			<div class="authica-redirect-pagehead__actions authica-ui-elements-button-scope">
+				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-redirect-back-button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
+					<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 				</a>
 			</div>
 		</div>
 
-		<div class="authica-saas-tabs">
-			<a class="authica-saas-tab <?php echo ( 'settings' === $active_tab ) ? 'is-active' : ''; ?>"
-			   href="<?php echo esc_url( add_query_arg( 'tab', 'settings', $base_url ) ); ?>">
-				<?php esc_html_e( 'General Settings', 'authica' ); ?>
-			</a>
-
-			<a class="authica-saas-tab <?php echo ( 'roles' === $active_tab ) ? 'is-active' : ''; ?>"
-			   href="<?php echo esc_url( add_query_arg( 'tab', 'roles', $base_url ) ); ?>">
-				<?php esc_html_e( 'Role-based redirections', 'authica' ); ?>
-			</a>
+		<div class="authica-redirect-tabs-row">
+			<div class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-tabs-46', array( 'authica-redirect-tabs' ) ) ); ?>" data-authica-ui-tabs data-authica-ui-tabs-lock-width="168" data-authica-ui-token="authica-ui-tabs-46" style="--authica-ui-tabs-item-min-width:168px;">
+				<a href="<?php echo esc_url( add_query_arg( array( 'tab' => 'settings', 'authica_skip_preload' => '1' ), $base_url ) ); ?>" class="authica-ui-tabs__item<?php echo 'settings' === $active_tab ? ' authica-is-active' : ''; ?>" aria-current="<?php echo 'settings' === $active_tab ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><?php esc_html_e( 'General Settings', 'authica' ); ?></span></a>
+				<a href="<?php echo esc_url( add_query_arg( array( 'tab' => 'roles', 'authica_skip_preload' => '1' ), $base_url ) ); ?>" class="authica-ui-tabs__item<?php echo 'roles' === $active_tab ? ' authica-is-active' : ''; ?>" aria-current="<?php echo 'roles' === $active_tab ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><?php esc_html_e( 'Role-based Redirections', 'authica' ); ?></span></a>
+			</div>
 		</div>
 
-		<div class="authica-saas-stack">
-
+		<div class="authica-redirect-stack">
 			<?php if ( 'settings' === $active_tab ) : ?>
+				<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-redirect-card' ) ) ); ?>">
+					<div class="authica-ui-card__body">
+						<div class="authica-redirect-form">
+							<div class="authica-redirect-card__head">
+								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'General Redirect Settings', 'authica' ); ?></h2>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-redirect-card__intro' ) ) ); ?>"><?php esc_html_e( 'Set the default login and logout destinations for your site, and optionally honor a safe redirect_to value after login.', 'authica' ); ?></p>
+							</div>
 
-				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'General redirect settings', 'authica' ); ?></h2>
+							<div class="authica-redirect-field authica-redirect-field--toggle">
+								<div class="authica-redirect-field__label-wrap">
+									<label for="authica_respect_requested" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-redirect-field__label' ) ) ); ?>"><?php esc_html_e( 'Respect redirect_to', 'authica' ); ?></label>
+								</div>
+								<div class="authica-redirect-field__control">
+									<div class="authica-redirect-toggle-row">
+										<label class="<?php echo esc_attr( authica_ui_token_class( $respect_requested_checkbox_token, array( 'authica-redirect-toggle', 'authica-is-disabled' ) ) ); ?>" data-authica-ui-token="<?php echo esc_attr( $respect_requested_checkbox_token ); ?>">
+											<input type="checkbox" id="authica_respect_requested" disabled aria-disabled="true" <?php checked( $respect_requested_checked ); ?> />
+											<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+											<span class="authica-ui-check-control__text screen-reader-text"><?php esc_html_e( 'Respect redirect_to', 'authica' ); ?></span>
+										</label>
+										<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-redirect-field__help', 'authica-redirect-field__help--inline' ) ) ); ?>"><?php esc_html_e( 'If present and same-origin, honor the requested redirect_to URL after login.', 'authica' ); ?></p>
+									</div>
+								</div>
+							</div>
 
-					<table class="form-table authica-saas-form-table" role="presentation">
-						<tr>
-							<th scope="row">
-								<label for="authica_respect_requested">
-									<?php esc_html_e( 'Respect ?redirect_to', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<label>
-									<input type="checkbox"
-										id="authica_respect_requested"
-										disabled="disabled"
-										<?php checked( ! empty( $rules['respect_requested'] ) ); ?> />
-									<span class="description">
-										<?php esc_html_e( 'If present and same-origin, honor the requested redirect_to URL after login.', 'authica' ); ?>
+							<div class="authica-redirect-field">
+								<div class="authica-redirect-field__label-wrap">
+									<label for="authica_redirect_fallback" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-redirect-field__label' ) ) ); ?>"><?php esc_html_e( 'Fallback Login Redirect', 'authica' ); ?></label>
+								</div>
+								<div class="authica-redirect-field__control authica-redirect-field__control--wide">
+									<span class="authica-ui-control-shell authica-ui-textbox-shell authica-is-disabled" data-authica-ui-token="authica-ui-textbox-30-disabled">
+										<input type="url" id="authica_redirect_fallback" value="<?php echo esc_attr( (string) $rules['fallback'] ); ?>" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-textbox-30-disabled' ) ); ?>" data-authica-ui-token="authica-ui-textbox-30-disabled" disabled aria-disabled="true" />
 									</span>
-								</label>
-							</td>
-						</tr>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-redirect-field__help' ) ) ); ?>"><?php esc_html_e( 'Used if no role rule matches, or when a requested redirect is unsafe.', 'authica' ); ?></p>
+								</div>
+							</div>
 
-						<tr>
-							<th scope="row">
-								<label for="authica_redirect_fallback">
-									<?php esc_html_e( 'Fallback Login Redirect', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<input type="url"
-									id="authica_redirect_fallback"
-									class="regular-text authica-saas-input"
-									disabled="disabled"
-									value="<?php echo esc_attr( (string) ( $rules['fallback'] ?? home_url( '/' ) ) ); ?>" />
-								<p class="description authica-saas-help">
-									<?php esc_html_e( 'Used if no role rule matches (or requested redirect is unsafe).', 'authica' ); ?>
-								</p>
-							</td>
-						</tr>
-
-						<tr>
-							<th scope="row">
-								<label for="authica_redirect_logout">
-									<?php esc_html_e( 'Logout Redirect', 'authica' ); ?>
-								</label>
-							</th>
-							<td>
-								<input type="url"
-									id="authica_redirect_logout"
-									class="regular-text authica-saas-input"
-									disabled="disabled"
-									value="<?php echo esc_attr( (string) ( $rules['logout'] ?? home_url( '/' ) ) ); ?>" />
-								<p class="description authica-saas-help">
-									<?php esc_html_e( 'Where to send users after logout (safe same-origin validation applied).', 'authica' ); ?>
-								</p>
-							</td>
-						</tr>
-					</table>
-				</div>
-
+							<div class="authica-redirect-field">
+								<div class="authica-redirect-field__label-wrap">
+									<label for="authica_redirect_logout" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-redirect-field__label' ) ) ); ?>"><?php esc_html_e( 'Logout Redirect', 'authica' ); ?></label>
+								</div>
+								<div class="authica-redirect-field__control authica-redirect-field__control--wide">
+									<span class="authica-ui-control-shell authica-ui-textbox-shell authica-is-disabled" data-authica-ui-token="authica-ui-textbox-30-disabled">
+										<input type="url" id="authica_redirect_logout" value="<?php echo esc_attr( (string) $rules['logout'] ); ?>" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-textbox-30-disabled' ) ); ?>" data-authica-ui-token="authica-ui-textbox-30-disabled" disabled aria-disabled="true" />
+									</span>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-redirect-field__help' ) ) ); ?>"><?php esc_html_e( 'Where to send users after logout. Safe same-origin validation is always applied.', 'authica' ); ?></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
 			<?php else : ?>
+				<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-redirect-card' ) ) ); ?>">
+					<div class="authica-ui-card__body">
+						<div class="authica-redirect-form">
+							<div class="authica-redirect-card__head">
+								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Role-based Login Redirects', 'authica' ); ?></h2>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-redirect-card__intro' ) ) ); ?>"><?php esc_html_e( 'Assign a destination for each user role. The first matched role wins. Leave a field blank to fall back to the default login redirect in the Settings tab.', 'authica' ); ?></p>
+							</div>
 
-				<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
-					<h2 class="authica-saas-h2"><?php esc_html_e( 'Role-based Login Redirects', 'authica' ); ?></h2>
-
-					<table class="form-table authica-saas-form-table" role="presentation">
-						<tr>
-							<th scope="row">
-								<?php esc_html_e( 'Per-role URLs', 'authica' ); ?>
-							</th>
-							<td>
+							<div class="authica-redirect-role-fields">
 								<?php foreach ( $roles_list as $role_key => $role_data ) : ?>
-									<div style="margin: 10px 0;">
-										<label for="authica_byrole_<?php echo esc_attr( $role_key ); ?>">
-											<strong><?php echo esc_html( translate_user_role( $role_data['name'] ) ); ?></strong>
-										</label><br />
-										<input
-											type="url"
-											id="authica_byrole_<?php echo esc_attr( $role_key ); ?>"
-											class="regular-text authica-saas-input"
-											disabled="disabled"
-											value="<?php echo esc_attr( (string) ( $rules['by_role'][ $role_key ] ?? '' ) ); ?>"
-										/>
+									<div class="authica-redirect-field">
+										<div class="authica-redirect-field__label-wrap">
+											<label for="authica_byrole_<?php echo esc_attr( $role_key ); ?>" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-redirect-field__label' ) ) ); ?>"><?php echo esc_html( translate_user_role( $role_data['name'] ) ); ?></label>
+										</div>
+										<div class="authica-redirect-field__control authica-redirect-field__control--wide">
+											<span class="authica-ui-control-shell authica-ui-textbox-shell authica-is-disabled" data-authica-ui-token="authica-ui-textbox-30-disabled">
+												<input type="url" id="authica_byrole_<?php echo esc_attr( $role_key ); ?>" value="<?php echo esc_attr( (string) ( $rules['by_role'][ $role_key ] ?? '' ) ); ?>" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-textbox-30-disabled' ) ); ?>" data-authica-ui-token="authica-ui-textbox-30-disabled" disabled aria-disabled="true" />
+											</span>
+										</div>
 									</div>
 								<?php endforeach; ?>
-
-								<p class="description authica-saas-help">
-									<?php esc_html_e( 'First matched role wins. Leave blank to fall back to the default URL in the Settings tab.', 'authica' ); ?>
-								</p>
-							</td>
-						</tr>
-					</table>
-				</div>
-
+							</div>
+						</div>
+					</div>
+				</section>
 			<?php endif; ?>
+		</div>
 
-			<p class="authica-cta authica-saas-demo-cta">
-				<a class="button button-primary button-hero"
-				   href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>">
-					<?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
-				</a>
-			</p>
-
+		<div class="authica-redirect-cta authica-ui-elements-button-scope">
+			<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-46', array( 'authica-redirect-cta__button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>" draggable="false">
+				<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-cart"></span></span>
+				<span class="authica-ui-btn__label"><?php echo esc_html( authica_ui_token_label( 'authica-ui-button-cta-46' ) ); ?></span>
+			</a>
 		</div>
 	</div>
 	<?php

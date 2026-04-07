@@ -2,22 +2,132 @@
 /**
  * Authica – Brute Force Protection (Demo / Free)
  *
- * UI preview only (disabled). This file should be used in the Free version.
- * - Same menu slug: authica-brute
- * - Four tabs: Brute Force Protection / Stealth 404 Protection / Hardening / Username Protection
- * - No saving, no processing, no side effects
- * - CTA button at the end stays clickable
+ * UI preview only (disabled).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/* --------------------------------------------------------------
- * Admin menu: Brute Force Protection (Demo)
- * -------------------------------------------------------------- */
+$authica_ui_dev_library = dirname( __DIR__ ) . '/ui-core/authica-ui-library.php';
+if ( file_exists( $authica_ui_dev_library ) ) {
+	require_once $authica_ui_dev_library;
+}
 
-// Register Brute Force Protection under Authica (keeps it accessible by direct URL).
+if ( ! function_exists( 'authica_brute_demo_render_selectbox' ) ) {
+	/**
+	 * Render a disabled shared UI selectbox.
+	 *
+	 * @param array<string, mixed> $args Selectbox args.
+	 */
+	function authica_brute_demo_render_selectbox( array $args ): void {
+		$args['disabled']    = true;
+		$args['token_class'] = 'authica-ui-selectbox-30-disabled';
+
+		if ( empty( $args['wrapper_classes'] ) || ! is_array( $args['wrapper_classes'] ) ) {
+			$args['wrapper_classes'] = array();
+		}
+
+		authica_ui_render_selectbox( $args );
+	}
+}
+
+if ( ! function_exists( 'authica_brute_demo_render_numberbox' ) ) {
+	/**
+	 * Render a disabled shared UI numberbox.
+	 *
+	 * @param array<string, mixed> $args Numberbox args.
+	 */
+	function authica_brute_demo_render_numberbox( array $args ): void {
+		$args['disabled']    = true;
+		$args['token_class'] = 'authica-ui-numberbox-30-disabled';
+
+		if ( empty( $args['wrapper_classes'] ) || ! is_array( $args['wrapper_classes'] ) ) {
+			$args['wrapper_classes'] = array();
+		}
+
+		authica_ui_render_numberbox( $args );
+	}
+}
+
+if ( ! function_exists( 'authica_brute_demo_render_table_checkbox' ) ) {
+	/**
+	 * Render a disabled UI Core checkbox for tables.
+	 *
+	 * @param string $input_class Input class.
+	 * @param string $label       Accessible label.
+	 * @param bool   $checked     Whether checkbox is checked.
+	 * @return string
+	 */
+	function authica_brute_demo_render_table_checkbox( $input_class, $label, $checked = false ) {
+		$token_class = $checked ? 'authica-ui-checkbox-30-checked-disabled' : 'authica-ui-checkbox-30-unchecked-disabled';
+		$class_attr  = function_exists( 'authica_ui_token_class' )
+			? authica_ui_token_class( $token_class, array( 'authica-ipr-table-check', 'authica-is-disabled' ) )
+			: 'authica-ui-check-control authica-ipr-table-check authica-is-disabled';
+
+		ob_start();
+		?>
+		<label class="<?php echo esc_attr( $class_attr ); ?>" data-authica-ui-token="<?php echo esc_attr( $token_class ); ?>">
+			<input type="checkbox" class="<?php echo esc_attr( $input_class ); ?>" <?php checked( $checked ); ?> disabled="disabled" aria-disabled="true" aria-label="<?php echo esc_attr( $label ); ?>" />
+			<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+			<span class="authica-ui-check-control__text screen-reader-text"><?php echo esc_html( $label ); ?></span>
+		</label>
+		<?php
+		return trim( (string) ob_get_clean() );
+	}
+}
+
+if ( ! function_exists( 'authica_brute_demo_render_toggle' ) ) {
+	/**
+	 * Render a disabled Brute toggle.
+	 *
+	 * @param string $label   Accessible label.
+	 * @param bool   $checked Whether checked.
+	 */
+	function authica_brute_demo_render_toggle( $label, $checked = false ): void {
+		$token_class = $checked ? 'authica-ui-checkbox-30-checked-disabled' : 'authica-ui-checkbox-30-unchecked-disabled';
+		?>
+		<label class="<?php echo esc_attr( authica_ui_token_class( $token_class, array( 'authica-brute-toggle', 'authica-is-disabled' ) ) ); ?>" data-authica-ui-token="<?php echo esc_attr( $token_class ); ?>">
+			<input type="checkbox" disabled="disabled" aria-disabled="true" <?php checked( $checked ); ?> />
+			<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+			<span class="authica-ui-check-control__text screen-reader-text"><?php echo esc_html( $label ); ?></span>
+		</label>
+		<?php
+	}
+}
+
+add_action(
+	'admin_enqueue_scripts',
+	function ( $hook ) {
+		unset( $hook );
+
+		if ( ! function_exists( 'authica_is_admin_plugin_page' ) || ! authica_is_admin_plugin_page( 'authica-brute' ) ) {
+			return;
+		}
+
+		$style_path = plugin_dir_path( __FILE__ ) . 'authica-brute.css';
+		if ( file_exists( $style_path ) ) {
+			wp_enqueue_style(
+				'authica-brute-demo',
+				plugin_dir_url( __FILE__ ) . 'authica-brute.css',
+				array( 'authica-ui-elements' ),
+				filemtime( $style_path )
+			);
+		}
+
+		$script_path = plugin_dir_path( __FILE__ ) . 'authica-brute.js';
+		if ( file_exists( $script_path ) ) {
+			wp_enqueue_script(
+				'authica-brute-demo',
+				plugin_dir_url( __FILE__ ) . 'authica-brute.js',
+				array( 'authica-ui-elements' ),
+				filemtime( $script_path ),
+				true
+			);
+		}
+	}
+);
+
 add_action(
 	'admin_menu',
 	function () {
@@ -32,7 +142,6 @@ add_action(
 	}
 );
 
-// Hide the submenu link in the left menu UI (do NOT use remove_submenu_page — it breaks access).
 add_action(
 	'admin_head',
 	function () {
@@ -46,669 +155,397 @@ add_action(
 	}
 );
 
+if ( ! function_exists( 'authica_brute_demo_get_preview_page_count' ) ) {
+	/**
+	 * Get preview page count.
+	 *
+	 * @param int $items_count Number of items.
+	 * @param int $page_size   Preview page size.
+	 * @return int
+	 */
+	function authica_brute_demo_get_preview_page_count( $items_count, $page_size = 50 ) {
+		$items_count = max( 0, (int) $items_count );
+		$page_size   = max( 1, (int) $page_size );
+
+		return max( 1, (int) ceil( $items_count / $page_size ) );
+	}
+}
+
 if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 	/**
-	 * Render the Brute / Stealth / Username Protection demo page.
+	 * Render the Brute Force Protection demo page.
 	 */
 	function authica_brute_demo_page() {
-
-		// Active tab.
 		/* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'brute';
 		if ( ! in_array( $tab, array( 'brute', 'stealth', 'hardening', 'username' ), true ) ) {
 			$tab = 'brute';
 		}
 
-		$base_url      = admin_url( 'admin.php?page=authica-brute' );
-		$url_brute     = add_query_arg( 'tab', 'brute', $base_url );
-		$url_stealth   = add_query_arg( 'tab', 'stealth', $base_url );
-		$url_hardening = add_query_arg( 'tab', 'hardening', $base_url );
-		$url_username  = add_query_arg( 'tab', 'username', $base_url );
+		/* phpcs:ignore WordPress.Security.NonceVerification.Recommended */
+		$skip_preload = isset( $_GET['authica_skip_preload'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['authica_skip_preload'] ) );
 
-		// Optional notice (demo): show warning if IP Restriction is off (read-only; no changes).
-		$ip_restriction_on = (int) get_option( 'authica_ip_restriction_enabled', 0 );
+		$base_url = admin_url( 'admin.php?page=authica-brute' );
 
-		// Demo defaults (display-only).
-		$demo_enabled               = false;
-		$demo_threshold             = 5;
-		$demo_window_minutes        = 10;
-		$demo_brute_duration_hours  = 6;
+		$url_brute = add_query_arg( array( 'tab' => 'brute', 'authica_skip_preload' => '1' ), $base_url );
+		$url_stealth = add_query_arg( array( 'tab' => 'stealth', 'authica_skip_preload' => '1' ), $base_url );
+		$url_hardening = add_query_arg( array( 'tab' => 'hardening', 'authica_skip_preload' => '1' ), $base_url );
+		$url_username = add_query_arg( array( 'tab' => 'username', 'authica_skip_preload' => '1' ), $base_url );
 
-		$demo_stealth_enabled   = false;
-		$demo_stealth_threshold = 30;
-		$demo_stealth_duration  = 24;
+		$username_lines = array( 'admin', 'administrator', 'wpadmin', 'webmaster', 'support', 'root' );
+		$pagesize_options = array( '10' => '10', '50' => '50', '100' => '100', '250' => '250', '500' => '500' );
 
-		$demo_username_enabled        = false;
-		$demo_username_stealth_first  = false;
-		$demo_username_block_author   = false;
-
-		// Hardening (XML-RPC) demo defaults (display-only).
-		$demo_xmlrpc_disable_all            = 0;
-		$demo_xmlrpc_disable_auth_methods   = 0;
-		$demo_xmlrpc_disable_pingbacks      = 0;
-		$demo_xmlrpc_remove_pingback_header = 0;
-		$demo_xmlrpc_remove_rsd_link        = 0;
-
-		// Demo list (render-only).
-		$username_lines = array(
-			'admin',
-			'administrator',
-			'wpadmin',
-			'webmaster',
-			'support',
-			'root',
+		$wrapper_classes = array(
+			'wrap',
+			'authica-admin-wrap',
+			'authica-saas-admin',
+			'authica-ui-scope',
+			'authica-saas-page',
+			'authica-saas-page--brute',
+			'authica-saas-page--demo',
+			'is-free',
 		);
-		$username_usernames_raw = implode( "\n", $username_lines );
 
-		// Render pro-active class safely (demo will usually be free, but keep your class logic).
-		$is_pro_class = ( function_exists( 'authica_is_pro_active' ) && authica_is_pro_active() ) ? 'is-pro' : 'is-free';
-
-		// Demo notice slot (kept for layout parity).
-		$notice_html = '';
-
+		if ( ! $skip_preload ) {
+			$wrapper_classes[] = 'authica-dashboard-preload';
+		}
 		?>
-		<div class="wrap authica-saas-admin authica-saas-page authica-saas-page--demo authica-saas-page--brute <?php echo esc_attr( $is_pro_class ); ?>">
-
-			<div class="authica-saas-header authica-saas-pagehead">
-				<div class="authica-saas-header__left authica-saas-pagehead__left">
-					<div class="authica-saas-pagehead__text">
-						<h1 class="authica-saas-pagehead__title authica-saas-title--lock">
-							<?php esc_html_e( 'Brute Force Protection', 'authica' ); ?>
-							<span class="dashicons dashicons-lock authica-saas-title__lock" aria-hidden="true"></span>
-						</h1>
-
-						<p class="authica-saas-pagehead__subtitle">
-							<?php esc_html_e( 'Configure automated blocking and stealth responses for repeated login abuse. Both features integrate with IP Restriction, so enforcement and exceptions stay centralized in one place.', 'authica' ); ?>
-							<br>
-							<strong><?php esc_html_e( 'This is a Pro feature. The UI below is a preview and disabled in the Free version.', 'authica' ); ?></strong>
-						</p>
-					</div>
+		<div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>">
+			<div class="authica-brute-pagehead">
+				<div class="authica-saas-pagehead__text">
+					<h1 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-title' ) ); ?>"><?php esc_html_e( 'Brute Force Protection', 'authica' ); ?></h1>
+					<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-subtitle', array( 'authica-brute-pagehead__subtitle' ) ) ); ?>"><?php esc_html_e( 'Configure automated blocking and stealth responses for repeated login abuse. Both features integrate with IP Restriction, so enforcement and exceptions stay centralized in one place.', 'authica' ); ?></p>
+					<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-brute-pagehead__callout' ) ) ); ?>
 				</div>
 
-				<?php
-				// Notices.
-				if ( $notice_html ) {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					echo $notice_html;
-				}
-				?>
-
-				<div class="authica-saas-header__actions">
-					<a class="authica-saas-iconbtn authica-saas-iconbtn--back"
-						href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
-						aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
-						title="<?php echo esc_attr__( 'Back', 'authica' ); ?>">
-						<span class="dashicons dashicons-undo" aria-hidden="true"></span>
+				<div class="authica-brute-pagehead__actions authica-ui-elements-button-scope">
+					<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-brute-back-button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
+						<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 					</a>
 				</div>
 			</div>
 
-			<nav class="authica-saas-tabs" aria-label="<?php esc_attr_e( 'Brute protection tabs', 'authica' ); ?>">
-				<a class="authica-saas-tab <?php echo ( 'brute' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_brute ); ?>">
-					<?php esc_html_e( 'Brute Force Protection', 'authica' ); ?>
-				</a>
-				<a class="authica-saas-tab <?php echo ( 'stealth' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_stealth ); ?>">
-					<?php esc_html_e( 'Stealth 404 Protection', 'authica' ); ?>
-				</a>
-				<a class="authica-saas-tab <?php echo ( 'hardening' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_hardening ); ?>">
-					<?php esc_html_e( 'Hardening', 'authica' ); ?>
-				</a>
-				<a class="authica-saas-tab <?php echo ( 'username' === $tab ) ? 'is-active' : ''; ?>" href="<?php echo esc_url( $url_username ); ?>">
-					<?php esc_html_e( 'Username Protection', 'authica' ); ?>
-				</a>
-			</nav>
+			<div class="authica-brute-tabs-row">
+				<div class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-tabs-46', array( 'authica-brute-tabs' ) ) ); ?>" data-authica-ui-tabs data-authica-ui-token="authica-ui-tabs-46">
+					<a href="<?php echo esc_url( $url_brute ); ?>" class="authica-ui-tabs__item<?php echo 'brute' === $tab ? ' authica-is-active' : ''; ?>" aria-current="<?php echo 'brute' === $tab ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><span class="authica-brute-tab-label--desktop"><?php esc_html_e( 'Brute Force Protection', 'authica' ); ?></span><span class="authica-brute-tab-label--mobile"><?php esc_html_e( 'Brute', 'authica' ); ?></span></span></a>
+					<a href="<?php echo esc_url( $url_stealth ); ?>" class="authica-ui-tabs__item<?php echo 'stealth' === $tab ? ' authica-is-active' : ''; ?>" aria-current="<?php echo 'stealth' === $tab ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><span class="authica-brute-tab-label--desktop"><?php esc_html_e( 'Stealth 404 Protection', 'authica' ); ?></span><span class="authica-brute-tab-label--mobile"><?php esc_html_e( 'Stealth', 'authica' ); ?></span></span></a>
+					<a href="<?php echo esc_url( $url_hardening ); ?>" class="authica-ui-tabs__item<?php echo 'hardening' === $tab ? ' authica-is-active' : ''; ?>" aria-current="<?php echo 'hardening' === $tab ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><span class="authica-brute-tab-label--desktop"><?php esc_html_e( 'Hardening', 'authica' ); ?></span><span class="authica-brute-tab-label--mobile"><?php esc_html_e( 'Hardening', 'authica' ); ?></span></span></a>
+					<a href="<?php echo esc_url( $url_username ); ?>" class="authica-ui-tabs__item<?php echo 'username' === $tab ? ' authica-is-active' : ''; ?>" aria-current="<?php echo 'username' === $tab ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><span class="authica-brute-tab-label--desktop"><?php esc_html_e( 'Username Protection', 'authica' ); ?></span><span class="authica-brute-tab-label--mobile"><?php esc_html_e( 'Username', 'authica' ); ?></span></span></a>
+				</div>
+			</div>
 
-			<div class="authica-saas-stack">
-
+			<div class="authica-brute-stack">
 				<?php if ( 'brute' === $tab ) : ?>
+					<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-brute-card' ) ) ); ?>">
+						<div class="authica-ui-card__body">
+							<div class="authica-brute-card__head">
+								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Brute Force Protection', 'authica' ); ?></h2>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-card__intro' ) ) ); ?>"><?php esc_html_e( 'Monitors failed login attempts by IP and automatically blocks aggressive attackers. When the number of failed attempts from the same IP exceeds your threshold within a time window, Authica adds that IP to your IP Restriction Deny List.', 'authica' ); ?></p>
+							</div>
 
-					<!-- Brute Force Protection (Demo / Disabled) -->
-					<form method="post" action="">
-						<?php wp_nonce_field( 'authica_brute_save', 'authica_brute_nonce' ); ?>
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Enable Brute Force Protection', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<?php authica_brute_demo_render_toggle( __( 'Enable Brute Force Protection', 'authica' ) ); ?>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline', 'authica-brute-field__help--toggle-gap' ) ) ); ?>"><?php esc_html_e( 'Monitor failed logins and automatically block abusive IP addresses.', 'authica' ); ?></p>
+								</div>
+							</div>
 
-						<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
-							<h2 class="authica-saas-h2"><?php esc_html_e( 'Brute Force Protection', 'authica' ); ?></h2>
+							<div class="authica-brute-field">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Failed Attempts Threshold', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<?php authica_brute_demo_render_numberbox( array( 'id' => 'authica_brute_threshold', 'value' => '5', 'wrapper_classes' => array( 'authica-brute-numberbox' ) ) ); ?>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help' ) ) ); ?>"><?php esc_html_e( 'Number of failed login attempts from a single IP before it is added to the deny list.', 'authica' ); ?></p>
+								</div>
+							</div>
 
-							<p class="authica-saas-help">
-								<?php
-								esc_html_e(
-									'Monitors failed login attempts by IP and automatically blocks aggressive attackers. When the number of failed attempts from the same IP exceeds your threshold within a time window, Authica adds that IP to your IP Restriction Deny List.',
-									'authica'
-								);
-								?>
-							</p>
+							<div class="authica-brute-field">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Time Window', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-inline-control">
+										<?php authica_brute_demo_render_numberbox( array( 'id' => 'authica_brute_window', 'value' => '10', 'wrapper_classes' => array( 'authica-brute-numberbox' ) ) ); ?>
+										<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-inline-control__unit' ) ) ); ?>"><?php esc_html_e( 'minutes', 'authica' ); ?></span>
+									</div>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help' ) ) ); ?>"><?php esc_html_e( 'Time window in minutes over which failed attempts are counted per IP. Each failed attempt refreshes this window.', 'authica' ); ?></p>
+								</div>
+							</div>
 
-							<table class="form-table authica-saas-form-table" role="presentation">
-								<tr>
-									<th scope="row">
-										<label for="authica_brute_enabled">
-											<?php esc_html_e( 'Enable Brute Force Protection', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input type="hidden" name="authica_brute_enabled" value="0" />
-										<label>
-											<input
-												type="checkbox"
-												id="authica_brute_enabled"
-												name="authica_brute_enabled"
-												value="1"
-												<?php checked( $demo_enabled, true ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'Monitor failed logins and automatically block abusive IP addresses.', 'authica' ); ?>
-										</label>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row">
-										<label for="authica_brute_threshold">
-											<?php esc_html_e( 'Failed Attempts Threshold', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input
-											class="authica-saas-input authica-saas-input--num"
-											type="number"
-											id="authica_brute_threshold"
-											name="authica_brute_threshold"
-											min="1"
-											step="1"
-											value="<?php echo esc_attr( $demo_threshold ); ?>"
-											disabled
-										/>
-										<p class="authica-saas-help">
-											<?php esc_html_e( 'Number of failed login attempts from a single IP before it is added to the deny list.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row">
-										<label for="authica_brute_window">
-											<?php esc_html_e( 'Time Window (minutes)', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input
-											class="authica-saas-input authica-saas-input--num"
-											type="number"
-											id="authica_brute_window"
-											name="authica_brute_window"
-											min="1"
-											step="1"
-											value="<?php echo esc_attr( $demo_window_minutes ); ?>"
-											disabled
-										/>
-										<p class="authica-saas-help">
-											<?php esc_html_e( 'Time window in minutes over which failed attempts are counted per IP. Each failed attempt refreshes this window.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row">
-										<label for="authica_brute_retention_days">
-											<?php esc_html_e( 'Brute Force Duration (hours)', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input
-											class="authica-saas-input authica-saas-input--num"
-											type="number"
-											id="authica_brute_retention_days"
-											name="authica_brute_retention_days"
-											min="0"
-											step="1"
-											value="<?php echo esc_attr( $demo_brute_duration_hours ); ?>"
-											disabled
-										/>
-										<p class="authica-saas-help">
-											<?php esc_html_e( 'In Pro, automatic IP blocks created by Brute Force Protection can be removed from the deny list after this many hours. Set to 0 to never expire these blocks. Manual entries are never auto-removed.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-							</table>
+							<div class="authica-brute-field">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Brute Force Duration', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-inline-control">
+										<?php authica_brute_demo_render_numberbox( array( 'id' => 'authica_brute_retention_days', 'value' => '6', 'wrapper_classes' => array( 'authica-brute-numberbox' ) ) ); ?>
+										<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-inline-control__unit' ) ) ); ?>"><?php esc_html_e( 'hours', 'authica' ); ?></span>
+									</div>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help' ) ) ); ?>"><?php esc_html_e( 'Automatic IP blocks created by Brute Force Protection will be removed from the deny list after this many hours. Set to 0 to never expire these blocks. Manual entries in the deny list are never auto-removed.', 'authica' ); ?></p>
+								</div>
+							</div>
 						</div>
-					</form>
+					</section>
 
-					<!-- Statistics (Demo / Disabled) -->
-					<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
-						<h2 class="authica-saas-h2"><?php esc_html_e( 'Statistics', 'authica' ); ?></h2>
+					<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-brute-card', 'authica-brute-card--stats' ) ) ); ?>">
+						<div class="authica-ui-card__body">
+							<div class="authica-brute-card__head">
+								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Statistics', 'authica' ); ?></h2>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-card__intro' ) ) ); ?>"><?php esc_html_e( 'Quick visibility into how often Brute Force Protection has blocked abusive activity.', 'authica' ); ?></p>
+							</div>
 
-						<p class="authica-saas-help">
-							<?php
-							printf(
-								/* translators: %d: number of auto-block events. */
-								esc_html__( 'Auto-block events (lifetime): %d', 'authica' ),
-								0
-							);
-							echo '<br />';
-							printf(
-								/* translators: %d: number of unique IPs currently blocked by brute force. */
-								esc_html__( 'Unique IPs currently blocked by brute force: %d', 'authica' ),
-								0
-							);
-							?>
-						</p>
-
-						<form method="post" action="">
-							<?php wp_nonce_field( 'authica_brute_reset', 'authica_brute_reset_nonce' ); ?>
-							<?php submit_button( __( 'Reset Statistics', 'authica' ), 'secondary', 'authica_brute_reset_stats', false, array( 'disabled' => true ) ); ?>
-						</form>
-
-						<p class="authica-saas-help">
-							<?php esc_html_e( 'Statistics are available in Pro. In the Free version, this is a disabled preview.', 'authica' ); ?>
-						</p>
-					</div>
-
-				<?php elseif ( 'hardening' === $tab ) : ?>
-
-					<!-- Hardening (Demo / Disabled) -->
-					<form method="post" action="">
-						<?php wp_nonce_field( 'authica_hardening_save', 'authica_hardening_nonce' ); ?>
-
-						<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
-							<h2 class="authica-saas-h2"><?php esc_html_e( 'Hardening', 'authica' ); ?></h2>
-
-							<p class="authica-saas-help">
-								<?php esc_html_e( 'Optional XML-RPC hardening controls. Use these only if your site does not rely on the affected XML-RPC features (for example Jetpack, the WordPress mobile app, or external publishing tools).', 'authica' ); ?>
-							</p>
-
-							<table class="form-table authica-saas-form-table" role="presentation">
-								<tr>
-									<th scope="row"><?php esc_html_e( 'Disable XML-RPC completely', 'authica' ); ?></th>
-									<td>
-										<label>
-											<input
-												type="checkbox"
-												name="authica_xmlrpc_hardening_disable_all"
-												value="1"
-												<?php checked( $demo_xmlrpc_disable_all, 1 ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'Block all requests to xmlrpc.php (recommended if unused).', 'authica' ); ?>
-										</label>
-										<p class="authica-saas-help" style="margin-top:6px;">
-											<?php esc_html_e( 'This is the strongest option. It disables XML-RPC login methods, pingbacks, and all other XML-RPC methods by blocking the endpoint request.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row"><?php esc_html_e( 'Disable XML-RPC authenticated methods', 'authica' ); ?></th>
-									<td>
-										<label>
-											<input
-												type="checkbox"
-												name="authica_xmlrpc_hardening_disable_auth_methods"
-												value="1"
-												<?php checked( $demo_xmlrpc_disable_auth_methods, 1 ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'Disable XML-RPC methods that require a username/password.', 'authica' ); ?>
-										</label>
-										<p class="authica-saas-help" style="margin-top:6px;">
-											<?php esc_html_e( 'Useful if you want to keep the endpoint reachable but do not want XML-RPC authentication. Ignored if “Disable XML-RPC completely” is enabled.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row"><?php esc_html_e( 'Disable XML-RPC pingbacks', 'authica' ); ?></th>
-									<td>
-										<label>
-											<input
-												type="checkbox"
-												name="authica_xmlrpc_hardening_disable_pingbacks"
-												value="1"
-												<?php checked( $demo_xmlrpc_disable_pingbacks, 1 ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'Disable pingback XML-RPC methods only.', 'authica' ); ?>
-										</label>
-										<p class="authica-saas-help" style="margin-top:6px;">
-											<?php esc_html_e( 'This keeps other XML-RPC methods available while removing the most commonly abused pingback methods. Ignored if XML-RPC is fully disabled.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row"><?php esc_html_e( 'Hide XML-RPC hints', 'authica' ); ?></th>
-									<td>
-										<fieldset>
-											<label style="display:block; margin-bottom:8px;">
-												<input
-													type="checkbox"
-													name="authica_xmlrpc_hardening_remove_pingback_header"
-													value="1"
-													<?php checked( $demo_xmlrpc_remove_pingback_header, 1 ); ?>
-													disabled
-												/>
-												<?php esc_html_e( 'Remove X-Pingback HTTP header.', 'authica' ); ?>
-											</label>
-											<label style="display:block;">
-												<input
-													type="checkbox"
-													name="authica_xmlrpc_hardening_remove_rsd_link"
-													value="1"
-													<?php checked( $demo_xmlrpc_remove_rsd_link, 1 ); ?>
-													disabled
-												/>
-												<?php esc_html_e( 'Remove RSD discovery link from page header.', 'authica' ); ?>
-											</label>
-										</fieldset>
-										<p class="authica-saas-help" style="margin-top:6px;">
-											<?php esc_html_e( 'These do not disable XML-RPC by themselves. They only reduce exposure/discovery hints.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-							</table>
+							<div class="authica-brute-stats">
+								<div class="authica-brute-stats__item">
+									<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-stats__label' ) ) ); ?>"><?php esc_html_e( 'Auto-block events (lifetime)', 'authica' ); ?></span>
+									<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-stats__value' ) ) ); ?>">27</span>
+								</div>
+								<div class="authica-brute-stats__item">
+									<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-stats__label' ) ) ); ?>"><?php esc_html_e( 'Unique IPs currently blocked', 'authica' ); ?></span>
+									<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-stats__value' ) ) ); ?>">4</span>
+								</div>
+							</div>
 						</div>
-					</form>
+					</section>
 
 				<?php elseif ( 'stealth' === $tab ) : ?>
+					<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-brute-card' ) ) ); ?>">
+						<div class="authica-ui-card__body">
+							<div class="authica-brute-card__head">
+								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Stealth 404 Protection', 'authica' ); ?></h2>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-card__intro' ) ) ); ?>"><?php esc_html_e( 'Extra camouflage layer on top of brute force protection. Once an IP is already blocked by your deny list and keeps hitting the login page, Authica counts those blocked hits. After the Stealth threshold is reached, that IP will see a normal 404 page instead of the login form for a period of time.', 'authica' ); ?></p>
+							</div>
 
-					<!-- Stealth 404 Protection (Demo / Disabled) -->
-					<form method="post" action="">
-						<?php wp_nonce_field( 'authica_stealth_save', 'authica_stealth_nonce' ); ?>
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Enable Stealth 404 Protection', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<?php authica_brute_demo_render_toggle( __( 'Enable Stealth 404 Protection', 'authica' ) ); ?>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline', 'authica-brute-field__help--toggle-gap' ) ) ); ?>"><?php esc_html_e( 'Serve a 404 page to IPs that keep probing the login screen while already blocked.', 'authica' ); ?></p>
+								</div>
+							</div>
 
-						<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
-							<h2 class="authica-saas-h2"><?php esc_html_e( 'Stealth 404 Protection', 'authica' ); ?></h2>
+							<div class="authica-brute-field">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Stealth Threshold', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-inline-control">
+										<?php authica_brute_demo_render_numberbox( array( 'id' => 'authica_stealth_404_threshold', 'value' => '30', 'wrapper_classes' => array( 'authica-brute-numberbox' ) ) ); ?>
+										<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-inline-control__unit' ) ) ); ?>"><?php esc_html_e( 'blocked hits', 'authica' ); ?></span>
+									</div>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help' ) ) ); ?>"><?php esc_html_e( 'How many blocked login hits from the same IP are required before the stealth 404 response starts.', 'authica' ); ?></p>
+								</div>
+							</div>
 
-							<p class="authica-saas-help">
-								<?php
-								esc_html_e(
-									'Extra camouflage layer on top of brute force protection. Once an IP is already blocked by your deny list and keeps hitting the login page, Authica counts those blocked hits. After the Stealth threshold is reached, that IP will see a normal 404 "Not Found" page instead of the login form for a period of time.',
-									'authica'
-								);
-								?>
-							</p>
-
-							<table class="form-table authica-saas-form-table" role="presentation">
-								<tr>
-									<th scope="row">
-										<label for="authica_stealth_404_enabled">
-											<?php esc_html_e( 'Enable Stealth 404 protection', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input type="hidden" name="authica_stealth_404_enabled" value="0" />
-										<label>
-											<input
-												type="checkbox"
-												id="authica_stealth_404_enabled"
-												name="authica_stealth_404_enabled"
-												value="1"
-												<?php checked( $demo_stealth_enabled, 1 ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'Serve a 404 page to IPs that reach the Stealth 404 threshold while they are already blocked by the deny list.', 'authica' ); ?>
-										</label>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row">
-										<label for="authica_stealth_404_threshold">
-											<?php esc_html_e( 'Stealth 404 Attempts Threshold', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input
-											class="authica-saas-input authica-saas-input--num"
-											type="number"
-											id="authica_stealth_404_threshold"
-											name="authica_stealth_404_threshold"
-											min="1"
-											step="1"
-											value="<?php echo esc_attr( $demo_stealth_threshold ); ?>"
-											disabled
-										/>
-										<p class="authica-saas-help">
-											<?php esc_html_e( 'Number of blocked login hits from an already-denied IP before it starts seeing a 404 page instead of the login form.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row">
-										<label for="authica_stealth_404_duration">
-											<?php esc_html_e( 'Stealth 404 Duration (hours)', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input
-											class="authica-saas-input authica-saas-input--num"
-											type="number"
-											id="authica_stealth_404_duration"
-											name="authica_stealth_404_duration"
-											min="1"
-											step="1"
-											value="<?php echo esc_attr( $demo_stealth_duration ); ?>"
-											disabled
-										/>
-										<p class="authica-saas-help">
-											<?php esc_html_e( 'How long an IP remains in Stealth 404 mode after exceeding the threshold. Default is 24 hours.', 'authica' ); ?>
-										</p>
-									</td>
-								</tr>
-							</table>
+							<div class="authica-brute-field">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Stealth 404 Duration', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-inline-control">
+										<?php authica_brute_demo_render_numberbox( array( 'id' => 'authica_stealth_404_duration', 'value' => '24', 'wrapper_classes' => array( 'authica-brute-numberbox' ) ) ); ?>
+										<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-inline-control__unit' ) ) ); ?>"><?php esc_html_e( 'hours', 'authica' ); ?></span>
+									</div>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help' ) ) ); ?>"><?php esc_html_e( 'How long the login form should remain disguised as a normal 404 page once the stealth threshold is reached.', 'authica' ); ?></p>
+								</div>
+							</div>
 						</div>
-					</form>
+					</section>
+
+				<?php elseif ( 'hardening' === $tab ) : ?>
+					<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-brute-card' ) ) ); ?>">
+						<div class="authica-ui-card__body">
+							<div class="authica-brute-card__head">
+								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'XML-RPC Hardening', 'authica' ); ?></h2>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-card__intro' ) ) ); ?>"><?php esc_html_e( 'Reduce attack surface by disabling or hiding XML-RPC endpoints and hints that bots commonly abuse during password spraying, discovery, and amplification attempts.', 'authica' ); ?></p>
+							</div>
+
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Disable XML-RPC completely', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-checklist">
+										<div class="authica-brute-checklist__item">
+											<?php authica_brute_demo_render_toggle( __( 'Disable XML-RPC completely', 'authica' ) ); ?>
+											<div class="authica-brute-checklist__text">
+												<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Block all requests to xmlrpc.php (recommended if unused).', 'authica' ); ?></span>
+												<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline-block' ) ) ); ?>"><?php esc_html_e( 'This is the strongest option. It disables XML-RPC login methods, pingbacks, and all other XML-RPC methods by blocking the endpoint request.', 'authica' ); ?></p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Disable XML-RPC authenticated methods', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-checklist">
+										<div class="authica-brute-checklist__item">
+											<?php authica_brute_demo_render_toggle( __( 'Disable XML-RPC authenticated methods', 'authica' ) ); ?>
+											<div class="authica-brute-checklist__text">
+												<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Disable XML-RPC methods that require a username/password.', 'authica' ); ?></span>
+												<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline-block' ) ) ); ?>"><?php esc_html_e( 'Useful if you want to keep the endpoint reachable but do not want XML-RPC authentication. Ignored if “Disable XML-RPC completely” is enabled.', 'authica' ); ?></p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Disable XML-RPC pingbacks', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-checklist">
+										<div class="authica-brute-checklist__item">
+											<?php authica_brute_demo_render_toggle( __( 'Disable XML-RPC pingbacks', 'authica' ) ); ?>
+											<div class="authica-brute-checklist__text">
+												<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Disable pingback XML-RPC methods only.', 'authica' ); ?></span>
+												<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline-block' ) ) ); ?>"><?php esc_html_e( 'This keeps other XML-RPC methods available while removing the most commonly abused pingback methods. Ignored if XML-RPC is fully disabled.', 'authica' ); ?></p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Hide XML-RPC hints', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-checklist">
+										<div class="authica-brute-checklist__item">
+											<?php authica_brute_demo_render_toggle( __( 'Remove X-Pingback HTTP header', 'authica' ) ); ?>
+											<div class="authica-brute-checklist__text">
+												<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Remove X-Pingback HTTP header.', 'authica' ); ?></span>
+											</div>
+										</div>
+										<div class="authica-brute-checklist__item">
+											<?php authica_brute_demo_render_toggle( __( 'Remove RSD discovery link', 'authica' ) ); ?>
+											<div class="authica-brute-checklist__text">
+												<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title' ) ); ?>"><?php esc_html_e( 'Remove RSD discovery link from page header.', 'authica' ); ?></span>
+											</div>
+										</div>
+									</div>
+									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help' ) ) ); ?>"><?php esc_html_e( 'These do not disable XML-RPC by themselves. They only reduce exposure and discovery hints.', 'authica' ); ?></p>
+								</div>
+							</div>
+						</div>
+					</section>
 
 				<?php else : ?>
+					<section class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-regular', array( 'authica-brute-card', 'authica-brute-card--username' ) ) ); ?>">
+						<div class="authica-ui-card__body">
+							<div class="authica-brute-card__head">
+								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Username Protection', 'authica' ); ?></h2>
+								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-brute-card__intro' ) ) ); ?>"><?php esc_html_e( 'Hardens your site against username discovery and slow bot attacks that rotate IPs. Best practice: keep your public author slug and display name different from your login username.', 'authica' ); ?></p>
+							</div>
 
-					<!-- Username Protection (Demo / Disabled) -->
-					<form method="post" action="">
-						<?php wp_nonce_field( 'authica_username_save', 'authica_username_nonce' ); ?>
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Enable Username Protection', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-toggle-row">
+										<?php authica_brute_demo_render_toggle( __( 'Enable Username Protection', 'authica' ) ); ?>
+										<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline' ) ) ); ?>"><?php esc_html_e( 'Enable username-focused hardening features and optional stealth responses.', 'authica' ); ?></p>
+									</div>
+								</div>
+							</div>
 
-						<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
-							<h2 class="authica-saas-h2"><?php esc_html_e( 'Username Protection', 'authica' ); ?></h2>
+							<div class="authica-brute-field">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Protected Usernames', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control authica-brute-field__control--wide">
+									<div class="authica-brute-field__stack">
+										<div class="authica-brute-toggle-row">
+											<?php authica_brute_demo_render_toggle( __( 'Immediate Stealth 404 on protected username', 'authica' ) ); ?>
+											<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline' ) ) ); ?>"><?php esc_html_e( 'If a protected username is used, immediately serve a Stealth 404 response on the first attempt.', 'authica' ); ?></p>
+										</div>
 
-							<p class="authica-saas-help">
-								<?php
-								esc_html_e(
-									'Hardens your site against username discovery and “slow” bot attacks that rotate IPs. Bots often try to figure out your login username first, then brute-force the password. If your public author URL uses the same name as your login (example: /author/john/), you are effectively giving attackers half the key.',
-									'authica'
-								);
-								echo '<br>';
-								esc_html_e(
-									'Best practice: keep your public author slug/display name different from your login username.',
-									'authica'
-								);
-								?>
-							</p>
+										<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help' ) ) ); ?>"><?php esc_html_e( 'Protected usernames (one per line). Use your admin author slug(s), common bot targets like “admin”, and any decoy names you want to trap.', 'authica' ); ?></p>
 
-							<table class="form-table authica-saas-form-table" role="presentation">
-
-								<tr>
-									<th scope="row">
-										<label for="authica_username_protection_enabled">
-											<?php esc_html_e( 'Enable Username Protection', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input type="hidden" name="authica_username_protection_enabled" value="0" />
-										<label>
-											<input
-												type="checkbox"
-												id="authica_username_protection_enabled"
-												name="authica_username_protection_enabled"
-												value="1"
-												<?php checked( $demo_username_enabled, 1 ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'Enable username-focused hardening features', 'authica' ); ?>
-										</label>
-									</td>
-								</tr>
-
-								<tr>
-									<th scope="row">
-										<?php esc_html_e( 'Protected Usernames', 'authica' ); ?>
-									</th>
-									<td>
-										<input type="hidden" name="authica_username_protection_stealth_first" value="0" />
-										<label>
-											<input
-												type="checkbox"
-												id="authica_username_protection_stealth_first"
-												name="authica_username_protection_stealth_first"
-												value="1"
-												<?php checked( $demo_username_stealth_first, 1 ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'If a protected username is used, immediately serve a Stealth 404 response on the first attempt.', 'authica' ); ?>
-										</label>
-
-										<p class="authica-saas-help" style="margin-top:8px;">
-											<?php esc_html_e( 'Protected usernames (one per line). Use your admin author slug(s), common bot targets like "admin", and any decoy names you want to trap.', 'authica' ); ?>
-										</p>
-
-										<!-- Hidden textarea is the saved source of truth; JS keeps it in sync. -->
-										<textarea
-											id="authica_username_protection_usernames"
-											name="authica_username_protection_usernames"
-											class="large-text"
-											rows="6"
-											style="display:none;"
-											disabled
-										><?php echo esc_textarea( $username_usernames_raw ); ?></textarea>
-
-										<div class="authica-up-editor" data-textarea="#authica_username_protection_usernames" style="margin-top:10px;">
-
-											<!-- TOP: actions only (DISABLED in demo) -->
-											<div class="authica-ipr-toolbar authica-ipr-toolbar--top">
-												<div class="authica-ipr-toolbar__left">
-													<button type="button"
-														class="button authica-ipr-btn authica-up-add"
-														data-action="add"
-														aria-label="<?php echo esc_attr__( 'Add', 'authica' ); ?>"
-														title="<?php echo esc_attr__( 'Add', 'authica' ); ?>"
-														disabled>
-														<span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span>
-														<span class="authica-ipr-btn__label"><?php esc_html_e( 'Add', 'authica' ); ?></span>
-													</button>
-
-													<button type="button"
-														class="button authica-ipr-btn authica-up-delete"
-														data-action="delete"
-														aria-label="<?php echo esc_attr__( 'Delete selected', 'authica' ); ?>"
-														title="<?php echo esc_attr__( 'Delete selected', 'authica' ); ?>"
-														disabled>
-														<span class="dashicons dashicons-trash" aria-hidden="true"></span>
-														<span class="authica-ipr-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span>
-													</button>
-												</div>
+										<div class="authica-up-editor authica-is-disabled">
+											<div class="authica-ipr-toolbar authica-ipr-toolbar--top authica-ui-elements-button-scope">
+												<button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-ipr-btn', 'authica-up-add', 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-plus-alt2"></span></span><span class="authica-ui-btn__label"><?php esc_html_e( 'Add', 'authica' ); ?></span></button>
+												<button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-ipr-btn', 'authica-up-delete', 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-trash"></span></span><span class="authica-ui-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span></button>
 											</div>
 
-											<table class="widefat striped authica-ipr-table" id="authica-up-table" style="margin-top:10px;">
-												<thead>
-													<tr>
-														<th class="authica-ipr-col-check">
-															<input type="checkbox" class="authica-up-check-all" aria-label="<?php echo esc_attr__( 'Select all', 'authica' ); ?>" disabled />
-														</th>
-														<th><?php esc_html_e( 'Username', 'authica' ); ?></th>
-													</tr>
-												</thead>
-												<tbody>
-													<?php if ( ! empty( $username_lines ) ) : ?>
-														<?php foreach ( $username_lines as $u ) : ?>
+											<div class="authica-brute-table-shell authica-ui-table-shell authica-is-disabled">
+												<table id="authica-up-table" class="authica-ui-table authica-ipr-table authica-ipr-table--allow authica-is-disabled">
+													<thead>
+														<tr>
+															<th class="authica-ipr-col-check"><?php echo authica_brute_demo_render_table_checkbox( 'authica-up-check-all', __( 'Select all', 'authica' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped checkbox markup. ?></th>
+															<th><?php esc_html_e( 'Username', 'authica' ); ?></th>
+														</tr>
+													</thead>
+													<tbody>
+														<?php foreach ( $username_lines as $username_line ) : ?>
 															<tr>
-																<td class="authica-ipr-col-check">
-																	<input type="checkbox" class="authica-up-row-check" disabled />
-																</td>
-																<td>
-																	<input
-																		type="text"
-																		class="authica-ipr-input authica-deny-input"
-																		value="<?php echo esc_attr( $u ); ?>"
-																		autocomplete="off"
-																		disabled
-																	/>
+																<td class="authica-ipr-col-check"><?php echo authica_brute_demo_render_table_checkbox( 'authica-up-row-check', __( 'Select row', 'authica' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns escaped checkbox markup. ?></td>
+																<td data-colname="<?php echo esc_attr__( 'Username', 'authica' ); ?>">
+																	<div class="authica-ipr-ipfield">
+																		<span class="authica-ui-control-shell authica-ui-textbox-shell authica-ipr-table-textbox-shell authica-is-disabled" data-authica-ui-token="authica-ui-textbox-30-disabled">
+																			<input type="text" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-textbox-30-disabled', array( 'authica-ipr-input', 'authica-deny-input', 'authica-ipr-table-textbox' ) ) ); ?>" data-authica-ui-token="authica-ui-textbox-30-disabled" value="<?php echo esc_attr( $username_line ); ?>" autocomplete="off" disabled="disabled" aria-disabled="true" />
+																		</span>
+																	</div>
 																</td>
 															</tr>
 														<?php endforeach; ?>
-													<?php else : ?>
-														<tr class="authica-ipr-empty">
-															<td class="authica-ipr-col-check"></td>
-															<td><em><?php esc_html_e( 'No protected usernames yet. Click + to add one.', 'authica' ); ?></em></td>
-														</tr>
-													<?php endif; ?>
-												</tbody>
-											</table>
+													</tbody>
+												</table>
+											</div>
 
-											<!-- BOTTOM: paging (DISABLED in demo) -->
 											<div class="authica-ipr-toolbar authica-ipr-toolbar--bottom">
 												<div class="authica-ipr-toolbar__right">
-													<p class="authica-ipr-pagesize-wrap">
-														<label for="authica-up-pagesize"><?php esc_html_e( 'Show', 'authica' ); ?></label>
-														<select id="authica-up-pagesize" class="authica-ipr-pagesize" disabled>
-															<option value="10">10</option>
-															<option value="50" selected>50</option>
-															<option value="100">100</option>
-															<option value="250">250</option>
-															<option value="500">500</option>
-														</select>
-													</p>
-
-													<div class="authica-ipr-nav">
-														<button type="button" class="button authica-ipr-navbtn authica-up-prev" data-action="prev" disabled>
-															<?php esc_html_e( 'Previous', 'authica' ); ?>
-														</button>
-														<span class="authica-ipr-pageinfo authica-up-pageinfo">1/1</span>
-														<button type="button" class="button authica-ipr-navbtn authica-up-next" data-action="next" disabled>
-															<?php esc_html_e( 'Next', 'authica' ); ?>
-														</button>
+													<label class="authica-ipr-pagesize-wrap">
+														<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-ipr-pagesize-label' ) ) ); ?>"><?php esc_html_e( 'Show', 'authica' ); ?></span>
+														<?php authica_brute_demo_render_selectbox( array( 'options' => $pagesize_options, 'current' => '50', 'include_native_select' => true, 'native_select_class' => 'authica-up-pagesize', 'menu_id' => 'authica-brute-usernames-pagesize-menu-demo', 'wrapper_classes' => array( 'authica-ipr-pagesize-select' ) ) ); ?>
+													</label>
+													<div class="authica-ipr-nav authica-ui-elements-button-scope">
+														<button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-up-prev', 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( 'Previous', 'authica' ); ?></span></button>
+														<span class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-ipr-pageinfo', 'authica-up-pageinfo' ) ) ); ?>">1/<?php echo esc_html( authica_brute_demo_get_preview_page_count( count( $username_lines ), 50 ) ); ?></span>
+														<button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-up-next', 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( 'Next', 'authica' ); ?></span></button>
 													</div>
 												</div>
 											</div>
 
-											<p class="authica-saas-help" style="margin-top:8px;">
-												<?php esc_html_e( 'Tip: Paste multiple lines into a row and the editor will split them into separate entries.', 'authica' ); ?>
-											</p>
+											<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-ipr-tip' ) ) ); ?>"><?php esc_html_e( 'Tip: Paste multiple lines into a row and the editor will split them into separate entries.', 'authica' ); ?></p>
 										</div>
-									</td>
-								</tr>
+									</div>
+								</div>
+							</div>
 
-								<tr>
-									<th scope="row">
-										<label for="authica_username_protection_block_author_enum">
-											<?php esc_html_e( 'Block Author Enumeration', 'authica' ); ?>
-										</label>
-									</th>
-									<td>
-										<input type="hidden" name="authica_username_protection_block_author_enum" value="0" />
-										<label>
-											<input
-												type="checkbox"
-												id="authica_username_protection_block_author_enum"
-												name="authica_username_protection_block_author_enum"
-												value="1"
-												<?php checked( $demo_username_block_author, 1 ); ?>
-												disabled
-											/>
-											<?php esc_html_e( 'Block /?author= enumeration and prevent author archive pages from revealing user slugs.', 'authica' ); ?>
-										</label>
-									</td>
-								</tr>
-
-							</table>
+							<div class="authica-brute-field authica-brute-field--toggle">
+								<div class="authica-brute-field__label-wrap">
+									<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-brute-field__label' ) ) ); ?>"><?php esc_html_e( 'Block Author Enumeration', 'authica' ); ?></label>
+								</div>
+								<div class="authica-brute-field__control">
+									<div class="authica-brute-toggle-row">
+										<?php authica_brute_demo_render_toggle( __( 'Block Author Enumeration', 'authica' ) ); ?>
+										<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-brute-field__help', 'authica-brute-field__help--inline', 'authica-brute-field__help--author' ) ) ); ?>"><?php esc_html_e( 'Block /?author= enumeration and prevent author archive pages from revealing user slugs.', 'authica' ); ?></p>
+									</div>
+								</div>
+							</div>
 						</div>
-					</form>
-
+					</section>
 				<?php endif; ?>
+			</div>
 
-				<!-- CTA (clickable) — untouched -->
-                <p class="authica-cta authica-saas-demo-cta">
-                    <a class="button button-primary button-hero"
-                       href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>">
-                        <?php esc_html_e( 'Get Authica™ Pro', 'authica' ); ?>
-                    </a>
-                </p>
-
+			<div class="authica-brute-cta authica-ui-elements-button-scope">
+				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-46', array( 'authica-brute-cta__button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>" draggable="false">
+					<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-cart"></span></span>
+					<span class="authica-ui-btn__label"><?php echo esc_html( authica_ui_token_label( 'authica-ui-button-cta-46' ) ); ?></span>
+				</a>
 			</div>
 		</div>
 		<?php

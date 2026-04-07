@@ -1,0 +1,602 @@
+body.authica-admin-ui-page,
+body.authica-admin-ui-page #wpcontent,
+body.authica-admin-ui-page #wpbody,
+body.authica-admin-ui-page #wpbody-content,
+body.authica-admin-ui-page #wpfooter{
+	background: var(--authica-admin-page-bg) !important;
+}
+
+body.authica-admin-ui-page #wpbody-content{
+	padding-bottom: 24px;
+}
+
+body.authica-admin-ui-page #wpfooter,
+body.authica-admin-ui-page #wpfooter p,
+body.authica-admin-ui-page #wpfooter a,
+body.authica-admin-ui-page #wpfooter #footer-left,
+body.authica-admin-ui-page #wpfooter #footer-upgrade{
+	font-size: var(--authica-ui-type-body-size, 13px);
+	line-height: var(--authica-ui-type-body-line, 1.45);
+	font-weight: var(--authica-ui-type-body-weight, 400);
+	color: var(--authica-admin-muted) !important;
+}
+
+body.authica-admin-ui-page #wpfooter a{
+	color: var(--authica-admin-accent) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection *{
+	box-sizing: border-box;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection.authica-dashboard-ready.authica-dashboard-no-fade{
+	transition: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection{
+	margin: 0;
+	padding: 40px 40px 30px 20px;
+	background: transparent !important;
+	--authica-content-max: 1100px;
+}
+
+:is(
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pagehead,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-tabs-row,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-stack,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-cta,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection > .notice
+){
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pagehead{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pagehead .authica-ui-page-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pagehead__subtitle{
+	margin: 6px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pagehead__callout{
+	margin-top: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pagehead__actions{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 15px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-back-button{
+	flex: 0 0 30px;
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-stack{
+	display: grid;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card .authica-ui-card__body{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card__head{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 16px;
+	align-items: start;
+	margin-bottom: 22px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card__head .authica-ui-card__title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card__intro{
+	margin: 6px 0 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card__utility{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-form{
+	display: grid;
+	gap: 9px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field{
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	column-gap: 18px;
+	align-items: start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--toggle{
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__label{
+	display: block;
+	margin: 0;
+	padding-top: 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--toggle .authica-bot-protection-field__label{
+	padding-top: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__control{
+	min-width: 0;
+	max-width: 680px;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--toggle.authica-bot-protection-field--toggle-top{
+	align-items: start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--toggle.authica-bot-protection-field--toggle-top .authica-bot-protection-field__label{
+	padding-top: 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--toggle.authica-bot-protection-field--toggle-top .authica-bot-protection-field__control{
+	display: block;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--copy{
+	align-items: start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--copy .authica-bot-protection-field__label{
+	padding-top: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__copy{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help{
+	margin: 8px 0 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help--flush{
+	margin-top: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-toggle{
+	display: inline-flex;
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-inline-control,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-inline-tools{
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-inline-tools{
+	margin-top: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-numberbox{
+	flex: 0 0 90px;
+	width: 90px;
+	min-width: 90px;
+	max-width: 90px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-selectbox--small{
+	max-width: 180px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-selectbox--theme{
+	width: 100px;
+	min-width: 100px;
+	max-width: 100px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-selectbox--medium{
+	max-width: 220px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-selectbox--wide{
+	max-width: 420px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-textarea-shell{
+	max-width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-form__actions{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-save-button{
+	flex: 0 0 110px;
+	width: 110px !important;
+	min-width: 110px !important;
+	max-width: 110px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-tabs-row{
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin: 0 auto 16px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-tabs{
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--toggle .authica-bot-protection-field__control{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-toggle-row{
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help--inline{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pill-button{
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection #authica-keys-scale-outer{
+	width: 300px !important;
+	max-width: 100% !important;
+	overflow: visible !important;
+	margin: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection #authica-keys-scale-wrap,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection #authica-keys-test-widget{
+	display: inline-block;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-widget,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection #authica-keys-test-widget:empty{
+	display: block;
+	width: 300px;
+	height: 64px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock{
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	width: 300px;
+	height: 64px;
+	padding: 0 14px 0 14px;
+	box-sizing: border-box;
+	border-radius: 12px;
+	border: 1px solid #d9dee5;
+	background: linear-gradient(180deg, #f8fafc 0%, #edf1f6 100%);
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 1px 2px rgba(16,24,40,0.05);
+	overflow: hidden;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock::before{
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 44%);
+	pointer-events: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__inner{
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__left{
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__checkbox{
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	flex: 0 0 28px;
+	border-radius: 7px;
+	border: 1px solid #c9d2de;
+	background: rgba(255,255,255,0.95);
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__checkbox svg{
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: #5f6f82;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.2;
+	opacity: 0.9;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__text{
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__title{
+	font-size: 13px;
+	line-height: 1.25;
+	font-weight: 600;
+	color: #2a3545;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__line{
+	display: block;
+	width: 136px;
+	height: 6px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, rgba(118,133,154,0.3) 0%, rgba(118,133,154,0.12) 100%);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__right{
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: center;
+	gap: 2px;
+	text-align: right;
+	flex: 0 0 auto;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__logo{
+	width: 17px;
+	height: 17px;
+	margin-bottom: 1px;
+	fill: #7d8a9a;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__brand{
+	font-size: 11px;
+	line-height: 1.2;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: #475569;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-mock__sub{
+	font-size: 10px;
+	line-height: 1.2;
+	color: #7d8a9a;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock{
+	border-color: #2f3946;
+	background: linear-gradient(180deg, #2a313b 0%, #1f252d 100%);
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 1px 2px rgba(0,0,0,0.12);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock::before{
+	background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 44%);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock__checkbox{
+	border-color: #465364;
+	background: rgba(26,32,39,0.92);
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock__checkbox svg{
+	stroke: #c6d0db;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock__title{
+	color: #edf2f7;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock__line{
+	background: linear-gradient(90deg, rgba(198,208,219,0.42) 0%, rgba(198,208,219,0.14) 100%);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock__logo,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock__brand{
+	fill: #d8e1eb;
+	color: #d8e1eb;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="dark"] .authica-turnstile-mock__sub{
+	color: #9aa7b6;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock{
+	border-color: #d9dee5;
+	background: linear-gradient(180deg, #f8fafc 0%, #edf1f6 100%);
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 1px 2px rgba(16,24,40,0.05);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock::before{
+	background: linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 44%);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock__checkbox{
+	border-color: #c9d2de;
+	background: rgba(255,255,255,0.95);
+	box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock__checkbox svg{
+	stroke: #5f6f82;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock__title{
+	color: #2a3545;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock__line{
+	background: linear-gradient(90deg, rgba(118,133,154,0.3) 0%, rgba(118,133,154,0.12) 100%);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock__logo,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock__brand{
+	fill: #475569;
+	color: #475569;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-turnstile-preview-shell[data-theme="auto"] .authica-turnstile-mock__sub{
+	color: #7d8a9a;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pill-button--link{
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field--size .authica-turnstile-preview-block{
+	margin-bottom: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-slider{
+	width: 200px;
+	max-width: 100%;
+	margin: 18px 0 0 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-cta{
+	margin-top: 18px;
+	display: flex;
+	justify-content: flex-start;
+}
+
+@media (max-width: 960px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card__head,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field{
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-card__utility{
+		justify-content: flex-start;
+		margin-top: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field{
+		row-gap: 10px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__control{
+		max-width: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__label{
+		padding-top: 0;
+	}
+}
+
+@media (max-width: 960px){
+	body.authica-admin-ui-page.auto-fold #wpcontent,
+	body.authica-admin-ui-page.auto-fold #wpfooter,
+	body.authica-admin-ui-page #wpcontent,
+	body.authica-admin-ui-page #wpfooter{
+		margin-left: 0 !important;
+	}
+}
+
+@media (max-width: 782px){
+	body.authica-admin-ui-page #wpcontent,
+	body.authica-admin-ui-page #wpfooter{
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection{
+		padding: 20px 10px 0 10px;
+	}
+
+	:is(
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-pagehead,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-tabs-row,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-stack,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-cta
+	){
+		width: 100% !important;
+		max-width: none !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+	}
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help a,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help a:visited{
+	color: var(--authica-ui-accent);
+	text-decoration: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help a:hover,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help a:focus,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--bot-protection .authica-bot-protection-field__help a:active{
+	color: var(--authica-ui-accent);
+	text-decoration: none;
+}

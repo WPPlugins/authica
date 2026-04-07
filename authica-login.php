@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 2.4.5
+Version: 3.0.0
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -79,7 +79,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '2.4.5' );
+define( 'AUTHICA_VERSION', '3.0.0' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -558,6 +558,18 @@ if ( !function_exists( 'authica_is_admin_plugin_page' ) ) {
     }
 
 }
+add_filter( 'admin_body_class', function ( $classes ) {
+    if ( function_exists( 'authica_is_admin_plugin_page' ) && authica_is_admin_plugin_page() ) {
+        $classes .= ' authica-admin-ui-page';
+        if ( function_exists( 'authica_admin_ui_get_effective_mode' ) ) {
+            $classes .= ( 'dark' === authica_admin_ui_get_effective_mode() ? ' authica-admin-ui-mode-dark' : ' authica-admin-ui-mode-light' );
+        } elseif ( function_exists( 'authica_admin_ui_get_settings' ) ) {
+            $authica_admin_ui_settings = authica_admin_ui_get_settings();
+            $classes .= ( isset( $authica_admin_ui_settings['mode'] ) && 'dark' === $authica_admin_ui_settings['mode'] ? ' authica-admin-ui-mode-dark' : ' authica-admin-ui-mode-light' );
+        }
+    }
+    return $classes;
+} );
 if ( !function_exists( 'authica_get_site_limit_for_plan' ) ) {
     function authica_get_site_limit_for_plan(  string $plan  ) : int {
         // Map plans → numeric limit (0 = Unlimited)
@@ -901,8 +913,12 @@ function authica_get_preview_page_id() : int {
 
 function authica_get_preview_url(  array $args = []  ) : string {
     $id = authica_get_preview_page_id();
-    $base = ( $id ? get_permalink( $id ) : wp_login_url() );
-    // works for Pretty or Plain
+    if ( function_exists( 'authica_login_base_url' ) && (bool) get_option( 'authica_hide_login_enabled', false ) ) {
+        $base = (string) authica_login_base_url();
+    } else {
+        $base = ( $id ? get_permalink( $id ) : wp_login_url() );
+        // works for Pretty or Plain
+    }
     return ( $args ? add_query_arg( array_map( 'rawurlencode', $args ), $base ) : $base );
 }
 
@@ -1125,6 +1141,42 @@ add_action( 'template_redirect', function () {
     $preview_id = (int) get_option( 'authica_preview_page_id', 0 );
     if ( !$preview_id || !is_page( $preview_id ) ) {
         return;
+    }
+    if ( function_exists( 'authica_login_base_url' ) && function_exists( 'authica_using_pretty_permalinks' ) && function_exists( 'authica_request_path' ) && function_exists( 'authica_current_request_uri_raw' ) && function_exists( 'authica_front_404_url_with_orig' ) && function_exists( 'authica_sanitize_local_uri' ) && !is_user_logged_in() && !is_customize_preview() && (bool) get_option( 'authica_hide_login_enabled', false ) ) {
+        $allowed_request = false;
+        if ( authica_using_pretty_permalinks() ) {
+            $slug = sanitize_title( (string) get_option( 'authica_public_login_slug', 'authica-login' ) );
+            $req = authica_request_path();
+            if ( $slug !== '' && preg_match( '#^' . preg_quote( $slug, '#' ) . '/?$#i', $req ) ) {
+                $allowed_request = true;
+            }
+        } else {
+            $flag = (int) get_query_var( 'authica_login', 0 );
+            if ( 1 !== $flag ) {
+                $raw_flag = filter_input( INPUT_GET, 'authica_login', FILTER_UNSAFE_RAW );
+                $flag = ( is_string( $raw_flag ) ? absint( wp_unslash( $raw_flag ) ) : 0 );
+            }
+            if ( 1 === $flag ) {
+                $allowed_request = true;
+            }
+        }
+        if ( !$allowed_request ) {
+            $mode = (string) get_option( 'authica_wp_login_block_mode', '404' );
+            $orig = authica_sanitize_local_uri( authica_current_request_uri_raw() );
+            if ( 'page' === $mode ) {
+                $block_page_id = (int) get_option( 'authica_block_page_id', 0 );
+                $dest = ( $block_page_id && $block_page_id !== $preview_id ? get_permalink( $block_page_id ) : home_url( '/' ) );
+                $dest = add_query_arg( array(
+                    'authica_blocked_login' => '1',
+                    'authica_orig'          => $orig,
+                ), $dest );
+            } else {
+                $dest = authica_front_404_url_with_orig( $orig );
+            }
+            nocache_headers();
+            wp_safe_redirect( $dest, 302 );
+            exit;
+        }
     }
     // If user is logged in (and not in Customizer), send them to the resolved post-login target
     if ( is_user_logged_in() && !is_customize_preview() ) {
@@ -2016,22 +2068,79 @@ add_filter( 'query_vars', function ( $vars ) {
     $vars[] = 'token';
     return $vars;
 } );
-// Load Authica admin CSS on Authica pages only.
+// Load shared Authica UI assets on Authica admin pages only.
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
     unset($hook);
     if ( !function_exists( 'authica_is_admin_plugin_page' ) || !authica_is_admin_plugin_page() ) {
         return;
     }
-    $css_rel_path = 'assets/css/authica-admin.css';
-    $css_url = plugins_url( $css_rel_path, __FILE__ );
-    $css_file = plugin_dir_path( __FILE__ ) . $css_rel_path;
-    $ver = ( file_exists( $css_file ) ? (string) filemtime( $css_file ) : AUTHICA_VERSION );
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only current page check for asset loading.
+    $page = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+    $is_dashboard_page = in_array( $page, array('authica', 'authica-dashboard'), true );
+    $is_ui_core_page = in_array( $page, array('authica-ui-elements-page', 'authica-ui-elements'), true );
+    $is_email_verification_page = 'authica-email_verification' === $page;
+    $is_bot_protection_page = 'authica-captcha' === $page;
+    $is_hide_login_page = 'authica-hide-login' === $page;
+    $is_redirect_rules_page = 'authica-redirects' === $page;
+    $is_ip_restriction_page = 'authica-ip_restriction' === $page;
+    $is_brute_page = 'authica-brute' === $page;
+    $is_2fa_page = 'authica-2fa' === $page;
+    $is_logging_page = 'authica-logging' === $page;
+    $is_emergency_lockout_page = 'authica-emergency_lockout' === $page;
+    $is_backup_page = 'authica-backup' === $page;
+    $is_login_methods_page = 'authica-social-login' === $page;
+    $shared_css_rel = 'includes/ui-core/authica-ui-elements.css';
+    $shared_css_url = plugins_url( $shared_css_rel, __FILE__ );
+    $shared_css_file = plugin_dir_path( __FILE__ ) . $shared_css_rel;
+    $shared_css_ver = ( file_exists( $shared_css_file ) ? (string) filemtime( $shared_css_file ) : AUTHICA_VERSION );
     wp_enqueue_style(
-        'authica-admin',
-        $css_url,
+        'authica-ui-elements',
+        $shared_css_url,
         array(),
-        $ver
+        $shared_css_ver
     );
+    if ( function_exists( 'authica_admin_ui_get_inline_css_variables' ) ) {
+        wp_add_inline_style( 'authica-ui-elements', authica_admin_ui_get_inline_css_variables() );
+    }
+    $shared_js_rel = 'includes/ui-core/authica-ui-elements.js';
+    $shared_js_url = plugins_url( $shared_js_rel, __FILE__ );
+    $shared_js_file = plugin_dir_path( __FILE__ ) . $shared_js_rel;
+    $shared_js_ver = ( file_exists( $shared_js_file ) ? (string) filemtime( $shared_js_file ) : AUTHICA_VERSION );
+    wp_enqueue_script(
+        'authica-ui-elements',
+        $shared_js_url,
+        array(),
+        $shared_js_ver,
+        true
+    );
+    if ( $is_dashboard_page ) {
+        $dashboard_css_rel = 'assets/css/authica-dashboard.css';
+        $dashboard_css_url = plugins_url( $dashboard_css_rel, __FILE__ );
+        $dashboard_css_file = plugin_dir_path( __FILE__ ) . $dashboard_css_rel;
+        $dashboard_css_ver = ( file_exists( $dashboard_css_file ) ? (string) filemtime( $dashboard_css_file ) : AUTHICA_VERSION );
+        wp_enqueue_style(
+            'authica-dashboard',
+            $dashboard_css_url,
+            array('authica-ui-elements'),
+            $dashboard_css_ver
+        );
+        $js_rel_path = 'assets/js/authica-dashboard.js';
+        $js_url = plugins_url( $js_rel_path, __FILE__ );
+        $js_file = plugin_dir_path( __FILE__ ) . $js_rel_path;
+        $js_ver = ( file_exists( $js_file ) ? (string) filemtime( $js_file ) : AUTHICA_VERSION );
+        wp_enqueue_script(
+            'authica-dashboard',
+            $js_url,
+            array('authica-ui-elements'),
+            $js_ver,
+            true
+        );
+        if ( function_exists( 'authica_admin_ui_get_preset_palette_map' ) ) {
+            wp_localize_script( 'authica-dashboard', 'AuthicaDashboardConfig', array(
+                'presets' => authica_admin_ui_get_preset_palette_map(),
+            ) );
+        }
+    }
 }, 20 );
 // Show notice only on Authica > About (PHPCS-safe)
 if ( !function_exists( 'authica_is_about_screen' ) ) {
@@ -2377,6 +2486,10 @@ add_action( 'plugins_loaded', function () {
     $allow_cleanup = $base . 'includes/authica-allow-retention.php';
     if ( file_exists( $allow_cleanup ) ) {
         require_once $allow_cleanup;
+    }
+    $authica_ui_core_page = $base . 'includes/ui-core/authica-ui-elements-page.php';
+    if ( file_exists( $authica_ui_core_page ) ) {
+        require_once $authica_ui_core_page;
     }
     if ( authica_is_pro_active() ) {
         require_once $base . 'includes/pro/authica-email-verification.php';

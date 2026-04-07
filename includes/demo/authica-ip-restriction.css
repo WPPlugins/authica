@@ -1,0 +1,1108 @@
+body.authica-admin-ui-page,
+body.authica-admin-ui-page #wpcontent,
+body.authica-admin-ui-page #wpbody,
+body.authica-admin-ui-page #wpbody-content,
+body.authica-admin-ui-page #wpfooter{
+	background: var(--authica-admin-page-bg) !important;
+}
+
+body.authica-admin-ui-page #wpbody-content{
+	padding-bottom: 24px;
+}
+
+body.authica-admin-ui-page #wpfooter,
+body.authica-admin-ui-page #wpfooter p,
+body.authica-admin-ui-page #wpfooter a,
+body.authica-admin-ui-page #wpfooter #footer-left,
+body.authica-admin-ui-page #wpfooter #footer-upgrade{
+	font-size: var(--authica-ui-type-body-size, 13px);
+	line-height: var(--authica-ui-type-body-line, 1.45);
+	font-weight: var(--authica-ui-type-body-weight, 400);
+	color: var(--authica-admin-muted) !important;
+}
+
+body.authica-admin-ui-page #wpfooter a{
+	color: var(--authica-admin-accent) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction *{
+	box-sizing: border-box;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction{
+	margin: 0;
+	padding: 40px 40px 30px 20px;
+	background: transparent !important;
+	--authica-content-max: 1100px;
+	--authica-ui-space-y-table: 7px;
+}
+
+:is(
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs-row,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-stack,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-cta,
+	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction > .notice
+){
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead .authica-ui-page-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead__title-lock{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead__title-lock .dashicons{
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 18px;
+	color: var(--authica-ui-text-muted);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead__subtitle{
+	margin: 6px 0 0;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead__callout{
+	margin-top: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead__actions{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 15px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-back-button{
+	flex: 0 0 30px;
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs-row{
+	margin: 0 auto 16px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs{
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs-row{
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-bottom: 2px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs .authica-ui-tabs__item{
+	min-width: 0 !important;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tab-label--mobile{
+	display: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-stack{
+	display: grid;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-card,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-card .authica-ui-card__body{
+	overflow: visible;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-card__head{
+	display: grid;
+	gap: 6px;
+	margin-bottom: 20px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-card__head .authica-ui-card__title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-card__intro{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-form{
+	display: block;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field{
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	column-gap: 18px;
+	align-items: start;
+	margin-bottom: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field--toggle{
+	align-items: start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field__label{
+	display: block;
+	margin: 0;
+	padding-top: 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field--toggle .authica-ip-restriction-field__label{
+	padding-top: 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field__control{
+	min-width: 0;
+	max-width: 700px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field__control--wide{
+	width: 700px;
+	max-width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-policy-select{
+	flex: 0 0 300px !important;
+	width: 300px !important;
+	min-width: 300px !important;
+	max-width: 300px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-policy-select.authica-ui-control-shell{
+	display: block !important;
+	width: 300px !important;
+	min-width: 300px !important;
+	max-width: 300px !important;
+	flex: 0 0 300px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-policy-select .authica-ui-selectbox{
+	width: 100% !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field__control--wide .authica-ui-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field__control--wide .authica-ui-textbox{
+	width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-checklist{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-checklist__item{
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-checklist__text{
+	min-width: 0;
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field__help{
+	margin: 8px 0 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field__help--inline{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-toggle-row{
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-toggle{
+	display: inline-flex;
+	align-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-checkbox-grid{
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-checkbox-row{
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-checkbox-row .authica-ui-check-control__text{
+	position: static;
+	width: auto;
+	height: auto;
+	clip: auto;
+	clip-path: none;
+	overflow: visible;
+	margin: 0;
+	color: var(--authica-ui-text-body);
+	font-size: var(--authica-ui-type-body-size);
+	line-height: var(--authica-ui-type-body-line);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-currentip{
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-top: 8px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-currentip code,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-ipchip{
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border: 1px solid var(--authica-ui-control-border);
+	border-radius: 999px;
+	background: var(--authica-ui-control-bg);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-currentip-note{
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-statusline{
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-current-actions,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-actions{
+	display: flex;
+	justify-content: flex-start;
+	padding-top: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-save-button{
+	flex: 0 0 110px;
+	width: 110px !important;
+	min-width: 110px !important;
+	max-width: 110px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-table-shell{
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	overflow: hidden;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-toolbar{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 12px 0 0;
+	flex-wrap: wrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-toolbar--top{
+	margin: 0 0 12px;
+	justify-content: flex-start;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-toolbar__right{
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	flex-wrap: nowrap;
+	width: auto;
+	max-width: 100%;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-pagesize-wrap{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-pagesize-select{
+	min-width: 82px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-nav{
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-pageinfo{
+	min-width: 36px;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table{
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table thead th,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tbody td{
+	vertical-align: middle;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table th.authica-ipr-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td.authica-ipr-col-check{
+	width: 44px;
+	min-width: 44px;
+	max-width: 44px;
+	text-align: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table input[type="checkbox"]{
+	accent-color: var(--authica-ui-accent);
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table th.authica-ipr-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table td.authica-ipr-col-check{
+	width: 76px;
+	min-width: 76px;
+	max-width: 76px;
+	padding-left: 8px !important;
+	padding-right: 2px !important;
+	text-align: left;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-check{
+	display: inline-flex;
+	justify-content: flex-start;
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-check .authica-ui-check-control__switch{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table td[data-colname="IP / CIDR"],
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table th:not(.authica-ipr-col-check){
+	width: auto;
+	padding-left: 0 !important;
+	text-align: left;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-ipfield{
+	width: 100%;
+	gap: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-country-prefix{
+	min-width: auto;
+	height: auto;
+	padding: 0;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: var(--authica-ui-type-body-size, 13px) !important;
+	font-weight: var(--authica-ui-type-body-weight, 400) !important;
+	line-height: var(--authica-ui-type-body-line, 1.45) !important;
+	color: var(--authica-ui-text-body);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox-shell::before,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox-shell::after{
+	width: 100% !important;
+	max-width: none !important;
+	border: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox{
+	width: 100% !important;
+	max-width: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: var(--authica-ui-type-body-size, 13px) !important;
+	font-weight: var(--authica-ui-type-body-weight, 400) !important;
+	line-height: var(--authica-ui-type-body-line, 1.45) !important;
+	color: var(--authica-ui-text-body) !important;
+	-webkit-text-fill-color: var(--authica-ui-text-body) !important;
+	opacity: 1 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox-shell{
+	padding: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox:focus{
+	text-indent: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox::placeholder{
+	text-indent: 0 !important;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table th.authica-ipr-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table td.authica-ipr-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table th.authica-ipr-col-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table td.authica-ipr-col-check{
+	width: 76px;
+	min-width: 76px;
+	max-width: 76px;
+	padding-left: 8px !important;
+	padding-right: 2px !important;
+	text-align: left;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-check,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-check{
+	display: inline-flex;
+	justify-content: flex-start;
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-check .authica-ui-check-control__switch,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-check .authica-ui-check-control__switch{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table td[data-colname="IP / CIDR"],
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table th:nth-child(2),
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table td[data-colname="IP / CIDR"],
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table th:nth-child(2){
+	padding-left: 0 !important;
+	text-align: left;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-ipfield,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-ipfield{
+	width: 100%;
+	gap: 4px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-country-prefix,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-country-prefix{
+	min-width: auto;
+	height: auto;
+	padding: 0;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: var(--authica-ui-type-body-size, 13px) !important;
+	font-weight: var(--authica-ui-type-body-weight, 400) !important;
+	line-height: var(--authica-ui-type-body-line, 1.45) !important;
+	color: var(--authica-ui-text-body);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-textbox-shell::before,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-textbox-shell::after,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-textbox-shell::before,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-textbox-shell::after{
+	width: 100% !important;
+	max-width: none !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	box-shadow: none !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-textbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-textbox:focus,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-textbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-textbox:focus{
+	width: 100% !important;
+	max-width: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	font-family: inherit !important;
+	font-size: var(--authica-ui-type-body-size, 13px) !important;
+	font-weight: var(--authica-ui-type-body-weight, 400) !important;
+	line-height: var(--authica-ui-type-body-line, 1.45) !important;
+	color: var(--authica-ui-text-body) !important;
+	-webkit-text-fill-color: var(--authica-ui-text-body) !important;
+	opacity: 1 !important;
+	text-indent: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-table-textbox::placeholder,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-table-textbox::placeholder{
+	text-indent: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-ipfield{
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-ipfield .authica-ui-textbox-shell{
+	flex: 1 1 auto;
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-country-prefix{
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 30px;
+	padding: 0 8px;
+	border: 1px solid var(--authica-ui-control-border);
+	border-radius: 999px;
+	background: var(--authica-ui-control-bg);
+	font-size: 11px;
+	line-height: 1;
+	color: var(--authica-ui-text-muted);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-row--pad td{
+	color: transparent;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-hidden{
+	display: none !important;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr.authica-ipr-row--edit .authica-ipr-table-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr.authica-ipr-row--edit .authica-ipr-table-textbox-shell::before,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr.authica-ipr-row--edit .authica-ipr-table-textbox-shell::after,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr.authica-ipr-row--edit .authica-ipr-table-textbox{
+	border-radius: 0 !important;
+	clip-path: none !important;
+	-webkit-clip-path: none !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr.authica-ipr-row--edit .authica-ipr-table-textbox-shell{
+	height: auto !important;
+	min-height: 0 !important;
+	overflow: visible !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr.authica-ipr-row--edit .authica-ipr-table-textbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr.authica-ipr-row--edit .authica-ipr-table-textbox::placeholder{
+	line-height: var(--authica-ui-type-body-line, 1.45) !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-tip{
+	margin: 12px 0 12px 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-empty em{
+	color: var(--authica-ui-text-muted);
+	font-style: normal;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-cta{
+	display: flex;
+	justify-content: flex-start;
+	margin-top: 16px;
+}
+
+body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction > .notice{
+	margin-top: 0;
+	margin-bottom: 16px;
+}
+
+@media (max-width: 960px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-field{
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 8px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-checkbox-grid{
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 782px){
+	body.authica-admin-ui-page #wpcontent,
+	body.authica-admin-ui-page #wpfooter{
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction{
+		padding: 20px 10px 0 10px;
+	}
+
+	:is(
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs-row,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-stack,
+		.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-cta,
+		body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction > .notice
+	){
+		width: 100% !important;
+		max-width: none !important;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-pagehead{
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 12px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs-row{
+		width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tabs{
+		width: max-content;
+		max-width: none;
+	}
+
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tab-label--desktop{
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-tab-label--mobile{
+		display: inline;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-policy-select,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ip-restriction-policy-select.authica-ui-control-shell{
+		width: 100% !important;
+		min-width: 0 !important;
+		max-width: 100% !important;
+		flex: 1 1 100% !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-toolbar{
+		align-items: stretch;
+		justify-content: flex-start;
+		width: 100%;
+		flex-wrap: wrap;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-toolbar__right{
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 10px;
+		width: 100%;
+		flex-wrap: nowrap;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-pagesize-wrap,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-nav{
+		width: auto;
+		flex: 0 0 auto;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-pagesize-label{
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-nav{
+		flex-wrap: nowrap;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-nav > *{
+		flex: 0 0 auto;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-pageinfo{
+		flex: 0 0 auto;
+		min-width: auto;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table thead{
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tbody,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td{
+		display: block;
+		width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table tr{
+		border-bottom: 1px solid var(--authica-ui-control-border);
+		padding: 12px 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td{
+		padding: 8px 0 !important;
+		border: 0 !important;
+		background: transparent !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td.authica-ipr-col-check{
+		width: auto;
+		min-width: 0;
+		max-width: none;
+		padding-bottom: 4px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td:not(.authica-ipr-col-check)::before{
+		content: attr(data-colname);
+		display: block;
+		margin-bottom: 6px;
+		color: var(--authica-ui-text-muted);
+		font-size: var(--authica-ui-type-muted-size);
+		line-height: var(--authica-ui-type-muted-line);
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td:not(.authica-ipr-col-check):not([data-colname])::before{
+		content: '';
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table thead{
+		display: table-header-group;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table{
+		display: table;
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table thead{
+		display: table-header-group;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table tbody{
+		display: table-row-group;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table tr{
+		display: table-row;
+		border-bottom: 0;
+		padding: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table th,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table td{
+		display: table-cell;
+		width: auto;
+		vertical-align: middle;
+		border: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table tbody tr:nth-child(odd) td{
+		background: var(--authica-ui-primary) !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table tbody tr:nth-child(even) td{
+		background: var(--authica-ui-table-row-alt-bg) !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table td:not(.authica-ipr-col-check)::before{
+		content: none;
+		display: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table th.authica-ipr-col-check,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table td.authica-ipr-col-check{
+		width: 76px;
+		min-width: 76px;
+		max-width: 76px;
+		padding-left: 8px !important;
+		padding-right: 2px !important;
+		text-align: left;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table th:not(.authica-ipr-col-check),
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table td[data-colname="IP / CIDR"]{
+		width: calc(100% - 76px);
+		padding-left: 0 !important;
+		text-align: left !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table td[data-colname="IP / CIDR"]{
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-ipfield{
+		min-height: 44px;
+		align-items: center;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-country-prefix{
+		height: 30px;
+		line-height: 30px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox-shell{
+		display: flex !important;
+		align-items: center !important;
+		min-height: 30px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox{
+		height: 30px !important;
+		line-height: 30px !important;
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table){
+		display: block;
+		width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody{
+		display: block;
+		width: 100%;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody tr{
+		display: block !important;
+		width: 100%;
+		padding: 8px 0 0 !important;
+		border-top: 0 !important;
+		border-bottom: 0 !important;
+		height: auto !important;
+		min-height: 0 !important;
+		background: transparent !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody tr:nth-child(odd){
+		background: var(--authica-ui-primary) !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody tr:nth-child(even){
+		background: var(--authica-ui-table-row-alt-bg) !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td{
+		display: block !important;
+		width: 100% !important;
+		height: auto !important;
+		min-height: 0 !important;
+		padding: 6px 16px !important;
+		border: 0 !important;
+		background: transparent !important;
+		text-align: left !important;
+		vertical-align: top;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td.authica-ipr-col-check{
+		width: 76px !important;
+		min-width: 76px !important;
+		max-width: 76px !important;
+		padding: 14px 16px 4px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td:not(.authica-ipr-col-check){
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		align-content: start;
+		row-gap: 2px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td:not(.authica-ipr-col-check)::before{
+		content: attr(data-colname);
+		display: block;
+		margin: 0;
+		text-transform: uppercase;
+		color: var(--authica-admin-secondary);
+		opacity: .82;
+		font-size: var(--authica-ui-type-muted-size);
+		line-height: var(--authica-ui-type-muted-line);
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td[data-colname="IP / CIDR"]{
+		padding-top: 0 !important;
+		padding-right: 16px !important;
+		padding-bottom: 8px !important;
+		padding-left: 16px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td[data-colname="Source"],
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td[data-colname="Added on"]{
+		padding-top: 2px !important;
+		padding-bottom: 8px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody td[data-colname="Auto-expires"]{
+		padding-top: 2px !important;
+		padding-bottom: 24px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody .authica-ipr-ipfield{
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 4px;
+		width: 100%;
+		min-height: 0;
+		margin: 0;
+		text-align: left;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody .authica-ipr-table-textbox-shell{
+		display: flex !important;
+		align-items: flex-start !important;
+		justify-content: flex-start !important;
+		width: 100% !important;
+		height: auto !important;
+		min-height: 0 !important;
+		margin: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody .authica-ipr-country-prefix,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody .authica-ipr-table-textbox,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody .authica-ipr-table-textbox::placeholder{
+		font-size: var(--authica-ui-type-body-size, 13px) !important;
+		line-height: var(--authica-ui-type-body-line, 1.45) !important;
+		text-align: left !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody .authica-ipr-table-textbox{
+		height: auto !important;
+		min-height: 0 !important;
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction :is(#authica-deny-meta-table, #authica-stealth-table) tbody .authica-ipr-empty td{
+		padding: 14px 16px !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-table-textbox::placeholder{
+		line-height: 30px !important;
+	}
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-currentip__value{
+	display: inline;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	border-radius: 0;
+	font-size: inherit;
+	line-height: inherit;
+	color: var(--authica-ui-text-body);
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled .authica-ui-check-control__switch,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled .authica-ui-check-control__thumb{
+	cursor: not-allowed !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled .authica-ui-check-control__switch,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled .authica-ui-check-control__thumb{
+	pointer-events: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled{
+	opacity: 1 !important;
+	filter: none !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled input:not(:checked) + .authica-ui-check-control__switch .authica-ui-check-control__thumb::before{
+	opacity: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled input:not(:checked) + .authica-ui-check-control__switch .authica-ui-check-control__thumb::after{
+	opacity: .9 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled input:checked + .authica-ui-check-control__switch .authica-ui-check-control__thumb::before{
+	opacity: .9 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-check.authica-is-disabled input:checked + .authica-ui-check-control__switch .authica-ui-check-control__thumb::after{
+	opacity: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-textbox-shell--entry,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-textbox-shell--entry::before,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-textbox-shell--entry::after,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table .authica-ipr-table-textbox--entry{
+	border-radius: 0 !important;
+	clip-path: none !important;
+	-webkit-clip-path: none !important;
+}
+
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td.authica-ipr-col-check{
+	cursor: not-allowed !important;
+}
