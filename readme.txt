@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,12 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.1.0 =
+Released: 2026-04-10
+* Added Security Reports widget to the Dashboard with live donut charts [PRO].
+* Added 14-day free Pro trial for the Single Site plan.
+* General improvements and bug fixes.
 
 = 3.0.0 =
 Released: 2026-04-06

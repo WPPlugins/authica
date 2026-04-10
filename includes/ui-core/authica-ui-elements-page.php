@@ -237,8 +237,12 @@ if ( ! function_exists( 'authica_ui_elements_get_token_label' ) ) {
 
 if ( ! function_exists( 'authica_ui_elements_get_button_icon_class' ) ) {
 	function authica_ui_elements_get_button_icon_class( string $token_class ): string {
-		if ( in_array( $token_class, array( 'authica-ui-button-cta-46', 'authica-ui-button-cta-46-disabled' ), true ) ) {
+		if ( in_array( $token_class, array( 'authica-ui-button-cta-46', 'authica-ui-button-cta-46-disabled', 'authica-ui-button-cta-secondary-46', 'authica-ui-button-cta-secondary-46-disabled' ), true ) ) {
 			return 'dashicons dashicons-cart';
+		}
+
+		if ( in_array( $token_class, array( 'authica-ui-button-cta-trial-46', 'authica-ui-button-cta-trial-46-disabled', 'authica-ui-button-cta-trial-secondary-46', 'authica-ui-button-cta-trial-secondary-46-disabled' ), true ) ) {
+			return 'dashicons dashicons-controls-play';
 		}
 
 		return '';
@@ -247,7 +251,15 @@ if ( ! function_exists( 'authica_ui_elements_get_button_icon_class' ) ) {
 
 if ( ! function_exists( 'authica_ui_elements_get_button_href' ) ) {
 	function authica_ui_elements_get_button_href( string $token_class ): string {
-		if ( 'authica-ui-button-cta-46' === $token_class ) {
+		if ( in_array( $token_class, array( 'authica-ui-button-cta-46', 'authica-ui-button-cta-secondary-46' ), true ) ) {
+			return admin_url( 'admin.php?page=authica-pricing' );
+		}
+
+		if ( in_array( $token_class, array( 'authica-ui-button-cta-trial-46', 'authica-ui-button-cta-trial-secondary-46' ), true ) ) {
+			if ( function_exists( 'authica_ui_get_trial_url' ) ) {
+				return authica_ui_get_trial_url();
+			}
+
 			return admin_url( 'admin.php?page=authica-pricing' );
 		}
 
@@ -760,10 +772,22 @@ if ( ! function_exists( 'authica_ui_elements_render_theme_card' ) ) {
 							<div class="authica-ui-spec authica-ui-spec--compact">
 								<div class="authica-ui-spec__name">authica-ui-button-cta-46</div>
 								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-46' ); ?>
+								<div class="authica-ui-spec__name">authica-ui-button-cta-trial-46</div>
+								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-trial-46' ); ?>
+								<div class="authica-ui-spec__name">authica-ui-button-cta-secondary-46</div>
+								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-secondary-46' ); ?>
+								<div class="authica-ui-spec__name">authica-ui-button-cta-trial-secondary-46</div>
+								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-trial-secondary-46' ); ?>
 							</div>
 							<div class="authica-ui-spec authica-ui-spec--compact authica-ui-spec--name-muted">
 								<div class="authica-ui-spec__name">authica-ui-button-cta-46-disabled</div>
 								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-46-disabled', true ); ?>
+								<div class="authica-ui-spec__name">authica-ui-button-cta-trial-46-disabled</div>
+								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-trial-46-disabled', true ); ?>
+								<div class="authica-ui-spec__name">authica-ui-button-cta-secondary-46-disabled</div>
+								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-secondary-46-disabled', true ); ?>
+								<div class="authica-ui-spec__name">authica-ui-button-cta-trial-secondary-46-disabled</div>
+								<?php authica_ui_elements_render_button( 'authica-ui-button-cta-trial-secondary-46-disabled', true ); ?>
 							</div>
 						</div>
 					</div>

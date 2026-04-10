@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 3.0.0
+Version: 3.1.0
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -38,6 +38,11 @@ if ( !function_exists( 'authica_fs' ) ) {
                 'is_premium'       => false,
                 'has_addons'       => false,
                 'has_paid_plans'   => true,
+                'is_org_compliant' => true,
+                'trial'            => array(
+                    'days'               => 14,
+                    'is_require_payment' => false,
+                ),
                 'menu'             => array(
                     'slug'       => 'authica',
                     'first-path' => 'admin.php?page=authica',
@@ -45,7 +50,6 @@ if ( !function_exists( 'authica_fs' ) ) {
                     'support'    => false,
                 ),
                 'is_live'          => true,
-                'is_org_compliant' => true,
             ) );
         }
         return $authica_fs;
@@ -79,7 +83,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '3.0.0' );
+define( 'AUTHICA_VERSION', '3.1.0' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -2137,7 +2141,9 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         );
         if ( function_exists( 'authica_admin_ui_get_preset_palette_map' ) ) {
             wp_localize_script( 'authica-dashboard', 'AuthicaDashboardConfig', array(
-                'presets' => authica_admin_ui_get_preset_palette_map(),
+                'presets'          => authica_admin_ui_get_preset_palette_map(),
+                'ajaxUrl'          => admin_url( 'admin-ajax.php' ),
+                'widgetOrderNonce' => wp_create_nonce( 'authica_dashboard_widget_order' ),
             ) );
         }
     }
@@ -2450,6 +2456,94 @@ add_action( 'admin_menu', function () {
 if ( is_admin() ) {
     require_once plugin_dir_path( __FILE__ ) . 'includes/authica-dashboard.php';
 }
+if ( !function_exists( 'authica_should_show_start_trial_menu' ) ) {
+    function authica_should_show_start_trial_menu() : bool {
+        if ( !function_exists( 'authica_fs' ) ) {
+            return false;
+        }
+        $freemius = authica_fs();
+        if ( !is_object( $freemius ) ) {
+            return false;
+        }
+        if ( method_exists( $freemius, 'is_paying_or_trial' ) ) {
+            return !(bool) $freemius->is_paying_or_trial();
+        }
+        if ( method_exists( $freemius, 'can_use_premium_code' ) ) {
+            return !(bool) $freemius->can_use_premium_code();
+        }
+        return true;
+    }
+
+}
+if ( !function_exists( 'authica_get_start_trial_menu_url' ) ) {
+    function authica_get_start_trial_menu_url() : string {
+        if ( function_exists( 'authica_ui_get_trial_url' ) ) {
+            $trial_url = authica_ui_get_trial_url();
+            if ( is_string( $trial_url ) && '' !== trim( $trial_url ) ) {
+                return $trial_url;
+            }
+        }
+        return admin_url( 'admin.php?page=authica-pricing' );
+    }
+
+}
+if ( !function_exists( 'authica_start_trial_menu_redirect' ) ) {
+    function authica_start_trial_menu_redirect() : void {
+        if ( !current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'You do not have permission to access this page.', 'authica' ) );
+        }
+        wp_safe_redirect( authica_get_start_trial_menu_url() );
+        exit;
+    }
+
+}
+add_action( 'admin_menu', function () {
+    if ( !current_user_can( 'manage_options' ) || !authica_should_show_start_trial_menu() ) {
+        return;
+    }
+    add_submenu_page(
+        'authica',
+        __( 'Start Pro Trial', 'authica' ),
+        __( 'Start Pro Trial', 'authica' ),
+        'manage_options',
+        'authica-start-trial',
+        'authica_start_trial_menu_redirect'
+    );
+}, 15 );
+add_action( 'admin_menu', function () {
+    global $submenu;
+    if ( !authica_should_show_start_trial_menu() || empty( $submenu['authica'] ) || !is_array( $submenu['authica'] ) ) {
+        return;
+    }
+    $items = $submenu['authica'];
+    $dashboard = null;
+    $start_trial = null;
+    $others = array();
+    foreach ( $items as $item ) {
+        $slug = ( isset( $item[2] ) ? (string) $item[2] : '' );
+        if ( 'authica-dashboard' === $slug ) {
+            $dashboard = $item;
+            continue;
+        }
+        if ( 'authica-start-trial' === $slug ) {
+            $start_trial = $item;
+            continue;
+        }
+        $others[] = $item;
+    }
+    if ( null === $start_trial ) {
+        return;
+    }
+    $ordered = array();
+    if ( null !== $dashboard ) {
+        $ordered[] = $dashboard;
+    }
+    $ordered[] = $start_trial;
+    foreach ( $others as $item ) {
+        $ordered[] = $item;
+    }
+    $submenu['authica'] = array_values( $ordered );
+}, 999 );
 // Load Customizer (keeps the page REGISTERED so direct access works)
 add_action( 'admin_menu', function () {
     add_submenu_page(

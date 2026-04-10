@@ -475,8 +475,10 @@ if ( ! function_exists( 'authica_emergency_lockout_page' ) ) {
 				<?php endif; ?>
 			</div>
 
-			<div class="authica-emlock-cta authica-ui-elements-button-scope">
-				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-46', array( 'authica-emlock-cta__button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-cart"></span></span><span class="authica-ui-btn__label"><?php esc_html_e( 'Upgrade to Pro →', 'authica' ); ?></span></a>
+
+			<div class="authica-emlock-cta authica-ui-elements-button-scope authica-ui-cta-pair">
+				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-trial-46', array( 'authica-emlock-cta__button' ) ) ); ?>" href="<?php echo esc_url( authica_ui_get_trial_url() ); ?>"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-controls-play"></span></span><span class="authica-ui-btn__label"><?php echo esc_html( authica_ui_token_label( 'authica-ui-button-cta-trial-46' ) ); ?></span></a>
+				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-secondary-46', array( 'authica-emlock-cta__button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-cart"></span></span><span class="authica-ui-btn__label"><?php echo esc_html( authica_ui_token_label( 'authica-ui-button-cta-secondary-46' ) ); ?></span></a>
 			</div>
 		</div>
 		<?php

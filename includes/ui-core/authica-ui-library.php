@@ -50,6 +50,60 @@ if ( ! class_exists( 'Authica_UI_Dev_Library' ) ) {
 					'legacy_class' => 'authica-ui-btn-primary-disabled',
 					'base_classes' => array( 'authica-ui-btn' ),
 				),
+				'authica-ui-button-cta-secondary-46' => array(
+					'component'    => 'button',
+					'variant'      => 'secondary',
+					'size'         => '46',
+					'state'        => 'default',
+					'label'        => 'Upgrade to Pro →',
+					'legacy_class' => 'authica-ui-btn-secondary',
+					'base_classes' => array( 'authica-ui-btn' ),
+				),
+				'authica-ui-button-cta-secondary-46-disabled' => array(
+					'component'    => 'button',
+					'variant'      => 'secondary',
+					'size'         => '46',
+					'state'        => 'disabled',
+					'label'        => 'Upgrade to Pro →',
+					'legacy_class' => 'authica-ui-btn-secondary-disabled',
+					'base_classes' => array( 'authica-ui-btn' ),
+				),
+				'authica-ui-button-cta-trial-46' => array(
+					'component'    => 'button',
+					'variant'      => 'primary',
+					'size'         => '46',
+					'state'        => 'default',
+					'label'        => 'Start Pro Trial →',
+					'legacy_class' => 'authica-ui-btn-primary',
+					'base_classes' => array( 'authica-ui-btn' ),
+				),
+				'authica-ui-button-cta-trial-46-disabled' => array(
+					'component'    => 'button',
+					'variant'      => 'primary',
+					'size'         => '46',
+					'state'        => 'disabled',
+					'label'        => 'Start Pro Trial →',
+					'legacy_class' => 'authica-ui-btn-primary-disabled',
+					'base_classes' => array( 'authica-ui-btn' ),
+				),
+				'authica-ui-button-cta-trial-secondary-46' => array(
+					'component'    => 'button',
+					'variant'      => 'secondary',
+					'size'         => '46',
+					'state'        => 'default',
+					'label'        => 'Start Pro Trial →',
+					'legacy_class' => 'authica-ui-btn-secondary',
+					'base_classes' => array( 'authica-ui-btn' ),
+				),
+				'authica-ui-button-cta-trial-secondary-46-disabled' => array(
+					'component'    => 'button',
+					'variant'      => 'secondary',
+					'size'         => '46',
+					'state'        => 'disabled',
+					'label'        => 'Start Pro Trial →',
+					'legacy_class' => 'authica-ui-btn-secondary-disabled',
+					'base_classes' => array( 'authica-ui-btn' ),
+				),
 				'authica-ui-button-primary-46' => array(
 					'component'    => 'button',
 					'variant'      => 'primary',
@@ -814,5 +868,24 @@ if ( ! function_exists( 'authica_ui_token_label' ) ) {
 		}
 
 		return $token;
+	}
+}
+
+
+if ( ! function_exists( 'authica_ui_get_trial_url' ) ) {
+	function authica_ui_get_trial_url(): string {
+		return add_query_arg(
+			array(
+				'page'          => 'authica-pricing',
+				'billing_cycle' => 'annual',
+				'trial'         => 'true',
+				'checkout'      => 'true',
+				'plan_id'       => '35082',
+				'plan_name'     => 'single',
+				'pricing_id'    => '45679',
+				'currency'      => 'usd',
+			),
+			admin_url( 'admin.php' )
+		);
 	}
 }

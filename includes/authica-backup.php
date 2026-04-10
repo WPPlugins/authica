@@ -325,6 +325,8 @@ add_action(
 			'authica_digest_enabled',
 			'authica_digest_frequency',
 			'authica_digest_email',
+			'authica_dashboard_security_reports_widget',
+			'authica_dashboard_widget_order',
 
 			// Emergency Lockout (Pro).
 			'authica_emergency_lockout',
@@ -961,6 +963,11 @@ add_action(
 			'authica_digest_email' => static function( $v ) {
 				$v = sanitize_email( (string) $v );
 				return is_email( $v ) ? $v : '';
+			},
+			'authica_dashboard_security_reports_widget' => $sanitize_bool,
+			'authica_dashboard_widget_order' => static function( $v ) {
+				$v = sanitize_key( (string) $v );
+				return in_array( $v, array( 'reports_first', 'turnstile_first' ), true ) ? $v : 'reports_first';
 			},
 
 			// Emergency Lockout.

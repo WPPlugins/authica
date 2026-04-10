@@ -703,8 +703,19 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 				<?php elseif ( 'reports' === $tab ) : ?>
 					<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-saas-card--locked">
 						<div class="authica-logging-reporthead">
-							<h2 class="authica-saas-h2 authica-logging-reporttitle"><?php esc_html_e( 'Security Reports', 'authica' ); ?></h2>
-							<p class="description authica-saas-help authica-logging-sectionhelp"><?php esc_html_e( 'Authica can display country prefixes and improve GEO-aware features when your site is behind the Cloudflare proxy and the CF-IPCountry header is available.', 'authica' ); ?></p>
+							<div class="authica-logging-reporthead__top">
+								<div class="authica-logging-reporthead__copy">
+									<h2 class="authica-saas-h2 authica-logging-reporttitle"><?php esc_html_e( 'Security Reports', 'authica' ); ?></h2>
+									<p class="description authica-saas-help authica-logging-sectionhelp"><?php esc_html_e( 'Authica can display country prefixes and improve GEO-aware features when your site is behind the Cloudflare proxy and the CF-IPCountry header is available.', 'authica' ); ?></p>
+									<div class="authica-logging-widget-toggle-form authica-ui-elements-button-scope">
+										<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-checkbox-30-unchecked-disabled', array( 'authica-logging-widget-toggle', 'authica-is-disabled' ) ) ); ?>" data-authica-ui-token="authica-ui-checkbox-30-unchecked-disabled">
+											<input type="checkbox" class="authica-ui-check-control__input" value="1" disabled="disabled" aria-disabled="true" aria-label="<?php echo esc_attr__( 'Add widget to dashboard', 'authica' ); ?>" />
+											<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+											<span class="authica-ui-check-control__text"><?php esc_html_e( 'Add widget to dashboard', 'authica' ); ?></span>
+										</label>
+									</div>
+								</div>
+							</div>
 							<div class="authica-logging-reporthead__controls authica-ui-elements-button-scope"><form class="authica-logging-inline-form" action="#" method="get"><?php authica_ui_render_selectbox( array( 'current' => '7d', 'options' => array( '24h' => __( 'Last 24 hours', 'authica' ), '7d' => __( 'Last 7 days', 'authica' ), '30d' => __( 'Last 30 days', 'authica' ), 'all' => __( 'All time', 'authica' ) ), 'include_native_select' => true, 'disabled' => true, 'wrapper_classes' => array( 'authica-logging-selectbox', 'authica-logging-selectbox--reports' ), 'wrapper_data_attr' => 'data-authica-ui-dropdown-fixed', 'menu_id' => 'authica-logging-report-range-menu-demo' ) ); ?><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-logging-report-update' ) ) ); ?>" disabled="disabled"><span class="authica-ui-btn__label"><?php esc_html_e( 'Update', 'authica' ); ?></span></button></form></div>
 						</div>
 						<div class="authica-logging-grid">
@@ -723,45 +734,55 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 								<?php endforeach; ?>
 								</div>
 							</div>
-							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-logging-report-card authica-logging-report-card--scrollable authica-logging-report-card--severity">
 								<h3 class="authica-saas-h2"><?php esc_html_e( 'Severity Mix', 'authica' ); ?></h3>
+								<div class="authica-logging-report-card__body authica-logging-report-card__body--5">
 								<div class="authica-logging-bars">
 									<?php foreach ( $severity_rows as $bar_row ) : ?>
 										<div class="authica-logging-bar__row"><span><?php echo esc_html( $bar_row['label'] ); ?></span><div class="authica-logging-bar"><span data-width="<?php echo esc_attr( $bar_row['width'] ); ?>"></span></div><strong><?php echo esc_html( $bar_row['value'] ); ?></strong></div>
 									<?php endforeach; ?>
 									<div class="authica-logging-bar__row authica-logging-bar__row--total"><span><?php esc_html_e( 'Total', 'authica' ); ?></span><div class="authica-logging-bar"><span data-width="100"></span></div><strong><?php echo esc_html( $severity_total ); ?></strong></div>
 								</div>
+								</div>
 							</div>
-							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-logging-report-card authica-logging-report-card--scrollable">
 								<h3 class="authica-saas-h2"><?php esc_html_e( 'Top Event Types', 'authica' ); ?></h3>
+								<div class="authica-logging-report-card__body authica-logging-report-card__body--6">
 								<div class="authica-logging-bars">
 									<?php foreach ( $event_type_rows as $bar_row ) : ?>
 										<div class="authica-logging-bar__row"><span><?php echo esc_html( $bar_row['label'] ); ?></span><div class="authica-logging-bar"><span data-width="<?php echo esc_attr( $bar_row['width'] ); ?>"></span></div><strong><?php echo esc_html( $bar_row['value'] ); ?></strong></div>
 									<?php endforeach; ?>
 								</div>
+								</div>
 							</div>
-							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-logging-report-card authica-logging-report-card--scrollable">
 								<h3 class="authica-saas-h2"><?php esc_html_e( 'Top Countries', 'authica' ); ?></h3>
+								<div class="authica-logging-report-card__body authica-logging-report-card__body--6">
 								<div class="authica-logging-bars">
 									<?php foreach ( $country_rows as $bar_row ) : ?>
 										<div class="authica-logging-bar__row"><span><?php echo esc_html( $bar_row['label'] ); ?></span><div class="authica-logging-bar"><span data-width="<?php echo esc_attr( $bar_row['width'] ); ?>"></span></div><strong><?php echo esc_html( $bar_row['value'] ); ?></strong></div>
 									<?php endforeach; ?>
 								</div>
+								</div>
 							</div>
-							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-logging-report-card authica-logging-report-card--scrollable">
 								<h3 class="authica-saas-h2"><?php esc_html_e( 'Top IPs', 'authica' ); ?></h3>
+								<div class="authica-logging-report-card__body authica-logging-report-card__body--6">
 								<div class="authica-logging-bars">
 									<?php foreach ( $ip_rows as $bar_row ) : ?>
 										<div class="authica-logging-bar__row"><span><?php echo esc_html( $bar_row['label'] ); ?></span><div class="authica-logging-bar"><span data-width="<?php echo esc_attr( $bar_row['width'] ); ?>"></span></div><strong><?php echo esc_html( $bar_row['value'] ); ?></strong></div>
 									<?php endforeach; ?>
 								</div>
+								</div>
 							</div>
-							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel">
+							<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-logging-report-card authica-logging-report-card--scrollable">
 								<h3 class="authica-saas-h2"><?php esc_html_e( 'Most Targeted Usernames', 'authica' ); ?></h3>
+								<div class="authica-logging-report-card__body authica-logging-report-card__body--6">
 								<div class="authica-logging-bars">
 									<?php foreach ( $username_rows as $bar_row ) : ?>
 										<div class="authica-logging-bar__row"><span><?php echo esc_html( $bar_row['label'] ); ?></span><div class="authica-logging-bar"><span data-width="<?php echo esc_attr( $bar_row['width'] ); ?>"></span></div><strong><?php echo esc_html( $bar_row['value'] ); ?></strong></div>
 									<?php endforeach; ?>
+								</div>
 								</div>
 							</div>
 						</div>
@@ -784,8 +805,10 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 						<div class="authica-logging-actions authica-logging-export__actions authica-ui-elements-button-scope"><div class="authica-logging-actions__group"><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30-disabled', array( 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( 'Download CSV', 'authica' ); ?></span></button> <button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( 'Download JSON', 'authica' ); ?></span></button></div></div>
 					</div>
 				<?php endif; ?>
-				<div class="authica-logging-cta authica-ui-elements-button-scope">
-					<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-46', array( 'authica-logging-cta__button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>" draggable="false"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-cart"></span></span><span class="authica-ui-btn__label"><?php echo esc_html( authica_ui_token_label( 'authica-ui-button-cta-46' ) ); ?></span></a>
+
+				<div class="authica-logging-cta authica-ui-elements-button-scope authica-ui-cta-pair">
+					<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-trial-46', array( 'authica-logging-cta__button' ) ) ); ?>" href="<?php echo esc_url( authica_ui_get_trial_url() ); ?>" draggable="false"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-controls-play"></span></span><span class="authica-ui-btn__label"><?php echo esc_html( authica_ui_token_label( 'authica-ui-button-cta-trial-46' ) ); ?></span></a>
+					<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-cta-secondary-46', array( 'authica-logging-cta__button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-pricing' ) ); ?>" draggable="false"><span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-cart"></span></span><span class="authica-ui-btn__label"><?php echo esc_html( authica_ui_token_label( 'authica-ui-button-cta-secondary-46' ) ); ?></span></a>
 				</div>
 			</div>
 		</div>

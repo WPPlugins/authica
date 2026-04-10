@@ -171,7 +171,105 @@
 			shell.classList.add('authica-dashboard-ready');
 		}
 
+		function initWidgetOrderControls() {
+			var ajaxUrl = window.AuthicaDashboardConfig && window.AuthicaDashboardConfig.ajaxUrl ? window.AuthicaDashboardConfig.ajaxUrl : '';
+			var nonce = window.AuthicaDashboardConfig && window.AuthicaDashboardConfig.widgetOrderNonce ? window.AuthicaDashboardConfig.widgetOrderNonce : '';
+			var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-authica-dashboard-order-widget]'));
+
+			function getWidgets() {
+				return Array.prototype.slice.call(document.querySelectorAll('#authica-security-reports-widget, #authica-turnstile-analytics')).filter(function (widget) {
+					return widget && widget.parentNode;
+				});
+			}
+
+			function applyWidgetOrder(order) {
+				var widgets = getWidgets();
+				var reportsWidget = document.getElementById('authica-security-reports-widget');
+				var turnstileWidget = document.getElementById('authica-turnstile-analytics');
+				var referenceWidget = widgets.length ? widgets[0] : null;
+
+				if (!reportsWidget || !turnstileWidget || !referenceWidget || !referenceWidget.parentNode) {
+					return;
+				}
+
+				if (order === 'turnstile_first') {
+					referenceWidget.parentNode.insertBefore(turnstileWidget, reportsWidget);
+				} else {
+					referenceWidget.parentNode.insertBefore(reportsWidget, turnstileWidget);
+				}
+			}
+
+			function setButtonsDisabled(disabled) {
+				buttons.forEach(function (button) {
+					button.disabled = !!disabled;
+				});
+			}
+
+			if (!ajaxUrl || !nonce || buttons.length < 1 || getWidgets().length < 2) {
+				return;
+			}
+
+			buttons.forEach(function (button) {
+				if (button.dataset.authicaDashboardOrderBound === '1') {
+					return;
+				}
+
+				button.dataset.authicaDashboardOrderBound = '1';
+				button.addEventListener('click', function (event) {
+					var widget = button.getAttribute('data-authica-dashboard-order-widget') || '';
+					var direction = button.getAttribute('data-authica-dashboard-order-direction') || '';
+					var targetOrder = 'reports_first';
+					var body;
+
+					event.preventDefault();
+
+					if (!widget || !direction) {
+						return;
+					}
+
+					if (widget === 'turnstile') {
+						targetOrder = direction === 'up' ? 'turnstile_first' : 'reports_first';
+					} else {
+						targetOrder = direction === 'down' ? 'turnstile_first' : 'reports_first';
+					}
+
+					body = new window.URLSearchParams();
+					body.append('action', 'authica_dashboard_set_widget_order');
+					body.append('nonce', nonce);
+					body.append('order', targetOrder);
+
+					setButtonsDisabled(true);
+
+					window.fetch(ajaxUrl, {
+						method: 'POST',
+						headers: {
+							'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+						},
+						body: body.toString(),
+						credentials: 'same-origin'
+					}).then(function (response) {
+						if (!response.ok) {
+							throw new Error('Widget order save failed');
+						}
+
+						return response.json();
+					}).then(function (payload) {
+						if (!payload || !payload.success || !payload.data || !payload.data.order) {
+							throw new Error('Invalid widget order response');
+						}
+
+						applyWidgetOrder(payload.data.order);
+					}).catch(function () {
+						return null;
+					}).finally(function () {
+						setButtonsDisabled(false);
+					});
+				});
+			});
+		}
+
 		var fallbackShell = document.querySelector('.wrap.authica-saas-admin.authica-ui-scope.authica-dashboard-preload, .wrap.authica-saas-admin.authica-ui-scope.authica-dashboard-ready');
+		initWidgetOrderControls();
 		var form = document.querySelector('[data-authica-notes-form="1"]');
 		if (!form) {
 			revealDashboardShell(fallbackShell);
@@ -211,6 +309,412 @@
 		};
 		var dashboardReadyFired = false;
 		var dashboardPreviewBridges = root ? Array.prototype.slice.call(root.querySelectorAll('[data-authica-dashboard-preview-bridge]')) : [];
+
+		function initSecurityReportsLoadAnimation() {
+			var widget = root ? root.querySelector('#authica-security-reports-widget') : document.getElementById('authica-security-reports-widget');
+			var analyticsWidget = root ? root.querySelector('#authica-turnstile-analytics') : document.getElementById('authica-turnstile-analytics');
+			var donutNodes;
+			var countNodes;
+			var formatter;
+			var animationStarted = false;
+
+			if (!widget || widget.dataset.authicaReportsAnimationBound === '1') {
+				return;
+			}
+
+			widget.dataset.authicaReportsAnimationBound = '1';
+			donutNodes = Array.prototype.slice.call(widget.querySelectorAll('.authica-dashboard-report-donut[data-authica-report-slices]'));
+			countNodes = Array.prototype.slice.call(widget.querySelectorAll('[data-authica-count-target]'));
+			formatter = (typeof window.Intl !== 'undefined' && typeof window.Intl.NumberFormat === 'function')
+				? new window.Intl.NumberFormat(document.documentElement && document.documentElement.lang ? document.documentElement.lang : undefined)
+				: null;
+
+			function formatNumber(value) {
+				if (formatter) {
+					return formatter.format(value);
+				}
+
+				return String(value);
+			}
+
+			function parseSlices(node) {
+				var raw = node.getAttribute('data-authica-report-slices') || '[]';
+				var parsed;
+
+				if (node.authicaReportSlices) {
+					return node.authicaReportSlices;
+				}
+
+				try {
+					parsed = JSON.parse(raw);
+				} catch (error) {
+					parsed = [];
+				}
+
+				node.authicaReportSlices = Array.isArray(parsed) ? parsed.map(function (entry) {
+					var start = Number(entry && entry.start);
+					var end = Number(entry && entry.end);
+					var count = parseInt(entry && entry.count ? entry.count : '0', 10);
+
+					if (!window.Number.isFinite(start)) {
+						start = 0;
+					}
+
+					if (!window.Number.isFinite(end)) {
+						end = start;
+					}
+
+					if (!window.Number.isFinite(count) || count < 0) {
+						count = 0;
+					}
+
+					return {
+						color: String(entry && entry.color ? entry.color : '').trim(),
+						label: String(entry && entry.label ? entry.label : '').trim(),
+						count: count,
+						start: Math.max(0, Math.min(100, start)),
+						end: Math.max(0, Math.min(100, end))
+					};
+				}).filter(function (entry) {
+					return entry.color && entry.end > entry.start;
+				}) : [];
+
+				return node.authicaReportSlices;
+			}
+
+			function buildGradient(slices, progress, emptyColor) {
+				var revealEnd = Math.max(0, Math.min(100, (Number(progress) || 0) * 100));
+				var parts = [];
+
+				slices.forEach(function (slice) {
+					var visibleEnd = Math.min(slice.end, revealEnd);
+
+					if (visibleEnd > slice.start) {
+						parts.push(slice.color + ' ' + slice.start.toFixed(4) + '% ' + visibleEnd.toFixed(4) + '%');
+					}
+				});
+
+				if (revealEnd < 100) {
+					parts.push(emptyColor + ' ' + revealEnd.toFixed(4) + '% 100%');
+				}
+
+				if (!parts.length) {
+					return 'conic-gradient(' + emptyColor + ' 0 100%)';
+				}
+
+				return 'conic-gradient(' + parts.join(', ') + ')';
+			}
+
+			function replaceColorAlpha(color, alpha) {
+				var match;
+
+				if (!color) {
+					return color;
+				}
+
+				match = color.match(/^rgba?\(([^)]+)\)$/i);
+
+				if (!match) {
+					return color;
+				}
+
+				return 'rgba(' + match[1].split(',').slice(0, 3).join(',').trim() + ', ' + String(alpha) + ')';
+			}
+
+			function buildHoverGradient(slices, activeIndex, emptyColor) {
+				var parts = [];
+
+				slices.forEach(function (slice, index) {
+					var alpha = index === activeIndex ? 0.82 : 0.22;
+					var color = replaceColorAlpha(slice.color, alpha);
+
+					parts.push(color + ' ' + slice.start.toFixed(4) + '% ' + slice.end.toFixed(4) + '%');
+				});
+
+				if (!parts.length) {
+					return 'conic-gradient(' + emptyColor + ' 0 100%)';
+				}
+
+				return 'conic-gradient(' + parts.join(', ') + ')';
+			}
+
+			function getDonutGeometry(node) {
+				var rect = node.getBoundingClientRect();
+				var computed = window.getComputedStyle(node);
+				var ringWidth = parseFloat(computed.getPropertyValue('--authica-dashboard-report-ring-width')) || 22;
+				var outerRadius = rect.width / 2;
+				var innerRadius = Math.max(0, outerRadius - ringWidth);
+
+				return {
+					rect: rect,
+					outerRadius: outerRadius,
+					innerRadius: innerRadius,
+					centerX: rect.left + outerRadius,
+					centerY: rect.top + outerRadius
+				};
+			}
+
+			function getSliceAtPoint(node, clientX, clientY) {
+				var geometry = getDonutGeometry(node);
+				var deltaX = clientX - geometry.centerX;
+				var deltaY = clientY - geometry.centerY;
+				var distance = Math.sqrt((deltaX * deltaX) + (deltaY * deltaY));
+				var angle;
+				var percent;
+				var slices = parseSlices(node);
+				var match = null;
+
+				if (distance < geometry.innerRadius || distance > geometry.outerRadius) {
+					return null;
+				}
+
+				angle = ((Math.atan2(deltaY, deltaX) * 180 / Math.PI) + 450) % 360;
+				percent = (angle / 360) * 100;
+
+				slices.some(function (slice, index) {
+					var end = slice.end;
+
+					if (index === slices.length - 1 && end >= 99.999) {
+						end = 100;
+					}
+
+					if (percent >= slice.start && percent <= end) {
+						match = {
+							index: index,
+							slice: slice,
+							geometry: geometry
+						};
+						return true;
+					}
+
+					return false;
+				});
+
+				return match;
+			}
+
+			function ensureTooltip(panelBody) {
+				var tooltip = panelBody.querySelector('.authica-dashboard-report-tooltip');
+
+				if (tooltip) {
+					return tooltip;
+				}
+
+				tooltip = document.createElement('div');
+				tooltip.className = 'authica-dashboard-report-tooltip';
+				tooltip.innerHTML = '<span class="authica-dashboard-report-tooltip__title"></span><span class="authica-dashboard-report-tooltip__row"><span class="authica-dashboard-report-tooltip__swatch" aria-hidden="true"></span><span class="authica-dashboard-report-tooltip__label"></span><span class="authica-dashboard-report-tooltip__count"></span></span>';
+				panelBody.appendChild(tooltip);
+
+				return tooltip;
+			}
+
+			function hideDonutHover(node) {
+				var panelBody = node.closest('.authica-dashboard-reports-panel__body');
+				var tooltip = panelBody ? panelBody.querySelector('.authica-dashboard-report-tooltip') : null;
+				var emptyColor = window.getComputedStyle(node).getPropertyValue('--authica-dashboard-report-empty').trim() || 'rgba(15, 23, 42, 0.14)';
+
+				node.classList.remove('authica-dashboard-report-donut--is-hovering');
+				node.style.setProperty('--authica-dashboard-report-fill', buildGradient(parseSlices(node), Number(node.style.getPropertyValue('--authica-dashboard-report-progress') || 1), emptyColor));
+				node.removeAttribute('data-authica-report-active-index');
+
+				if (tooltip) {
+					tooltip.classList.remove('authica-is-visible');
+				}
+			}
+
+			function showDonutHover(node, match, clientX, clientY) {
+				var panelBody = node.closest('.authica-dashboard-reports-panel__body');
+				var tooltip;
+				var tooltipRect;
+				var bodyRect;
+				var emptyColor = window.getComputedStyle(node).getPropertyValue('--authica-dashboard-report-empty').trim() || 'rgba(15, 23, 42, 0.14)';
+				var titleNode;
+				var labelNode;
+				var countNode;
+				var swatchNode;
+				var panelTitleNode;
+				var tooltipTitle;
+
+				if (!panelBody || !match || !match.slice) {
+					hideDonutHover(node);
+					return;
+				}
+
+				tooltip = ensureTooltip(panelBody);
+				titleNode = tooltip.querySelector('.authica-dashboard-report-tooltip__title');
+				labelNode = tooltip.querySelector('.authica-dashboard-report-tooltip__label');
+				countNode = tooltip.querySelector('.authica-dashboard-report-tooltip__count');
+				swatchNode = tooltip.querySelector('.authica-dashboard-report-tooltip__swatch');
+				panelTitleNode = panelBody.parentNode ? panelBody.parentNode.querySelector('.authica-dashboard-reports-panel__title') : null;
+				tooltipTitle = panelTitleNode ? String(panelTitleNode.textContent || '').trim() : '';
+
+				if (titleNode) {
+					titleNode.textContent = tooltipTitle || (match.slice.label || '');
+				}
+
+				if (labelNode) {
+					labelNode.textContent = match.slice.label || '';
+				}
+
+				if (countNode) {
+					countNode.textContent = formatNumber(match.slice.count || 0);
+				}
+
+				if (swatchNode) {
+					swatchNode.style.setProperty('--authica-dashboard-report-tooltip-color', replaceColorAlpha(match.slice.color, 0.82));
+				}
+
+				node.classList.add('authica-dashboard-report-donut--is-hovering');
+				node.style.setProperty('--authica-dashboard-report-fill', buildHoverGradient(parseSlices(node), match.index, emptyColor));
+				node.setAttribute('data-authica-report-active-index', String(match.index));
+
+				tooltip.classList.add('authica-is-visible');
+				bodyRect = panelBody.getBoundingClientRect();
+				tooltip.style.left = (clientX - bodyRect.left) + 'px';
+				tooltip.style.top = (clientY - bodyRect.top) + 'px';
+
+				tooltipRect = tooltip.getBoundingClientRect();
+				if (tooltipRect.left < bodyRect.left + 8) {
+					tooltip.style.left = (8 + (tooltipRect.width / 2)) + 'px';
+				} else if (tooltipRect.right > bodyRect.right - 8) {
+					tooltip.style.left = ((bodyRect.width - 8) - (tooltipRect.width / 2)) + 'px';
+				}
+			}
+
+			function bindDonutHover(node) {
+				if (!node || node.dataset.authicaReportHoverBound === '1') {
+					return;
+				}
+
+				node.dataset.authicaReportHoverBound = '1';
+				node.classList.add('authica-dashboard-report-donut--interactive');
+
+				node.addEventListener('mousemove', function (event) {
+					var match = getSliceAtPoint(node, event.clientX, event.clientY);
+
+					if (!match) {
+						hideDonutHover(node);
+						return;
+					}
+
+					showDonutHover(node, match, event.clientX, event.clientY);
+				});
+
+				node.addEventListener('mouseleave', function () {
+					hideDonutHover(node);
+				});
+
+				node.addEventListener('blur', function () {
+					hideDonutHover(node);
+				});
+			}
+
+			function applyDonutProgress(progress) {
+				donutNodes.forEach(function (node) {
+					var computed = window.getComputedStyle(node);
+					var emptyColor = computed.getPropertyValue('--authica-dashboard-report-empty').trim() || 'rgba(15, 23, 42, 0.14)';
+					var slices = parseSlices(node);
+
+					node.style.setProperty('--authica-dashboard-report-fill', buildGradient(slices, progress, emptyColor));
+					node.style.setProperty('--authica-dashboard-report-progress', String(Math.max(0, Math.min(1, Number(progress) || 0))));
+				});
+			}
+
+			function prepareInitialState() {
+				applyDonutProgress(0);
+
+				donutNodes.forEach(function (node) {
+					bindDonutHover(node);
+				});
+
+				countNodes.forEach(function (node) {
+					var prefix = node.getAttribute('data-authica-count-prefix') || '';
+					var suffix = node.getAttribute('data-authica-count-suffix') || '';
+
+					node.textContent = prefix + '0' + suffix;
+				});
+			}
+
+				function playAnimation(startTimestamp) {
+					var startTime = window.Number.isFinite(Number(startTimestamp)) ? Number(startTimestamp) : null;
+					var duration = 1200;
+
+					if (animationStarted) {
+						return;
+					}
+
+					function easeOutQuart(progress) {
+						return 1 - Math.pow(1 - progress, 4);
+					}
+
+					animationStarted = true;
+					widget.classList.add('authica-dashboard-reports-widget--animating');
+
+					function tick(timestamp) {
+						var progress;
+						var eased;
+
+						if (startTime === null) {
+							startTime = timestamp;
+						}
+
+						progress = Math.min(1, Math.max(0, (timestamp - startTime) / duration));
+						eased = easeOutQuart(progress);
+
+						applyDonutProgress(eased);
+
+						countNodes.forEach(function (node) {
+						var target = parseInt(node.getAttribute('data-authica-count-target') || '0', 10);
+						var prefix = node.getAttribute('data-authica-count-prefix') || '';
+						var suffix = node.getAttribute('data-authica-count-suffix') || '';
+						var value;
+
+						if (!window.Number.isFinite(target) || target < 0) {
+							target = 0;
+						}
+
+						value = progress >= 1 ? target : Math.round(target * eased);
+						node.textContent = prefix + formatNumber(value) + suffix;
+					});
+
+						if (progress < 1) {
+							window.requestAnimationFrame(tick);
+							return;
+						}
+
+						widget.classList.remove('authica-dashboard-reports-widget--animating');
+					}
+
+					if (typeof window.performance !== 'undefined' && typeof window.performance.now === 'function') {
+						tick(window.performance.now());
+					} else {
+						window.requestAnimationFrame(tick);
+					}
+				}
+
+			prepareInitialState();
+
+			if (analyticsWidget) {
+				document.addEventListener('authica:turnstile-analytics-animation-start', function (event) {
+					var detail = event && event.detail ? event.detail : null;
+					playAnimation(detail && window.Number.isFinite(Number(detail.startTime)) ? Number(detail.startTime) : null);
+				}, { once: true });
+
+				if (root && root.classList.contains('authica-dashboard-preload')) {
+					return;
+				}
+			}
+
+			if (root && root.classList.contains('authica-dashboard-preload')) {
+				document.addEventListener('authica:dashboard-animate', function (event) {
+					var detail = event && event.detail ? event.detail : null;
+					playAnimation(detail && window.Number.isFinite(Number(detail.startTime)) ? Number(detail.startTime) : null);
+				}, { once: true });
+				return;
+			}
+
+			window.requestAnimationFrame(playAnimation);
+		}
 
 		function syncDashboardPreviewMode(mode) {
 			var safeMode = mode === 'dark' ? 'dark' : 'light';
@@ -467,6 +971,14 @@
 
 			if (typeof window.CustomEvent === 'function') {
 				document.dispatchEvent(new window.CustomEvent('authica:dashboard-ready'));
+				window.requestAnimationFrame(function (timestamp) {
+					document.dispatchEvent(new window.CustomEvent('authica:dashboard-animate', {
+						detail: {
+							startTime: timestamp,
+							duration: 1200
+						}
+					}));
+				});
 			}
 		}
 
@@ -849,6 +1361,7 @@
 		renderActive(initialActive);
 		bindDashboardSelectboxSync();
 		syncDashboardTokenControls();
+		initSecurityReportsLoadAnimation();
 
 		(function initDashboardRevealGate() {
 			var analyticsWidget = root ? root.querySelector('#authica-turnstile-analytics') : null;

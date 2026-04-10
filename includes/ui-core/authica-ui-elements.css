@@ -634,6 +634,31 @@ body.authica-admin-ui-mode-light .wrap.authica-saas-admin.authica-ui-scope .auth
 	color: var(--authica-ui-control-text-muted) !important;
 }
 
+
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair{
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	flex-wrap: wrap;
+	column-gap: 14px;
+	row-gap: 12px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > .authica-ui-btn,
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > a.authica-ui-btn,
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > button.authica-ui-btn{
+	flex: 0 0 auto;
+	margin: 0 !important;
+}
+
+@media (max-width: 782px){
+	.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > .authica-ui-btn,
+	.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > a.authica-ui-btn,
+	.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > button.authica-ui-btn{
+		width: 100%;
+	}
+}
+
 .wrap.authica-saas-admin.authica-ui-scope .authica-ui-btn.authica-ui-btn-secondary,
 .wrap.authica-saas-admin.authica-ui-scope .authica-ui-btn.authica-ui-btn-secondary30{
 	background: var(--authica-ui-control-bg) !important;
