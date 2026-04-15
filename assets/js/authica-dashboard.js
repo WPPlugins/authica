@@ -177,26 +177,73 @@
 			var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-authica-dashboard-order-widget]'));
 
 			function getWidgets() {
-				return Array.prototype.slice.call(document.querySelectorAll('#authica-security-reports-widget, #authica-turnstile-analytics')).filter(function (widget) {
+				return Array.prototype.slice.call(document.querySelectorAll('[data-authica-dashboard-widget]')).filter(function (widget) {
 					return widget && widget.parentNode;
 				});
 			}
 
-			function applyWidgetOrder(order) {
+			function syncButtonState() {
 				var widgets = getWidgets();
-				var reportsWidget = document.getElementById('authica-security-reports-widget');
-				var turnstileWidget = document.getElementById('authica-turnstile-analytics');
-				var referenceWidget = widgets.length ? widgets[0] : null;
 
-				if (!reportsWidget || !turnstileWidget || !referenceWidget || !referenceWidget.parentNode) {
-					return;
-				}
+				buttons.forEach(function (button) {
+					var widgetKey = button.getAttribute('data-authica-dashboard-order-widget') || '';
+					var direction = button.getAttribute('data-authica-dashboard-order-direction') || '';
+					var widgetIndex = -1;
 
-				if (order === 'turnstile_first') {
-					referenceWidget.parentNode.insertBefore(turnstileWidget, reportsWidget);
-				} else {
-					referenceWidget.parentNode.insertBefore(reportsWidget, turnstileWidget);
-				}
+					widgets.forEach(function (widget, index) {
+						if (widget.getAttribute('data-authica-dashboard-widget') === widgetKey) {
+							widgetIndex = index;
+						}
+					});
+
+					if (widgetIndex === -1 || widgets.length < 2) {
+						button.disabled = true;
+						return;
+					}
+
+					if (direction === 'up') {
+						button.disabled = widgetIndex === 0;
+					} else {
+						button.disabled = widgetIndex === (widgets.length - 1);
+					}
+				});
+			}
+
+			function currentOrder() {
+				return getWidgets().map(function (widget) {
+					return widget.getAttribute('data-authica-dashboard-widget') || '';
+				}).filter(function (value) {
+					return !!value;
+				});
+			}
+
+			function persistOrder(order) {
+				var body = new window.URLSearchParams();
+
+				body.append('action', 'authica_dashboard_set_widget_order');
+				body.append('nonce', nonce);
+				body.append('order', order.join(','));
+
+				return window.fetch(ajaxUrl, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+					},
+					body: body.toString(),
+					credentials: 'same-origin'
+				}).then(function (response) {
+					if (!response.ok) {
+						throw new Error('Widget order save failed');
+					}
+
+					return response.json();
+				}).then(function (payload) {
+					if (!payload || !payload.success) {
+						throw new Error('Invalid widget order response');
+					}
+
+					return payload;
+				});
 			}
 
 			function setButtonsDisabled(disabled) {
@@ -206,6 +253,7 @@
 			}
 
 			if (!ajaxUrl || !nonce || buttons.length < 1 || getWidgets().length < 2) {
+				syncButtonState();
 				return;
 			}
 
@@ -216,58 +264,75 @@
 
 				button.dataset.authicaDashboardOrderBound = '1';
 				button.addEventListener('click', function (event) {
-					var widget = button.getAttribute('data-authica-dashboard-order-widget') || '';
+					var widgetKey = button.getAttribute('data-authica-dashboard-order-widget') || '';
 					var direction = button.getAttribute('data-authica-dashboard-order-direction') || '';
-					var targetOrder = 'reports_first';
-					var body;
+					var widgets = getWidgets();
+					var widgetNode = null;
+					var widgetIndex = -1;
+					var targetIndex = -1;
+					var referenceNode = null;
+					var parentNode = null;
+					var previousOrder;
 
 					event.preventDefault();
 
-					if (!widget || !direction) {
+					if (!widgetKey || !direction || widgets.length < 2) {
 						return;
 					}
 
-					if (widget === 'turnstile') {
-						targetOrder = direction === 'up' ? 'turnstile_first' : 'reports_first';
-					} else {
-						targetOrder = direction === 'down' ? 'turnstile_first' : 'reports_first';
+					widgets.forEach(function (widget, index) {
+						if (widget.getAttribute('data-authica-dashboard-widget') === widgetKey) {
+							widgetNode = widget;
+							widgetIndex = index;
+						}
+					});
+
+					if (!widgetNode || widgetIndex === -1) {
+						return;
 					}
 
-					body = new window.URLSearchParams();
-					body.append('action', 'authica_dashboard_set_widget_order');
-					body.append('nonce', nonce);
-					body.append('order', targetOrder);
+					targetIndex = direction === 'up' ? widgetIndex - 1 : widgetIndex + 1;
+					if (targetIndex < 0 || targetIndex >= widgets.length) {
+						return;
+					}
 
+					parentNode = widgetNode.parentNode;
+					if (!parentNode) {
+						return;
+					}
+
+					previousOrder = currentOrder();
+
+					if (direction === 'up') {
+						referenceNode = widgets[targetIndex];
+						parentNode.insertBefore(widgetNode, referenceNode);
+					} else {
+						referenceNode = widgets[targetIndex].nextSibling;
+						parentNode.insertBefore(widgetNode, referenceNode);
+					}
+
+					syncButtonState();
 					setButtonsDisabled(true);
 
-					window.fetch(ajaxUrl, {
-						method: 'POST',
-						headers: {
-							'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
-						},
-						body: body.toString(),
-						credentials: 'same-origin'
-					}).then(function (response) {
-						if (!response.ok) {
-							throw new Error('Widget order save failed');
-						}
-
-						return response.json();
-					}).then(function (payload) {
-						if (!payload || !payload.success || !payload.data || !payload.data.order) {
-							throw new Error('Invalid widget order response');
-						}
-
-						applyWidgetOrder(payload.data.order);
-					}).catch(function () {
+					persistOrder(currentOrder()).catch(function () {
+						previousOrder.forEach(function (key) {
+							var widget = document.querySelector('[data-authica-dashboard-widget="' + key + '"]');
+							if (!widget || !parentNode) {
+								return;
+							}
+							parentNode.appendChild(widget);
+						});
+						syncButtonState();
 						return null;
 					}).finally(function () {
 						setButtonsDisabled(false);
+						syncButtonState();
 					});
 				});
 			});
-		}
 
+			syncButtonState();
+		}
 		var fallbackShell = document.querySelector('.wrap.authica-saas-admin.authica-ui-scope.authica-dashboard-preload, .wrap.authica-saas-admin.authica-ui-scope.authica-dashboard-ready');
 		initWidgetOrderControls();
 		var form = document.querySelector('[data-authica-notes-form="1"]');

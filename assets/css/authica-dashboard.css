@@ -1109,11 +1109,11 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 }
 
 .wrap.authica-saas-admin .authica-dashboard-widget-order-step--up .authica-dashboard-widget-order-icon{
-	transform: translateY(3px);
+	transform: translateY(2px);
 }
 
 .wrap.authica-saas-admin .authica-dashboard-widget-order-step--down .authica-dashboard-widget-order-icon{
-	transform: translateY(-3px);
+	transform: translateY(-2px);
 }
 
 .wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__grid{
@@ -1656,7 +1656,365 @@ body.authica-admin-ui-page #wpfooter{
 	color-scheme: inherit;
 }
 
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget{
+	margin-top: 8px;
+	height: auto;
+	min-height: 0;
+	border: 0 !important;
+	border-radius: var(--authica-admin-radius-tl) var(--authica-admin-radius-tr) var(--authica-admin-radius-br) var(--authica-admin-radius-bl) !important;
+	background: var(--authica-admin-primary) !important;
+	box-shadow: none !important;
+	color: var(--authica-ui-text-body);
+	overflow: hidden;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__inner{
+	padding: 0 !important;
+	margin: 0;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__head{
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 14px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__copy{
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__title{
+	margin: 0;
+	color: var(--authica-admin-secondary);
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__desc{
+	margin: 4px 0 0;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__link{
+	margin-left: 0;
+	align-self: flex-start;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-shell.authica-ui-table-shell{
+	overflow: hidden;
+	border: 1px solid var(--authica-ui-control-border) !important;
+	border-radius: var(--authica-admin-radius-tl) var(--authica-admin-radius-tr) var(--authica-admin-radius-br) var(--authica-admin-radius-bl) !important;
+	background: var(--authica-ui-control-bg) !important;
+	box-shadow: none !important;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-wrap{
+	max-block-size: 398px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--authica-ui-accent) 88%, white 12%) transparent;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-wrap::-webkit-scrollbar{
+	width: 9px;
+	height: 9px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-wrap::-webkit-scrollbar-track{
+	background: transparent;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-wrap::-webkit-scrollbar-thumb{
+	background: color-mix(in srgb, var(--authica-ui-accent) 88%, white 12%);
+	border-radius: 999px;
+	border: 2px solid transparent;
+	background-clip: padding-box;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-wrap::-webkit-scrollbar-thumb:hover{
+	background: color-mix(in srgb, var(--authica-ui-accent) 94%, white 6%);
+	background-clip: padding-box;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table{
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	table-layout: fixed;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th{
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	white-space: nowrap;
+	background: var(--authica-ui-table-head-bg) !important;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:first-child{
+	border-top-left-radius: var(--authica-admin-radius-tl);
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:last-child{
+	border-top-right-radius: var(--authica-admin-radius-tr);
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-col--date{
+	width: 110px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-col--severity{
+	width: 102px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-col--event{
+	width: 116px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-col--context{
+	width: 100px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-col--user{
+	width: 116px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-col--ip{
+	width: 146px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-col--actions{
+	width: 100px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:nth-child(1),
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(1){
+	width: 110px;
+	max-width: 110px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:nth-child(2),
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(2){
+	width: 102px;
+	max-width: 102px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:nth-child(3),
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(3){
+	width: 116px;
+	max-width: 116px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:nth-child(4),
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(4){
+	width: 100px;
+	max-width: 100px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:nth-child(5),
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(5){
+	width: 116px;
+	max-width: 116px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:nth-child(6),
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(6){
+	width: 146px;
+	max-width: 146px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th:nth-child(8),
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(8){
+	width: 100px;
+	max-width: 100px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead th,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td{
+	width: auto;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td{
+	height: auto;
+	min-height: 0;
+	padding: 10px 12px;
+	vertical-align: middle;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .authica-dashboard-activity-inline-form,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .button,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .authica-ui-btn,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .authica-dashboard-activity-muted{
+	width: auto;
+	max-width: 100%;
+	justify-content: flex-start;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .authica-dashboard-activity-inline-form{
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .button,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .authica-ui-btn,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--actions .authica-dashboard-activity-muted{
+	display: inline-flex;
+	align-items: center;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-muted{
+	color: var(--authica-ui-muted);
+	font-size: var(--authica-ui-type-body-size, 13px);
+	line-height: var(--authica-ui-type-body-line, 1.45);
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell{
+	min-width: 0;
+	font-size: var(--authica-ui-type-body-size);
+	line-height: var(--authica-ui-type-body-line);
+	font-weight: var(--authica-ui-type-body-weight);
+	color: var(--authica-ui-text-body);
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell__line{
+	display: block;
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell__line + .authica-dashboard-activity-cell__line{
+	margin-top: 2px;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--ip,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--ip .authica-dashboard-activity-cell__line{
+	white-space: normal;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell__line--meta{
+	opacity: .92;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--event,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--context,
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-cell--details{
+	white-space: normal;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-event-label{
+	display: inline-block;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-action{
+	display: inline-flex;
+	align-items: center;
+	min-height: 30px;
+	color: var(--authica-ui-text-body);
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__empty-state{
+	padding: 14px 0 0;
+}
+
+.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__empty{
+	margin: 0;
+}
+
+@media (max-width: 1300px){
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-shell.authica-ui-table-shell{
+		overflow: hidden;
+		border-bottom-left-radius: var(--authica-admin-radius-bl) !important;
+		border-bottom-right-radius: var(--authica-admin-radius-br) !important;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table-wrap{
+		max-block-size: 560px;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table thead{
+		display: none;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tr,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table td{
+		display: block;
+		width: 100% !important;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody tr{
+		padding: 14px 14px 12px;
+		border-bottom: 0;
+		background: transparent !important;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody tr:nth-child(odd){
+		background: var(--authica-ui-table-row-bg) !important;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody tr:nth-child(even){
+		background: var(--authica-ui-table-row-alt-bg) !important;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td{
+	height: auto !important;
+	min-height: 0 !important;
+		padding: 0 0 10px !important;
+		border: 0 !important;
+		background: transparent !important;
+		min-width: 0 !important;
+		white-space: normal;
+		text-align: left !important;
+	vertical-align: top !important;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:last-child{
+		padding-bottom: 0 !important;
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td::before{
+		display: block;
+		margin: 0 0 6px;
+		font-size: 13px;
+		line-height: 1.25;
+		font-weight: 600;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+		color: var(--authica-ui-muted);
+	}
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(1)::before{ content: 'Date'; }
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(2)::before{ content: 'Severity'; }
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(3)::before{ content: 'Event'; }
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(4)::before{ content: 'Context'; }
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(5)::before{ content: 'User'; }
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(6)::before{ content: 'IP'; }
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(7)::before{ content: 'Details'; }
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td:nth-child(8)::before{ content: 'Actions'; }
+
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td .authica-dashboard-activity-inline-form,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-table tbody td .authica-dashboard-activity-muted{
+		justify-content: flex-start;
+	}
+}
+
 @media (max-width: 1420px){
+
 	.wrap.authica-saas-admin .authica-saas-grid{
 		grid-template-columns: repeat(3, var(--authica-card-w));
 	}
@@ -1979,7 +2337,7 @@ body.authica-admin-ui-page #wpfooter{
 
 
 
-@media (max-width: 1680px){
+@media (max-width: 1400px){
 	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__grid{
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -1992,12 +2350,52 @@ body.authica-admin-ui-page #wpfooter{
 }
 
 @media (max-width: 782px){
-	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__head{
-		align-items: stretch;
+	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__head,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__head,
+	.wrap.authica-saas-admin #authica-turnstile-analytics.authica-dashboard-analytics .authica-ts-head{
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"title actions"
+			"desc desc";
+			align-items: start;
+			column-gap: 8px;
+			row-gap: 8px;
+	}
+
+	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__copy,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__copy,
+	.wrap.authica-saas-admin #authica-turnstile-analytics.authica-dashboard-analytics .authica-ts-head__copy{
+		display: contents;
+	}
+
+	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__title,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__title,
+	.wrap.authica-saas-admin #authica-turnstile-analytics.authica-dashboard-analytics .authica-ts-head__title{
+		grid-area: title;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__desc,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__desc,
+	.wrap.authica-saas-admin #authica-turnstile-analytics.authica-dashboard-analytics .authica-ts-head__desc{
+		grid-area: desc;
+		margin: 0;
+	}
+
+	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__actions,
+	.wrap.authica-saas-admin #authica-dashboard-activity-widget.authica-dashboard-activity-widget .authica-dashboard-activity-widget__actions,
+	.wrap.authica-saas-admin #authica-turnstile-analytics.authica-dashboard-analytics .authica-ts-head__actions{
+		grid-area: actions;
+		margin-left: 0;
+		justify-self: end;
+		align-self: start;
+		flex-wrap: nowrap;
 	}
 
 	.wrap.authica-saas-admin .authica-dashboard-widget-actions{
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
 	}
 
 	.wrap.authica-saas-admin #authica-security-reports-widget.authica-dashboard-reports-widget .authica-dashboard-reports-widget__link{

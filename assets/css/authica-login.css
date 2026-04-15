@@ -306,7 +306,7 @@ p.authica-remember-me label,
 	width: 100%;
 	padding: 12px;
 	margin-bottom: 14px;
-	border-radius: 8px;
+	border-radius: var(--authica-button-border-radius, 8px);
 
 	background-color: rgba(255, 255, 255, 0.8);
 
@@ -648,7 +648,7 @@ p.authica-remember-me label,
 	display: inline-flex !important;
 	align-items: center;
 	justify-content: center;
-	border-radius: 7px;
+	border-radius: var(--authica-button-border-radius, 7px);
 	text-decoration: none;
 	--authica-social-brand: rgba(0,0,0,0.88);
 	--authica-social-bg: rgba(255,255,255,0.34);
@@ -910,7 +910,7 @@ p.authica-remember-me label,
 
 	background-color: #0073aa;
 	border: none;
-	border-radius: 8px;
+	border-radius: var(--authica-button-border-radius, 8px);
 
 	color: #fff;
 	cursor: pointer;

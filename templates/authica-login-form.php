@@ -79,6 +79,7 @@ if ( ! empty( $authica_google_fonts_url ) ) {
 	     style="
             --footer-height: <?php echo esc_html( $authica_footer_enabled ? absint( $authica_footer_height ) . 'px' : '0px' ); ?>;
             --authica-form-border-radius: <?php echo esc_attr( $authica_form_border_radius_css ); ?>;
+            --authica-button-border-radius: <?php echo esc_attr( $authica_button_border_radius_css ); ?>;
             --authica-form-shadow: <?php echo esc_attr( $authica_form_shadow ); ?>;
             --authica-message-font-family: <?php echo esc_attr( $authica_message_font_family ); ?>;
             --authica-message-font-size: <?php echo absint( $authica_message_font_size ); ?>px;
@@ -255,6 +256,7 @@ if ( ! empty( $authica_google_fonts_url ) ) {
                                     <a class="authica-social-btn authica-social-btn--<?php echo esc_attr( $authica_sl_key ); ?> <?php echo $authica_sl_configured ? '' : 'is-disabled'; ?>"
                                        href="<?php echo esc_url( $authica_sl_href ); ?>"
                                        rel="nofollow"
+                                       style="border-radius: <?php echo esc_attr( $authica_button_border_radius_css ); ?>;"
                                        aria-label="<?php echo esc_attr( $authica_sl_hint ); ?>"
                                        aria-disabled="<?php echo $authica_sl_configured ? 'false' : 'true'; ?>"
                                        data-authica-tooltip="<?php echo esc_attr( $authica_sl_hint ); ?>"

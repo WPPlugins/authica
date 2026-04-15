@@ -2,24 +2,24 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 3.1.0\n"
+"Project-Id-Version: Authica 3.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-10T18:09:34+00:00\n"
+"POT-Creation-Date: 2026-04-15T14:20:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
 
 #. Plugin Name of the plugin
 #: authica-login.php
-#: authica-login.php:560
-#: authica-login.php:2666
+#: authica-login.php:582
+#: authica-login.php:2697
 #: includes/authica-customize-login.php:30
-#: includes/authica-dashboard.php:2096
+#: includes/authica-dashboard.php:2328
 msgid "Authica"
 msgstr ""
 
@@ -44,258 +44,258 @@ msgid "https://www.authica.net"
 msgstr ""
 
 #. translators: %d: Minimum password length in characters.
-#: authica-login.php:324
+#: authica-login.php:328
 #, php-format
 msgid "Password must be at least %d characters."
 msgstr ""
 
-#: authica-login.php:333
-#: includes/authica-customize-login.php:3035
+#: authica-login.php:337
+#: includes/authica-customize-login.php:3139
 msgid "Please choose a stronger password."
 msgstr ""
 
-#: authica-login.php:340
+#: authica-login.php:344
 #: includes/authica-ajax-handlers.php:813
 msgid "New password must be different from your current password."
 msgstr ""
 
-#: authica-login.php:358
+#: authica-login.php:362
 msgid "Invalid password."
 msgstr ""
 
-#: authica-login.php:559
-#: includes/authica-dashboard.php:2094
+#: authica-login.php:581
+#: includes/authica-dashboard.php:2326
 msgid "Login Security"
 msgstr ""
 
-#: authica-login.php:888
-#: includes/authica-login-form-vars.php:495
+#: authica-login.php:919
+#: includes/authica-login-form-vars.php:508
 msgid "Welcome"
 msgstr ""
 
-#: authica-login.php:889
-#: includes/authica-login-form-vars.php:496
+#: authica-login.php:920
+#: includes/authica-login-form-vars.php:509
 msgid "Register For This Site"
 msgstr ""
 
-#: authica-login.php:890
-#: includes/authica-login-form-vars.php:497
+#: authica-login.php:921
+#: includes/authica-login-form-vars.php:510
 msgid "Forgot password?"
 msgstr ""
 
-#: authica-login.php:891
-#: includes/authica-login-form-vars.php:498
+#: authica-login.php:922
+#: includes/authica-login-form-vars.php:511
 msgid "Logout"
 msgstr ""
 
-#: authica-login.php:892
+#: authica-login.php:923
 #: includes/authica-ajax-handlers.php:465
-#: includes/authica-customize-login.php:2898
-#: includes/authica-login-form-vars.php:499
+#: includes/authica-customize-login.php:3002
+#: includes/authica-login-form-vars.php:512
 msgid "Registration successful!"
 msgstr ""
 
-#: authica-login.php:893
+#: authica-login.php:924
 #: includes/authica-ajax-handlers.php:640
-#: includes/authica-login-form-vars.php:500
+#: includes/authica-login-form-vars.php:513
 msgid "Password reset link sent!"
 msgstr ""
 
-#: authica-login.php:894
-#: includes/authica-customize-login.php:2923
-#: includes/authica-login-form-vars.php:501
+#: authica-login.php:925
+#: includes/authica-customize-login.php:3027
+#: includes/authica-login-form-vars.php:514
 msgid "Please enter your new password"
 msgstr ""
 
-#: authica-login.php:895
+#: authica-login.php:926
 #: includes/authica-ajax-handlers.php:781
-#: includes/authica-customize-login.php:2936
-#: includes/authica-login-form-vars.php:502
+#: includes/authica-customize-login.php:3040
+#: includes/authica-login-form-vars.php:515
 msgid "Your password has been reset successfully!"
 msgstr ""
 
-#: authica-login.php:897
+#: authica-login.php:928
 #: includes/authica-ajax-handlers.php:224
-#: includes/authica-login-form-vars.php:506
+#: includes/authica-login-form-vars.php:519
 msgid "Incorrect username"
 msgstr ""
 
-#: authica-login.php:898
+#: authica-login.php:929
 #: includes/authica-ajax-handlers.php:223
-#: includes/authica-login-form-vars.php:507
+#: includes/authica-login-form-vars.php:520
 msgid "Incorrect password"
 msgstr ""
 
-#: authica-login.php:899
+#: authica-login.php:930
 #: includes/authica-ajax-handlers.php:221
 #: includes/authica-ajax-handlers.php:459
-#: includes/authica-login-form-vars.php:508
+#: includes/authica-login-form-vars.php:521
 msgid "Empty Username"
 msgstr ""
 
-#: authica-login.php:900
+#: authica-login.php:931
 #: includes/authica-ajax-handlers.php:222
 #: includes/authica-ajax-handlers.php:462
-#: includes/authica-login-form-vars.php:509
+#: includes/authica-login-form-vars.php:522
 msgid "Empty Password"
 msgstr ""
 
-#: authica-login.php:901
+#: authica-login.php:932
 #: includes/authica-ajax-handlers.php:461
 #: includes/authica-ajax-handlers.php:638
-#: includes/authica-login-form-vars.php:510
+#: includes/authica-login-form-vars.php:523
 msgid "Invalid Email"
 msgstr ""
 
-#: authica-login.php:902
+#: authica-login.php:933
 #: includes/authica-ajax-handlers.php:460
 #: includes/authica-ajax-handlers.php:637
-#: includes/authica-login-form-vars.php:511
+#: includes/authica-login-form-vars.php:524
 msgid "Empty Email"
 msgstr ""
 
-#: authica-login.php:903
-#: includes/authica-login-form-vars.php:512
+#: authica-login.php:934
+#: includes/authica-login-form-vars.php:525
 msgid "Username Already Exist"
 msgstr ""
 
-#: authica-login.php:904
-#: includes/authica-login-form-vars.php:513
+#: authica-login.php:935
+#: includes/authica-login-form-vars.php:526
 msgid "Email Already Exist"
 msgstr ""
 
-#: authica-login.php:905
-#: includes/authica-login-form-vars.php:514
+#: authica-login.php:936
+#: includes/authica-login-form-vars.php:527
 msgid "Forget Password"
 msgstr ""
 
-#: authica-login.php:906
-#: includes/authica-login-form-vars.php:515
+#: authica-login.php:937
+#: includes/authica-login-form-vars.php:528
 msgid "Login with Email"
 msgstr ""
 
-#: authica-login.php:907
-#: includes/authica-customize-login.php:3118
-#: includes/authica-login-form-vars.php:516
+#: authica-login.php:938
+#: includes/authica-customize-login.php:3222
+#: includes/authica-login-form-vars.php:529
 msgid "Passwords Don't Match"
 msgstr ""
 
-#: authica-login.php:908
+#: authica-login.php:939
 #: includes/authica-ajax-handlers.php:225
 #: includes/authica-ajax-handlers.php:466
-#: includes/authica-customize-login.php:3124
-#: includes/authica-login-form-vars.php:517
+#: includes/authica-customize-login.php:3228
+#: includes/authica-login-form-vars.php:530
 msgid "Please verify your email"
 msgstr ""
 
-#: authica-login.php:909
+#: authica-login.php:940
 #: includes/authica-ajax-handlers.php:639
-#: includes/authica-login-form-vars.php:518
+#: includes/authica-login-form-vars.php:531
 msgid "No user found with this email."
 msgstr ""
 
-#: authica-login.php:910
-#: includes/authica-customize-login.php:3148
-#: includes/authica-login-form-vars.php:519
+#: authica-login.php:941
+#: includes/authica-customize-login.php:3252
+#: includes/authica-login-form-vars.php:532
 #: includes/pro/authica-email-verification.php:796
 msgid "Verification link is invalid or already used."
 msgstr ""
 
-#: authica-login.php:1532
-#: authica-login.php:2732
+#: authica-login.php:1563
+#: authica-login.php:2767
 #: includes/demo/authica-logging.php:309
 #: includes/demo/authica-login-methods.php:316
 #: includes/demo/authica-redirect.php:120
-#: includes/pro/authica-logging.php:2105
+#: includes/pro/authica-logging.php:2136
 #: includes/pro/authica-login-methods.php:1133
 #: includes/pro/authica-redirect.php:486
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: authica-login.php:1537
+#: authica-login.php:1568
 msgid "Preview page not found."
 msgstr ""
 
-#: authica-login.php:1621
-#: authica-login.php:1671
+#: authica-login.php:1652
+#: authica-login.php:1702
 msgid "Home Page"
 msgstr ""
 
-#: authica-login.php:1629
-#: authica-login.php:1714
+#: authica-login.php:1660
+#: authica-login.php:1745
 #: includes/demo/authica-hide-login.php:332
 #: includes/pro/authica-hide-login.php:1012
 msgid "Register"
 msgstr ""
 
-#: authica-login.php:1633
-#: authica-login.php:1708
+#: authica-login.php:1664
+#: authica-login.php:1739
 msgid "Lost your password?"
 msgstr ""
 
-#: authica-login.php:1643
-#: authica-login.php:1684
+#: authica-login.php:1674
+#: authica-login.php:1715
 msgid "Disabled in Customizer preview"
 msgstr ""
 
 #. translators: %s: Site name used in the "Go to %s" text when shown as disabled.
 #. translators: %s: Site name used in the "Go to %s" link text.
-#: authica-login.php:1647
-#: authica-login.php:1657
-#: authica-login.php:1687
-#: authica-login.php:1696
+#: authica-login.php:1678
+#: authica-login.php:1688
+#: authica-login.php:1718
+#: authica-login.php:1727
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: authica-login.php:2388
+#: authica-login.php:2419
 msgid "Thank you for purchasing Authica™ Pro!"
 msgstr ""
 
-#: authica-login.php:2389
+#: authica-login.php:2420
 msgid "You now have access to Email Verification and Bot Protection, with more on the way."
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2451
+#: authica-login.php:2482
 #, php-format
 msgid "Your email address was changed on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2468
+#: authica-login.php:2499
 #, php-format
 msgid "Welcome to %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2485
+#: authica-login.php:2516
 #, php-format
 msgid "New user registered on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2502
+#: authica-login.php:2533
 #, php-format
 msgid "A user’s password was changed on %1$s"
 msgstr ""
 
-#: authica-login.php:2669
+#: authica-login.php:2700
 msgid "Login Security Settings"
 msgstr ""
 
-#: authica-login.php:2670
+#: authica-login.php:2701
 msgid "Authica Settings"
 msgstr ""
 
-#: authica-login.php:2749
-#: authica-login.php:2750
+#: authica-login.php:2784
+#: authica-login.php:2785
 msgid "Start Pro Trial"
 msgstr ""
 
-#: authica-login.php:2815
-#: authica-login.php:2816
-#: includes/authica-dashboard.php:2798
+#: authica-login.php:2850
+#: authica-login.php:2851
+#: includes/authica-dashboard.php:3030
 #: includes/pro/authica-widget.php:624
 msgid "Appearance"
 msgstr ""
@@ -389,7 +389,7 @@ msgstr ""
 #: includes/authica-backup.php:28
 #: includes/authica-backup.php:29
 #: includes/authica-backup.php:131
-#: includes/authica-dashboard.php:2810
+#: includes/authica-dashboard.php:3042
 msgid "Backup & Restore"
 msgstr ""
 
@@ -481,7 +481,7 @@ msgstr ""
 #: includes/pro/authica-hide-login.php:879
 #: includes/pro/authica-hide-login.php:880
 #: includes/pro/authica-ip-restriction.php:1309
-#: includes/pro/authica-logging.php:2338
+#: includes/pro/authica-logging.php:2370
 #: includes/pro/authica-login-methods.php:1585
 #: includes/pro/authica-login-methods.php:1586
 #: includes/pro/authica-redirect.php:526
@@ -534,12 +534,12 @@ msgid "Click to confirm"
 msgstr ""
 
 #: includes/authica-backup.php:226
-#: includes/authica-backup.php:417
-#: includes/authica-backup.php:1544
+#: includes/authica-backup.php:418
+#: includes/authica-backup.php:1572
 msgid "Unauthorized"
 msgstr ""
 
-#: includes/authica-backup.php:397
+#: includes/authica-backup.php:398
 msgid "Failed to encode export JSON."
 msgstr ""
 
@@ -572,8 +572,8 @@ msgstr ""
 #: includes/authica-customize-login.php:1201
 #: includes/authica-customize-login.php:1305
 #: includes/authica-customize-login.php:1381
-#: includes/authica-customize-login.php:1652
-#: includes/authica-customize-login.php:2192
+#: includes/authica-customize-login.php:1704
+#: includes/authica-customize-login.php:2296
 msgid "Color"
 msgstr ""
 
@@ -640,7 +640,7 @@ msgstr ""
 #: includes/authica-customize-login.php:838
 #: includes/authica-customize-login.php:1183
 #: includes/authica-customize-login.php:1364
-#: includes/authica-customize-login.php:2222
+#: includes/authica-customize-login.php:2326
 #: includes/ui-core/authica-ui-elements-page.php:491
 #: includes/ui-core/authica-ui-library.php:767
 msgid "Opacity"
@@ -659,14 +659,14 @@ msgid "Form Size and Possition"
 msgstr ""
 
 #: includes/authica-customize-login.php:318
-#: includes/authica-customize-login.php:1830
+#: includes/authica-customize-login.php:1882
 msgid "Width"
 msgstr ""
 
 #: includes/authica-customize-login.php:336
 #: includes/authica-customize-login.php:785
 #: includes/authica-customize-login.php:1131
-#: includes/authica-customize-login.php:2064
+#: includes/authica-customize-login.php:2168
 msgid "Padding"
 msgstr ""
 
@@ -679,7 +679,7 @@ msgid "Style"
 msgstr ""
 
 #: includes/authica-customize-login.php:393
-#: includes/authica-customize-login.php:2634
+#: includes/authica-customize-login.php:2738
 msgid "None"
 msgstr ""
 
@@ -688,18 +688,26 @@ msgid "Glass Effect"
 msgstr ""
 
 #: includes/authica-customize-login.php:475
+#: includes/authica-customize-login.php:1589
+#: includes/authica-customize-login.php:1920
 msgid "Corner Radius (Top Left)"
 msgstr ""
 
 #: includes/authica-customize-login.php:492
+#: includes/authica-customize-login.php:1605
+#: includes/authica-customize-login.php:1936
 msgid "Corner Radius (Top Right)"
 msgstr ""
 
 #: includes/authica-customize-login.php:509
+#: includes/authica-customize-login.php:1621
+#: includes/authica-customize-login.php:1952
 msgid "Corner Radius (Bottom Right)"
 msgstr ""
 
 #: includes/authica-customize-login.php:526
+#: includes/authica-customize-login.php:1637
+#: includes/authica-customize-login.php:1968
 msgid "Corner Radius (Bottom Left)"
 msgstr ""
 
@@ -715,9 +723,9 @@ msgstr ""
 #: includes/authica-customize-login.php:1163
 #: includes/authica-customize-login.php:1316
 #: includes/authica-customize-login.php:1347
-#: includes/authica-customize-login.php:1632
-#: includes/authica-customize-login.php:1781
-#: includes/authica-customize-login.php:2205
+#: includes/authica-customize-login.php:1684
+#: includes/authica-customize-login.php:1833
+#: includes/authica-customize-login.php:2309
 msgid "Size"
 msgstr ""
 
@@ -743,11 +751,11 @@ msgstr ""
 
 #: includes/authica-customize-login.php:768
 #: includes/authica-customize-login.php:1113
-#: includes/authica-customize-login.php:1601
-#: includes/authica-customize-login.php:1881
-#: includes/authica-customize-login.php:2309
-#: includes/authica-customize-login.php:2365
-#: includes/authica-customize-login.php:2422
+#: includes/authica-customize-login.php:1653
+#: includes/authica-customize-login.php:1985
+#: includes/authica-customize-login.php:2413
+#: includes/authica-customize-login.php:2469
+#: includes/authica-customize-login.php:2526
 msgid "Margin"
 msgstr ""
 
@@ -776,34 +784,34 @@ msgid "Title Text and Size"
 msgstr ""
 
 #: includes/authica-customize-login.php:985
-#: includes/authica-customize-login.php:1714
+#: includes/authica-customize-login.php:1766
 msgid "Bold"
 msgstr ""
 
 #: includes/authica-customize-login.php:997
-#: includes/authica-customize-login.php:1726
+#: includes/authica-customize-login.php:1778
 msgid "Italic"
 msgstr ""
 
 #: includes/authica-customize-login.php:1009
-#: includes/authica-customize-login.php:1738
+#: includes/authica-customize-login.php:1790
 msgid "Underline"
 msgstr ""
 
 #: includes/authica-customize-login.php:1036
 #: includes/authica-customize-login.php:1292
 #: includes/authica-customize-login.php:1412
-#: includes/authica-customize-login.php:1686
-#: includes/authica-customize-login.php:2131
-#: includes/authica-customize-login.php:2704
+#: includes/authica-customize-login.php:1738
+#: includes/authica-customize-login.php:2235
+#: includes/authica-customize-login.php:2808
 msgid "Font Family"
 msgstr ""
 
 #: includes/authica-customize-login.php:1050
 #: includes/authica-customize-login.php:1467
-#: includes/authica-customize-login.php:1767
-#: includes/authica-customize-login.php:2146
-#: includes/authica-customize-login.php:2718
+#: includes/authica-customize-login.php:1819
+#: includes/authica-customize-login.php:2250
+#: includes/authica-customize-login.php:2822
 msgid "Text Color"
 msgstr ""
 
@@ -844,7 +852,7 @@ msgid "Input Text"
 msgstr ""
 
 #: includes/authica-customize-login.php:1424
-#: includes/authica-customize-login.php:2731
+#: includes/authica-customize-login.php:2835
 msgid "Font Size"
 msgstr ""
 
@@ -857,8 +865,8 @@ msgid "Placeholder Text Color"
 msgstr ""
 
 #: includes/authica-customize-login.php:1477
-#: includes/authica-customize-login.php:2084
-#: includes/authica-customize-login.php:2763
+#: includes/authica-customize-login.php:2188
+#: includes/authica-customize-login.php:2867
 msgid "Background Color"
 msgstr ""
 
@@ -887,401 +895,395 @@ msgid "Input Dimensions"
 msgstr ""
 
 #: includes/authica-customize-login.php:1568
-#: includes/authica-customize-login.php:1847
+#: includes/authica-customize-login.php:1899
 msgid "Height"
 msgstr ""
 
-#: includes/authica-customize-login.php:1585
-#: includes/authica-customize-login.php:1864
-#: includes/authica-dashboard.php:3082
-msgid "Corner Radius"
-msgstr ""
-
-#: includes/authica-customize-login.php:1619
+#: includes/authica-customize-login.php:1671
 msgid "Eye Icon"
 msgstr ""
 
-#: includes/authica-customize-login.php:1659
+#: includes/authica-customize-login.php:1711
 msgid "Form Buttons"
 msgstr ""
 
-#: includes/authica-customize-login.php:1672
+#: includes/authica-customize-login.php:1724
 msgid "Button Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:1800
+#: includes/authica-customize-login.php:1852
 msgid "Offset"
 msgstr ""
 
-#: includes/authica-customize-login.php:1817
+#: includes/authica-customize-login.php:1869
 msgid "Button Dimensions"
 msgstr ""
 
-#: includes/authica-customize-login.php:1899
+#: includes/authica-customize-login.php:2003
 msgid "Button Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:1915
+#: includes/authica-customize-login.php:2019
 msgid "Main Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:1932
+#: includes/authica-customize-login.php:2036
 msgid "Outline"
 msgstr ""
 
-#: includes/authica-customize-login.php:1952
+#: includes/authica-customize-login.php:2056
 msgid "Outline Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:1966
+#: includes/authica-customize-login.php:2070
 msgid "Gradient"
 msgstr ""
 
-#: includes/authica-customize-login.php:1989
+#: includes/authica-customize-login.php:2093
 msgid "Color 1"
 msgstr ""
 
-#: includes/authica-customize-login.php:2002
+#: includes/authica-customize-login.php:2106
 msgid "Color 2"
 msgstr ""
 
-#: includes/authica-customize-login.php:2008
+#: includes/authica-customize-login.php:2112
 msgid "Form Footer"
 msgstr ""
 
-#: includes/authica-customize-login.php:2038
+#: includes/authica-customize-login.php:2142
 msgid "Enable Form Footer"
 msgstr ""
 
-#: includes/authica-customize-login.php:2050
+#: includes/authica-customize-login.php:2154
 msgid "Footer Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:2101
+#: includes/authica-customize-login.php:2205
 msgid "Background Opacity"
 msgstr ""
 
-#: includes/authica-customize-login.php:2118
+#: includes/authica-customize-login.php:2222
 msgid "Footer Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:2159
+#: includes/authica-customize-login.php:2263
 msgid "Text Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:2176
+#: includes/authica-customize-login.php:2280
 msgid "Footer Shadows"
 msgstr ""
 
-#: includes/authica-customize-login.php:2233
+#: includes/authica-customize-login.php:2337
 msgid "Form Custom Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:2251
+#: includes/authica-customize-login.php:2355
 msgid "Available Shortcodes"
 msgstr ""
 
-#: includes/authica-customize-login.php:2271
+#: includes/authica-customize-login.php:2375
 msgid "Custom Text 1"
 msgstr ""
 
-#: includes/authica-customize-login.php:2284
+#: includes/authica-customize-login.php:2388
 msgid "Enable Custom HTML 1"
 msgstr ""
 
-#: includes/authica-customize-login.php:2327
+#: includes/authica-customize-login.php:2431
 msgid "Custom Text 2"
 msgstr ""
 
-#: includes/authica-customize-login.php:2340
+#: includes/authica-customize-login.php:2444
 msgid "Enable Custom HTML 2"
 msgstr ""
 
-#: includes/authica-customize-login.php:2384
+#: includes/authica-customize-login.php:2488
 msgid "Custom Text 3"
 msgstr ""
 
-#: includes/authica-customize-login.php:2397
+#: includes/authica-customize-login.php:2501
 msgid "Enable Custom HTML 3"
 msgstr ""
 
-#: includes/authica-customize-login.php:2440
+#: includes/authica-customize-login.php:2544
 msgid "Custom Text 4"
 msgstr ""
 
-#: includes/authica-customize-login.php:2453
+#: includes/authica-customize-login.php:2557
 msgid "Enable Left Footer Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2476
+#: includes/authica-customize-login.php:2580
 msgid "Left Footer Alignment"
 msgstr ""
 
-#: includes/authica-customize-login.php:2479
-#: includes/authica-customize-login.php:2535
+#: includes/authica-customize-login.php:2583
+#: includes/authica-customize-login.php:2639
 msgid "Left"
 msgstr ""
 
-#: includes/authica-customize-login.php:2480
-#: includes/authica-customize-login.php:2536
+#: includes/authica-customize-login.php:2584
+#: includes/authica-customize-login.php:2640
 msgid "Center"
 msgstr ""
 
-#: includes/authica-customize-login.php:2481
-#: includes/authica-customize-login.php:2537
+#: includes/authica-customize-login.php:2585
+#: includes/authica-customize-login.php:2641
 msgid "Right"
 msgstr ""
 
-#: includes/authica-customize-login.php:2482
-#: includes/authica-customize-login.php:2538
+#: includes/authica-customize-login.php:2586
+#: includes/authica-customize-login.php:2642
 msgid "Justify"
 msgstr ""
 
-#: includes/authica-customize-login.php:2483
-#: includes/authica-customize-login.php:2539
+#: includes/authica-customize-login.php:2587
+#: includes/authica-customize-login.php:2643
 msgid "Start"
 msgstr ""
 
-#: includes/authica-customize-login.php:2484
-#: includes/authica-customize-login.php:2540
+#: includes/authica-customize-login.php:2588
+#: includes/authica-customize-login.php:2644
 msgid "End"
 msgstr ""
 
-#: includes/authica-customize-login.php:2496
+#: includes/authica-customize-login.php:2600
 msgid "Custom Text 5"
 msgstr ""
 
-#: includes/authica-customize-login.php:2509
+#: includes/authica-customize-login.php:2613
 msgid "Enable Right Footer Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2532
+#: includes/authica-customize-login.php:2636
 msgid "Right Footer Alignment"
 msgstr ""
 
-#: includes/authica-customize-login.php:2546
+#: includes/authica-customize-login.php:2650
 msgid "Google Fonts"
 msgstr ""
 
-#: includes/authica-customize-login.php:2558
+#: includes/authica-customize-login.php:2662
 msgid "Enable Google Fonts"
 msgstr ""
 
-#: includes/authica-customize-login.php:2571
+#: includes/authica-customize-login.php:2675
 msgid "Custom Messages Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:2601
+#: includes/authica-customize-login.php:2705
 msgid "Messages Appearance"
 msgstr ""
 
-#: includes/authica-customize-login.php:2614
+#: includes/authica-customize-login.php:2718
 msgid "Messages Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:2617
+#: includes/authica-customize-login.php:2721
 msgid "Soft Bubble"
 msgstr ""
 
-#: includes/authica-customize-login.php:2618
+#: includes/authica-customize-login.php:2722
 msgid "Banner Stripe"
 msgstr ""
 
-#: includes/authica-customize-login.php:2619
+#: includes/authica-customize-login.php:2723
 msgid "Card Material"
 msgstr ""
 
-#: includes/authica-customize-login.php:2620
+#: includes/authica-customize-login.php:2724
 msgid "Minimal"
 msgstr ""
 
-#: includes/authica-customize-login.php:2631
+#: includes/authica-customize-login.php:2735
 msgid "Messages Animation"
 msgstr ""
 
-#: includes/authica-customize-login.php:2635
+#: includes/authica-customize-login.php:2739
 msgid "Fade In"
 msgstr ""
 
-#: includes/authica-customize-login.php:2636
+#: includes/authica-customize-login.php:2740
 msgid "Slide Down"
 msgstr ""
 
-#: includes/authica-customize-login.php:2637
+#: includes/authica-customize-login.php:2741
 msgid "Zoom In"
 msgstr ""
 
-#: includes/authica-customize-login.php:2638
+#: includes/authica-customize-login.php:2742
 msgid "Bounce"
 msgstr ""
 
-#: includes/authica-customize-login.php:2639
+#: includes/authica-customize-login.php:2743
 msgid "Pulse"
 msgstr ""
 
-#: includes/authica-customize-login.php:2650
+#: includes/authica-customize-login.php:2754
 msgid "Messages Position"
 msgstr ""
 
-#: includes/authica-customize-login.php:2653
+#: includes/authica-customize-login.php:2757
 msgid "Top of Form"
 msgstr ""
 
-#: includes/authica-customize-login.php:2654
+#: includes/authica-customize-login.php:2758
 msgid "Below Form"
 msgstr ""
 
-#: includes/authica-customize-login.php:2671
+#: includes/authica-customize-login.php:2775
 msgid "Messages Gap"
 msgstr ""
 
-#: includes/authica-customize-login.php:2690
+#: includes/authica-customize-login.php:2794
 msgid "Messages Font"
 msgstr ""
 
-#: includes/authica-customize-login.php:2749
+#: includes/authica-customize-login.php:2853
 msgid "Messages Background"
 msgstr ""
 
-#: includes/authica-customize-login.php:2764
+#: includes/authica-customize-login.php:2868
 msgid "Tip: In the “Minimal” style this controls the text shadow color (no background fill)."
 msgstr ""
 
-#: includes/authica-customize-login.php:2778
+#: includes/authica-customize-login.php:2882
 msgid "Border Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:2791
+#: includes/authica-customize-login.php:2895
 msgid "Border Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:2810
+#: includes/authica-customize-login.php:2914
 msgid "Border Opacity"
 msgstr ""
 
-#: includes/authica-customize-login.php:2822
-#: includes/authica-customize-login.php:2846
+#: includes/authica-customize-login.php:2926
+#: includes/authica-customize-login.php:2950
 msgid "Welcome Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:2834
+#: includes/authica-customize-login.php:2938
 msgid "Enable Welcome Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:2859
+#: includes/authica-customize-login.php:2963
 msgid "Welcome Message on Login Page"
 msgstr ""
 
-#: includes/authica-customize-login.php:2870
+#: includes/authica-customize-login.php:2974
 msgid "Welcome Message on Registration"
 msgstr ""
 
-#: includes/authica-customize-login.php:2881
+#: includes/authica-customize-login.php:2985
 msgid "Welcome Message on Lost Password"
 msgstr ""
 
-#: includes/authica-customize-login.php:2892
+#: includes/authica-customize-login.php:2996
 msgid "Logout Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2904
+#: includes/authica-customize-login.php:3008
 msgid "Registration Success Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2916
+#: includes/authica-customize-login.php:3020
 msgid "Lost Password Success Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2929
+#: includes/authica-customize-login.php:3033
 msgid "Reset Password Welcome Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2941
+#: includes/authica-customize-login.php:3045
 msgid "Password Reset Success Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2948
-#: includes/authica-customize-login.php:2972
+#: includes/authica-customize-login.php:3052
+#: includes/authica-customize-login.php:3076
 msgid "Error Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:2960
+#: includes/authica-customize-login.php:3064
 msgid "Enable Error Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:2985
+#: includes/authica-customize-login.php:3089
 msgid "Incorrect Username Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2996
+#: includes/authica-customize-login.php:3100
 msgid "Incorrect Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3007
+#: includes/authica-customize-login.php:3111
 msgid "Empty Username Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3018
+#: includes/authica-customize-login.php:3122
 msgid "Empty Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3024
+#: includes/authica-customize-login.php:3128
 msgid "Password must be at least 8 characters."
 msgstr ""
 
-#: includes/authica-customize-login.php:3029
+#: includes/authica-customize-login.php:3133
 msgid "Password Too Short Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3040
+#: includes/authica-customize-login.php:3144
 msgid "Weak Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3052
+#: includes/authica-customize-login.php:3156
 msgid "Invalid Email Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3063
+#: includes/authica-customize-login.php:3167
 msgid "Empty Email Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3074
+#: includes/authica-customize-login.php:3178
 msgid "Username Already Exist Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3085
+#: includes/authica-customize-login.php:3189
 msgid "Email Already Exist Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3096
+#: includes/authica-customize-login.php:3200
 msgid "Forget Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3107
+#: includes/authica-customize-login.php:3211
 msgid "Login with Email Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3129
+#: includes/authica-customize-login.php:3233
 msgid "Not Verified Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3136
+#: includes/authica-customize-login.php:3240
 msgid "No user found with this email"
 msgstr ""
 
-#: includes/authica-customize-login.php:3141
+#: includes/authica-customize-login.php:3245
 msgid "No user found"
 msgstr ""
 
-#: includes/authica-customize-login.php:3152
+#: includes/authica-customize-login.php:3256
 msgid "Verification Link Invalid Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3159
+#: includes/authica-customize-login.php:3263
 msgid "Additional CSS"
 msgstr ""
 
-#: includes/authica-customize-login.php:3195
+#: includes/authica-customize-login.php:3299
 msgid "Additional JS"
 msgstr ""
 
@@ -1289,106 +1291,145 @@ msgstr ""
 msgid "Upgrade to Pro →"
 msgstr ""
 
-#: includes/authica-dashboard.php:228
-#: includes/pro/authica-logging.php:1987
-#: includes/pro/authica-logging.php:2011
-#: includes/pro/authica-logging.php:2056
+#: includes/authica-dashboard.php:287
+#: includes/pro/authica-logging.php:1997
+#: includes/pro/authica-logging.php:2018
+#: includes/pro/authica-logging.php:2042
+#: includes/pro/authica-logging.php:2087
 msgid "Unauthorized."
 msgstr ""
 
-#: includes/authica-dashboard.php:252
-#: includes/demo/authica-logging.php:719
-#: includes/pro/authica-logging.php:2603
-#: includes/pro/authica-logging.php:2747
-#: includes/pro/authica-logging.php:2824
+#: includes/authica-dashboard.php:309
+#: includes/demo/authica-logging.php:726
+#: includes/pro/authica-logging.php:2636
+#: includes/pro/authica-logging.php:2780
+#: includes/pro/authica-logging.php:2868
 msgid "Last 24 hours"
 msgstr ""
 
-#: includes/authica-dashboard.php:254
-#: includes/demo/authica-logging.php:719
-#: includes/pro/authica-logging.php:2603
-#: includes/pro/authica-logging.php:2747
-#: includes/pro/authica-logging.php:2824
+#: includes/authica-dashboard.php:311
+#: includes/demo/authica-logging.php:726
+#: includes/pro/authica-logging.php:2636
+#: includes/pro/authica-logging.php:2780
+#: includes/pro/authica-logging.php:2868
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/authica-dashboard.php:256
-#: includes/demo/authica-logging.php:719
-#: includes/pro/authica-logging.php:2603
-#: includes/pro/authica-logging.php:2747
-#: includes/pro/authica-logging.php:2824
+#: includes/authica-dashboard.php:313
+#: includes/demo/authica-logging.php:726
+#: includes/pro/authica-logging.php:2636
+#: includes/pro/authica-logging.php:2780
+#: includes/pro/authica-logging.php:2868
 msgid "All time"
 msgstr ""
 
-#: includes/authica-dashboard.php:259
-#: includes/demo/authica-logging.php:650
-#: includes/demo/authica-logging.php:719
-#: includes/demo/authica-logging.php:794
-#: includes/pro/authica-logging.php:2603
-#: includes/pro/authica-logging.php:2747
-#: includes/pro/authica-logging.php:2824
+#: includes/authica-dashboard.php:316
+#: includes/demo/authica-logging.php:657
+#: includes/demo/authica-logging.php:726
+#: includes/demo/authica-logging.php:801
+#: includes/pro/authica-logging.php:2636
+#: includes/pro/authica-logging.php:2780
+#: includes/pro/authica-logging.php:2868
 msgid "Last 7 days"
 msgstr ""
 
-#: includes/authica-dashboard.php:317
-#: includes/authica-dashboard.php:3192
-#: includes/authica-dashboard.php:3200
-#: includes/authica-dashboard.php:3208
+#: includes/authica-dashboard.php:491
+#: includes/authica-dashboard.php:3806
+#: includes/demo/authica-emergency-lockout.php:306
+#: includes/demo/authica-emergency-lockout.php:425
+#: includes/demo/authica-ip-restriction.php:603
+#: includes/demo/authica-ip-restriction.php:730
+#: includes/demo/authica-logging.php:356
+#: includes/pro/authica-emergency-lockout.php:751
+#: includes/pro/authica-emergency-lockout.php:891
+#: includes/pro/authica-ip-restriction.php:1318
+#: includes/pro/authica-ip-restriction.php:1467
+#: includes/pro/authica-logging.php:2998
+msgid "Allow List"
+msgstr ""
+
+#: includes/authica-dashboard.php:495
+#: includes/authica-dashboard.php:3808
+#: includes/demo/authica-ip-restriction.php:604
+#: includes/demo/authica-ip-restriction.php:771
+#: includes/demo/authica-logging.php:403
+#: includes/pro/authica-ip-restriction.php:1319
+#: includes/pro/authica-ip-restriction.php:1537
+#: includes/pro/authica-logging.php:3002
+msgid "Deny List"
+msgstr ""
+
+#: includes/authica-dashboard.php:499
+#: includes/authica-dashboard.php:3810
+#: includes/demo/authica-ip-restriction.php:605
+#: includes/demo/authica-logging.php:384
+#: includes/pro/authica-ip-restriction.php:1320
+#: includes/pro/authica-logging.php:3006
+msgid "Stealth 404"
+msgstr ""
+
+#: includes/authica-dashboard.php:502
+#: includes/authica-dashboard.php:3818
+#: includes/demo/authica-logging.php:695
+#: includes/pro/authica-logging.php:3016
+msgid "404 Block"
+msgstr ""
+
+#: includes/authica-dashboard.php:568
+#: includes/authica-dashboard.php:3425
+#: includes/authica-dashboard.php:3433
+#: includes/authica-dashboard.php:3441
 msgid "The Others"
 msgstr ""
 
-#: includes/authica-dashboard.php:383
-msgid "Earlier"
-msgstr ""
-
-#: includes/authica-dashboard.php:426
-#: includes/pro/authica-logging.php:2725
+#: includes/authica-dashboard.php:658
+#: includes/pro/authica-logging.php:2758
 msgid "No data for this range yet."
 msgstr ""
 
-#: includes/authica-dashboard.php:494
-#: includes/demo/authica-logging.php:744
+#: includes/authica-dashboard.php:726
+#: includes/demo/authica-logging.php:751
 #: includes/pro/authica-bot-protection.php:2189
 #: includes/pro/authica-bot-protection.php:2243
-#: includes/pro/authica-logging.php:2688
+#: includes/pro/authica-logging.php:2721
 msgid "Total"
 msgstr ""
 
 #. translators: %s: number of sites allowed for this license plan
-#: includes/authica-dashboard.php:886
+#: includes/authica-dashboard.php:1118
 #, php-format
 msgid "%s site"
 msgid_plural "%s sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/authica-dashboard.php:890
+#: includes/authica-dashboard.php:1122
 msgid "Unlimited sites"
 msgstr ""
 
-#: includes/authica-dashboard.php:901
+#: includes/authica-dashboard.php:1133
 msgid "White-label: Enabled"
 msgstr ""
 
-#: includes/authica-dashboard.php:902
+#: includes/authica-dashboard.php:1134
 msgid "White-label: Available"
 msgstr ""
 
-#: includes/authica-dashboard.php:910
+#: includes/authica-dashboard.php:1142
 msgid "Dashboard"
 msgstr ""
 
-#: includes/authica-dashboard.php:1446
+#: includes/authica-dashboard.php:1678
 msgid "Geo access: Disabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:1532
+#: includes/authica-dashboard.php:1764
 #: includes/demo/authica-bot-protection.php:298
 #: includes/pro/authica-bot-protection.php:574
 msgid "Block"
 msgstr ""
 
-#: includes/authica-dashboard.php:1532
+#: includes/authica-dashboard.php:1764
 #: includes/demo/authica-bot-protection.php:297
 #: includes/demo/authica-emergency-lockout.php:306
 #: includes/demo/authica-ip-restriction.php:603
@@ -1399,145 +1440,145 @@ msgid "Allow"
 msgstr ""
 
 #. translators: 1: mode label (Allow/Block), 2: country codes (e.g. "CA, US" or "CA, US +3")
-#: includes/authica-dashboard.php:1535
+#: includes/authica-dashboard.php:1767
 #, php-format
 msgid "Geo access: Enabled • %1$s: %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1547
+#: includes/authica-dashboard.php:1779
 #: includes/pro/authica-widget.php:867
 msgid "PRO"
 msgstr ""
 
-#: includes/authica-dashboard.php:1547
+#: includes/authica-dashboard.php:1779
 #: includes/pro/authica-widget.php:867
 msgid "FREE"
 msgstr ""
 
-#: includes/authica-dashboard.php:1554
+#: includes/authica-dashboard.php:1786
 msgid "PRO Trial"
 msgstr ""
 
-#: includes/authica-dashboard.php:1573
+#: includes/authica-dashboard.php:1805
 #: includes/demo/authica-bot-protection.php:283
 #: includes/pro/authica-bot-protection.php:559
 msgid "Light"
 msgstr ""
 
-#: includes/authica-dashboard.php:1573
+#: includes/authica-dashboard.php:1805
 #: includes/demo/authica-bot-protection.php:284
 #: includes/pro/authica-bot-protection.php:560
 msgid "Dark"
 msgstr ""
 
-#: includes/authica-dashboard.php:1576
+#: includes/authica-dashboard.php:1808
 msgid "Default"
 msgstr ""
 
-#: includes/authica-dashboard.php:1577
+#: includes/authica-dashboard.php:1809
 msgid "Amber"
 msgstr ""
 
-#: includes/authica-dashboard.php:1578
+#: includes/authica-dashboard.php:1810
 msgid "Blue"
 msgstr ""
 
-#: includes/authica-dashboard.php:1579
+#: includes/authica-dashboard.php:1811
 msgid "Cyan"
 msgstr ""
 
-#: includes/authica-dashboard.php:1580
+#: includes/authica-dashboard.php:1812
 msgid "Emerald"
 msgstr ""
 
-#: includes/authica-dashboard.php:1581
+#: includes/authica-dashboard.php:1813
 msgid "Fuchsia"
 msgstr ""
 
-#: includes/authica-dashboard.php:1582
+#: includes/authica-dashboard.php:1814
 msgid "Green"
 msgstr ""
 
-#: includes/authica-dashboard.php:1583
+#: includes/authica-dashboard.php:1815
 msgid "Indigo"
 msgstr ""
 
-#: includes/authica-dashboard.php:1584
+#: includes/authica-dashboard.php:1816
 msgid "Lime"
 msgstr ""
 
-#: includes/authica-dashboard.php:1585
+#: includes/authica-dashboard.php:1817
 msgid "Orange"
 msgstr ""
 
-#: includes/authica-dashboard.php:1586
+#: includes/authica-dashboard.php:1818
 msgid "Pink"
 msgstr ""
 
-#: includes/authica-dashboard.php:1587
+#: includes/authica-dashboard.php:1819
 #: includes/pro/authica-author-slug.php:196
-#: includes/pro/authica-logging.php:2747
-#: includes/pro/authica-logging.php:2824
+#: includes/pro/authica-logging.php:2780
+#: includes/pro/authica-logging.php:2868
 msgid "Custom"
 msgstr ""
 
 #. translators: %s: page title or (none)
-#: includes/authica-dashboard.php:1755
+#: includes/authica-dashboard.php:1987
 #, php-format
 msgid "Custom page: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1756
+#: includes/authica-dashboard.php:1988
 msgid "(none)"
 msgstr ""
 
-#: includes/authica-dashboard.php:1758
-#: includes/authica-dashboard.php:2055
+#: includes/authica-dashboard.php:1990
+#: includes/authica-dashboard.php:2287
 msgid "404"
 msgstr ""
 
-#: includes/authica-dashboard.php:1791
+#: includes/authica-dashboard.php:2023
 msgid "Policy: Deny unknown IPs. • Allow only allow-listed IPs."
 msgstr ""
 
-#: includes/authica-dashboard.php:1793
+#: includes/authica-dashboard.php:2025
 msgid "Policy: Allow unknown IPs. • Block only deny-listed IPs."
 msgstr ""
 
 #. translators: 1: attempt count, 2: time window in minutes.
-#: includes/authica-dashboard.php:1812
+#: includes/authica-dashboard.php:2044
 #, php-format
 msgid "Brute: %1$d attempts in %2$d minutes."
 msgstr ""
 
 #. translators: 1: blocked-hit threshold, 2: duration in hours.
-#: includes/authica-dashboard.php:1820
+#: includes/authica-dashboard.php:2052
 #, php-format
 msgid "Stealth: %1$d attempts for %2$d hours."
 msgstr ""
 
-#: includes/authica-dashboard.php:1825
+#: includes/authica-dashboard.php:2057
 msgid "Stealth 404: Off."
 msgstr ""
 
-#: includes/authica-dashboard.php:1841
+#: includes/authica-dashboard.php:2073
 msgid "TOTP codes are required for users in the configured scope."
 msgstr ""
 
-#: includes/authica-dashboard.php:1853
+#: includes/authica-dashboard.php:2085
 msgid "Record important security events and send alerts."
 msgstr ""
 
-#: includes/authica-dashboard.php:1863
+#: includes/authica-dashboard.php:2095
 msgid "Logging is enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:1864
+#: includes/authica-dashboard.php:2096
 msgid "Logging is disabled."
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/authica-dashboard.php:1875
+#: includes/authica-dashboard.php:2107
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -1545,7 +1586,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: max number of log entries stored
-#: includes/authica-dashboard.php:1881
+#: includes/authica-dashboard.php:2113
 #, php-format
 msgid "%s entry"
 msgid_plural "%s entries"
@@ -1553,65 +1594,65 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: retention days (e.g. "30 days"), 2: max entries (e.g. "5,000 entries")
-#: includes/authica-dashboard.php:1887
+#: includes/authica-dashboard.php:2119
 #, php-format
 msgid "Retention: %1$s • %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1894
+#: includes/authica-dashboard.php:2126
 msgid "Alerts are enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:1895
+#: includes/authica-dashboard.php:2127
 msgid "Alerts are disabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:1913
+#: includes/authica-dashboard.php:2145
 msgid "Apply to: Whole site"
 msgstr ""
 
-#: includes/authica-dashboard.php:1921
+#: includes/authica-dashboard.php:2153
 msgid "Apply to: Login + WP Admin"
 msgstr ""
 
-#: includes/authica-dashboard.php:1927
+#: includes/authica-dashboard.php:2159
 msgid "Apply to: Login only"
 msgstr ""
 
-#: includes/authica-dashboard.php:1935
+#: includes/authica-dashboard.php:2167
 msgid "Apply to: WP Admin only"
 msgstr ""
 
-#: includes/authica-dashboard.php:1957
-#: includes/authica-dashboard.php:2055
+#: includes/authica-dashboard.php:2189
+#: includes/authica-dashboard.php:2287
 #: includes/pro/authica-widget.php:505
 msgid "custom page"
 msgstr ""
 
 #. translators: 1: end date/time (e.g. "January 11 7:02 PM"), 2: timezone (e.g. "UTC")
-#: includes/authica-dashboard.php:1990
+#: includes/authica-dashboard.php:2222
 #, php-format
 msgid "End: %1$s %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:1992
+#: includes/authica-dashboard.php:2224
 msgid "End: Manual"
 msgstr ""
 
 #. translators: 1: scope label, 2: response label, 3: end label
-#: includes/authica-dashboard.php:1998
+#: includes/authica-dashboard.php:2230
 #, php-format
 msgid "%1$s • Respond: %2$s • %3$s"
 msgstr ""
 
 #. translators: 1: scope label, 2: response label
-#: includes/authica-dashboard.php:2001
+#: includes/authica-dashboard.php:2233
 #, php-format
 msgid "%1$s • Respond: %2$s"
 msgstr ""
 
 #. translators: %s: number of users
-#: includes/authica-dashboard.php:2043
+#: includes/authica-dashboard.php:2275
 #, php-format
 msgid "%s unverified user."
 msgid_plural "%s unverified users."
@@ -1619,7 +1660,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of hours
-#: includes/authica-dashboard.php:2049
+#: includes/authica-dashboard.php:2281
 #, php-format
 msgid "Verification Link Expiry %s hour."
 msgid_plural "Verification Link Expiry %s hours."
@@ -1627,43 +1668,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: 404 or custom page
-#: includes/authica-dashboard.php:2059
+#: includes/authica-dashboard.php:2291
 #, php-format
 msgid "Respond with %s."
 msgstr ""
 
-#: includes/authica-dashboard.php:2102
+#: includes/authica-dashboard.php:2334
 msgid "Secure, stylish, and smart login for WordPress, built for great UX and stronger protection."
 msgstr ""
 
 #. translators: %s: licensee/customer name
-#: includes/authica-dashboard.php:2123
+#: includes/authica-dashboard.php:2355
 #, php-format
 msgid "Licensed to: %s"
 msgstr ""
 
 #. translators: %s: plugin version number
-#: includes/authica-dashboard.php:2136
+#: includes/authica-dashboard.php:2368
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2146
+#: includes/authica-dashboard.php:2378
 msgid "Authica actions"
 msgstr ""
 
-#: includes/authica-dashboard.php:2150
-#: includes/authica-dashboard.php:2151
+#: includes/authica-dashboard.php:2382
+#: includes/authica-dashboard.php:2383
 msgid "Account"
 msgstr ""
 
-#: includes/authica-dashboard.php:2160
-#: includes/authica-dashboard.php:2161
+#: includes/authica-dashboard.php:2392
+#: includes/authica-dashboard.php:2393
 msgid "Pricing"
 msgstr ""
 
 #. translators: %s: number of minutes
-#: includes/authica-dashboard.php:2188
+#: includes/authica-dashboard.php:2420
 #, php-format
 msgid "Resend Cooldown %s minute."
 msgid_plural "Resend Cooldown %s minutes."
@@ -1671,22 +1712,22 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of unverified users
-#: includes/authica-dashboard.php:2193
+#: includes/authica-dashboard.php:2425
 #, php-format
 msgid "Unverified user: %s"
 msgid_plural "Unverified users: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/authica-dashboard.php:2202
+#: includes/authica-dashboard.php:2434
 msgid "Users have to confirm their email address before log in."
 msgstr ""
 
-#: includes/authica-dashboard.php:2205
+#: includes/authica-dashboard.php:2437
 msgid "Helps protect your site by requiring users to confirm their email address before log in."
 msgstr ""
 
-#: includes/authica-dashboard.php:2214
+#: includes/authica-dashboard.php:2446
 #: includes/demo/authica-email-verification.php:59
 #: includes/demo/authica-email-verification.php:60
 #: includes/demo/authica-email-verification.php:147
@@ -1696,20 +1737,20 @@ msgstr ""
 msgid "Email Verification"
 msgstr ""
 
-#: includes/authica-dashboard.php:2215
+#: includes/authica-dashboard.php:2447
 msgid "Open Email Verification"
 msgstr ""
 
-#: includes/authica-dashboard.php:2232
+#: includes/authica-dashboard.php:2464
 msgid "Helps protect your login, registration and password forms."
 msgstr ""
 
-#: includes/authica-dashboard.php:2239
+#: includes/authica-dashboard.php:2471
 msgid "Turnstile is enabled."
 msgstr ""
 
 #. translators: %s: number of logins today
-#: includes/authica-dashboard.php:2262
+#: includes/authica-dashboard.php:2494
 #, php-format
 msgid "Today: %s login"
 msgid_plural "Today: %s logins"
@@ -1717,7 +1758,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of attempts today
-#: includes/authica-dashboard.php:2268
+#: includes/authica-dashboard.php:2500
 #, php-format
 msgid "%s attempt"
 msgid_plural "%s attempts"
@@ -1726,21 +1767,21 @@ msgstr[1] ""
 
 #. translators: 1: logins today text, 2: attempts today text
 #. translators: 1: enforcement label, 2: scope label
-#: includes/authica-dashboard.php:2274
+#: includes/authica-dashboard.php:2506
 #: includes/pro/authica-widget.php:341
 #, php-format
 msgid "%1$s • %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2281
+#: includes/authica-dashboard.php:2513
 msgid "Analytics not enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:2287
+#: includes/authica-dashboard.php:2519
 msgid "Helps protect your login, registration, and password reset forms from bots and abuse."
 msgstr ""
 
-#: includes/authica-dashboard.php:2299
+#: includes/authica-dashboard.php:2531
 #: includes/demo/authica-bot-protection.php:320
 #: includes/pro/authica-bot-protection.php:595
 #: includes/pro/authica-widget.php:200
@@ -1748,31 +1789,31 @@ msgstr ""
 msgid "Turnstile & Edge Security"
 msgstr ""
 
-#: includes/authica-dashboard.php:2300
+#: includes/authica-dashboard.php:2532
 msgid "Open Turnstile & Edge Security"
 msgstr ""
 
 #. translators: %s: custom login slug
-#: includes/authica-dashboard.php:2320
+#: includes/authica-dashboard.php:2552
 #, php-format
 msgid "Custom slug: %s"
 msgstr ""
 
 #. translators: %s: public login path shown as domain/slug (no scheme)
-#: includes/authica-dashboard.php:2344
+#: includes/authica-dashboard.php:2576
 #, php-format
 msgid "Login URL: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2348
+#: includes/authica-dashboard.php:2580
 msgid "Block direct access to wp-login.php and logged-out wp-admin pages."
 msgstr ""
 
-#: includes/authica-dashboard.php:2351
+#: includes/authica-dashboard.php:2583
 msgid "Block direct access to wp-login.php and logged-out wp-admin pages and choose your custom slug."
 msgstr ""
 
-#: includes/authica-dashboard.php:2360
+#: includes/authica-dashboard.php:2592
 #: includes/demo/authica-hide-login.php:113
 #: includes/demo/authica-hide-login.php:114
 #: includes/demo/authica-hide-login.php:195
@@ -1782,47 +1823,47 @@ msgstr ""
 msgid "Hide WP Login"
 msgstr ""
 
-#: includes/authica-dashboard.php:2361
+#: includes/authica-dashboard.php:2593
 msgid "Open Hide WP Login"
 msgstr ""
 
 #. translators: %s: Login redirect URL.
-#: includes/authica-dashboard.php:2397
+#: includes/authica-dashboard.php:2629
 #, php-format
 msgid "Login URL: %1$s"
 msgstr ""
 
 #. translators: %s: Logout redirect URL.
-#: includes/authica-dashboard.php:2403
+#: includes/authica-dashboard.php:2635
 #, php-format
 msgid "Logout URL: %1$s"
 msgstr ""
 
 #. translators: %s: Number of role-based redirect rules.
-#: includes/authica-dashboard.php:2409
+#: includes/authica-dashboard.php:2641
 #, php-format
 msgid "Role-based redirection: %1$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2415
+#: includes/authica-dashboard.php:2647
 msgid "Redirect rules are not configured."
 msgstr ""
 
-#: includes/authica-dashboard.php:2416
+#: includes/authica-dashboard.php:2648
 msgid "Set a Fallback Login Redirect and a Logout Redirect."
 msgstr ""
 
 #. translators: %s: Number of role-based redirect rules.
-#: includes/authica-dashboard.php:2420
+#: includes/authica-dashboard.php:2652
 #, php-format
 msgid "Role-based rules set: %1$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2427
+#: includes/authica-dashboard.php:2659
 msgid "Control where users land after login or logout."
 msgstr ""
 
-#: includes/authica-dashboard.php:2439
+#: includes/authica-dashboard.php:2671
 #: includes/demo/authica-redirect.php:59
 #: includes/demo/authica-redirect.php:60
 #: includes/demo/authica-redirect.php:176
@@ -1832,32 +1873,32 @@ msgstr ""
 msgid "Redirect Rules"
 msgstr ""
 
-#: includes/authica-dashboard.php:2440
+#: includes/authica-dashboard.php:2672
 msgid "Open Redirect Rules"
 msgstr ""
 
-#: includes/authica-dashboard.php:2459
+#: includes/authica-dashboard.php:2691
 msgid "IP restriction is enabled."
 msgstr ""
 
 #. translators: 1: deny list count, 2: stealth list count
 #. translators: 1: deny count, 2: stealth count
-#: includes/authica-dashboard.php:2549
+#: includes/authica-dashboard.php:2781
 #: includes/pro/authica-widget.php:454
 #: includes/pro/authica-widget.php:474
 #, php-format
 msgid "Deny List: %1$s • Stealth List: %2$s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2555
+#: includes/authica-dashboard.php:2787
 msgid "Control who can access your login, admin area and API endpoints."
 msgstr ""
 
-#: includes/authica-dashboard.php:2558
+#: includes/authica-dashboard.php:2790
 msgid "Control who can access your login, admin area and API endpoints based on their IP address."
 msgstr ""
 
-#: includes/authica-dashboard.php:2567
+#: includes/authica-dashboard.php:2799
 #: includes/demo/authica-ip-restriction.php:99
 #: includes/demo/authica-ip-restriction.php:100
 #: includes/demo/authica-ip-restriction.php:591
@@ -1871,16 +1912,16 @@ msgstr ""
 msgid "IP Restriction"
 msgstr ""
 
-#: includes/authica-dashboard.php:2568
+#: includes/authica-dashboard.php:2800
 msgid "Open IP Restriction"
 msgstr ""
 
-#: includes/authica-dashboard.php:2587
+#: includes/authica-dashboard.php:2819
 msgid "Brute force protection is enabled."
 msgstr ""
 
 #. translators: %s: number of auto-block events
-#: includes/authica-dashboard.php:2597
+#: includes/authica-dashboard.php:2829
 #, php-format
 msgid "%s event"
 msgid_plural "%s events"
@@ -1888,20 +1929,20 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: auto-block events text (e.g. "3 events")
-#: includes/authica-dashboard.php:2603
+#: includes/authica-dashboard.php:2835
 #, php-format
 msgid "Auto-block: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2608
+#: includes/authica-dashboard.php:2840
 msgid "Monitors failed login attempts and blocks aggressive attackers."
 msgstr ""
 
-#: includes/authica-dashboard.php:2611
+#: includes/authica-dashboard.php:2843
 msgid "Monitors failed login attempts by IP and automatically blocks aggressive attackers."
 msgstr ""
 
-#: includes/authica-dashboard.php:2620
+#: includes/authica-dashboard.php:2852
 #: includes/demo/authica-brute.php:136
 #: includes/demo/authica-brute.php:216
 #: includes/demo/authica-brute.php:230
@@ -1919,93 +1960,99 @@ msgstr ""
 msgid "Brute Force Protection"
 msgstr ""
 
-#: includes/authica-dashboard.php:2621
+#: includes/authica-dashboard.php:2853
 msgid "Open Brute Force Protection"
 msgstr ""
 
-#: includes/authica-dashboard.php:2647
+#: includes/authica-dashboard.php:2879
 #: includes/pro/authica-widget.php:319
 msgid "Required"
 msgstr ""
 
-#: includes/authica-dashboard.php:2651
+#: includes/authica-dashboard.php:2883
 #: includes/pro/authica-widget.php:320
 msgid "Optional"
 msgstr ""
 
-#: includes/authica-dashboard.php:2657
+#: includes/authica-dashboard.php:2889
 #: includes/pro/authica-widget.php:324
 msgid "All users"
 msgstr ""
 
-#: includes/authica-dashboard.php:2660
+#: includes/authica-dashboard.php:2892
 msgid "Editors and higher"
 msgstr ""
 
-#: includes/authica-dashboard.php:2664
+#: includes/authica-dashboard.php:2896
 #: includes/demo/authica-2fa.php:223
 #: includes/pro/authica-2fa.php:957
 msgid "Administrators only"
 msgstr ""
 
 #. translators: %s: enforcement mode label (Optional/Required)
-#: includes/authica-dashboard.php:2671
+#: includes/authica-dashboard.php:2903
 #, php-format
 msgid "Enforcement mode: %s"
 msgstr ""
 
 #. translators: %s: scope label (who is affected)
-#: includes/authica-dashboard.php:2677
+#: includes/authica-dashboard.php:2909
 #, php-format
 msgid "Who is affected: %s"
 msgstr ""
 
 #. translators: %s: number of users currently enrolled in TOTP 2FA
-#: includes/authica-dashboard.php:2690
+#: includes/authica-dashboard.php:2922
 #, php-format
 msgid "Currently enrolled in TOTP 2FA: %s"
 msgstr ""
 
-#: includes/authica-dashboard.php:2696
-#: includes/authica-dashboard.php:2701
+#: includes/authica-dashboard.php:2928
+#: includes/authica-dashboard.php:2933
 msgid "Require one-time codes (TOTP) to log in for selected users or roles."
 msgstr ""
 
-#: includes/authica-dashboard.php:2705
+#: includes/authica-dashboard.php:2937
 msgid "Two-Factor Authentication is disabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:2715
+#: includes/authica-dashboard.php:2947
 #: includes/demo/authica-2fa.php:146
 #: includes/pro/authica-2fa.php:866
 msgid "Two-Factor Authentication"
 msgstr ""
 
-#: includes/authica-dashboard.php:2716
+#: includes/authica-dashboard.php:2948
 msgid "Open 2FA (TOTP)"
 msgstr ""
 
-#: includes/authica-dashboard.php:2748
+#: includes/authica-dashboard.php:2980
+#: includes/demo/authica-logging.php:147
+#: includes/demo/authica-logging.php:148
+#: includes/demo/authica-logging.php:587
+#: includes/pro/authica-logging.php:1689
+#: includes/pro/authica-logging.php:1690
+#: includes/pro/authica-logging.php:2366
 msgid "Logging, Reports & Alerts"
 msgstr ""
 
-#: includes/authica-dashboard.php:2749
+#: includes/authica-dashboard.php:2981
 msgid "Open Logging, Reports & Alerts"
 msgstr ""
 
-#: includes/authica-dashboard.php:2767
+#: includes/authica-dashboard.php:2999
 msgid "Emergency lockout is enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:2770
+#: includes/authica-dashboard.php:3002
 msgid "Temporarily blocks logins during suspicious activity."
 msgstr ""
 
-#: includes/authica-dashboard.php:2773
+#: includes/authica-dashboard.php:3005
 msgid "Temporarily blocks logins if you suspect a breach, suspicious logins, malware or brute-force attacks."
 msgstr ""
 
-#: includes/authica-dashboard.php:2782
+#: includes/authica-dashboard.php:3014
 #: includes/demo/authica-emergency-lockout.php:94
 #: includes/demo/authica-emergency-lockout.php:95
 #: includes/demo/authica-emergency-lockout.php:292
@@ -2015,76 +2062,76 @@ msgstr ""
 msgid "Emergency Lockout"
 msgstr ""
 
-#: includes/authica-dashboard.php:2783
+#: includes/authica-dashboard.php:3015
 msgid "Open Emergency Lockout"
 msgstr ""
 
-#: includes/authica-dashboard.php:2799
+#: includes/authica-dashboard.php:3031
 msgid "Open Appearance"
 msgstr ""
 
-#: includes/authica-dashboard.php:2804
+#: includes/authica-dashboard.php:3036
 msgid "Style every part of the login page using WordPress Customizer with live preview and instant updates."
 msgstr ""
 
-#: includes/authica-dashboard.php:2811
+#: includes/authica-dashboard.php:3043
 msgid "Open Backup & Restore"
 msgstr ""
 
-#: includes/authica-dashboard.php:2816
+#: includes/authica-dashboard.php:3048
 msgid "Save a backup of your settings and restore them anytime. Perfect for testing, recovery or migrations."
 msgstr ""
 
-#: includes/authica-dashboard.php:2861
+#: includes/authica-dashboard.php:3093
 msgid "Social sign-in, Passkeys, and Magic Links help users sign in faster."
 msgstr ""
 
-#: includes/authica-dashboard.php:2865
+#: includes/authica-dashboard.php:3097
 msgid "Social login is enabled."
 msgstr ""
 
 #. translators: %s: number of enabled social login providers.
-#: includes/authica-dashboard.php:2869
+#: includes/authica-dashboard.php:3101
 #, php-format
 msgid "%s provider."
 msgid_plural "%s providers."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/authica-dashboard.php:2874
+#: includes/authica-dashboard.php:3106
 #: includes/pro/authica-login-methods.php:2233
 msgid "Social login is disabled."
 msgstr ""
 
 #. translators: %s: number of users enrolled in passkeys.
-#: includes/authica-dashboard.php:2879
+#: includes/authica-dashboard.php:3111
 msgid "Passkeys are enabled."
 msgstr ""
 
 #. translators: %s: number of users enrolled in passkeys.
 #. translators: %s: number of users with Magic Links.
-#: includes/authica-dashboard.php:2881
-#: includes/authica-dashboard.php:2892
+#: includes/authica-dashboard.php:3113
+#: includes/authica-dashboard.php:3124
 #, php-format
 msgid "%s user."
 msgid_plural "%s users."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/authica-dashboard.php:2885
+#: includes/authica-dashboard.php:3117
 msgid "Passkeys are disabled."
 msgstr ""
 
 #. translators: %s: number of users with Magic Links enabled.
-#: includes/authica-dashboard.php:2890
+#: includes/authica-dashboard.php:3122
 msgid "Magic Links are enabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:2896
+#: includes/authica-dashboard.php:3128
 msgid "Magic Links are disabled."
 msgstr ""
 
-#: includes/authica-dashboard.php:2909
+#: includes/authica-dashboard.php:3141
 #: includes/demo/authica-login-methods.php:189
 #: includes/demo/authica-login-methods.php:190
 #: includes/demo/authica-login-methods.php:354
@@ -2094,161 +2141,165 @@ msgstr ""
 msgid "Login Methods"
 msgstr ""
 
-#: includes/authica-dashboard.php:2914
+#: includes/authica-dashboard.php:3146
 msgid "Open Login Methods"
 msgstr ""
 
-#: includes/authica-dashboard.php:2928
+#: includes/authica-dashboard.php:3160
 msgid "Authica sidebar"
 msgstr ""
 
-#: includes/authica-dashboard.php:2932
+#: includes/authica-dashboard.php:3164
 msgid "Site Notes"
 msgstr ""
 
-#: includes/authica-dashboard.php:2952
+#: includes/authica-dashboard.php:3184
 msgid "Creator Program"
 msgstr ""
 
-#: includes/authica-dashboard.php:2953
+#: includes/authica-dashboard.php:3185
 msgid "We’re inviting WordPress creators to publish an honest Authica walkthrough on YouTube."
 msgstr ""
 
-#: includes/authica-dashboard.php:2955
+#: includes/authica-dashboard.php:3187
 msgid "Find out more →"
 msgstr ""
 
-#: includes/authica-dashboard.php:2962
+#: includes/authica-dashboard.php:3194
 msgid "Help others discover Authica!"
 msgstr ""
 
-#: includes/authica-dashboard.php:2963
+#: includes/authica-dashboard.php:3195
 msgid "If Authica helps you, a quick note goes a long way:"
 msgstr ""
 
-#: includes/authica-dashboard.php:2965
+#: includes/authica-dashboard.php:3197
 msgid "Leave a five-star review on WordPress.org"
 msgstr ""
 
 #. translators: %s: five star rating (★★★★★).
-#: includes/authica-dashboard.php:2968
+#: includes/authica-dashboard.php:3200
 #, php-format
 msgid "Leave a %s review"
 msgstr ""
 
-#: includes/authica-dashboard.php:2971
+#: includes/authica-dashboard.php:3203
 msgid "Report an issue"
 msgstr ""
 
-#: includes/authica-dashboard.php:2972
+#: includes/authica-dashboard.php:3204
 msgid "Request a feature"
 msgstr ""
 
-#: includes/authica-dashboard.php:2978
+#: includes/authica-dashboard.php:3210
 msgid "Coming Soon"
 msgstr ""
 
-#: includes/authica-dashboard.php:2979
+#: includes/authica-dashboard.php:3211
 msgid "We’re actively building more security and control features."
 msgstr ""
 
-#: includes/authica-dashboard.php:2981
+#: includes/authica-dashboard.php:3213
 msgid "Have a request? We’d love to hear it!"
 msgstr ""
 
-#: includes/authica-dashboard.php:2983
+#: includes/authica-dashboard.php:3215
 msgid "Contact us."
 msgstr ""
 
-#: includes/authica-dashboard.php:2989
+#: includes/authica-dashboard.php:3221
 msgid "Resources"
 msgstr ""
 
-#: includes/authica-dashboard.php:2992
+#: includes/authica-dashboard.php:3224
 msgid "Website"
 msgstr ""
 
-#: includes/authica-dashboard.php:2993
+#: includes/authica-dashboard.php:3225
 msgid "Documentation"
 msgstr ""
 
-#: includes/authica-dashboard.php:2994
+#: includes/authica-dashboard.php:3226
 msgid "Support"
 msgstr ""
 
-#: includes/authica-dashboard.php:2997
+#: includes/authica-dashboard.php:3229
 msgid "Contact your site provider for support."
 msgstr ""
 
-#: includes/authica-dashboard.php:3006
+#: includes/authica-dashboard.php:3238
 msgid "Admin Settings"
 msgstr ""
 
-#: includes/authica-dashboard.php:3013
+#: includes/authica-dashboard.php:3245
 msgid "Automatic Light/Dark Mode"
 msgstr ""
 
-#: includes/authica-dashboard.php:3019
+#: includes/authica-dashboard.php:3251
 msgid "Theme Mode"
 msgstr ""
 
-#: includes/authica-dashboard.php:3035
+#: includes/authica-dashboard.php:3267
 msgid "Palette"
 msgstr ""
 
-#: includes/authica-dashboard.php:3053
+#: includes/authica-dashboard.php:3285
 msgid "Primary"
 msgstr ""
 
-#: includes/authica-dashboard.php:3062
+#: includes/authica-dashboard.php:3294
 msgid "Secondary"
 msgstr ""
 
-#: includes/authica-dashboard.php:3071
+#: includes/authica-dashboard.php:3303
 msgid "Accent"
 msgstr ""
 
-#: includes/authica-dashboard.php:3085
+#: includes/authica-dashboard.php:3314
+msgid "Corner Radius"
+msgstr ""
+
+#: includes/authica-dashboard.php:3317
 msgid "Top Left"
 msgstr ""
 
-#: includes/authica-dashboard.php:3089
+#: includes/authica-dashboard.php:3321
 msgid "Top Right"
 msgstr ""
 
-#: includes/authica-dashboard.php:3093
+#: includes/authica-dashboard.php:3325
 msgid "Bottom Right"
 msgstr ""
 
-#: includes/authica-dashboard.php:3097
+#: includes/authica-dashboard.php:3329
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/authica-dashboard.php:3113
+#: includes/authica-dashboard.php:3345
 msgid "Site notes and reminders."
 msgstr ""
 
-#: includes/authica-dashboard.php:3119
+#: includes/authica-dashboard.php:3351
 msgid "Dashboard utility tabs"
 msgstr ""
 
-#: includes/authica-dashboard.php:3128
-#: includes/authica-dashboard.php:3131
+#: includes/authica-dashboard.php:3360
+#: includes/authica-dashboard.php:3363
 msgid "Info"
 msgstr ""
 
-#: includes/authica-dashboard.php:3153
-#: includes/authica-dashboard.php:3156
+#: includes/authica-dashboard.php:3385
+#: includes/authica-dashboard.php:3388
 #: includes/demo/authica-emergency-lockout.php:305
 #: includes/demo/authica-ip-restriction.php:602
 #: includes/demo/authica-logging.php:601
 #: includes/pro/authica-emergency-lockout.php:750
 #: includes/pro/authica-ip-restriction.php:1317
-#: includes/pro/authica-logging.php:2346
+#: includes/pro/authica-logging.php:2378
 msgid "Settings"
 msgstr ""
 
-#: includes/authica-dashboard.php:3159
+#: includes/authica-dashboard.php:3391
 #: includes/pro/authica-2fa.php:1013
 #: includes/pro/authica-2fa.php:1014
 #: includes/pro/authica-bot-protection.php:787
@@ -2272,8 +2323,8 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:1528
 #: includes/pro/authica-ip-restriction.php:1595
 #: includes/pro/authica-ip-restriction.php:1671
-#: includes/pro/authica-logging.php:2425
-#: includes/pro/authica-logging.php:2571
+#: includes/pro/authica-logging.php:2458
+#: includes/pro/authica-logging.php:2604
 #: includes/pro/authica-login-methods.php:1747
 #: includes/pro/authica-login-methods.php:1767
 #: includes/pro/authica-login-methods.php:1947
@@ -2284,7 +2335,7 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: includes/authica-dashboard.php:3159
+#: includes/authica-dashboard.php:3391
 #: includes/pro/authica-2fa.php:1013
 #: includes/pro/authica-bot-protection.php:787
 #: includes/pro/authica-bot-protection.php:924
@@ -2301,8 +2352,8 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:1528
 #: includes/pro/authica-ip-restriction.php:1595
 #: includes/pro/authica-ip-restriction.php:1671
-#: includes/pro/authica-logging.php:2425
-#: includes/pro/authica-logging.php:2571
+#: includes/pro/authica-logging.php:2458
+#: includes/pro/authica-logging.php:2604
 #: includes/pro/authica-login-methods.php:1747
 #: includes/pro/authica-login-methods.php:1767
 #: includes/pro/authica-login-methods.php:1947
@@ -2311,7 +2362,7 @@ msgstr ""
 msgid "Saving..."
 msgstr ""
 
-#: includes/authica-dashboard.php:3159
+#: includes/authica-dashboard.php:3391
 #: includes/pro/authica-2fa.php:1013
 #: includes/pro/authica-bot-protection.php:787
 #: includes/pro/authica-bot-protection.php:924
@@ -2328,8 +2379,8 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:1528
 #: includes/pro/authica-ip-restriction.php:1595
 #: includes/pro/authica-ip-restriction.php:1671
-#: includes/pro/authica-logging.php:2425
-#: includes/pro/authica-logging.php:2571
+#: includes/pro/authica-logging.php:2458
+#: includes/pro/authica-logging.php:2604
 #: includes/pro/authica-login-methods.php:1747
 #: includes/pro/authica-login-methods.php:1767
 #: includes/pro/authica-login-methods.php:1947
@@ -2338,97 +2389,97 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: includes/authica-dashboard.php:3159
+#: includes/authica-dashboard.php:3391
 msgid "Too Long"
 msgstr ""
 
-#: includes/authica-dashboard.php:3215
-#: includes/demo/authica-logging.php:729
-#: includes/pro/authica-logging.php:2645
+#: includes/authica-dashboard.php:3448
+#: includes/demo/authica-logging.php:736
+#: includes/pro/authica-logging.php:2678
 msgid "Event Volume Over Time"
 msgstr ""
 
-#: includes/authica-dashboard.php:3223
-#: includes/demo/authica-logging.php:749
-#: includes/pro/authica-logging.php:2703
+#: includes/authica-dashboard.php:3456
+#: includes/demo/authica-logging.php:756
+#: includes/pro/authica-logging.php:2736
 msgid "Top Event Types"
 msgstr ""
 
-#: includes/authica-dashboard.php:3228
-#: includes/demo/authica-logging.php:759
-#: includes/pro/authica-logging.php:2703
+#: includes/authica-dashboard.php:3461
+#: includes/demo/authica-logging.php:766
+#: includes/pro/authica-logging.php:2736
 msgid "Top Countries"
 msgstr ""
 
-#: includes/authica-dashboard.php:3235
-#: includes/demo/authica-logging.php:779
-#: includes/pro/authica-logging.php:2703
+#: includes/authica-dashboard.php:3468
+#: includes/demo/authica-logging.php:786
+#: includes/pro/authica-logging.php:2736
 msgid "Most Targeted Usernames"
 msgstr ""
 
-#: includes/authica-dashboard.php:3262
-#: includes/demo/authica-logging.php:708
-#: includes/pro/authica-logging.php:2582
+#: includes/authica-dashboard.php:3507
+#: includes/demo/authica-logging.php:715
+#: includes/pro/authica-logging.php:2615
 msgid "Security Reports"
 msgstr ""
 
 #. translators: %s: selected report range label.
-#: includes/authica-dashboard.php:3267
+#: includes/authica-dashboard.php:3512
 #, php-format
-msgid "Snapshot from Logging & Alerts for %s."
+msgid "Snapshot from Logging, Reports & Alerts for %s."
 msgstr ""
 
-#: includes/authica-dashboard.php:3274
+#: includes/authica-dashboard.php:3519
 msgid "Open Security Reports"
 msgstr ""
 
-#: includes/authica-dashboard.php:3275
+#: includes/authica-dashboard.php:3520
 msgid "Open Reports"
 msgstr ""
 
-#: includes/authica-dashboard.php:3278
+#: includes/authica-dashboard.php:3523
 msgid "Move Security Reports widget"
 msgstr ""
 
-#: includes/authica-dashboard.php:3279
+#: includes/authica-dashboard.php:3524
 msgid "Move Security Reports widget up"
 msgstr ""
 
-#: includes/authica-dashboard.php:3282
+#: includes/authica-dashboard.php:3527
 msgid "Move Security Reports widget down"
 msgstr ""
 
-#: includes/authica-dashboard.php:3296
+#: includes/authica-dashboard.php:3541
 msgid "No report data is available yet. Logging & Alerts will populate this widget after Authica records some activity."
 msgstr ""
 
-#: includes/authica-dashboard.php:3313
+#: includes/authica-dashboard.php:3558
 #: includes/demo/authica-bot-protection.php:587
 #: includes/pro/authica-bot-protection.php:937
 msgid "Turnstile Analytics"
 msgstr ""
 
-#: includes/authica-dashboard.php:3315
+#: includes/authica-dashboard.php:3560
 msgid "Real Turnstile analytics pulled from Cloudflare (GraphQL)."
 msgstr ""
 
-#: includes/authica-dashboard.php:3321
+#: includes/authica-dashboard.php:3566
 msgid "Refresh"
 msgstr ""
 
-#: includes/authica-dashboard.php:3324
+#: includes/authica-dashboard.php:3569
 msgid "Move Turnstile Analytics widget"
 msgstr ""
 
-#: includes/authica-dashboard.php:3325
+#: includes/authica-dashboard.php:3570
 msgid "Move Turnstile Analytics widget up"
 msgstr ""
 
-#: includes/authica-dashboard.php:3328
+#: includes/authica-dashboard.php:3573
 msgid "Move Turnstile Analytics widget down"
 msgstr ""
 
-#: includes/authica-dashboard.php:3342
+#: includes/authica-dashboard.php:3587
 #: includes/demo/authica-bot-protection.php:204
 #: includes/demo/authica-bot-protection.php:205
 #: includes/pro/authica-bot-protection.php:234
@@ -2437,99 +2488,208 @@ msgid "Bot Protection"
 msgstr ""
 
 #. translators: %s: link to the Bot Protection settings page
-#: includes/authica-dashboard.php:3355
+#: includes/authica-dashboard.php:3600
 #, php-format
 msgid "Analytics is enabled, but the Cloudflare API token or Account ID is missing. Configure Turnstile Analytics in %s."
 msgstr ""
 
-#: includes/authica-dashboard.php:3366
+#: includes/authica-dashboard.php:3611
 msgid "Range:"
 msgstr ""
 
-#: includes/authica-dashboard.php:3371
+#: includes/authica-dashboard.php:3616
 msgid "Last updated:"
 msgstr ""
 
-#: includes/authica-dashboard.php:3378
+#: includes/authica-dashboard.php:3623
 msgid "Issued"
 msgstr ""
 
-#: includes/authica-dashboard.php:3383
+#: includes/authica-dashboard.php:3628
 msgid "Visitor solved"
 msgstr ""
 
-#: includes/authica-dashboard.php:3388
+#: includes/authica-dashboard.php:3633
 msgid "API solved"
 msgstr ""
 
-#: includes/authica-dashboard.php:3393
+#: includes/authica-dashboard.php:3638
 msgid "Failures"
 msgstr ""
 
-#: includes/authica-dashboard.php:3398
+#: includes/authica-dashboard.php:3643
 msgid "Siteverify fail"
 msgstr ""
 
-#: includes/authica-dashboard.php:3403
+#: includes/authica-dashboard.php:3648
 msgid "Unclassified"
 msgstr ""
 
-#: includes/authica-dashboard.php:3408
+#: includes/authica-dashboard.php:3653
 msgid "Other"
 msgstr ""
 
-#: includes/authica-dashboard.php:3413
+#: includes/authica-dashboard.php:3658
 msgid "Solve rate"
 msgstr ""
 
-#: includes/authica-dashboard.php:3419
+#: includes/authica-dashboard.php:3664
 msgid "Totals are aggregated across the selected range. The chart below shows daily totals by event bucket."
 msgstr ""
 
-#: includes/authica-dashboard.php:3426
+#: includes/authica-dashboard.php:3671
 msgid "Event breakdown"
 msgstr ""
 
-#: includes/authica-dashboard.php:3432
+#: includes/authica-dashboard.php:3677
 msgid "Event type"
 msgstr ""
 
-#: includes/authica-dashboard.php:3433
+#: includes/authica-dashboard.php:3678
 msgid "Count"
 msgstr ""
 
-#: includes/authica-dashboard.php:3434
+#: includes/authica-dashboard.php:3679
 msgid "% of issued"
 msgstr ""
 
-#: includes/authica-dashboard.php:3435
+#: includes/authica-dashboard.php:3680
 msgid "% of failures"
 msgstr ""
 
-#: includes/authica-dashboard.php:3440
+#: includes/authica-dashboard.php:3685
 #: includes/pro/authica-bot-protection.php:1754
 #: includes/pro/authica-bot-protection.php:1761
 msgid "Loading…"
 msgstr ""
 
-#: includes/authica-dashboard.php:3447
+#: includes/authica-dashboard.php:3692
 msgid "Note: Event types represent events (not unique challenges). A single Turnstile challenge can generate multiple events (issued, solved, siteverify), so percentages may overlap."
 msgstr ""
 
-#: includes/authica-dashboard.php:3473
+#: includes/authica-dashboard.php:3713
+msgid "Recent Activities"
+msgstr ""
+
+#: includes/authica-dashboard.php:3714
+msgid "Snapshot from Logging, Reports & Alerts for the last 50 activities."
+msgstr ""
+
+#: includes/authica-dashboard.php:3717
+msgid "Open Recent Activities"
+msgstr ""
+
+#: includes/authica-dashboard.php:3718
+msgid "Open Activities"
+msgstr ""
+
+#: includes/authica-dashboard.php:3721
+msgid "Move Recent Activities widget"
+msgstr ""
+
+#: includes/authica-dashboard.php:3722
+msgid "Move Recent Activities widget up"
+msgstr ""
+
+#: includes/authica-dashboard.php:3725
+msgid "Move Recent Activities widget down"
+msgstr ""
+
+#: includes/authica-dashboard.php:3748
+#: includes/demo/authica-logging.php:683
+#: includes/pro/authica-logging.php:2940
+msgid "Date"
+msgstr ""
+
+#: includes/authica-dashboard.php:3749
+#: includes/demo/authica-logging.php:660
+#: includes/demo/authica-logging.php:683
+#: includes/demo/authica-logging.php:803
+#: includes/pro/authica-logging.php:2790
+#: includes/pro/authica-logging.php:2879
+#: includes/pro/authica-logging.php:2943
+msgid "Severity"
+msgstr ""
+
+#: includes/authica-dashboard.php:3750
+#: includes/demo/authica-logging.php:658
+#: includes/demo/authica-logging.php:683
+#: includes/pro/authica-logging.php:2871
+#: includes/pro/authica-logging.php:2946
+msgid "Event"
+msgstr ""
+
+#: includes/authica-dashboard.php:3751
+#: includes/demo/authica-logging.php:683
+#: includes/pro/authica-logging.php:1370
+#: includes/pro/authica-logging.php:2949
+msgid "Context"
+msgstr ""
+
+#: includes/authica-dashboard.php:3752
+#: includes/demo/authica-logging.php:683
+#: includes/demo/authica-login-methods.php:485
+#: includes/pro/authica-logging.php:1330
+#: includes/pro/authica-logging.php:2952
+#: includes/pro/authica-login-methods.php:1875
+#: includes/pro/authica-login-methods.php:1922
+msgid "User"
+msgstr ""
+
+#: includes/authica-dashboard.php:3753
+#: includes/demo/authica-logging.php:663
+#: includes/demo/authica-logging.php:683
+#: includes/demo/authica-logging.php:805
+#: includes/pro/authica-logging.php:1330
+#: includes/pro/authica-logging.php:1370
+#: includes/pro/authica-logging.php:2802
+#: includes/pro/authica-logging.php:2891
+#: includes/pro/authica-logging.php:2955
+msgid "IP"
+msgstr ""
+
+#: includes/authica-dashboard.php:3754
+#: includes/demo/authica-logging.php:683
+#: includes/pro/authica-logging.php:2958
+msgid "Details"
+msgstr ""
+
+#: includes/authica-dashboard.php:3755
+#: includes/demo/authica-email-verification.php:274
+#: includes/demo/authica-email-verification.php:292
+#: includes/demo/authica-email-verification.php:293
+#: includes/demo/authica-logging.php:683
+#: includes/demo/authica-login-methods.php:485
+#: includes/pro/authica-email-verification.php:314
+#: includes/pro/authica-email-verification.php:333
+#: includes/pro/authica-email-verification.php:334
+#: includes/pro/authica-logging.php:2961
+#: includes/pro/authica-login-methods.php:1881
+#: includes/pro/authica-login-methods.php:1934
+#: includes/pro/authica-login-methods.php:3741
+#: includes/pro/authica-login-methods.php:3758
+#: includes/pro/authica-user-ip-lock.php:571
+msgid "Actions"
+msgstr ""
+
+#: includes/authica-dashboard.php:3832
+msgid "No activity is available yet. Logging, Reports & Alerts will populate this widget after Authica records some events."
+msgstr ""
+
+#: includes/authica-dashboard.php:3860
 msgid "Authica™ is a trademark claimed by Emil Simunovic"
 msgstr ""
 
-#: includes/authica-login-form-vars.php:529
+#: includes/authica-login-form-vars.php:542
 msgid "Two-factor code"
 msgstr ""
 
 #. translators: Placeholder for 2FA input field on the Authica login form.
-#: includes/authica-login-form-vars.php:531
+#: includes/authica-login-form-vars.php:544
 msgid "2FA 6-digit code"
 msgstr ""
 
-#: includes/authica-login-form-vars.php:532
+#: includes/authica-login-form-vars.php:545
 msgid "Remember this device"
 msgstr ""
 
@@ -2643,7 +2803,7 @@ msgstr ""
 #: includes/pro/authica-2fa.php:976
 #: includes/pro/authica-2fa.php:1006
 #: includes/pro/authica-bot-protection.php:1016
-#: includes/pro/authica-logging.php:2406
+#: includes/pro/authica-logging.php:2439
 #: includes/pro/authica-login-methods.php:1765
 #: includes/pro/authica-login-methods.php:1807
 msgid "days"
@@ -3084,16 +3244,16 @@ msgstr ""
 #: includes/demo/authica-brute.php:488
 #: includes/demo/authica-brute.php:495
 #: includes/demo/authica-email-verification.php:271
-#: includes/demo/authica-logging.php:655
-#: includes/demo/authica-logging.php:797
+#: includes/demo/authica-logging.php:662
+#: includes/demo/authica-logging.php:804
 #: includes/pro/authica-brute.php:610
 #: includes/pro/authica-brute.php:960
 #: includes/pro/authica-brute.php:968
 #: includes/pro/authica-email-verification.php:311
 #: includes/pro/authica-logging.php:1402
-#: includes/pro/authica-logging.php:2763
-#: includes/pro/authica-logging.php:2843
-#: templates/authica-login-form.php:148
+#: includes/pro/authica-logging.php:2796
+#: includes/pro/authica-logging.php:2887
+#: templates/authica-login-form.php:149
 msgid "Username"
 msgstr ""
 
@@ -3414,7 +3574,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:762
 #: includes/demo/authica-ip-restriction.php:774
 #: includes/demo/authica-ip-restriction.php:786
-#: includes/demo/authica-logging.php:696
+#: includes/demo/authica-logging.php:703
 #: includes/demo/authica-login-methods.php:486
 #: includes/pro/authica-brute.php:990
 #: includes/pro/authica-email-verification.php:371
@@ -3422,7 +3582,7 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:1514
 #: includes/pro/authica-ip-restriction.php:1581
 #: includes/pro/authica-ip-restriction.php:1657
-#: includes/pro/authica-logging.php:2994
+#: includes/pro/authica-logging.php:3038
 #: includes/pro/authica-login-methods.php:1942
 msgid "Show"
 msgstr ""
@@ -3433,7 +3593,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:762
 #: includes/demo/authica-ip-restriction.php:774
 #: includes/demo/authica-ip-restriction.php:786
-#: includes/demo/authica-logging.php:700
+#: includes/demo/authica-logging.php:707
 #: includes/demo/authica-login-methods.php:486
 #: includes/pro/authica-brute.php:994
 #: includes/pro/authica-email-verification.php:384
@@ -3441,8 +3601,8 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:1518
 #: includes/pro/authica-ip-restriction.php:1585
 #: includes/pro/authica-ip-restriction.php:1661
-#: includes/pro/authica-logging.php:3002
-#: includes/pro/authica-logging.php:3005
+#: includes/pro/authica-logging.php:3046
+#: includes/pro/authica-logging.php:3049
 #: includes/pro/authica-login-methods.php:1942
 msgid "Previous"
 msgstr ""
@@ -3453,7 +3613,7 @@ msgstr ""
 #: includes/demo/authica-ip-restriction.php:762
 #: includes/demo/authica-ip-restriction.php:774
 #: includes/demo/authica-ip-restriction.php:786
-#: includes/demo/authica-logging.php:700
+#: includes/demo/authica-logging.php:707
 #: includes/demo/authica-login-methods.php:486
 #: includes/pro/authica-brute.php:996
 #: includes/pro/authica-email-verification.php:386
@@ -3461,8 +3621,8 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:1520
 #: includes/pro/authica-ip-restriction.php:1587
 #: includes/pro/authica-ip-restriction.php:1663
-#: includes/pro/authica-logging.php:3012
-#: includes/pro/authica-logging.php:3015
+#: includes/pro/authica-logging.php:3056
+#: includes/pro/authica-logging.php:3059
 #: includes/pro/authica-login-methods.php:1942
 msgid "Next"
 msgstr ""
@@ -3561,23 +3721,6 @@ msgstr ""
 msgid "Registered"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:274
-#: includes/demo/authica-email-verification.php:292
-#: includes/demo/authica-email-verification.php:293
-#: includes/demo/authica-logging.php:676
-#: includes/demo/authica-login-methods.php:485
-#: includes/pro/authica-email-verification.php:314
-#: includes/pro/authica-email-verification.php:333
-#: includes/pro/authica-email-verification.php:334
-#: includes/pro/authica-logging.php:2917
-#: includes/pro/authica-login-methods.php:1881
-#: includes/pro/authica-login-methods.php:1934
-#: includes/pro/authica-login-methods.php:3741
-#: includes/pro/authica-login-methods.php:3758
-#: includes/pro/authica-user-ip-lock.php:571
-msgid "Actions"
-msgstr ""
-
 #: includes/demo/authica-email-verification.php:305
 #: includes/pro/authica-email-verification.php:347
 msgid "Resend Email"
@@ -3632,19 +3775,6 @@ msgstr ""
 #: includes/demo/authica-emergency-lockout.php:293
 #: includes/pro/authica-emergency-lockout.php:739
 msgid "Emergency Lockout is Authica’s panic switch. When enabled, it immediately blocks access to protected areas for everyone except IPs on your Allow List. Use it during an incident to reduce attack surface and buy time to investigate, then let auto-disable safely turn it off for you."
-msgstr ""
-
-#: includes/demo/authica-emergency-lockout.php:306
-#: includes/demo/authica-emergency-lockout.php:425
-#: includes/demo/authica-ip-restriction.php:603
-#: includes/demo/authica-ip-restriction.php:730
-#: includes/demo/authica-logging.php:356
-#: includes/pro/authica-emergency-lockout.php:751
-#: includes/pro/authica-emergency-lockout.php:891
-#: includes/pro/authica-ip-restriction.php:1318
-#: includes/pro/authica-ip-restriction.php:1467
-#: includes/pro/authica-logging.php:2954
-msgid "Allow List"
 msgstr ""
 
 #: includes/demo/authica-emergency-lockout.php:315
@@ -3908,7 +4038,7 @@ msgstr ""
 
 #: includes/demo/authica-hide-login.php:324
 #: includes/pro/authica-hide-login.php:1004
-#: templates/authica-login-form.php:375
+#: templates/authica-login-form.php:377
 msgid "Login"
 msgstr ""
 
@@ -4005,15 +4135,6 @@ msgid "Control who can access your login, admin area, and API endpoints based on
 msgstr ""
 
 #: includes/demo/authica-ip-restriction.php:604
-#: includes/demo/authica-ip-restriction.php:771
-#: includes/demo/authica-logging.php:403
-#: includes/pro/authica-ip-restriction.php:1319
-#: includes/pro/authica-ip-restriction.php:1537
-#: includes/pro/authica-logging.php:2958
-msgid "Deny List"
-msgstr ""
-
-#: includes/demo/authica-ip-restriction.php:604
 #: includes/pro/authica-ip-restriction.php:1319
 msgid "Deny"
 msgstr ""
@@ -4023,13 +4144,6 @@ msgstr ""
 #: includes/pro/authica-ip-restriction.php:1320
 #: includes/pro/authica-ip-restriction.php:1604
 msgid "Stealth 404 List"
-msgstr ""
-
-#: includes/demo/authica-ip-restriction.php:605
-#: includes/demo/authica-logging.php:384
-#: includes/pro/authica-ip-restriction.php:1320
-#: includes/pro/authica-logging.php:2962
-msgid "Stealth 404"
 msgstr ""
 
 #: includes/demo/authica-ip-restriction.php:615
@@ -4202,15 +4316,6 @@ msgstr ""
 msgid "mm / dd / yyyy"
 msgstr ""
 
-#: includes/demo/authica-logging.php:147
-#: includes/demo/authica-logging.php:148
-#: includes/demo/authica-logging.php:587
-#: includes/pro/authica-logging.php:1689
-#: includes/pro/authica-logging.php:1690
-#: includes/pro/authica-logging.php:2334
-msgid "Logging & Alerts"
-msgstr ""
-
 #: includes/demo/authica-logging.php:355
 msgid "User editor01 successfully signed in from a recognized device."
 msgstr ""
@@ -4289,26 +4394,26 @@ msgstr ""
 
 #: includes/demo/authica-logging.php:525
 #: includes/pro/authica-logging.php:761
-#: includes/pro/authica-logging.php:2836
+#: includes/pro/authica-logging.php:2880
 msgid "Critical"
 msgstr ""
 
 #: includes/demo/authica-logging.php:526
 #: includes/pro/authica-logging.php:760
-#: includes/pro/authica-logging.php:2836
+#: includes/pro/authica-logging.php:2880
 msgid "High"
 msgstr ""
 
 #: includes/demo/authica-logging.php:527
 #: includes/pro/authica-logging.php:759
 #: includes/pro/authica-logging.php:763
-#: includes/pro/authica-logging.php:2836
+#: includes/pro/authica-logging.php:2880
 msgid "Medium"
 msgstr ""
 
 #: includes/demo/authica-logging.php:528
 #: includes/pro/authica-logging.php:758
-#: includes/pro/authica-logging.php:2836
+#: includes/pro/authica-logging.php:2880
 msgid "Low"
 msgstr ""
 
@@ -4339,428 +4444,375 @@ msgid "Login Failed"
 msgstr ""
 
 #: includes/demo/authica-logging.php:588
-#: includes/pro/authica-logging.php:2335
+#: includes/pro/authica-logging.php:2367
 msgid "Collect security events, trigger smart alerts, review reports, and export incident data from one place."
 msgstr ""
 
 #: includes/demo/authica-logging.php:599
-#: includes/pro/authica-logging.php:2344
-msgid "Logging & Alerts tabs"
+#: includes/pro/authica-logging.php:2376
+msgid "Logging, Reports & Alerts tabs"
 msgstr ""
 
 #: includes/demo/authica-logging.php:601
-#: includes/pro/authica-logging.php:2346
+#: includes/pro/authica-logging.php:2378
 msgid "Alerts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:601
-#: includes/pro/authica-logging.php:2346
+#: includes/pro/authica-logging.php:2378
 #: includes/pro/authica-widget.php:984
 msgid "Activity"
 msgstr ""
 
 #: includes/demo/authica-logging.php:601
-#: includes/pro/authica-logging.php:2346
+#: includes/pro/authica-logging.php:2378
 #: includes/pro/authica-widget.php:625
 msgid "Reports"
 msgstr ""
 
 #: includes/demo/authica-logging.php:601
-#: includes/demo/authica-logging.php:792
-#: includes/pro/authica-logging.php:2346
-#: includes/pro/authica-logging.php:2737
+#: includes/demo/authica-logging.php:799
+#: includes/pro/authica-logging.php:2378
+#: includes/pro/authica-logging.php:2770
 msgid "Exports"
 msgstr ""
 
 #: includes/demo/authica-logging.php:609
-#: includes/pro/authica-logging.php:2357
+#: includes/pro/authica-logging.php:2390
 msgid "Logging Settings"
 msgstr ""
 
 #: includes/demo/authica-logging.php:610
-#: includes/pro/authica-logging.php:2360
+#: includes/pro/authica-logging.php:2393
 msgid "Keep the log lean and useful. Store only the events you need, then let Authica trim the oldest data automatically."
 msgstr ""
 
 #: includes/demo/authica-logging.php:612
-#: includes/pro/authica-logging.php:2366
-#: includes/pro/authica-logging.php:2371
+#: includes/pro/authica-logging.php:2399
+#: includes/pro/authica-logging.php:2404
 msgid "Enable Logging"
 msgstr ""
 
 #: includes/demo/authica-logging.php:612
-#: includes/pro/authica-logging.php:2372
+#: includes/pro/authica-logging.php:2405
 msgid "Record security-related events in the Authica log table."
 msgstr ""
 
 #: includes/demo/authica-logging.php:613
-#: includes/pro/authica-logging.php:2378
+#: includes/pro/authica-logging.php:2411
 msgid "Events to Log"
 msgstr ""
 
 #: includes/demo/authica-logging.php:613
-#: includes/pro/authica-logging.php:2383
-#: includes/pro/authica-logging.php:2384
+#: includes/pro/authica-logging.php:2416
+#: includes/pro/authica-logging.php:2417
 msgid "IP Restriction and block actions"
 msgstr ""
 
 #: includes/demo/authica-logging.php:613
-#: includes/pro/authica-logging.php:2387
-#: includes/pro/authica-logging.php:2388
+#: includes/pro/authica-logging.php:2420
+#: includes/pro/authica-logging.php:2421
 msgid "Failed login attempts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:613
-#: includes/pro/authica-logging.php:2391
-#: includes/pro/authica-logging.php:2392
+#: includes/pro/authica-logging.php:2424
+#: includes/pro/authica-logging.php:2425
 msgid "Successful logins"
 msgstr ""
 
 #: includes/demo/authica-logging.php:614
-#: includes/pro/authica-logging.php:2400
+#: includes/pro/authica-logging.php:2433
 msgid "Retention (days)"
 msgstr ""
 
 #: includes/demo/authica-logging.php:615
-#: includes/pro/authica-logging.php:2413
+#: includes/pro/authica-logging.php:2446
 msgid "Max log entries"
 msgstr ""
 
 #: includes/demo/authica-logging.php:615
-#: includes/pro/authica-logging.php:2419
+#: includes/pro/authica-logging.php:2452
 msgid "entries"
 msgstr ""
 
 #: includes/demo/authica-logging.php:620
-#: includes/pro/authica-logging.php:2435
+#: includes/pro/authica-logging.php:2468
 msgid "Smart Alerts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:622
-#: includes/pro/authica-logging.php:2441
-#: includes/pro/authica-logging.php:2446
+#: includes/pro/authica-logging.php:2474
+#: includes/pro/authica-logging.php:2479
 msgid "Enable Email Alerts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:622
-#: includes/pro/authica-logging.php:2447
+#: includes/pro/authica-logging.php:2480
 msgid "Send real-time alerts when Authica detects repeated suspicious behavior."
 msgstr ""
 
 #: includes/demo/authica-logging.php:623
-#: includes/pro/authica-logging.php:2454
+#: includes/pro/authica-logging.php:2487
 msgid "Alert Email Address"
 msgstr ""
 
 #: includes/demo/authica-logging.php:625
-#: includes/pro/authica-logging.php:2463
+#: includes/pro/authica-logging.php:2496
 msgid "Threshold Rules"
 msgstr ""
 
 #: includes/demo/authica-logging.php:627
-#: includes/pro/authica-logging.php:2468
+#: includes/pro/authica-logging.php:2501
 msgid "Repeated IP blocks"
 msgstr ""
 
 #: includes/demo/authica-logging.php:627
 #: includes/demo/authica-logging.php:633
-#: includes/pro/authica-logging.php:2473
-#: includes/pro/authica-logging.php:2511
+#: includes/pro/authica-logging.php:2506
+#: includes/pro/authica-logging.php:2544
 msgid "blocks / 10 min"
 msgstr ""
 
 #: includes/demo/authica-logging.php:628
-#: includes/pro/authica-logging.php:2479
+#: includes/pro/authica-logging.php:2512
 msgid "Failed logins from one IP"
 msgstr ""
 
 #: includes/demo/authica-logging.php:628
-#: includes/pro/authica-logging.php:2484
+#: includes/pro/authica-logging.php:2517
 msgid "failures / 10 min"
 msgstr ""
 
 #: includes/demo/authica-logging.php:629
-#: includes/pro/authica-logging.php:2490
+#: includes/pro/authica-logging.php:2523
 msgid "One username from many IPs"
 msgstr ""
 
 #: includes/demo/authica-logging.php:629
-#: includes/pro/authica-logging.php:2495
+#: includes/pro/authica-logging.php:2528
 msgid "unique IPs / 10 min"
 msgstr ""
 
 #: includes/demo/authica-logging.php:631
-#: includes/pro/authica-logging.php:2501
+#: includes/pro/authica-logging.php:2534
 msgid "High-Risk Signals"
 msgstr ""
 
 #: includes/demo/authica-logging.php:633
-#: includes/pro/authica-logging.php:2506
+#: includes/pro/authica-logging.php:2539
 msgid "Geo Access blocks"
 msgstr ""
 
 #: includes/demo/authica-logging.php:634
-#: includes/pro/authica-logging.php:2517
+#: includes/pro/authica-logging.php:2550
 msgid "Brute-force lockouts"
 msgstr ""
 
 #: includes/demo/authica-logging.php:634
-#: includes/pro/authica-logging.php:2522
+#: includes/pro/authica-logging.php:2555
 msgid "lockouts / 10 min"
 msgstr ""
 
 #: includes/demo/authica-logging.php:635
-#: includes/pro/authica-logging.php:2528
-#: includes/pro/authica-logging.php:2532
+#: includes/pro/authica-logging.php:2561
+#: includes/pro/authica-logging.php:2565
 msgid "Admin login from a new country"
 msgstr ""
 
 #: includes/demo/authica-logging.php:635
-#: includes/pro/authica-logging.php:2533
+#: includes/pro/authica-logging.php:2566
 msgid "Alert when an administrator signs in from a country Authica has not seen before for that account."
 msgstr ""
 
 #: includes/demo/authica-logging.php:637
-#: includes/pro/authica-logging.php:2539
+#: includes/pro/authica-logging.php:2572
 msgid "Digest Reports"
 msgstr ""
 
 #: includes/demo/authica-logging.php:639
-#: includes/pro/authica-logging.php:2544
-#: includes/pro/authica-logging.php:2548
+#: includes/pro/authica-logging.php:2577
+#: includes/pro/authica-logging.php:2581
 msgid "Enable Digest Emails"
 msgstr ""
 
 #: includes/demo/authica-logging.php:639
-#: includes/pro/authica-logging.php:2549
+#: includes/pro/authica-logging.php:2582
 msgid "Send a summary of recent Authica activity by email."
 msgstr ""
 
 #: includes/demo/authica-logging.php:640
-#: includes/pro/authica-logging.php:2555
+#: includes/pro/authica-logging.php:2588
 msgid "Digest Frequency"
 msgstr ""
 
 #: includes/demo/authica-logging.php:640
-#: includes/pro/authica-logging.php:2558
+#: includes/pro/authica-logging.php:2591
 msgid "Daily"
 msgstr ""
 
 #: includes/demo/authica-logging.php:640
-#: includes/pro/authica-logging.php:2558
+#: includes/pro/authica-logging.php:2591
 msgid "Weekly"
 msgstr ""
 
 #: includes/demo/authica-logging.php:641
-#: includes/pro/authica-logging.php:2563
+#: includes/pro/authica-logging.php:2596
 msgid "Digest Email Address"
 msgstr ""
 
 #: includes/demo/authica-logging.php:646
-#: includes/pro/authica-logging.php:2813
+#: includes/pro/authica-logging.php:2847
 msgid "Recent Activity"
 msgstr ""
 
 #: includes/demo/authica-logging.php:647
-#: includes/demo/authica-logging.php:709
-#: includes/pro/authica-logging.php:2585
-#: includes/pro/authica-logging.php:2816
+#: includes/demo/authica-logging.php:716
+#: includes/pro/authica-logging.php:2618
+#: includes/pro/authica-logging.php:2850
 msgid "Authica can display country prefixes and improve GEO-aware features when your site is behind the Cloudflare proxy and the CF-IPCountry header is available."
 msgstr ""
 
 #: includes/demo/authica-logging.php:650
-#: includes/demo/authica-logging.php:794
-#: includes/pro/authica-logging.php:2745
-#: includes/pro/authica-logging.php:2823
-msgid "Range"
-msgstr ""
-
-#: includes/demo/authica-logging.php:651
-#: includes/demo/authica-logging.php:676
-#: includes/pro/authica-logging.php:2827
-#: includes/pro/authica-logging.php:2902
-msgid "Event"
-msgstr ""
-
-#: includes/demo/authica-logging.php:651
-#: includes/demo/authica-logging.php:795
-#: includes/pro/authica-logging.php:2166
-msgid "All events"
-msgstr ""
-
 #: includes/demo/authica-logging.php:652
-#: includes/pro/authica-logging.php:2831
-msgid "Module"
-msgstr ""
-
-#: includes/demo/authica-logging.php:652
-#: includes/pro/authica-logging.php:2167
-msgid "All modules"
-msgstr ""
-
-#: includes/demo/authica-logging.php:653
-#: includes/demo/authica-logging.php:676
-#: includes/demo/authica-logging.php:796
-#: includes/pro/authica-logging.php:2757
-#: includes/pro/authica-logging.php:2835
-#: includes/pro/authica-logging.php:2899
-msgid "Severity"
-msgstr ""
-
-#: includes/demo/authica-logging.php:653
-#: includes/demo/authica-logging.php:796
-#: includes/pro/authica-logging.php:2759
-#: includes/pro/authica-logging.php:2836
-msgid "All severities"
-msgstr ""
-
-#: includes/demo/authica-logging.php:654
-#: includes/demo/authica-logging.php:800
-#: includes/pro/authica-logging.php:2781
-#: includes/pro/authica-logging.php:2839
-msgid "Search"
-msgstr ""
-
-#: includes/demo/authica-logging.php:656
-#: includes/demo/authica-logging.php:676
-#: includes/demo/authica-logging.php:798
-#: includes/pro/authica-logging.php:1330
-#: includes/pro/authica-logging.php:1370
-#: includes/pro/authica-logging.php:2769
-#: includes/pro/authica-logging.php:2847
-#: includes/pro/authica-logging.php:2911
-msgid "IP"
-msgstr ""
-
-#: includes/demo/authica-logging.php:657
-#: includes/demo/authica-logging.php:799
-#: includes/pro/authica-logging.php:1330
-#: includes/pro/authica-logging.php:2775
-#: includes/pro/authica-logging.php:2851
-msgid "Country"
-msgstr ""
-
-#: includes/demo/authica-logging.php:658
-#: includes/pro/authica-logging.php:2855
-msgid "Start / End"
-msgstr ""
-
-#: includes/demo/authica-logging.php:661
-#: includes/demo/authica-logging.php:803
-#: includes/pro/authica-logging.php:2798
-#: includes/pro/authica-logging.php:2799
-#: includes/pro/authica-logging.php:2865
-#: includes/pro/authica-logging.php:2866
-msgid "Only incidents"
-msgstr ""
-
-#: includes/demo/authica-logging.php:661
-#: includes/pro/authica-logging.php:2868
-msgid "Apply Filters"
-msgstr ""
-
-#: includes/demo/authica-logging.php:661
-#: includes/pro/authica-logging.php:2869
-#: templates/authica-login-form.php:604
-msgid "Reset"
-msgstr ""
-
-#: includes/demo/authica-logging.php:676
-#: includes/pro/authica-logging.php:2896
-msgid "Date"
-msgstr ""
-
-#: includes/demo/authica-logging.php:676
-#: includes/pro/authica-logging.php:1370
-#: includes/pro/authica-logging.php:2905
-msgid "Context"
-msgstr ""
-
-#: includes/demo/authica-logging.php:676
-#: includes/demo/authica-login-methods.php:485
-#: includes/pro/authica-logging.php:1330
-#: includes/pro/authica-logging.php:2908
-#: includes/pro/authica-login-methods.php:1875
-#: includes/pro/authica-login-methods.php:1922
-msgid "User"
-msgstr ""
-
-#: includes/demo/authica-logging.php:676
-#: includes/pro/authica-logging.php:2914
-msgid "Details"
-msgstr ""
-
-#: includes/demo/authica-logging.php:688
-#: includes/pro/authica-logging.php:2972
-msgid "Soft Block"
-msgstr ""
-
-#: includes/demo/authica-logging.php:712
-#: includes/demo/authica-logging.php:714
-#: includes/pro/authica-logging.php:2592
-#: includes/pro/authica-logging.php:2594
+#: includes/demo/authica-logging.php:719
+#: includes/demo/authica-logging.php:721
+#: includes/pro/authica-logging.php:2625
+#: includes/pro/authica-logging.php:2627
+#: includes/pro/authica-logging.php:2857
+#: includes/pro/authica-logging.php:2859
 msgid "Add widget to dashboard"
 msgstr ""
 
-#: includes/demo/authica-logging.php:719
-#: includes/pro/authica-logging.php:2604
+#: includes/demo/authica-logging.php:657
+#: includes/demo/authica-logging.php:801
+#: includes/pro/authica-logging.php:2778
+#: includes/pro/authica-logging.php:2867
+msgid "Range"
+msgstr ""
+
+#: includes/demo/authica-logging.php:658
+#: includes/demo/authica-logging.php:802
+#: includes/pro/authica-logging.php:2198
+msgid "All events"
+msgstr ""
+
+#: includes/demo/authica-logging.php:659
+#: includes/pro/authica-logging.php:2875
+msgid "Module"
+msgstr ""
+
+#: includes/demo/authica-logging.php:659
+#: includes/pro/authica-logging.php:2199
+msgid "All modules"
+msgstr ""
+
+#: includes/demo/authica-logging.php:660
+#: includes/demo/authica-logging.php:803
+#: includes/pro/authica-logging.php:2792
+#: includes/pro/authica-logging.php:2880
+msgid "All severities"
+msgstr ""
+
+#: includes/demo/authica-logging.php:661
+#: includes/demo/authica-logging.php:807
+#: includes/pro/authica-logging.php:2814
+#: includes/pro/authica-logging.php:2883
+msgid "Search"
+msgstr ""
+
+#: includes/demo/authica-logging.php:664
+#: includes/demo/authica-logging.php:806
+#: includes/pro/authica-logging.php:1330
+#: includes/pro/authica-logging.php:2808
+#: includes/pro/authica-logging.php:2895
+msgid "Country"
+msgstr ""
+
+#: includes/demo/authica-logging.php:665
+#: includes/pro/authica-logging.php:2899
+msgid "Start / End"
+msgstr ""
+
+#: includes/demo/authica-logging.php:668
+#: includes/demo/authica-logging.php:810
+#: includes/pro/authica-logging.php:2831
+#: includes/pro/authica-logging.php:2832
+#: includes/pro/authica-logging.php:2909
+#: includes/pro/authica-logging.php:2910
+msgid "Only incidents"
+msgstr ""
+
+#: includes/demo/authica-logging.php:668
+#: includes/pro/authica-logging.php:2912
+msgid "Apply Filters"
+msgstr ""
+
+#: includes/demo/authica-logging.php:668
+#: includes/pro/authica-logging.php:2913
+#: templates/authica-login-form.php:606
+msgid "Reset"
+msgstr ""
+
+#: includes/demo/authica-logging.php:726
+#: includes/pro/authica-logging.php:2637
 msgid "Update"
 msgstr ""
 
-#: includes/demo/authica-logging.php:722
-#: includes/pro/authica-logging.php:2611
+#: includes/demo/authica-logging.php:729
+#: includes/pro/authica-logging.php:2644
 msgid "Total Events"
 msgstr ""
 
-#: includes/demo/authica-logging.php:723
+#: includes/demo/authica-logging.php:730
 #: includes/pro/authica-logging.php:1297
-#: includes/pro/authica-logging.php:2619
+#: includes/pro/authica-logging.php:2652
 msgid "Incidents"
 msgstr ""
 
-#: includes/demo/authica-logging.php:724
-#: includes/pro/authica-logging.php:2627
+#: includes/demo/authica-logging.php:731
+#: includes/pro/authica-logging.php:2660
 msgid "Failed Logins"
 msgstr ""
 
-#: includes/demo/authica-logging.php:725
+#: includes/demo/authica-logging.php:732
 #: includes/pro/authica-logging.php:1300
-#: includes/pro/authica-logging.php:2635
+#: includes/pro/authica-logging.php:2668
 msgid "Unique IPs"
 msgstr ""
 
-#: includes/demo/authica-logging.php:738
-#: includes/pro/authica-logging.php:2668
+#: includes/demo/authica-logging.php:745
+#: includes/pro/authica-logging.php:2701
 msgid "Severity Mix"
 msgstr ""
 
-#: includes/demo/authica-logging.php:769
-#: includes/pro/authica-logging.php:2703
+#: includes/demo/authica-logging.php:776
+#: includes/pro/authica-logging.php:2736
 msgid "Top IPs"
 msgstr ""
 
-#: includes/demo/authica-logging.php:795
-#: includes/pro/authica-logging.php:2751
+#: includes/demo/authica-logging.php:802
+#: includes/pro/authica-logging.php:2784
 msgid "Event Type"
 msgstr ""
 
-#: includes/demo/authica-logging.php:801
-#: includes/pro/authica-logging.php:2787
+#: includes/demo/authica-logging.php:808
+#: includes/pro/authica-logging.php:2820
 msgid "Custom Start"
 msgstr ""
 
-#: includes/demo/authica-logging.php:802
-#: includes/pro/authica-logging.php:2793
+#: includes/demo/authica-logging.php:809
+#: includes/pro/authica-logging.php:2826
 msgid "Custom End"
 msgstr ""
 
-#: includes/demo/authica-logging.php:805
-#: includes/pro/authica-logging.php:2804
+#: includes/demo/authica-logging.php:812
+#: includes/pro/authica-logging.php:2837
 msgid "Download CSV"
 msgstr ""
 
-#: includes/demo/authica-logging.php:805
-#: includes/pro/authica-logging.php:2805
+#: includes/demo/authica-logging.php:812
+#: includes/pro/authica-logging.php:2838
 msgid "Download JSON"
 msgstr ""
 
@@ -5972,35 +6024,35 @@ msgstr ""
 msgid "Failed login attempt for username \"%1$s\"."
 msgstr ""
 
-#: includes/pro/authica-logging.php:2426
+#: includes/pro/authica-logging.php:2459
 msgid "Reset Logs"
 msgstr ""
 
-#: includes/pro/authica-logging.php:2426
+#: includes/pro/authica-logging.php:2459
 msgid "Clearing..."
 msgstr ""
 
-#: includes/pro/authica-logging.php:2426
+#: includes/pro/authica-logging.php:2459
 msgid "Cleared"
 msgstr ""
 
-#: includes/pro/authica-logging.php:2661
+#: includes/pro/authica-logging.php:2694
 msgid "Not enough activity yet to build a chart for this range."
 msgstr ""
 
-#: includes/pro/authica-logging.php:2759
+#: includes/pro/authica-logging.php:2792
 msgid "Medium+"
 msgstr ""
 
-#: includes/pro/authica-logging.php:2759
+#: includes/pro/authica-logging.php:2792
 msgid "High+"
 msgstr ""
 
-#: includes/pro/authica-logging.php:2759
+#: includes/pro/authica-logging.php:2792
 msgid "Critical only"
 msgstr ""
 
-#: includes/pro/authica-logging.php:2878
+#: includes/pro/authica-logging.php:2922
 msgid "No events match the current filters."
 msgstr ""
 
@@ -7080,57 +7132,57 @@ msgstr ""
 msgid "The UI below is a preview and disabled in the Free version."
 msgstr ""
 
-#: templates/authica-login-form.php:117
-#: templates/authica-login-form.php:296
-#: templates/authica-login-form.php:402
-#: templates/authica-login-form.php:481
-#: templates/authica-login-form.php:537
+#: templates/authica-login-form.php:118
+#: templates/authica-login-form.php:298
+#: templates/authica-login-form.php:404
+#: templates/authica-login-form.php:483
+#: templates/authica-login-form.php:539
 msgid "Authica logo"
 msgstr ""
 
-#: templates/authica-login-form.php:159
+#: templates/authica-login-form.php:160
 msgid "Password"
 msgstr ""
 
-#: templates/authica-login-form.php:164
 #: templates/authica-login-form.php:165
-#: templates/authica-login-form.php:439
-#: templates/authica-login-form.php:440
+#: templates/authica-login-form.php:166
+#: templates/authica-login-form.php:441
+#: templates/authica-login-form.php:442
 msgid "Show password"
 msgstr ""
 
-#: templates/authica-login-form.php:179
+#: templates/authica-login-form.php:180
 msgid "Remember Me"
 msgstr ""
 
-#: templates/authica-login-form.php:208
 #: templates/authica-login-form.php:209
 #: templates/authica-login-form.php:210
+#: templates/authica-login-form.php:211
 msgid "Continue with passkey"
 msgstr ""
 
-#: templates/authica-login-form.php:219
+#: templates/authica-login-form.php:220
 msgid "Social login"
 msgstr ""
 
 #. translators: %s: provider name (e.g., Google)
-#: templates/authica-login-form.php:247
+#: templates/authica-login-form.php:248
 #, php-format
 msgid "Login with %s"
 msgstr ""
 
-#: templates/authica-login-form.php:384
+#: templates/authica-login-form.php:386
 msgid "Back to login"
 msgstr ""
 
-#: templates/authica-login-form.php:572
+#: templates/authica-login-form.php:574
 msgid "New password"
 msgstr ""
 
-#: templates/authica-login-form.php:583
+#: templates/authica-login-form.php:585
 msgid "Confirm new password"
 msgstr ""
 
-#: templates/authica-login-form.php:590
+#: templates/authica-login-form.php:592
 msgid "Strength indicator"
 msgstr ""

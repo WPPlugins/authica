@@ -875,16 +875,48 @@ function updateAuthicaMessageBorder() {
       btn.style.setProperty('line-height', n + 'px', 'important');
     });
   }));
-  api('authica_button_radius', function (s) {
-    const apply = (px) => {
-      const n = parseInt(px, 10) || 0;
-      document.querySelectorAll('.authica-login-btn').forEach(btn => {
-        btn.style.setProperty('border-radius', n + 'px', 'important');
-      });
-    };
-    apply(s.get ? s.get() : s());
-    s.bind(apply);
-  });
+  function updateAuthicaButtonRadius() {
+    let legacy = parseInt(val('authica_button_radius', 20), 10);
+    if (!isFinite(legacy)) legacy = 20;
+
+    function clamp(n, fallback) {
+      n = parseInt(n, 10);
+      if (!isFinite(n)) n = fallback;
+      if (n < 0) n = 0;
+      if (n > 64) n = 64;
+      return n;
+    }
+
+    const tl = clamp(val('authica_button_radius_tl', legacy), legacy);
+    const tr = clamp(val('authica_button_radius_tr', legacy), legacy);
+    const br = clamp(val('authica_button_radius_br', legacy), legacy);
+    const bl = clamp(val('authica_button_radius_bl', legacy), legacy);
+    const css = tl + 'px ' + tr + 'px ' + br + 'px ' + bl + 'px';
+
+    document.querySelectorAll('.authica-login-btn, .authica-social-btn').forEach(el => {
+      el.style.setProperty('border-radius', css, 'important');
+      el.style.setProperty('border-top-left-radius', tl + 'px', 'important');
+      el.style.setProperty('border-top-right-radius', tr + 'px', 'important');
+      el.style.setProperty('border-bottom-right-radius', br + 'px', 'important');
+      el.style.setProperty('border-bottom-left-radius', bl + 'px', 'important');
+    });
+
+    document.querySelectorAll('.authica-viewport, .authica-form-overlay, .authica-register-overlay, .authica-lostpass-overlay, .authica-resetpass-overlay, .authica-2fa-overlay').forEach(el => {
+      el.style.setProperty('--authica-button-border-radius', css);
+    });
+  }
+
+  api('authica_button_radius_tl', s => s.bind(updateAuthicaButtonRadius));
+  api('authica_button_radius_tr', s => s.bind(updateAuthicaButtonRadius));
+  api('authica_button_radius_br', s => s.bind(updateAuthicaButtonRadius));
+  api('authica_button_radius_bl', s => s.bind(updateAuthicaButtonRadius));
+  api('authica_button_radius', s => s.bind(updateAuthicaButtonRadius));
+
+  if (typeof api.bind === 'function') {
+    api.bind('preview-ready', updateAuthicaButtonRadius);
+    api.bind('ready', updateAuthicaButtonRadius);
+  }
+  setTimeout(updateAuthicaButtonRadius, 0);
 
   // --- Input fields -------------------------------------------------
   api('authica_input_height', s => s.bind(h => {
@@ -896,15 +928,47 @@ function updateAuthicaMessageBorder() {
     });
   }));
 
-  api('authica_input_border_radius', s => s.bind(r => {
-    const n = parseInt(r, 10) || 0;
+  function updateAuthicaInputRadius() {
+    let legacy = parseInt(val('authica_input_border_radius', 4), 10);
+    if (!isFinite(legacy)) legacy = 4;
+
+    function clamp(n, fallback) {
+      n = parseInt(n, 10);
+      if (!isFinite(n)) n = fallback;
+      if (n < 0) n = 0;
+      if (n > 64) n = 64;
+      return n;
+    }
+
+    const tl = clamp(val('authica_input_border_radius_tl', 4), legacy);
+    const tr = clamp(val('authica_input_border_radius_tr', 15), legacy);
+    const br = clamp(val('authica_input_border_radius_br', 4), legacy);
+    const bl = clamp(val('authica_input_border_radius_bl', 15), legacy);
+    const css = tl + 'px ' + tr + 'px ' + br + 'px ' + bl + 'px';
+
     document.querySelectorAll('.authica-input').forEach(el => {
-      el.style.setProperty('border-radius', n + 'px', 'important');
+      el.style.setProperty('border-radius', css, 'important');
+      el.style.setProperty('border-top-left-radius', tl + 'px', 'important');
+      el.style.setProperty('border-top-right-radius', tr + 'px', 'important');
+      el.style.setProperty('border-bottom-right-radius', br + 'px', 'important');
+      el.style.setProperty('border-bottom-left-radius', bl + 'px', 'important');
       el.style.setProperty('-webkit-appearance', 'none', 'important');
       el.style.setProperty('appearance', 'none', 'important');
       el.style.setProperty('background-clip', 'padding-box', 'important');
     });
-  }));
+  }
+
+  api('authica_input_border_radius_tl', s => s.bind(updateAuthicaInputRadius));
+  api('authica_input_border_radius_tr', s => s.bind(updateAuthicaInputRadius));
+  api('authica_input_border_radius_br', s => s.bind(updateAuthicaInputRadius));
+  api('authica_input_border_radius_bl', s => s.bind(updateAuthicaInputRadius));
+  api('authica_input_border_radius', s => s.bind(updateAuthicaInputRadius));
+
+  if (typeof api.bind === 'function') {
+    api.bind('preview-ready', updateAuthicaInputRadius);
+    api.bind('ready', updateAuthicaInputRadius);
+  }
+  setTimeout(updateAuthicaInputRadius, 0);
 
   api('authica_input_margin_bottom', s => s.bind(m => {
     const n = parseInt(m, 10) || 0;

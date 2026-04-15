@@ -200,6 +200,12 @@ body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saa
 	margin: 0 0 16px;
 }
 
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-saas-card--panel > .authica-saas-h2 + .authica-saas-help,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-saas-card--panel > .authica-saas-h2 + .authica-logging-sectionhelp{
+	margin-top: -6px;
+	margin-bottom: 22px;
+}
+
 .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-logging-toggle-row{
 	display: inline-flex;
 	align-items: center;
@@ -1058,8 +1064,20 @@ body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saa
 	white-space: nowrap;
 }
 
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-logging-card--activity > .authica-logging-widget-toggle-form{
+	margin-bottom: 14px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-logging-reporthead__copy > .authica-logging-reporttitle{
+	margin-bottom: 6px;
+}
+
 .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-logging-sectionhelp{
 	margin: 0 0 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-logging-reporthead__copy > .authica-logging-sectionhelp{
+	margin: 0 0 22px;
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-logging-reporthead__controls,

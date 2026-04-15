@@ -214,10 +214,69 @@ if ( ! function_exists( 'authica_dashboard_security_reports_widget_enabled' ) ) 
 	}
 }
 
+if ( ! function_exists( 'authica_dashboard_activity_widget_enabled' ) ) {
+	function authica_dashboard_activity_widget_enabled(): bool {
+		return (bool) get_option( 'authica_dashboard_activity_widget', 0 );
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_widget_order_allowed' ) ) {
+	function authica_dashboard_widget_order_allowed(): array {
+		return array( 'reports', 'turnstile', 'activity' );
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_normalize_widget_order' ) ) {
+	function authica_dashboard_normalize_widget_order( string $raw_order ): array {
+		$allowed = authica_dashboard_widget_order_allowed();
+		$legacy  = sanitize_key( $raw_order );
+
+		if ( 'turnstile_first' === $legacy ) {
+			$order = array( 'turnstile', 'reports', 'activity' );
+		} elseif ( 'reports_first' === $legacy || '' === trim( $raw_order ) ) {
+			$order = array( 'reports', 'turnstile', 'activity' );
+		} else {
+			$order = array();
+			foreach ( explode( ',', strtolower( $raw_order ) ) as $widget ) {
+				$widget = sanitize_key( (string) $widget );
+				if ( in_array( $widget, $allowed, true ) && ! in_array( $widget, $order, true ) ) {
+					$order[] = $widget;
+				}
+			}
+		}
+
+		foreach ( $allowed as $widget ) {
+			if ( ! in_array( $widget, $order, true ) ) {
+				$order[] = $widget;
+			}
+		}
+
+		return array_values( $order );
+	}
+}
+
 if ( ! function_exists( 'authica_dashboard_widget_order' ) ) {
 	function authica_dashboard_widget_order(): string {
-		$order = sanitize_key( (string) get_option( 'authica_dashboard_widget_order', 'reports_first' ) );
-		return in_array( $order, array( 'reports_first', 'turnstile_first' ), true ) ? $order : 'reports_first';
+		return implode( ',', authica_dashboard_normalize_widget_order( (string) get_option( 'authica_dashboard_widget_order', 'reports,turnstile,activity' ) ) );
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_widget_order_list' ) ) {
+	function authica_dashboard_widget_order_list( array $available_widgets = array() ): array {
+		$order = authica_dashboard_normalize_widget_order( (string) get_option( 'authica_dashboard_widget_order', 'reports,turnstile,activity' ) );
+
+		if ( empty( $available_widgets ) ) {
+			return $order;
+		}
+
+		$filtered = array();
+		foreach ( $order as $widget ) {
+			if ( in_array( $widget, $available_widgets, true ) ) {
+				$filtered[] = $widget;
+			}
+		}
+
+		return array_values( $filtered );
 	}
 }
 
@@ -230,10 +289,8 @@ add_action(
 
 		check_ajax_referer( 'authica_dashboard_widget_order', 'nonce' );
 
-		$order = isset( $_POST['order'] ) ? sanitize_key( (string) wp_unslash( $_POST['order'] ) ) : 'reports_first';
-		if ( ! in_array( $order, array( 'reports_first', 'turnstile_first' ), true ) ) {
-			$order = 'reports_first';
-		}
+		$order = isset( $_POST['order'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['order'] ) ) : 'reports,turnstile,activity';
+		$order = implode( ',', authica_dashboard_normalize_widget_order( $order ) );
 
 		update_option( 'authica_dashboard_widget_order', $order );
 
@@ -261,6 +318,191 @@ if ( ! function_exists( 'authica_dashboard_security_reports_range_label' ) ) {
 	}
 }
 
+if ( ! function_exists( 'authica_dashboard_get_recent_activity_rows' ) ) {
+	function authica_dashboard_get_recent_activity_rows( int $limit = 50 ): array {
+		$limit = max( 1, min( 500, $limit ) );
+
+		if ( function_exists( 'authica_logging_get_table_name' ) ) {
+			global $wpdb;
+
+			if ( function_exists( 'authica_logging_maybe_install' ) ) {
+				authica_logging_maybe_install();
+			}
+
+			$cache_key = 'authica_dashboard_recent_activity_rows_' . $limit;
+			$cached    = wp_cache_get( $cache_key, 'authica_dashboard' );
+			if ( false !== $cached && is_array( $cached ) ) {
+				return $cached;
+			}
+
+			$table_name_sql = esc_sql( authica_logging_get_table_name() );
+			$has_meta       = function_exists( 'authica_logging_has_meta_column' ) && authica_logging_has_meta_column();
+
+			if ( $has_meta ) {
+				$sql = $wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Internal table name only (prefix + fixed suffix), escaped for identifier context.
+					'SELECT id, event_type, context, user_id, ip, message, meta, created_at FROM ' . $table_name_sql . ' ORDER BY id DESC LIMIT %d',
+					$limit
+				);
+			} else {
+				$sql = $wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Internal table name only (prefix + fixed suffix), escaped for identifier context.
+					'SELECT id, event_type, context, user_id, ip, message, created_at FROM ' . $table_name_sql . ' ORDER BY id DESC LIMIT %d',
+					$limit
+				);
+			}
+
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,PluginCheck.Security.DirectDB.UnescapedDBParameter -- Dashboard reads the latest Authica log rows directly from the plugin table; result is short-lived object-cache backed.
+			$rows = $wpdb->get_results( $sql );
+			$rows = is_array( $rows ) ? $rows : array();
+			wp_cache_set( $cache_key, $rows, 'authica_dashboard', MINUTE_IN_SECONDS );
+
+			return $rows;
+		}
+
+		if ( function_exists( 'authica_logging_get_filtered_rows' ) ) {
+			return array_slice( authica_logging_get_filtered_rows( array( 'range' => 'all' ) ), 0, $limit );
+		}
+
+		return array();
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_extract_ip_token' ) ) {
+	function authica_dashboard_extract_ip_token( string $line ): string {
+		$trim = trim( $line );
+		if ( '' === $trim ) {
+			return '';
+		}
+
+		$segments = preg_split( '/[\s\|#]+/', $trim );
+		$segments = is_array( $segments ) ? $segments : array();
+
+		foreach ( $segments as $segment ) {
+			$token = preg_replace( '/\s+/', '', trim( (string) $segment ) );
+			if ( '' === $token ) {
+				continue;
+			}
+
+			if ( filter_var( $token, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) || filter_var( $token, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+				return $token;
+			}
+
+			if ( false !== strpos( $token, '/' ) ) {
+				$cidr = explode( '/', $token, 2 );
+				$net  = isset( $cidr[0] ) ? trim( (string) $cidr[0] ) : '';
+				$pref = isset( $cidr[1] ) ? trim( (string) $cidr[1] ) : '';
+				if ( '' !== $net && '' !== $pref && ctype_digit( $pref ) ) {
+					$pref_num = (int) $pref;
+					if ( ( filter_var( $net, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) && $pref_num >= 0 && $pref_num <= 32 ) || ( filter_var( $net, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) && $pref_num >= 0 && $pref_num <= 128 ) ) {
+						return $token;
+					}
+				}
+			}
+		}
+
+		return '';
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_activity_state_maps' ) ) {
+	function authica_dashboard_activity_state_maps(): array {
+		static $cache = null;
+
+		if ( null !== $cache ) {
+			return $cache;
+		}
+
+		$cache = array(
+			'stealth_meta'    => array(),
+			'deny_ip_sources' => array(),
+			'allow_exact'     => array(),
+			'allow_patterns'  => array(),
+		);
+
+		$stealth_meta = get_option( 'authica_stealth_404_meta', array() );
+		$stealth_meta = is_array( $stealth_meta ) ? $stealth_meta : array();
+
+		$deny_raw   = (string) get_option( 'authica_ip_deny_list', '' );
+		$brute_meta = get_option( 'authica_brute_deny_meta', array() );
+		$brute_meta = is_array( $brute_meta ) ? $brute_meta : array();
+
+		if ( '' !== $deny_raw ) {
+			foreach ( preg_split( "/\r\n|\r|\n/", $deny_raw ) as $line ) {
+				$token = authica_dashboard_extract_ip_token( (string) $line );
+				if ( '' !== $token && ( filter_var( $token, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) || filter_var( $token, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) ) {
+					$cache['deny_ip_sources'][ $token ] = isset( $brute_meta[ $token ] ) ? 'brute' : 'manual';
+				}
+			}
+		}
+
+		$allow_raw = (string) get_option( 'authica_ip_allow_list', '' );
+		if ( '' !== $allow_raw ) {
+			foreach ( preg_split( "/\r\n|\r|\n/", $allow_raw ) as $line ) {
+				$token = authica_dashboard_extract_ip_token( (string) $line );
+				if ( '' === $token ) {
+					continue;
+				}
+				if ( filter_var( $token, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) || filter_var( $token, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+					$cache['allow_exact'][ $token ] = true;
+				} elseif ( false !== strpos( $token, '/' ) ) {
+					$cache['allow_patterns'][] = $token;
+				}
+			}
+		}
+
+		$cache['stealth_meta'] = $stealth_meta;
+
+		return $cache;
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_get_activity_action_label' ) ) {
+	function authica_dashboard_get_activity_action_label( string $row_ip ): string {
+		$row_ip = preg_replace( '/\s+/', '', trim( $row_ip ) );
+		if ( '' === $row_ip ) {
+			return '—';
+		}
+
+		$is_ip = filter_var( $row_ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) || filter_var( $row_ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 );
+		if ( ! $is_ip ) {
+			return '—';
+		}
+
+		$maps       = authica_dashboard_activity_state_maps();
+		$in_stealth = ! empty( $maps['stealth_meta'] ) && isset( $maps['stealth_meta'][ $row_ip ] );
+		$in_deny    = isset( $maps['deny_ip_sources'][ $row_ip ] );
+		$in_allow   = isset( $maps['allow_exact'][ $row_ip ] );
+
+		if ( ! $in_stealth && function_exists( 'authica_is_ip_in_active_stealth_404' ) ) {
+			$in_stealth = (bool) authica_is_ip_in_active_stealth_404( $row_ip );
+		}
+
+		if ( ! $in_allow && ! empty( $maps['allow_patterns'] ) && function_exists( 'authica_ip_restriction_match_pattern' ) ) {
+			foreach ( $maps['allow_patterns'] as $pattern ) {
+				if ( authica_ip_restriction_match_pattern( $row_ip, $pattern ) ) {
+					$in_allow = true;
+					break;
+				}
+			}
+		}
+
+		if ( $in_allow ) {
+			return __( 'Allow List', 'authica' );
+		}
+
+		if ( $in_deny ) {
+			return __( 'Deny List', 'authica' );
+		}
+
+		if ( $in_stealth ) {
+			return __( 'Stealth 404', 'authica' );
+		}
+
+		return __( '404 Block', 'authica' );
+	}
+}
+
 if ( ! function_exists( 'authica_dashboard_security_reports_palette' ) ) {
 	function authica_dashboard_security_reports_palette(): array {
 		return array(
@@ -270,7 +512,16 @@ if ( ! function_exists( 'authica_dashboard_security_reports_palette' ) ) {
 			'rgba(234, 179, 8, 0.55)',
 			'rgba(148, 163, 184, 0.55)',
 			'rgba(203, 213, 225, 0.55)',
+			'rgba(168, 85, 247, 0.55)',
 		);
+	}
+}
+
+if ( ! function_exists( 'authica_dashboard_security_reports_slice_limit' ) ) {
+	function authica_dashboard_security_reports_slice_limit(): int {
+		$limit = (int) apply_filters( 'authica_dashboard_security_reports_slice_limit', 7 );
+
+		return max( 1, $limit );
 	}
 }
 
@@ -283,7 +534,7 @@ if ( ! function_exists( 'authica_dashboard_security_reports_prepare_ranked' ) ) 
 	 * @param bool               $aggregate_rest Whether remaining entries should be grouped into a single rest slice.
 	 * @return array<int, array<string, mixed>>
 	 */
-	function authica_dashboard_security_reports_prepare_ranked( array $items, int $max_slices = 6, $label_formatter = null, string $rest_label = '', bool $aggregate_rest = true ): array {
+	function authica_dashboard_security_reports_prepare_ranked( array $items, int $max_slices = 7, $label_formatter = null, string $rest_label = '', bool $aggregate_rest = true ): array {
 		$prepared = array();
 
 		foreach ( $items as $raw_label => $raw_count ) {
@@ -347,7 +598,7 @@ if ( ! function_exists( 'authica_dashboard_security_reports_prepare_timeline' ) 
 	 * @param int                $max_slices Maximum slices to show.
 	 * @return array<int, array<string, mixed>>
 	 */
-	function authica_dashboard_security_reports_prepare_timeline( array $timeline, int $max_slices = 6 ): array {
+	function authica_dashboard_security_reports_prepare_timeline( array $timeline, int $max_slices = 7 ): array {
 		$prepared = array();
 
 		foreach ( $timeline as $bucket_key => $bucket_count ) {
@@ -367,26 +618,7 @@ if ( ! function_exists( 'authica_dashboard_security_reports_prepare_timeline' ) 
 			return $prepared;
 		}
 
-		$recent_count = max( 1, $max_slices - 1 );
-		$recent_items = array_slice( $prepared, -$recent_count );
-		$earlier_items = array_slice( $prepared, 0, count( $prepared ) - $recent_count );
-		$earlier_total = 0;
-
-		foreach ( $earlier_items as $earlier_item ) {
-			$earlier_total += isset( $earlier_item['count'] ) ? (int) $earlier_item['count'] : 0;
-		}
-
-		if ( $earlier_total > 0 ) {
-			array_unshift(
-				$recent_items,
-				array(
-					'label' => __( 'Earlier', 'authica' ),
-					'count' => $earlier_total,
-				)
-			);
-		}
-
-		return $recent_items;
+		return array_slice( $prepared, -$max_slices );
 	}
 }
 
@@ -3180,12 +3412,13 @@ function authica_about_page() {
 		) {
 			$dashboard_security_report_rows = authica_logging_get_filtered_rows( array( 'range' => $dashboard_security_reports_range ) );
 			$dashboard_security_report_data = authica_logging_build_report_data( $dashboard_security_report_rows, $dashboard_security_reports_range );
-			$timeline_slices = authica_dashboard_security_reports_prepare_timeline( isset( $dashboard_security_report_data['timeline'] ) && is_array( $dashboard_security_report_data['timeline'] ) ? $dashboard_security_report_data['timeline'] : array() );
+			$dashboard_security_reports_slice_limit = authica_dashboard_security_reports_slice_limit();
+			$timeline_slices = authica_dashboard_security_reports_prepare_timeline( isset( $dashboard_security_report_data['timeline'] ) && is_array( $dashboard_security_report_data['timeline'] ) ? $dashboard_security_report_data['timeline'] : array(), $dashboard_security_reports_slice_limit );
 			$timeline_focus = authica_dashboard_security_reports_get_focus_slice( $timeline_slices );
 			$event_counts = isset( $dashboard_security_report_data['events_all'] ) && is_array( $dashboard_security_report_data['events_all'] ) ? $dashboard_security_report_data['events_all'] : ( isset( $dashboard_security_report_data['events'] ) && is_array( $dashboard_security_report_data['events'] ) ? $dashboard_security_report_data['events'] : array() );
 			$event_slices = authica_dashboard_security_reports_prepare_ranked(
 				$event_counts,
-				6,
+				$dashboard_security_reports_slice_limit,
 				function ( string $event_type ): string {
 					return function_exists( 'authica_logging_get_report_event_label' ) ? authica_logging_get_report_event_label( $event_type ) : $event_type;
 				},
@@ -3195,7 +3428,7 @@ function authica_about_page() {
 			$event_total = array_sum( array_map( 'intval', $event_counts ) );
 			$country_slices = authica_dashboard_security_reports_prepare_ranked(
 				isset( $dashboard_security_report_data['countries_all'] ) && is_array( $dashboard_security_report_data['countries_all'] ) ? $dashboard_security_report_data['countries_all'] : ( isset( $dashboard_security_report_data['countries'] ) && is_array( $dashboard_security_report_data['countries'] ) ? $dashboard_security_report_data['countries'] : array() ),
-				6,
+				$dashboard_security_reports_slice_limit,
 				null,
 				__( 'The Others', 'authica' ),
 				false
@@ -3203,7 +3436,7 @@ function authica_about_page() {
 			$country_focus = authica_dashboard_security_reports_get_focus_slice( $country_slices );
 			$username_slices = authica_dashboard_security_reports_prepare_ranked(
 				isset( $dashboard_security_report_data['usernames_all'] ) && is_array( $dashboard_security_report_data['usernames_all'] ) ? $dashboard_security_report_data['usernames_all'] : ( isset( $dashboard_security_report_data['usernames'] ) && is_array( $dashboard_security_report_data['usernames'] ) ? $dashboard_security_report_data['usernames'] : array() ),
-				6,
+				$dashboard_security_reports_slice_limit,
 				null,
 				__( 'The Others', 'authica' ),
 				false
@@ -3247,10 +3480,22 @@ function authica_about_page() {
 		$ts_analytics_days    = (int) get_option( 'authica_turnstile_analytics_range_days', 7 );
 		$ts_analytics_days    = max( 1, min( 29, $ts_analytics_days ) );
 		$dashboard_has_turnstile_widget = $is_pro && $bp_on && $ts_analytics_on;
-		$dashboard_can_reorder_widgets = $dashboard_security_reports_enabled && $dashboard_has_turnstile_widget;
-		$dashboard_widget_order = authica_dashboard_widget_order();
+		$dashboard_activity_enabled     = $is_pro && authica_dashboard_activity_widget_enabled();
+		$dashboard_widget_keys          = array();
+		if ( $dashboard_security_reports_enabled ) {
+			$dashboard_widget_keys[] = 'reports';
+		}
+		if ( $dashboard_has_turnstile_widget ) {
+			$dashboard_widget_keys[] = 'turnstile';
+		}
+		if ( $dashboard_activity_enabled ) {
+			$dashboard_widget_keys[] = 'activity';
+		}
+		$dashboard_can_reorder_widgets     = count( $dashboard_widget_keys ) > 1;
+		$dashboard_widget_order            = authica_dashboard_widget_order_list( $dashboard_widget_keys );
 		$dashboard_security_reports_markup = '';
-		$dashboard_turnstile_markup = '';
+		$dashboard_turnstile_markup        = '';
+		$dashboard_activity_markup         = '';
 		?>
 
 		<?php if ( $dashboard_security_reports_enabled ) : ?>
@@ -3264,7 +3509,7 @@ function authica_about_page() {
 								<?php
 								printf(
 									/* translators: %s: selected report range label. */
-									esc_html__( 'Snapshot from Logging & Alerts for %s.', 'authica' ),
+									esc_html__( 'Snapshot from Logging, Reports & Alerts for %s.', 'authica' ),
 									esc_html( $dashboard_security_reports_label )
 								);
 								?>
@@ -3456,13 +3701,155 @@ function authica_about_page() {
 			<?php $dashboard_turnstile_markup = (string) ob_get_clean(); ?>
 		<?php endif; ?>
 
+		<?php if ( $dashboard_activity_enabled ) : ?>
+			<?php
+			$dashboard_activity_rows = authica_dashboard_get_recent_activity_rows( 50 );
+			ob_start();
+			?>
+			<div class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-regular', array( 'authica-saas-analytics', 'authica-dashboard-analytics', 'authica-dashboard-activity-widget' ) ) ); ?>" id="authica-dashboard-activity-widget" data-authica-dashboard-widget="activity">
+				<div class="authica-dashboard-activity-widget__inner">
+					<div class="authica-dashboard-activity-widget__head">
+						<div class="authica-dashboard-activity-widget__copy">
+							<h2 class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-card-title', array( 'authica-dashboard-activity-widget__title' ) ) ); ?>"><?php esc_html_e( 'Recent Activities', 'authica' ); ?></h2>
+							<p class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-dashboard-activity-widget__desc' ) ) ); ?>"><?php esc_html_e( 'Snapshot from Logging, Reports & Alerts for the last 50 activities.', 'authica' ); ?></p>
+						</div>
+						<div class="authica-dashboard-widget-actions authica-dashboard-activity-widget__actions">
+							<a class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-activity-widget__link' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-logging&authica_tab=activity' ) ); ?>" draggable="false" aria-label="<?php esc_attr_e( 'Open Recent Activities', 'authica' ); ?>">
+								<span class="authica-ui-btn__label"><?php esc_html_e( 'Open Activities', 'authica' ); ?></span>
+							</a>
+							<?php if ( $dashboard_can_reorder_widgets ) : ?>
+								<span class="authica-dashboard-widget-order-spinner" role="group" aria-label="<?php esc_attr_e( 'Move Recent Activities widget', 'authica' ); ?>">
+									<button type="button" class="authica-dashboard-widget-order-step authica-dashboard-widget-order-step--up" data-authica-dashboard-order-widget="activity" data-authica-dashboard-order-direction="up" aria-label="<?php esc_attr_e( 'Move Recent Activities widget up', 'authica' ); ?>">
+										<svg class="authica-dashboard-widget-order-icon" viewBox="0 0 12 12" focusable="false" aria-hidden="true"><path d="M2.25 7.75 6 4l3.75 3.75" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+									</button>
+									<button type="button" class="authica-dashboard-widget-order-step authica-dashboard-widget-order-step--down" data-authica-dashboard-order-widget="activity" data-authica-dashboard-order-direction="down" aria-label="<?php esc_attr_e( 'Move Recent Activities widget down', 'authica' ); ?>">
+										<svg class="authica-dashboard-widget-order-icon" viewBox="0 0 12 12" focusable="false" aria-hidden="true"><path d="M2.25 4.25 6 8l3.75-3.75" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+									</button>
+								</span>
+							<?php endif; ?>
+						</div>
+					</div>
+					<?php if ( ! empty( $dashboard_activity_rows ) ) : ?>
+						<div class="authica-dashboard-activity-table-shell authica-ui-table-shell">
+							<div class="authica-dashboard-activity-table-wrap">
+								<table class="authica-dashboard-activity-table authica-ui-table">
+									<colgroup>
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--date" />
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--severity" />
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--event" />
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--context" />
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--user" />
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--ip" />
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--details" />
+										<col class="authica-dashboard-activity-col authica-dashboard-activity-col--actions" />
+									</colgroup>
+									<thead>
+										<tr>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Date', 'authica' ); ?></th>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Severity', 'authica' ); ?></th>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Event', 'authica' ); ?></th>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Context', 'authica' ); ?></th>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'User', 'authica' ); ?></th>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'IP', 'authica' ); ?></th>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Details', 'authica' ); ?></th>
+											<th class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Actions', 'authica' ); ?></th>
+										</tr>
+									</thead>
+									<tbody>
+										<?php foreach ( $dashboard_activity_rows as $row ) : ?>
+											<?php
+											$created_ts  = ! empty( $row->created_at ) ? strtotime( (string) $row->created_at . ' UTC' ) : 0;
+											$severity    = function_exists( 'authica_logging_get_severity' ) ? authica_logging_get_severity( $row->event_type, $row->context, $row ) : 'low';
+											$country     = function_exists( 'authica_logging_get_row_country' ) ? authica_logging_get_row_country( $row ) : '';
+											$row_ip      = is_string( $row->ip ) ? preg_replace( '/\s+/', '', trim( $row->ip ) ) : '';
+											$username    = function_exists( 'authica_logging_get_row_username' ) ? authica_logging_get_row_username( $row ) : '';
+											$user_label  = '';
+											if ( ! empty( $row->user_id ) ) {
+												$user = get_userdata( (int) $row->user_id );
+												if ( $user ) {
+													$user_label = $user->user_login . ' (#' . $user->ID . ')';
+												}
+											}
+											$date_lines  = function_exists( 'authica_logging_get_table_date_lines' ) ? authica_logging_get_table_date_lines( $created_ts ) : array( '', '' );
+											$user_lines  = function_exists( 'authica_logging_get_table_user_lines' ) ? authica_logging_get_table_user_lines( $user_label ? $user_label : ( $username ? $username : '' ), (int) $row->user_id, $username ) : array( '', '' );
+											$ip_lines    = function_exists( 'authica_logging_get_table_ip_lines' ) ? authica_logging_get_table_ip_lines( $country, $row_ip ) : array( $row_ip, '' );
+											$event_text  = function_exists( 'authica_logging_get_event_label' ) ? authica_logging_get_event_label( (string) $row->event_type ) : (string) $row->event_type;
+											$detail_text = function_exists( 'authica_logging_strip_internal_message_markers' ) ? authica_logging_strip_internal_message_markers( (string) $row->message ) : (string) $row->message;
+											$is_ip       = '' !== $row_ip && ( filter_var( $row_ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) || filter_var( $row_ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) );
+											$maps        = authica_dashboard_activity_state_maps();
+											$in_stealth  = $is_ip && ! empty( $maps['stealth_meta'] ) && isset( $maps['stealth_meta'][ $row_ip ] );
+											$in_deny     = $is_ip && isset( $maps['deny_ip_sources'][ $row_ip ] );
+											$in_allow    = $is_ip && isset( $maps['allow_exact'][ $row_ip ] );
+											if ( $is_ip && ! $in_stealth && function_exists( 'authica_is_ip_in_active_stealth_404' ) ) {
+												$in_stealth = (bool) authica_is_ip_in_active_stealth_404( $row_ip );
+											}
+											if ( $is_ip && ! $in_allow && ! empty( $maps['allow_patterns'] ) && function_exists( 'authica_ip_restriction_match_pattern' ) ) {
+												foreach ( $maps['allow_patterns'] as $pattern ) {
+													if ( authica_ip_restriction_match_pattern( $row_ip, $pattern ) ) {
+														$in_allow = true;
+														break;
+													}
+												}
+											}
+											$dashboard_activity_redirect = esc_url_raw( admin_url( 'admin.php?page=authica-dashboard' ) );
+											?>
+											<tr>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--date"><span class="authica-dashboard-activity-cell__line"><?php echo esc_html( $date_lines[0] ); ?></span><?php if ( '' !== $date_lines[1] ) : ?><span class="authica-dashboard-activity-cell__line authica-dashboard-activity-cell__line--meta authica-dashboard-activity-cell__line--time"><?php echo esc_html( $date_lines[1] ); ?></span><?php endif; ?></td>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--severity"><span class="authica-ui-pill authica-ui-pill--secondary" data-authica-ui-token="authica-ui-pill-secondary-30"><span class="authica-ui-pill__label"><?php echo esc_html( function_exists( 'authica_logging_get_severity_label' ) ? authica_logging_get_severity_label( $severity ) : ucfirst( (string) $severity ) ); ?></span></span></td>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--event"><span class="authica-dashboard-activity-event-label"><?php echo esc_html( $event_text ); ?></span></td>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--context"><?php echo esc_html( ucwords( str_replace( '_', ' ', (string) $row->context ) ) ); ?></td>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--user"><span class="authica-dashboard-activity-cell__line"><?php echo esc_html( $user_lines[0] ); ?></span><?php if ( '' !== $user_lines[1] ) : ?><span class="authica-dashboard-activity-cell__line authica-dashboard-activity-cell__line--meta"><?php echo esc_html( $user_lines[1] ); ?></span><?php endif; ?></td>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--ip"><?php if ( '' !== $ip_lines[1] ) : ?><span class="authica-dashboard-activity-cell__line authica-dashboard-activity-cell__line--meta"><?php echo esc_html( $ip_lines[0] ); ?></span><span class="authica-dashboard-activity-cell__line"><?php echo esc_html( $ip_lines[1] ); ?></span><?php else : ?><span class="authica-dashboard-activity-cell__line"><?php echo esc_html( $ip_lines[0] ); ?></span><?php endif; ?></td>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--details"><?php echo esc_html( $detail_text ); ?></td>
+												<td class="authica-dashboard-activity-cell authica-dashboard-activity-cell--actions">
+													<?php if ( $is_ip && $in_allow ) : ?>
+														<span class="authica-dashboard-activity-muted"><?php esc_html_e( 'Allow List', 'authica' ); ?></span>
+													<?php elseif ( $is_ip && $in_deny ) : ?>
+														<span class="authica-dashboard-activity-muted"><?php esc_html_e( 'Deny List', 'authica' ); ?></span>
+													<?php elseif ( $is_ip && $in_stealth ) : ?>
+														<span class="authica-dashboard-activity-muted"><?php esc_html_e( 'Stealth 404', 'authica' ); ?></span>
+													<?php elseif ( $is_ip ) : ?>
+														<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="authica-dashboard-activity-inline-form">
+															<?php wp_nonce_field( 'authica_add_stealth_404', 'authica_add_stealth_404_nonce' ); ?>
+															<input type="hidden" name="action" value="authica_add_stealth_404" />
+															<input type="hidden" name="ip" value="<?php echo esc_attr( $row_ip ); ?>" />
+															<input type="hidden" name="authica_country" value="<?php echo esc_attr( $country ); ?>" />
+															<input type="hidden" name="authica_redirect" value="<?php echo esc_attr( $dashboard_activity_redirect ); ?>" />
+															<button type="submit" class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-dashboard-activity-row-action' ) ) ); ?>"><span class="authica-ui-btn__label"><?php esc_html_e( '404 Block', 'authica' ); ?></span></button>
+														</form>
+													<?php else : ?>
+														<span class="authica-dashboard-activity-muted">—</span>
+													<?php endif; ?>
+												</td>
+											</tr>
+										<?php endforeach; ?>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					<?php else : ?>
+						<div class="authica-dashboard-activity-widget__empty-state">
+							<p class="<?php echo esc_attr( authica_dashboard_ui_token_class( 'authica-ui-body', array( 'authica-dashboard-activity-widget__empty' ) ) ); ?>"><?php esc_html_e( 'No activity is available yet. Logging, Reports & Alerts will populate this widget after Authica records some events.', 'authica' ); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
+			<?php $dashboard_activity_markup = (string) ob_get_clean(); ?>
+		<?php endif; ?>
+
 		<?php
-		if ( 'turnstile_first' === $dashboard_widget_order ) {
-			echo $dashboard_turnstile_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo $dashboard_security_reports_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		} else {
-			echo $dashboard_security_reports_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo $dashboard_turnstile_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$dashboard_widget_markup = array(
+			'reports'   => $dashboard_security_reports_markup,
+			'turnstile' => $dashboard_turnstile_markup,
+			'activity'  => $dashboard_activity_markup,
+		);
+
+		foreach ( $dashboard_widget_order as $dashboard_widget_key ) {
+			if ( empty( $dashboard_widget_markup[ $dashboard_widget_key ] ) ) {
+				continue;
+			}
+
+			echo $dashboard_widget_markup[ $dashboard_widget_key ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		?>
 

@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 3.1.0
+Version: 3.2.0
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -18,11 +18,14 @@ Trademark notice: Authica™ is a trademark claimed by Emil Simunovic. Registrat
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+if ( !defined( 'AUTHICA_FORCE_DEMO' ) ) {
+    define( 'AUTHICA_FORCE_DEMO', false );
+}
 /**
  * Freemius bootstrap for Authica.
  * Function name from wizard: authica_fs
  */
-if ( !function_exists( 'authica_fs' ) ) {
+if ( !function_exists( 'authica_fs' ) && !AUTHICA_FORCE_DEMO ) {
     // Create a helper function for easy SDK access.
     function authica_fs() {
         global $authica_fs;
@@ -83,7 +86,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '3.1.0' );
+define( 'AUTHICA_VERSION', '3.2.0' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -463,8 +466,17 @@ add_action(
 );
 // === /Password Policy ======================================================
 // === Licence Helpers (production) =====================================
+if ( !function_exists( 'authica_is_demo_mode' ) ) {
+    function authica_is_demo_mode() : bool {
+        return defined( 'AUTHICA_FORCE_DEMO' ) && AUTHICA_FORCE_DEMO;
+    }
+
+}
 if ( !function_exists( 'authica_is_pro_active' ) ) {
     function authica_is_pro_active() : bool {
+        if ( function_exists( 'authica_is_demo_mode' ) && authica_is_demo_mode() ) {
+            return false;
+        }
         // Cache after plugins_loaded so Freemius state is reliable.
         static $cached;
         if ( isset( $cached ) && did_action( 'plugins_loaded' ) ) {
@@ -500,6 +512,9 @@ if ( !function_exists( 'authica_is_pro_active' ) ) {
 
 }
 function authica_has_feature(  string $feature  ) : bool {
+    if ( function_exists( 'authica_is_demo_mode' ) && authica_is_demo_mode() ) {
+        return false;
+    }
     // If you model features in Freemius, prefer that:
     if ( function_exists( 'authica_fs' ) && method_exists( authica_fs(), 'has_feature' ) ) {
         return authica_fs()->has_feature( $feature );
@@ -518,6 +533,9 @@ function authica_require_feature(  string $feature, string $pro_path, string $de
 }
 
 function authica_get_license_plan() : string {
+    if ( function_exists( 'authica_is_demo_mode' ) && authica_is_demo_mode() ) {
+        return 'free';
+    }
     // 'free' | 'single' | '5-sites' | 'agency'
     $plan = get_option( 'authica_license_plan', 'free' );
     // normalize just in case
@@ -596,6 +614,14 @@ if ( !function_exists( 'authica_get_site_limit_for_plan' ) ) {
 // === Licence Helpers (production) =====================================
 // === Bridge Licensing (production) ====================================
 function authica_provider_state() : ?array {
+    if ( function_exists( 'authica_is_demo_mode' ) && authica_is_demo_mode() ) {
+        return array(
+            'plan'    => 'free',
+            'status'  => 'inactive',
+            'source'  => 'forced_demo',
+            'license' => null,
+        );
+    }
     if ( function_exists( 'authica_fs' ) ) {
         $fs = authica_fs();
         $plan = 'free';
@@ -2458,6 +2484,9 @@ if ( is_admin() ) {
 }
 if ( !function_exists( 'authica_should_show_start_trial_menu' ) ) {
     function authica_should_show_start_trial_menu() : bool {
+        if ( function_exists( 'authica_is_demo_mode' ) && authica_is_demo_mode() ) {
+            return true;
+        }
         if ( !function_exists( 'authica_fs' ) ) {
             return false;
         }

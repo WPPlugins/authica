@@ -297,15 +297,21 @@ $authica_input_bg_color      = get_theme_mod( 'authica_input_bg_color', '#ffffff
 $authica_input_border_empty  = get_theme_mod( 'authica_input_border_empty', '#1e73be' );
 $authica_input_border_empty_var = "--authica-primary-color: " . esc_attr( $authica_input_border_empty ) . ";";
 $authica_input_border_filled = get_theme_mod( 'authica_input_border_filled', '#59d600' );
-$authica_input_border_width  = absint( get_theme_mod( 'authica_input_border_width', 1 ) );
-$authica_input_height        = get_theme_mod( 'authica_input_height', 32 );
-$authica_input_border_radius = get_theme_mod( 'authica_input_border_radius', 18 );
+$authica_input_border_width   = absint( get_theme_mod( 'authica_input_border_width', 1 ) );
+$authica_input_height         = get_theme_mod( 'authica_input_height', 32 );
+$authica_input_radius_legacy  = get_theme_mod( 'authica_input_border_radius', false );
+$authica_input_radius_has_legacy = false !== $authica_input_radius_legacy && '' !== $authica_input_radius_legacy && null !== $authica_input_radius_legacy;
+$authica_input_border_radius_tl = absint( get_theme_mod( 'authica_input_border_radius_tl', $authica_input_radius_has_legacy ? $authica_input_radius_legacy : 4 ) );
+$authica_input_border_radius_tr = absint( get_theme_mod( 'authica_input_border_radius_tr', $authica_input_radius_has_legacy ? $authica_input_radius_legacy : 15 ) );
+$authica_input_border_radius_br = absint( get_theme_mod( 'authica_input_border_radius_br', $authica_input_radius_has_legacy ? $authica_input_radius_legacy : 4 ) );
+$authica_input_border_radius_bl = absint( get_theme_mod( 'authica_input_border_radius_bl', $authica_input_radius_has_legacy ? $authica_input_radius_legacy : 15 ) );
+$authica_input_border_radius_css = $authica_input_border_radius_tl . 'px ' . $authica_input_border_radius_tr . 'px ' . $authica_input_border_radius_br . 'px ' . $authica_input_border_radius_bl . 'px';
 $authica_input_padding_bottom = get_theme_mod( 'authica_input_padding_bottom', 11 );
 $authica_input_margin_bottom  = get_theme_mod( 'authica_input_margin_bottom', 8 );
 $authica_disable_remember_me  = get_theme_mod( 'authica_disable_remember_me', false );
 
 $authica_input_inline_style = sprintf(
-	"font-family: '%s', sans-serif; font-size: %dpx; color: %s; background-color: %s; border: %dpx solid %s; height: %dpx; border-radius: %dpx; padding-bottom: %dpx; margin-bottom: %dpx;",
+	"font-family: '%s', sans-serif; font-size: %dpx; color: %s; background-color: %s; border: %dpx solid %s; height: %dpx; border-radius: %s; padding-bottom: %dpx; margin-bottom: %dpx;",
 	esc_attr( $authica_input_font_family ),
 	$authica_input_font_size,
 	esc_attr( $authica_input_text_color ),
@@ -313,7 +319,7 @@ $authica_input_inline_style = sprintf(
 	$authica_input_border_width,
 	esc_attr( $authica_input_border_empty ),
 	$authica_input_height,
-	$authica_input_border_radius,
+	esc_attr( $authica_input_border_radius_css ),
 	$authica_input_padding_bottom,
 	$authica_input_margin_bottom
 );
@@ -333,6 +339,7 @@ $authica_css_vars = [
     "--authica-title-shadow-color: {$authica_title_shadow_rgba}",
     "--authica-placeholder-color: {$authica_input_placeholder}",
     "--authica-form-border-radius: {$authica_form_border_radius_css}",
+    "--authica-button-border-radius: {$authica_button_border_radius_css}",
     "--authica-form-border-size: {$authica_form_border_size_effective}px",
     "--authica-form-border-color: {$authica_form_border_rgba}",
 ];
@@ -360,7 +367,13 @@ $authica_button_text_color     = get_theme_mod( 'authica_button_text_color', '#f
 $authica_button_text_size      = get_theme_mod( 'authica_button_text_size', 14 );
 $authica_button_width_percent  = get_theme_mod( 'authica_button_width_percent', 60 );
 $authica_button_height_px      = get_theme_mod( 'authica_button_height_px', 32 );
-$authica_button_radius_px      = get_theme_mod( 'authica_button_radius', 20 );
+$authica_button_radius_legacy  = get_theme_mod( 'authica_button_radius', false );
+$authica_button_radius_has_legacy = false !== $authica_button_radius_legacy && '' !== $authica_button_radius_legacy && null !== $authica_button_radius_legacy;
+$authica_button_radius_tl      = absint( get_theme_mod( 'authica_button_radius_tl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
+$authica_button_radius_tr      = absint( get_theme_mod( 'authica_button_radius_tr', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
+$authica_button_radius_br      = absint( get_theme_mod( 'authica_button_radius_br', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
+$authica_button_radius_bl      = absint( get_theme_mod( 'authica_button_radius_bl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
+$authica_button_border_radius_css = $authica_button_radius_tl . 'px ' . $authica_button_radius_tr . 'px ' . $authica_button_radius_br . 'px ' . $authica_button_radius_bl . 'px';
 $authica_button_bg_color       = get_theme_mod( 'authica_button_bg_color', '#1e73be' );
 $authica_button_border         = absint( get_theme_mod( 'authica_button_outline', 0 ) );
 $authica_button_border_color   = get_theme_mod( 'authica_button_outline_color', '#002d72' );
@@ -400,13 +413,13 @@ switch ( $authica_gradient_style ) {
 }
 
 $authica_button_style = sprintf(
-	"font-family: '%s', sans-serif; color: %s; font-size: %dpx; width: %d%%; height: %dpx; border-radius: %dpx; border: %dpx solid %s; %s",
+	"font-family: '%s', sans-serif; color: %s; font-size: %dpx; width: %d%%; height: %dpx; border-radius: %s; border: %dpx solid %s; %s",
 	esc_attr( $authica_button_font ),
 	esc_attr( $authica_button_text_color ),
 	absint( $authica_button_text_size ),
 	absint( $authica_button_width_percent ),
 	absint( $authica_button_height_px ),
-	absint( $authica_button_radius_px ),
+	esc_attr( $authica_button_border_radius_css ),
 	$authica_button_border,
 	esc_attr( $authica_button_border_color ),
 	$authica_gradient_css

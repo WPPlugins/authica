@@ -326,6 +326,7 @@ add_action(
 			'authica_digest_frequency',
 			'authica_digest_email',
 			'authica_dashboard_security_reports_widget',
+			'authica_dashboard_activity_widget',
 			'authica_dashboard_widget_order',
 
 			// Emergency Lockout (Pro).
@@ -965,9 +966,36 @@ add_action(
 				return is_email( $v ) ? $v : '';
 			},
 			'authica_dashboard_security_reports_widget' => $sanitize_bool,
+			'authica_dashboard_activity_widget' => $sanitize_bool,
 			'authica_dashboard_widget_order' => static function( $v ) {
-				$v = sanitize_key( (string) $v );
-				return in_array( $v, array( 'reports_first', 'turnstile_first' ), true ) ? $v : 'reports_first';
+				$raw = trim( (string) $v );
+				if ( '' === $raw ) {
+					return 'reports,turnstile,activity';
+				}
+
+				$legacy = sanitize_key( $raw );
+				if ( 'turnstile_first' === $legacy ) {
+					return 'turnstile,reports,activity';
+				}
+				if ( 'reports_first' === $legacy ) {
+					return 'reports,turnstile,activity';
+				}
+
+				$allowed = array( 'reports', 'turnstile', 'activity' );
+				$order   = array();
+				foreach ( explode( ',', strtolower( $raw ) ) as $widget ) {
+					$widget = sanitize_key( (string) $widget );
+					if ( in_array( $widget, $allowed, true ) && ! in_array( $widget, $order, true ) ) {
+						$order[] = $widget;
+					}
+				}
+				foreach ( $allowed as $widget ) {
+					if ( ! in_array( $widget, $order, true ) ) {
+						$order[] = $widget;
+					}
+				}
+
+				return implode( ',', $order );
 			},
 
 			// Emergency Lockout.

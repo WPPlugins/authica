@@ -5,7 +5,7 @@ Tags: branded login, security, 2fa, turnstile, brute force protection
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,15 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.2.0 =
+Released: 2026-04-15
+* Added Activity Reports widget to the Dashboard [PRO].
+* Changed “Soft Block” button text to “404 Block” in the Activity table [PRO].
+* Customizer: replaced Form Inputs → Input Dimensions single Corner Radius control with per-corner radius controls.
+* Customizer: replaced Form Button → Button Dimensions single Corner Radius control with per-corner button radius controls.
+* Updated Social Login buttons to follow the Form Button per-corner radius values.
+* General improvements and bug fixes.
 
 = 3.1.0 =
 Released: 2026-04-10

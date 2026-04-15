@@ -144,8 +144,8 @@ add_action(
 	function () {
 		add_submenu_page(
 			'authica',
-			__( 'Logging & Alerts', 'authica' ),
-			__( 'Logging & Alerts', 'authica' ),
+			__( 'Logging, Reports & Alerts', 'authica' ),
+			__( 'Logging, Reports & Alerts', 'authica' ),
 			'manage_options',
 			'authica-logging',
 			'authica_logging_admin_page'
@@ -584,7 +584,7 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 
 			<div class="authica-logging-pagehead">
 				<div class="authica-saas-pagehead__text">
-					<h1 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-title' ) ); ?>"><?php esc_html_e( 'Logging & Alerts', 'authica' ); ?></h1>
+					<h1 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-title' ) ); ?>"><?php esc_html_e( 'Logging, Reports & Alerts', 'authica' ); ?></h1>
 					<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-subtitle', array( 'authica-logging-pagehead__subtitle' ) ) ); ?>"><?php esc_html_e( 'Collect security events, trigger smart alerts, review reports, and export incident data from one place.', 'authica' ); ?></p>
 					<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-logging-pagehead__callout' ) ) ); ?>
 				</div>
@@ -596,7 +596,7 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 			</div>
 
 			<div class="authica-logging-tabs-row">
-				<nav class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-tabs-46', array( 'authica-logging-tabs' ) ) ); ?>" data-authica-ui-tabs data-authica-ui-token="authica-ui-tabs-46" aria-label="<?php echo esc_attr__( 'Logging & Alerts tabs', 'authica' ); ?>">
+				<nav class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-tabs-46', array( 'authica-logging-tabs' ) ) ); ?>" data-authica-ui-tabs data-authica-ui-token="authica-ui-tabs-46" aria-label="<?php echo esc_attr__( 'Logging, Reports & Alerts tabs', 'authica' ); ?>">
 					<?php foreach ( $allowed_tabs as $nav_tab ) : ?>
 						<a class="authica-ui-tabs__item<?php echo ( $nav_tab === $tab ) ? ' authica-is-active' : ''; ?>" href="<?php echo esc_url( $nav_urls[ $nav_tab ] ); ?>" aria-current="<?php echo ( $nav_tab === $tab ) ? 'page' : 'false'; ?>"><span class="authica-ui-tabs__label"><?php echo esc_html( array( 'logging' => __( 'Settings', 'authica' ), 'alerts' => __( 'Alerts', 'authica' ), 'activity' => __( 'Activity', 'authica' ), 'reports' => __( 'Reports', 'authica' ), 'exports' => __( 'Exports', 'authica' ) )[ $nav_tab ] ); ?></span></a>
 					<?php endforeach; ?>
@@ -645,6 +645,13 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 					<div class="authica-saas-card authica-saas-card--plain authica-saas-card--panel authica-saas-card--locked authica-logging-card--activity">
 						<h2 class="authica-saas-h2"><?php esc_html_e( 'Recent Activity', 'authica' ); ?></h2>
 						<p class="description authica-saas-help authica-logging-sectionhelp"><?php esc_html_e( 'Authica can display country prefixes and improve GEO-aware features when your site is behind the Cloudflare proxy and the CF-IPCountry header is available.', 'authica' ); ?></p>
+						<div class="authica-logging-widget-toggle-form authica-ui-elements-button-scope">
+							<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-checkbox-30-unchecked-disabled', array( 'authica-logging-widget-toggle', 'authica-is-disabled' ) ) ); ?>" data-authica-ui-token="authica-ui-checkbox-30-unchecked-disabled">
+								<input type="checkbox" class="authica-ui-check-control__input" value="1" disabled="disabled" aria-disabled="true" aria-label="<?php echo esc_attr__( 'Add widget to dashboard', 'authica' ); ?>" />
+								<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+								<span class="authica-ui-check-control__text"><?php esc_html_e( 'Add widget to dashboard', 'authica' ); ?></span>
+							</label>
+						</div>
 						<form>
 							<div class="authica-logging-filters authica-logging-filters--activity">
 								<div class="authica-logging-field authica-logging-field--range"><label><?php esc_html_e( 'Range', 'authica' ); ?></label><?php authica_ui_render_selectbox( array( 'current' => '7d', 'options' => array( '7d' => __( 'Last 7 days', 'authica' ) ), 'disabled' => true, 'wrapper_classes' => array( 'authica-logging-selectbox', 'authica-logging-selectbox--activity' ), 'wrapper_data_attr' => 'data-authica-ui-dropdown-fixed', 'menu_id' => 'authica-logging-demo-activity-range-menu' ) ); ?></div>
@@ -685,7 +692,7 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 											<td class="authica-logging-cell authica-logging-cell--user"><span class="authica-logging-cell__line"><?php echo esc_html( $user_line_1 ); ?></span><?php if ( '' !== $user_line_2 ) : ?><span class="authica-logging-cell__line authica-logging-cell__line--meta"><?php echo esc_html( $user_line_2 ); ?></span><?php endif; ?></td>
 											<td class="authica-logging-cell authica-logging-cell--ip"><?php if ( '' !== $ip_line_2 ) : ?><span class="authica-logging-cell__line authica-logging-cell__line--meta"><?php echo esc_html( $ip_line_1 ); ?></span><span class="authica-logging-cell__line"><?php echo esc_html( $ip_line_2 ); ?></span><?php else : ?><span class="authica-logging-cell__line"><?php echo esc_html( $ip_line_1 ); ?></span><?php endif; ?></td>
 											<td class="authica-logging-cell authica-logging-cell--details"><?php echo esc_html( $row['details'] ); ?></td>
-											<td class="authica-logging-cell authica-logging-cell--actions"><?php if ( ! empty( $row['action'] ) ) : ?><span class="authica-muted"><?php echo esc_html( $row['action'] ); ?></span><?php else : ?><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-logging-row-action', 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( 'Soft Block', 'authica' ); ?></span></button><?php endif; ?></td>
+											<td class="authica-logging-cell authica-logging-cell--actions"><?php if ( ! empty( $row['action'] ) ) : ?><span class="authica-muted"><?php echo esc_html( $row['action'] ); ?></span><?php else : ?><button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-logging-row-action', 'authica-is-disabled' ) ) ); ?>" disabled="disabled" aria-disabled="true"><span class="authica-ui-btn__label"><?php esc_html_e( '404 Block', 'authica' ); ?></span></button><?php endif; ?></td>
 										</tr>
 									<?php endforeach; ?>
 								</tbody>

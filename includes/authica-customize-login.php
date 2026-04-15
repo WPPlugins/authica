@@ -1575,14 +1575,18 @@ add_action( 'customize_register', function( $wp_customize ) {
         ),
     ));
 
-    // Input Border Radius
-    $wp_customize->add_setting('authica_input_border_radius', array(
-        'default'           => 18,
+    // Input Border Radius (per-corner)
+    // Keep legacy value (authica_input_border_radius) as a fallback for upgraded installs.
+    $authica_input_radius_legacy     = get_theme_mod( 'authica_input_border_radius', false );
+    $authica_input_radius_has_legacy = false !== $authica_input_radius_legacy && '' !== $authica_input_radius_legacy && null !== $authica_input_radius_legacy;
+
+    $wp_customize->add_setting( 'authica_input_border_radius_tl', array(
+        'default'           => $authica_input_radius_has_legacy ? absint( $authica_input_radius_legacy ) : 4,
         'transport'         => 'postMessage',
         'sanitize_callback' => 'absint',
-    ));
-    $wp_customize->add_control('authica_input_border_radius', array(
-        'label'       => __('Corner Radius', 'authica'),
+    ) );
+    $wp_customize->add_control( 'authica_input_border_radius_tl', array(
+        'label'       => __( 'Corner Radius (Top Left)', 'authica' ),
         'section'     => 'authica_form_inputs',
         'type'        => 'range',
         'input_attrs' => array(
@@ -1590,7 +1594,55 @@ add_action( 'customize_register', function( $wp_customize ) {
             'max' => 32,
             'step' => 1,
         ),
-    ));
+    ) );
+
+    $wp_customize->add_setting( 'authica_input_border_radius_tr', array(
+        'default'           => $authica_input_radius_has_legacy ? absint( $authica_input_radius_legacy ) : 15,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'absint',
+    ) );
+    $wp_customize->add_control( 'authica_input_border_radius_tr', array(
+        'label'       => __( 'Corner Radius (Top Right)', 'authica' ),
+        'section'     => 'authica_form_inputs',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min' => 0,
+            'max' => 32,
+            'step' => 1,
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_input_border_radius_br', array(
+        'default'           => $authica_input_radius_has_legacy ? absint( $authica_input_radius_legacy ) : 4,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'absint',
+    ) );
+    $wp_customize->add_control( 'authica_input_border_radius_br', array(
+        'label'       => __( 'Corner Radius (Bottom Right)', 'authica' ),
+        'section'     => 'authica_form_inputs',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min' => 0,
+            'max' => 32,
+            'step' => 1,
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_input_border_radius_bl', array(
+        'default'           => $authica_input_radius_has_legacy ? absint( $authica_input_radius_legacy ) : 15,
+        'transport'         => 'postMessage',
+        'sanitize_callback' => 'absint',
+    ) );
+    $wp_customize->add_control( 'authica_input_border_radius_bl', array(
+        'label'       => __( 'Corner Radius (Bottom Left)', 'authica' ),
+        'section'     => 'authica_form_inputs',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min' => 0,
+            'max' => 32,
+            'step' => 1,
+        ),
+    ) );
 
     // Input Margin
     $wp_customize->add_setting('authica_input_margin_bottom', [
@@ -1854,22 +1906,74 @@ add_action( 'customize_register', function( $wp_customize ) {
         ],
     ]);
 
-    // Login Button Button border radius
-    $wp_customize->add_setting('authica_button_radius', [
-        'default'           => 20,
+    // Login Button Border Radius (per-corner)
+    // Keep legacy value (authica_button_radius) as a fallback for upgraded installs.
+    $authica_button_radius_legacy     = get_theme_mod( 'authica_button_radius', false );
+    $authica_button_radius_has_legacy = false !== $authica_button_radius_legacy && '' !== $authica_button_radius_legacy && null !== $authica_button_radius_legacy;
+
+    $wp_customize->add_setting( 'authica_button_radius_tl', array(
+        'default'           => $authica_button_radius_has_legacy ? absint( $authica_button_radius_legacy ) : 20,
         'sanitize_callback' => 'absint',
         'transport'         => 'postMessage',
-    ]);
-    $wp_customize->add_control('authica_button_radius', [
-        'label'       => __('Corner Radius', 'authica'),
+    ) );
+    $wp_customize->add_control( 'authica_button_radius_tl', array(
+        'label'       => __( 'Corner Radius (Top Left)', 'authica' ),
         'section'     => 'authica_login_button',
         'type'        => 'range',
-        'input_attrs' => [
+        'input_attrs' => array(
             'min' => 0,
             'max' => 48,
             'step' => 1,
-        ],
-    ]);
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_button_radius_tr', array(
+        'default'           => $authica_button_radius_has_legacy ? absint( $authica_button_radius_legacy ) : 20,
+        'sanitize_callback' => 'absint',
+        'transport'         => 'postMessage',
+    ) );
+    $wp_customize->add_control( 'authica_button_radius_tr', array(
+        'label'       => __( 'Corner Radius (Top Right)', 'authica' ),
+        'section'     => 'authica_login_button',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min' => 0,
+            'max' => 48,
+            'step' => 1,
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_button_radius_br', array(
+        'default'           => $authica_button_radius_has_legacy ? absint( $authica_button_radius_legacy ) : 20,
+        'sanitize_callback' => 'absint',
+        'transport'         => 'postMessage',
+    ) );
+    $wp_customize->add_control( 'authica_button_radius_br', array(
+        'label'       => __( 'Corner Radius (Bottom Right)', 'authica' ),
+        'section'     => 'authica_login_button',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min' => 0,
+            'max' => 48,
+            'step' => 1,
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'authica_button_radius_bl', array(
+        'default'           => $authica_button_radius_has_legacy ? absint( $authica_button_radius_legacy ) : 20,
+        'sanitize_callback' => 'absint',
+        'transport'         => 'postMessage',
+    ) );
+    $wp_customize->add_control( 'authica_button_radius_bl', array(
+        'label'       => __( 'Corner Radius (Bottom Left)', 'authica' ),
+        'section'     => 'authica_login_button',
+        'type'        => 'range',
+        'input_attrs' => array(
+            'min' => 0,
+            'max' => 48,
+            'step' => 1,
+        ),
+    ) );
   
     // Login Button Vertical Margin
     $wp_customize->add_setting('authica_login_btn_margin_vertical', [
