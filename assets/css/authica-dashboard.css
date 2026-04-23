@@ -703,13 +703,26 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 	transform: none !important;
 }
 
-.wrap.authica-saas-admin.authica-ui-scope.authica-ui-firefox-linux .authica-saas-side__tab .authica-ui-tabs__label,
+.wrap.authica-saas-admin.authica-ui-scope.authica-ui-firefox-linux .authica-saas-side__tab .authica-ui-tabs__label{
+	position: relative;
+	top: 0 !important;
+	transform: translateY(0) !important;
+}
+
 .wrap.authica-saas-admin.authica-ui-scope.authica-ui-firefox-linux .authica-dashboard-notes-save.authica-ui-btn > .authica-ui-btn__label{
 	transform: translateY(1px) !important;
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-ui-firefox-linux .authica-saas-side__tab--info .authica-ui-tabs__label{
-	transform: translateY(0.1px) !important;
+	position: relative;
+	top: 0 !important;
+	transform: translateY(0) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-ui-firefox-linux .authica-saas-side__tab:not(.authica-saas-side__tab--info):not(.authica-saas-side__tab--settings) .authica-ui-tabs__label{
+	position: relative;
+	top: 0 !important;
+	transform: translateY(1px) !important;
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-ui-firefox-windows .authica-dashboard-notes-save.authica-ui-btn > .authica-ui-btn__label{
@@ -721,7 +734,9 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-ui-chromium-linux .authica-saas-side__tab .authica-ui-tabs__label{
-	transform: translateY(-0.5px) !important;
+	position: relative;
+	top: 0 !important;
+	transform: translateY(0) !important;
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-ui-chromium-linux .authica-dashboard-notes-save.authica-ui-btn > .authica-ui-btn__label{
@@ -729,7 +744,15 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-ui-chromium-linux .authica-saas-side__tab--info .authica-ui-tabs__label{
-	transform: translateY(0px) !important;
+	position: relative;
+	top: 0 !important;
+	transform: translateY(0) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-ui-chromium-linux .authica-saas-side__tab:not(.authica-saas-side__tab--info):not(.authica-saas-side__tab--settings) .authica-ui-tabs__label{
+	position: relative;
+	top: 0 !important;
+	transform: translateY(0.5px) !important;
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-ui-firefox-linux .authica-dashboard-analytics-refresh.authica-ui-btn > .authica-ui-btn__label{

@@ -34,7 +34,7 @@ body.authica-admin-ui-page #wpfooter a{
 	margin: 0;
 	padding: 40px 40px 30px 20px;
 	background: transparent !important;
-	--authica-content-max: 1180px;
+	--authica-content-max: 1100px;
 }
 
 :is(
@@ -42,8 +42,8 @@ body.authica-admin-ui-page #wpfooter a{
 	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-grid,
 	body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup > .notice
 ){
-	width: min(var(--authica-content-max, 1180px), calc(100% - 80px));
-	max-width: var(--authica-content-max, 1180px);
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
 	margin-left: auto !important;
 	margin-right: auto !important;
 }
