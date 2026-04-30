@@ -1,15 +1,15 @@
 === Authica ===
 Contributors: emilsim, freemius
 Donate link: https://authica.net/
-Tags: branded login, security, 2fa, turnstile, brute force protection
+Tags: login security, passkey login, turnstile, 2fa, hide login
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.2.1
+Stable tag: 3.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Authica™ gives your WordPress site a fully branded and secure login experience.
+Secure and customize WordPress login with Turnstile, 2FA, hide login, brute force protection, activity logs, and branding.
 
 == Contributors ==
 
@@ -18,78 +18,86 @@ emilsim (Emil Simunovic)
 
 == Description ==
 
-Authica™ upgrades the default WordPress login into a polished, on-brand experience with practical, layered security. It is built for agencies, developers, and site owners who want professional design control without sacrificing protection.
+Authica™ is a WordPress login security and login customization plugin built for site owners, agencies, and developers who want a safer, more professional login experience.
 
-**Creator Program:** We invite WordPress creators to publish an honest Authica walkthrough on YouTube (no positive review required).
-Find out more: [authica.net/creator-program](https://authica.net/creator-program/)
+Use Authica to customize the WordPress login page, protect login forms with Cloudflare Turnstile, add two-factor authentication, reduce brute force attacks, hide or rename wp-login.php, manage login redirects, restrict login access by IP, and monitor login activity with security logs and reports.
+
+Instead of using separate plugins for login branding, CAPTCHA, 2FA, brute force protection, login redirects, hide login, and activity logs, Authica brings these features together in one polished WordPress admin experience.
 
 Highlights:
 
-* Customizer Login Design
-Brand every key element: logo, background, overlays, layout, and typography (including Google Fonts).
+= WordPress Login Customization =
+Customize the default WordPress login page with your own logo, background, colors, overlays, typography, Google Fonts, welcome messages, error messages, and responsive layout controls.
 
-* Email Verification
-Require users to confirm their email address before they can sign in.
+= Cloudflare Turnstile Bot Protection =
+Protect WordPress login, registration, and password reset forms with privacy-focused Cloudflare Turnstile verification.
 
-* Bot Protection
-Supports privacy-focused Cloudflare Turnstile.
+= Two-Factor Authentication for WordPress =
+Add app-based TOTP two-factor authentication to improve account security for administrators, users, and client sites.
 
-* Hide / Rename wp-login.php
-Reduce automated attacks by moving the login URL away from the default target.
+= Hide or Rename wp-login.php =
+Move the default WordPress login URL away from automated bot targets and reduce noise from common brute force attempts.
 
-* Login & Logout Redirects
-Send users to the right page after login/logout (dashboard, custom URL, or role-based flows).
+= Brute Force Protection =
+Limit repeated failed login attempts and help protect accounts from password guessing and credential stuffing attacks.
 
-* IP Restriction
-Allow/deny access to the login screen using IP rules.
+= IP Restriction =
+Create allow, deny, and stealth access rules for login protection based on IP addresses or IP ranges.
 
-* Brute Force Protection
-Automatically rate-limit and block repeated failed login attempts.
+= Login Activity Logs and Security Reports =
+Monitor login attempts, blocked events, user activity, countries, IP addresses, and suspicious login behavior from the Authica dashboard.
 
-* Two-Factor Authentication (TOTP)
-Add app-based 2FA for stronger account security.
+= Login and Logout Redirect Rules =
+Send users to the correct page after login or logout with simple redirect controls and role-based flows.
 
-* Security Logs & Alerts
-Monitor login activity and suspicious events from a single place.
+= Email Verification =
+Require users to confirm their email address before signing in, helping reduce fake accounts, spam registrations, and bot-created users.
 
-* Login Methods
-Social Login, Passkeys section foundation, and Magic Links with per-user passwordless link controls.
+= Modern Authica Admin UI =
+Manage login security and login branding from a polished, consistent WordPress admin interface built for agencies and serious site owners.
 
 Authica Free includes full visual branding tools plus core security features. Upgrade to Authica Pro for advanced controls and premium protections.
 
 Learn more: [https://authica.net](https://authica.net)
 
 
-== Privacy ==
-This plugin uses an optional opt-in to collect **non-sensitive diagnostic data** and plugin usage information to help improve the product. The opt-in is presented on first use and can be changed at any time under **Authica → Account**.
+== Features ==
 
-Collected data may include: WordPress/site version, language, plugin/theme list and versions, admin email (for license/updates), and anonymized site URL. **No personal content or passwords are collected.**
-
-Data is processed by our licensing/telemetry provider and by us for support and update delivery.  
-• Provider’s Privacy & Terms: https://freemius.com/privacy/ , https://freemius.com/terms/
-
-If you choose not to opt in, only the information required to deliver updates to your site is stored (license/installation ID, if you activate a license).
-
-
-== Current Features ==
-
-Branding & Design
-- Upload your own logo
-- Customize colors, backgrounds, and overlays
+= Login Branding and Design =
+- Custom logo
+- Background image and color controls
+- Overlay controls
+- Form styling
+- Button styling
+- Input styling
 - Google Fonts
-- Live preview via WordPress Customizer
+- Custom welcome and error messages
+- Mobile-friendly login layout
+- Live preview through the WordPress Customizer
 
-Security & Protection
-- Cloudflare Turnstile CAPTCHA integration
-- Email verification *(Pro)*
-- Hide/Rename wp-login.php *(Pro)*
-- Redirect Rules
+= Login Security =
+- Cloudflare Turnstile bot protection
+- Brute force protection
+- Two-factor authentication / TOTP
+- Hide or rename wp-login.php
+- IP restriction rules
+- Email verification
+- Login activity logs
+- Security reports and alerts
 
-User Experience
-- Custom welcome/error messages
-- Login & logout redirects
+= Login Flow Controls =
+- Login redirects
+- Logout redirects
+- Role-based redirect support
+- Magic link controls
 - AJAX-powered login form
-- Mobile-first responsive design
+
+= Agency and Professional Features =
+- Polished Authica admin interface
+- Client-friendly login branding
+- Security reporting
+- White-label mode in Pro
+- Premium support in Pro
 
 
 == Installation ==
@@ -115,10 +123,23 @@ Authica supports:
 = Do you support email verification? =
 Yes, Authica Pro includes **email verification** for new registrations to reduce spam and bots.
 
-= What features are planned? =
-We’re actively working on:
-- Social Login
+= Can I customize the WordPress login page with Authica? =
+Yes. Authica lets you customize the WordPress login page with your own logo, background, colors, overlays, typography, Google Fonts, messages, and layout options.
 
+= Does Authica support Cloudflare Turnstile? =
+Yes. Authica supports Cloudflare Turnstile for login protection and bot prevention on supported WordPress authentication forms.
+
+= Can Authica hide or rename wp-login.php? =
+Yes. Authica Pro can hide or rename the default WordPress login URL to reduce automated login attacks against wp-login.php.
+
+= Does Authica include brute force protection? =
+Yes. Authica includes brute force protection controls to help limit repeated failed login attempts.
+
+= Does Authica include two-factor authentication? =
+Yes. Authica Pro includes app-based TOTP two-factor authentication for stronger WordPress account security.
+
+= Is Authica useful for agencies? =
+Yes. Authica is built for agencies and developers who want branded client login pages combined with practical login security features.
 
 = Do you have a Pro version? =
 Yes. **Authica Pro** unlocks:
@@ -133,6 +154,29 @@ Yes. **Authica Pro** unlocks:
 - White-label mode
 - Premium support  
 [Learn more here →](https://authica.net)
+
+
+== Screenshots ==
+
+1. Authica custom WordPress login page with branded background, logo, form styling, and modern login layout.
+2. Authica dashboard showing login security status, activity, reports, and quick access to protection modules.
+3. Cloudflare Turnstile settings for protecting WordPress login, registration, and password reset forms.
+4. Hide WP Login settings for renaming wp-login.php and reducing automated login attacks.
+5. Two-factor authentication settings with TOTP protection and trusted device controls.
+6. Brute force protection settings for limiting repeated failed login attempts.
+7. Logging, reports, and alerts showing login events, blocked activity, IPs, countries, and security summaries.
+8. IP restriction controls for allow, deny, and stealth login access rules.
+
+
+== Privacy ==
+This plugin uses an optional opt-in to collect **non-sensitive diagnostic data** and plugin usage information to help improve the product. The opt-in is presented on first use and can be changed at any time under **Authica → Account**.
+
+Collected data may include: WordPress/site version, language, plugin/theme list and versions, admin email (for license/updates), and anonymized site URL. **No personal content or passwords are collected.**
+
+Data is processed by our licensing/telemetry provider and by us for support and update delivery.  
+• Provider’s Privacy & Terms: https://freemius.com/privacy/ , https://freemius.com/terms/
+
+If you choose not to opt in, only the information required to deliver updates to your site is stored (license/installation ID, if you activate a license).
 
 
 == External services ==
@@ -183,6 +227,8 @@ is handled by your hosting provider or any SMTP/email plugin you configure. If y
 a third-party email service (e.g., via an SMTP plugin), that service’s privacy terms apply.
 This plugin does not send verification data to any email vendor on its own.
 
+**Creator Program:** We invite WordPress creators to publish an honest Authica walkthrough on YouTube (no positive review required).
+Find out more: [authica.net/creator-program](https://authica.net/creator-program/)
 
 == Trademark ==
 
@@ -192,6 +238,13 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.2.2 =
+Released: 2026-04-29
+* Added a Manually Verify User action to the Email Verification → Unverified Users hamburger menu [PRO].
+* Added contextual Documentation buttons across Authica admin pages.
+* Fixed IP Restriction AJAX handling so blocked login attempts return the configured block message instead of a generic “Something went wrong” error when Admin area (wp-admin) enforcement is enabled [PRO].
+* General improvements and bug fixes.
 
 = 3.2.1 =
 Released: 2026-04-23

@@ -192,6 +192,14 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 		$url_hardening = add_query_arg( array( 'tab' => 'hardening', 'authica_skip_preload' => '1' ), $base_url );
 		$url_username = add_query_arg( array( 'tab' => 'username', 'authica_skip_preload' => '1' ), $base_url );
 
+		$authica_documentation_urls = array(
+			'brute'     => 'https://authica.net/brute-force/',
+			'stealth'   => 'https://authica.net/brute-404/',
+			'hardening' => 'https://authica.net/hardening/',
+			'username'  => 'https://authica.net/username-protection/',
+		);
+		$authica_documentation_url  = isset( $authica_documentation_urls[ $tab ] ) ? $authica_documentation_urls[ $tab ] : $authica_documentation_urls['brute'];
+
 		$username_lines = array( 'admin', 'administrator', 'wpadmin', 'webmaster', 'support', 'root' );
 		$pagesize_options = array( '10' => '10', '50' => '50', '100' => '100', '250' => '250', '500' => '500' );
 
@@ -219,6 +227,19 @@ if ( ! function_exists( 'authica_brute_demo_page' ) ) {
 				</div>
 
 				<div class="authica-brute-pagehead__actions authica-ui-elements-button-scope">
+					<a
+						class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-brute-documentation-button' ) ) ); ?>"
+						href="<?php echo esc_url( $authica_documentation_url ); ?>"
+						aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+						title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+						target="_blank"
+						rel="noopener noreferrer"
+						draggable="false"
+					>
+						<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+					</a>
+
+
 					<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-brute-back-button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
 						<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 					</a>

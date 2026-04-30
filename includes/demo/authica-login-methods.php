@@ -334,6 +334,12 @@ function authica_social_login_placeholder_render(): void {
 	$skip_preload = '1' === (string) filter_input( INPUT_GET, 'authica_skip_preload', FILTER_UNSAFE_RAW );
 	$back_url     = admin_url( 'admin.php?page=authica-dashboard' );
 	$page_base    = admin_url( 'admin.php?page=' . AUTHICA_SOCIAL_LOGIN_SLUG );
+	$authica_documentation_urls = array(
+		'social-login' => 'https://authica.net/social-login/',
+		'passkeys'     => 'https://authica.net/passkey/',
+		'magic-links'  => 'https://authica.net/magic-link/',
+	);
+	$authica_documentation_url  = isset( $authica_documentation_urls[ $active_tab ] ) ? $authica_documentation_urls[ $active_tab ] : $authica_documentation_urls['social-login'];
 	$wp_roles             = wp_roles();
 	$role_map = is_object( $wp_roles ) && isset( $wp_roles->roles ) && is_array( $wp_roles->roles ) ? $wp_roles->roles : array();
 	?>
@@ -356,6 +362,18 @@ function authica_social_login_placeholder_render(): void {
 				<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-login-methods-pagehead__callout' ) ) ); ?>
 			</div>
 			<div class="authica-login-methods-pagehead__actions authica-ui-elements-button-scope">
+				<a
+					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-login-methods-documentation-button' ) ) ); ?>"
+					href="<?php echo esc_url( $authica_documentation_url ); ?>"
+					aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					draggable="false"
+				>
+					<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+				</a>
+
 				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-login-methods-back-button' ) ) ); ?>" href="<?php echo esc_url( $back_url ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
 					<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 				</a>

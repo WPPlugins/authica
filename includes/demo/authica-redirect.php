@@ -149,10 +149,15 @@ function authica_redirects_demo_page() {
 		$active_tab = 'settings';
 	}
 
-	$current_page = sanitize_key( (string) filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW ) );
-	$current_page = $current_page ? $current_page : AUTHICA_REDIRECT_SLUG;
-	$base_url     = admin_url( 'admin.php?page=' . rawurlencode( $current_page ) );
-	$skip_preload = '1' === (string) filter_input( INPUT_GET, 'authica_skip_preload', FILTER_UNSAFE_RAW );
+	$current_page               = sanitize_key( (string) filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW ) );
+	$current_page               = $current_page ? $current_page : AUTHICA_REDIRECT_SLUG;
+	$base_url                   = admin_url( 'admin.php?page=' . rawurlencode( $current_page ) );
+	$authica_documentation_urls = array(
+		'settings' => 'https://authica.net/redirect-settings/',
+		'roles'    => 'https://authica.net/role-based-redirections/',
+	);
+	$authica_documentation_url  = isset( $authica_documentation_urls[ $active_tab ] ) ? $authica_documentation_urls[ $active_tab ] : $authica_documentation_urls['settings'];
+	$skip_preload               = '1' === (string) filter_input( INPUT_GET, 'authica_skip_preload', FILTER_UNSAFE_RAW );
 
 	$wrapper_classes = array(
 		'wrap',
@@ -178,6 +183,18 @@ function authica_redirects_demo_page() {
 				<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-redirect-pagehead__callout' ) ) ); ?>
 			</div>
 			<div class="authica-redirect-pagehead__actions authica-ui-elements-button-scope">
+				<a
+					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-redirect-documentation-button' ) ) ); ?>"
+					href="<?php echo esc_url( $authica_documentation_url ); ?>"
+					aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					draggable="false"
+				>
+					<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+				</a>
+
 				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-redirect-back-button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
 					<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 				</a>

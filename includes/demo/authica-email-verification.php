@@ -150,6 +150,18 @@ function authica_email_verification_placeholder_render() {
 			</div>
 			<div class="authica-email-verification-pagehead__actions authica-ui-elements-button-scope">
 				<a
+					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-email-verification-documentation-button' ) ) ); ?>"
+					href="<?php echo esc_url( 'https://authica.net/email-verification-2/' ); ?>"
+					aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					draggable="false"
+				>
+					<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+				</a>
+
+				<a
 					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-email-verification-back-button' ) ) ); ?>"
 					href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
 					aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
@@ -303,6 +315,7 @@ function authica_email_verification_placeholder_render() {
 												</button>
 												<div class="authica-ui-select-demo__menu authica-email-verification-menu__menu" id="<?php echo esc_attr( $menu_id ); ?>" role="menu" hidden>
 													<button type="button" class="authica-ui-select-demo__option authica-ui-menu-demo__option" role="menuitem" tabindex="-1"><?php esc_html_e( 'Resend Email', 'authica' ); ?></button>
+													<button type="button" class="authica-ui-select-demo__option authica-ui-menu-demo__option" role="menuitem" tabindex="-1"><?php esc_html_e( 'Manually Verify User', 'authica' ); ?></button>
 													<button type="button" class="authica-ui-select-demo__option authica-ui-menu-demo__option authica-ui-menu-demo__option--danger" role="menuitem" tabindex="-1"><?php esc_html_e( 'Delete User', 'authica' ); ?></button>
 												</div>
 											</div>

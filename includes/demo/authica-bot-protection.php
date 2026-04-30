@@ -254,9 +254,15 @@ function authica_captcha_page() {
 	$authica_referrer   = wp_get_referer();
 	$authica_tab_referrer = is_string( $authica_referrer ) && false !== strpos( $authica_referrer, 'page=authica-captcha' );
 
-	$turnstile_url = add_query_arg( 'tab', 'turnstile', $page_base );
-	$geo_url       = add_query_arg( 'tab', 'geo', $page_base );
-	$analytics_url = add_query_arg( 'tab', 'analytics', $page_base );
+	$turnstile_url              = add_query_arg( 'tab', 'turnstile', $page_base );
+	$geo_url                    = add_query_arg( 'tab', 'geo', $page_base );
+	$analytics_url              = add_query_arg( 'tab', 'analytics', $page_base );
+	$authica_documentation_urls = array(
+		'turnstile' => 'https://authica.net/turnstile/',
+		'geo'       => 'https://authica.net/geo-access/',
+		'analytics' => 'https://authica.net/turnstile-analytics/',
+	);
+	$authica_documentation_url  = isset( $authica_documentation_urls[ $tab ] ) ? $authica_documentation_urls[ $tab ] : $authica_documentation_urls['turnstile'];
 
 	$demo_site_key         = '0x4AAAAAABxxxxxxxxxxxxxxxxxx';
 	$demo_secret_key       = '••••••••••••••••••••••••••••••••';
@@ -322,6 +328,18 @@ function authica_captcha_page() {
 				<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-bot-protection-pagehead__callout' ) ) ); ?>
 			</div>
 			<div class="authica-bot-protection-pagehead__actions authica-ui-elements-button-scope">
+				<a
+					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-bot-protection-documentation-button' ) ) ); ?>"
+					href="<?php echo esc_url( $authica_documentation_url ); ?>"
+					aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					draggable="false"
+				>
+					<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+				</a>
+
 				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-bot-protection-back-button' ) ) ); ?>" href="<?php echo esc_url( $back_url ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
 					<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 				</a>

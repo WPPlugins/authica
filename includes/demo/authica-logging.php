@@ -344,6 +344,15 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 			);
 		}
 
+		$authica_documentation_urls = array(
+			'logging'  => 'https://authica.net/logging-settings/',
+			'alerts'   => 'https://authica.net/logging-alerts/',
+			'activity' => 'https://authica.net/recent-activity/',
+			'reports'  => 'https://authica.net/reports/',
+			'exports'  => 'https://authica.net/logging-exports/',
+		);
+		$authica_documentation_url  = isset( $authica_documentation_urls[ $tab ] ) ? $authica_documentation_urls[ $tab ] : $authica_documentation_urls['logging'];
+
 		$demo_rows = array(
 			array(
 				'date'     => 'March 13, 2026 9:24 AM',
@@ -589,6 +598,18 @@ if ( ! function_exists( 'authica_logging_admin_page' ) ) {
 					<?php authica_ui_render_callout( array( 'extra_classes' => array( 'authica-logging-pagehead__callout' ) ) ); ?>
 				</div>
 				<div class="authica-logging-pagehead__actions authica-ui-elements-button-scope">
+					<a
+						class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-logging-documentation-button' ) ) ); ?>"
+						href="<?php echo esc_url( $authica_documentation_url ); ?>"
+						aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+						title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+						target="_blank"
+						rel="noopener noreferrer"
+						draggable="false"
+					>
+						<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+					</a>
+
 					<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-logging-back-button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
 						<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 					</a>

@@ -200,6 +200,15 @@ if ( ! function_exists( 'authica_hide_login_demo_render' ) ) {
 				</div>
 				<div class="authica-hide-login-pagehead__actions authica-ui-elements-button-scope">
 					<a
+						class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-hide-login-documentation-button' ) ) ); ?>"
+						href="<?php echo esc_url( 'https://authica.net/hide-wp-login/' ); ?>"
+						target="_blank"
+						rel="noopener noreferrer"
+						draggable="false"
+					>
+						<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+					</a>
+					<a
 						class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-hide-login-back-button' ) ) ); ?>"
 						href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
 						aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"

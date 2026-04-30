@@ -132,6 +132,18 @@ function authica_backup_page() {
 				<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-page-subtitle' ) ); ?> authica-backup-pagehead__subtitle"><?php esc_html_e( 'Export a portable JSON snapshot of your Authica configuration, restore it later, or reset everything back to defaults. Use backups before major changes, migrations, or testing new settings.', 'authica' ); ?></p>
 			</div>
 			<div class="authica-backup-pagehead__actions authica-ui-elements-button-scope">
+				<a
+					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-backup-documentation-button' ) ) ); ?>"
+					href="<?php echo esc_url( 'https://authica.net/backup-restore/' ); ?>"
+					aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					draggable="false"
+				>
+					<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+				</a>
+
 				<a class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-backup-back-button' ) ) ); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>" aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>" title="<?php echo esc_attr__( 'Back', 'authica' ); ?>" draggable="false">
 					<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-undo"></span></span>
 				</a>

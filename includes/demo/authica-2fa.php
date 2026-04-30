@@ -149,6 +149,18 @@ function authica_2fa_page() {
 			</div>
 			<div class="authica-2fa-pagehead__actions authica-ui-elements-button-scope">
 				<a
+					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-primary-30', array( 'authica-2fa-documentation-button' ) ) ); ?>"
+					href="<?php echo esc_url( 'https://authica.net/2fa/' ); ?>"
+					aria-label="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					title="<?php echo esc_attr__( 'Documentation', 'authica' ); ?>"
+					target="_blank"
+					rel="noopener noreferrer"
+					draggable="false"
+				>
+					<span class="authica-ui-btn__label"><?php esc_html_e( 'Documentation', 'authica' ); ?></span>
+				</a>
+
+				<a
 					class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30', array( 'authica-2fa-back-button' ) ) ); ?>"
 					href="<?php echo esc_url( admin_url( 'admin.php?page=authica-dashboard' ) ); ?>"
 					aria-label="<?php echo esc_attr__( 'Back', 'authica' ); ?>"
