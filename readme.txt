@@ -5,7 +5,7 @@ Tags: login-security, 2fa, brute-force, turnstile, hide-login
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.2.3
+Stable tag: 3.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -243,6 +243,11 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.2.4 =
+Released: 2026-05-06
+* Fixed PHP debug warnings on Appearance/Customizer screens caused by stale or orphaned Authica preview page menu references.
+* Fixed expected AJAX login failures returning HTTP 401; invalid username/password and verification errors now return a normal JSON error response so Authica can show the message without browser console noise.
 
 = 3.2.3 =
 Released: 2026-05-06

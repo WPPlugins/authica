@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 3.2.3\n"
+"Project-Id-Version: Authica 3.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-06T20:46:41+00:00\n"
+"POT-Creation-Date: 2026-05-06T23:02:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: authica-login.php
 #: authica-login.php:582
-#: authica-login.php:2705
+#: authica-login.php:2859
 #: includes/authica-customize-login.php:203
 #: includes/authica-dashboard.php:2328
 msgid "Authica"
@@ -69,114 +69,114 @@ msgid "Login Security"
 msgstr ""
 
 #: authica-login.php:930
-#: includes/authica-login-form-vars.php:523
+#: includes/authica-login-form-vars.php:525
 msgid "Welcome"
 msgstr ""
 
 #: authica-login.php:931
-#: includes/authica-login-form-vars.php:524
+#: includes/authica-login-form-vars.php:526
 msgid "Register For This Site"
 msgstr ""
 
 #: authica-login.php:932
-#: includes/authica-login-form-vars.php:525
+#: includes/authica-login-form-vars.php:527
 msgid "Forgot password?"
 msgstr ""
 
 #: authica-login.php:933
-#: includes/authica-login-form-vars.php:526
+#: includes/authica-login-form-vars.php:528
 msgid "Logout"
 msgstr ""
 
 #: authica-login.php:934
 #: includes/authica-ajax-handlers.php:465
 #: includes/authica-customize-login.php:3246
-#: includes/authica-login-form-vars.php:527
+#: includes/authica-login-form-vars.php:529
 msgid "Registration successful!"
 msgstr ""
 
 #: authica-login.php:935
 #: includes/authica-ajax-handlers.php:640
-#: includes/authica-login-form-vars.php:528
+#: includes/authica-login-form-vars.php:530
 msgid "Password reset link sent!"
 msgstr ""
 
 #: authica-login.php:936
 #: includes/authica-customize-login.php:3271
-#: includes/authica-login-form-vars.php:529
+#: includes/authica-login-form-vars.php:531
 msgid "Please enter your new password"
 msgstr ""
 
 #: authica-login.php:937
 #: includes/authica-ajax-handlers.php:781
 #: includes/authica-customize-login.php:3284
-#: includes/authica-login-form-vars.php:530
+#: includes/authica-login-form-vars.php:532
 msgid "Your password has been reset successfully!"
 msgstr ""
 
 #: authica-login.php:939
 #: includes/authica-ajax-handlers.php:224
-#: includes/authica-login-form-vars.php:534
+#: includes/authica-login-form-vars.php:536
 msgid "Incorrect username"
 msgstr ""
 
 #: authica-login.php:940
 #: includes/authica-ajax-handlers.php:223
-#: includes/authica-login-form-vars.php:535
+#: includes/authica-login-form-vars.php:537
 msgid "Incorrect password"
 msgstr ""
 
 #: authica-login.php:941
 #: includes/authica-ajax-handlers.php:221
 #: includes/authica-ajax-handlers.php:459
-#: includes/authica-login-form-vars.php:536
+#: includes/authica-login-form-vars.php:538
 msgid "Empty Username"
 msgstr ""
 
 #: authica-login.php:942
 #: includes/authica-ajax-handlers.php:222
 #: includes/authica-ajax-handlers.php:462
-#: includes/authica-login-form-vars.php:537
+#: includes/authica-login-form-vars.php:539
 msgid "Empty Password"
 msgstr ""
 
 #: authica-login.php:943
 #: includes/authica-ajax-handlers.php:461
 #: includes/authica-ajax-handlers.php:638
-#: includes/authica-login-form-vars.php:538
+#: includes/authica-login-form-vars.php:540
 msgid "Invalid Email"
 msgstr ""
 
 #: authica-login.php:944
 #: includes/authica-ajax-handlers.php:460
 #: includes/authica-ajax-handlers.php:637
-#: includes/authica-login-form-vars.php:539
+#: includes/authica-login-form-vars.php:541
 msgid "Empty Email"
 msgstr ""
 
 #: authica-login.php:945
-#: includes/authica-login-form-vars.php:540
+#: includes/authica-login-form-vars.php:542
 msgid "Username Already Exist"
 msgstr ""
 
 #: authica-login.php:946
-#: includes/authica-login-form-vars.php:541
+#: includes/authica-login-form-vars.php:543
 msgid "Email Already Exist"
 msgstr ""
 
 #: authica-login.php:947
-#: includes/authica-login-form-vars.php:542
+#: includes/authica-login-form-vars.php:544
 msgid "Forget Password"
 msgstr ""
 
 #: authica-login.php:948
-#: includes/authica-login-form-vars.php:543
+#: includes/authica-login-form-vars.php:545
 msgid "Login with Email"
 msgstr ""
 
 #: authica-login.php:949
 #: includes/authica-customize-login.php:3466
-#: includes/authica-login-form-vars.php:544
+#: includes/authica-login-form-vars.php:546
 msgid "Passwords Don't Match"
 msgstr ""
 
@@ -184,25 +184,25 @@ msgstr ""
 #: includes/authica-ajax-handlers.php:225
 #: includes/authica-ajax-handlers.php:466
 #: includes/authica-customize-login.php:3472
-#: includes/authica-login-form-vars.php:545
+#: includes/authica-login-form-vars.php:547
 msgid "Please verify your email"
 msgstr ""
 
 #: authica-login.php:951
 #: includes/authica-ajax-handlers.php:639
-#: includes/authica-login-form-vars.php:546
+#: includes/authica-login-form-vars.php:548
 msgid "No user found with this email."
 msgstr ""
 
 #: authica-login.php:952
 #: includes/authica-customize-login.php:3496
-#: includes/authica-login-form-vars.php:547
+#: includes/authica-login-form-vars.php:549
 #: includes/pro/authica-email-verification.php:837
 msgid "Verification link is invalid or already used."
 msgstr ""
 
-#: authica-login.php:1571
-#: authica-login.php:2775
+#: authica-login.php:1725
+#: authica-login.php:2929
 #: includes/demo/authica-logging.php:309
 #: includes/demo/authica-login-methods.php:316
 #: includes/demo/authica-redirect.php:120
@@ -212,89 +212,89 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: authica-login.php:1576
+#: authica-login.php:1730
 msgid "Preview page not found."
 msgstr ""
 
-#: authica-login.php:1660
-#: authica-login.php:1710
+#: authica-login.php:1814
+#: authica-login.php:1864
 msgid "Home Page"
 msgstr ""
 
-#: authica-login.php:1668
-#: authica-login.php:1753
+#: authica-login.php:1822
+#: authica-login.php:1907
 #: includes/demo/authica-hide-login.php:341
 #: includes/pro/authica-hide-login.php:1021
 msgid "Register"
 msgstr ""
 
-#: authica-login.php:1672
-#: authica-login.php:1747
+#: authica-login.php:1826
+#: authica-login.php:1901
 msgid "Lost your password?"
 msgstr ""
 
-#: authica-login.php:1682
-#: authica-login.php:1723
+#: authica-login.php:1836
+#: authica-login.php:1877
 msgid "Disabled in Customizer preview"
 msgstr ""
 
 #. translators: %s: Site name used in the "Go to %s" text when shown as disabled.
 #. translators: %s: Site name used in the "Go to %s" link text.
-#: authica-login.php:1686
-#: authica-login.php:1696
-#: authica-login.php:1726
-#: authica-login.php:1735
+#: authica-login.php:1840
+#: authica-login.php:1850
+#: authica-login.php:1880
+#: authica-login.php:1889
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: authica-login.php:2427
+#: authica-login.php:2581
 msgid "Thank you for purchasing Authica™ Pro!"
 msgstr ""
 
-#: authica-login.php:2428
+#: authica-login.php:2582
 msgid "You now have access to Email Verification and Bot Protection, with more on the way."
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2490
+#: authica-login.php:2644
 #, php-format
 msgid "Your email address was changed on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2507
+#: authica-login.php:2661
 #, php-format
 msgid "Welcome to %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2524
+#: authica-login.php:2678
 #, php-format
 msgid "New user registered on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2541
+#: authica-login.php:2695
 #, php-format
 msgid "A user’s password was changed on %1$s"
 msgstr ""
 
-#: authica-login.php:2708
+#: authica-login.php:2862
 msgid "Login Security Settings"
 msgstr ""
 
-#: authica-login.php:2709
+#: authica-login.php:2863
 msgid "Authica Settings"
 msgstr ""
 
-#: authica-login.php:2792
-#: authica-login.php:2793
+#: authica-login.php:2946
+#: authica-login.php:2947
 msgid "Start Pro Trial"
 msgstr ""
 
-#: authica-login.php:2858
-#: authica-login.php:2859
+#: authica-login.php:3012
+#: authica-login.php:3013
 #: includes/authica-dashboard.php:3030
 #: includes/pro/authica-widget.php:624
 msgid "Appearance"
@@ -2889,16 +2889,16 @@ msgstr ""
 msgid "Authica™ is a trademark claimed by Emil Simunovic"
 msgstr ""
 
-#: includes/authica-login-form-vars.php:557
+#: includes/authica-login-form-vars.php:559
 msgid "Two-factor code"
 msgstr ""
 
 #. translators: Placeholder for 2FA input field on the Authica login form.
-#: includes/authica-login-form-vars.php:559
+#: includes/authica-login-form-vars.php:561
 msgid "2FA 6-digit code"
 msgstr ""
 
-#: includes/authica-login-form-vars.php:560
+#: includes/authica-login-form-vars.php:562
 msgid "Remember this device"
 msgstr ""
 

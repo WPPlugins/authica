@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 3.2.3
+Version: 3.2.4
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -86,7 +86,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '3.2.3' );
+define( 'AUTHICA_VERSION', '3.2.4' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -1004,17 +1004,176 @@ if ( !function_exists( 'authica_preview_page_id' ) ) {
         if ( $id > 0 && 'page' === get_post_type( $id ) ) {
             return $id;
         }
-        // Fallback by slug (adjust if your slug differs).
-        $page = get_page_by_path( 'authica-login-preview', OBJECT, 'page' );
-        if ( $page && !empty( $page->ID ) ) {
-            $found = (int) $page->ID;
-            update_option( 'authica_preview_page_id', $found );
-            return $found;
+        // Fallback by known preview slugs.
+        foreach ( array('authica', 'authica-login-preview') as $preview_slug ) {
+            $page = get_page_by_path( $preview_slug, OBJECT, 'page' );
+            if ( $page instanceof WP_Post && !empty( $page->ID ) ) {
+                $found = (int) $page->ID;
+                update_option( 'authica_preview_page_id', $found );
+                return $found;
+            }
         }
         return 0;
     }
 
 }
+if ( !function_exists( 'authica_is_customizer_controls_request' ) ) {
+    function authica_is_customizer_controls_request() : bool {
+        if ( !is_admin() ) {
+            return false;
+        }
+        global $pagenow;
+        if ( 'customize.php' === (string) $pagenow ) {
+            return true;
+        }
+        if ( function_exists( 'get_current_screen' ) ) {
+            $screen = get_current_screen();
+            if ( $screen instanceof WP_Screen && 'customize' === (string) $screen->id ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}
+if ( !function_exists( 'authica_prime_customizer_global_post' ) ) {
+    function authica_prime_customizer_global_post() : void {
+        if ( !authica_is_customizer_controls_request() ) {
+            return;
+        }
+        global $post;
+        if ( $post instanceof WP_Post ) {
+            return;
+        }
+        $preview_id = authica_preview_page_id();
+        if ( $preview_id < 1 ) {
+            return;
+        }
+        $preview_post = get_post( $preview_id );
+        if ( !$preview_post instanceof WP_Post ) {
+            return;
+        }
+        $post = $preview_post;
+        $GLOBALS['post'] = $preview_post;
+    }
+
+}
+add_action(
+    'admin_init',
+    'authica_prime_customizer_global_post',
+    1,
+    0
+);
+add_action(
+    'current_screen',
+    'authica_prime_customizer_global_post',
+    1,
+    0
+);
+add_action(
+    'load-customize.php',
+    'authica_prime_customizer_global_post',
+    1,
+    0
+);
+add_action(
+    'customize_controls_init',
+    'authica_prime_customizer_global_post',
+    1,
+    0
+);
+add_action(
+    'admin_head-customize.php',
+    'authica_prime_customizer_global_post',
+    1,
+    0
+);
+add_action(
+    'admin_footer-customize.php',
+    'authica_prime_customizer_global_post',
+    1,
+    0
+);
+// Keep Authica's internal preview page out of navigation menus.
+// This also removes old/stale Authica preview menu items from admin/nav UI.
+if ( !function_exists( 'authica_cleanup_preview_menu_items' ) ) {
+    function authica_cleanup_preview_menu_items() : void {
+        if ( !is_admin() || !current_user_can( 'edit_theme_options' ) ) {
+            return;
+        }
+        if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+            return;
+        }
+        $preview_id = authica_preview_page_id();
+        $menu_items = get_posts( array(
+            'post_type'              => 'nav_menu_item',
+            'post_status'            => 'any',
+            'posts_per_page'         => -1,
+            'fields'                 => 'ids',
+            'no_found_rows'          => true,
+            'update_post_meta_cache' => false,
+            'update_post_term_cache' => false,
+            'meta_query'             => array(
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+                array(
+                    'key'   => '_menu_item_type',
+                    'value' => 'post_type',
+                ),
+                array(
+                    'key'   => '_menu_item_object',
+                    'value' => 'page',
+                ),
+            ),
+        ) );
+        foreach ( $menu_items as $menu_item_id ) {
+            $menu_item_id = (int) $menu_item_id;
+            $object_id = (int) get_post_meta( $menu_item_id, '_menu_item_object_id', true );
+            $linked_page = ( $object_id > 0 ? get_post( $object_id ) : null );
+            $item_title = get_the_title( $menu_item_id );
+            $is_current_preview = $preview_id > 0 && $object_id === $preview_id;
+            $is_orphaned_page = $object_id > 0 && !$linked_page instanceof WP_Post;
+            $is_authica_title = is_string( $item_title ) && false !== stripos( $item_title, 'authica' );
+            $is_missing_authica = $is_orphaned_page && $is_authica_title;
+            $is_authica_page = $linked_page instanceof WP_Post && 'page' === $linked_page->post_type && ('authica' === $linked_page->post_name || 'authica-login-preview' === $linked_page->post_name || false !== strpos( (string) $linked_page->post_content, '[authica_preview_form]' ));
+            if ( $is_current_preview || $is_orphaned_page || $is_missing_authica || $is_authica_page ) {
+                wp_delete_post( $menu_item_id, true );
+            }
+        }
+    }
+
+}
+add_action( 'admin_init', 'authica_cleanup_preview_menu_items', 1 );
+// Also strip hidden/broken preview page menu items at runtime, in case another
+// admin screen reads nav menu items before the cleanup delete has completed.
+add_filter(
+    'wp_get_nav_menu_items',
+    function ( $items ) {
+        if ( !is_admin() || !is_array( $items ) || empty( $items ) ) {
+            return $items;
+        }
+        $preview_id = authica_preview_page_id();
+        return array_values( array_filter( $items, function ( $item ) use($preview_id) {
+            if ( !$item instanceof WP_Post ) {
+                return false;
+            }
+            $item_type = ( isset( $item->type ) ? (string) $item->type : (string) get_post_meta( $item->ID, '_menu_item_type', true ) );
+            $object = ( isset( $item->object ) ? (string) $item->object : (string) get_post_meta( $item->ID, '_menu_item_object', true ) );
+            if ( 'post_type' !== $item_type || 'page' !== $object ) {
+                return true;
+            }
+            $object_id = ( isset( $item->object_id ) ? (int) $item->object_id : (int) get_post_meta( $item->ID, '_menu_item_object_id', true ) );
+            if ( $preview_id > 0 && $object_id === $preview_id ) {
+                return false;
+            }
+            if ( $object_id > 0 && !get_post( $object_id ) instanceof WP_Post ) {
+                return false;
+            }
+            return true;
+        } ) );
+    },
+    10,
+    1
+);
 // Hide from Pages list in admin for all users
 add_action( 'pre_get_posts', function ( $query ) {
     if ( is_admin() && $query->is_main_query() && 'page' === (string) $query->get( 'post_type' ) ) {
@@ -1030,9 +1189,9 @@ add_filter( 'get_pages', function ( $pages ) {
     if ( !$authica_page_id ) {
         return $pages;
     }
-    return array_filter( $pages, function ( $page ) use($authica_page_id) {
-        return (int) $page->ID !== (int) $authica_page_id;
-    } );
+    return array_values( array_filter( $pages, function ( $page ) use($authica_page_id) {
+        return $page instanceof WP_Post && (int) $page->ID !== (int) $authica_page_id;
+    } ) );
 } );
 // Hide page count for hidden pages
 add_filter( 'views_edit-page', function ( $views ) {
@@ -1124,13 +1283,6 @@ add_action( 'admin_head', function () {
 /**
  * Authica – Hide preview page END
  */
-// Authica font
-add_action( 'admin_head', function () {
-    if ( !function_exists( 'authica_is_admin_plugin_page' ) || !authica_is_admin_plugin_page() ) {
-        return;
-    }
-    echo '<link rel="preload" href="' . esc_url( plugins_url( 'assets/fonts/authica-brand.woff2', __FILE__ ) ) . '" as="font" type="font/woff2" crossorigin>';
-}, 1 );
 // Exclude Authica preview page from FRONT-END search results (VIP-safe: no post__not_in).
 add_filter(
     'posts_where',

@@ -339,6 +339,15 @@ $authica_input_inline_style = sprintf(
 	$authica_input_margin_bottom
 );
 
+// Button radius is also exposed as a form CSS variable, so it must be defined before $authica_css_vars.
+$authica_button_radius_legacy     = get_theme_mod( 'authica_button_radius', false );
+$authica_button_radius_has_legacy = false !== $authica_button_radius_legacy && '' !== $authica_button_radius_legacy && null !== $authica_button_radius_legacy;
+$authica_button_radius_tl         = absint( get_theme_mod( 'authica_button_radius_tl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 4 ) );
+$authica_button_radius_tr         = absint( get_theme_mod( 'authica_button_radius_tr', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 15 ) );
+$authica_button_radius_br         = absint( get_theme_mod( 'authica_button_radius_br', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 4 ) );
+$authica_button_radius_bl         = absint( get_theme_mod( 'authica_button_radius_bl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 15 ) );
+$authica_button_border_radius_css = $authica_button_radius_tl . 'px ' . $authica_button_radius_tr . 'px ' . $authica_button_radius_br . 'px ' . $authica_button_radius_bl . 'px';
+
 $authica_css_vars = [
     "--authica-form-text-color: {$authica_form_text_color}",
     "--authica-form-text-font: '" . $authica_form_text_font . "'",
@@ -382,13 +391,6 @@ $authica_button_text_color     = get_theme_mod( 'authica_button_text_color', '#f
 $authica_button_text_size      = get_theme_mod( 'authica_button_text_size', 14 );
 $authica_button_width_percent  = get_theme_mod( 'authica_button_width_percent', 60 );
 $authica_button_height_px      = get_theme_mod( 'authica_button_height_px', 32 );
-$authica_button_radius_legacy  = get_theme_mod( 'authica_button_radius', false );
-$authica_button_radius_has_legacy = false !== $authica_button_radius_legacy && '' !== $authica_button_radius_legacy && null !== $authica_button_radius_legacy;
-$authica_button_radius_tl      = absint( get_theme_mod( 'authica_button_radius_tl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 4 ) );
-$authica_button_radius_tr      = absint( get_theme_mod( 'authica_button_radius_tr', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 15 ) );
-$authica_button_radius_br      = absint( get_theme_mod( 'authica_button_radius_br', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 4 ) );
-$authica_button_radius_bl      = absint( get_theme_mod( 'authica_button_radius_bl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 15 ) );
-$authica_button_border_radius_css = $authica_button_radius_tl . 'px ' . $authica_button_radius_tr . 'px ' . $authica_button_radius_br . 'px ' . $authica_button_radius_bl . 'px';
 $authica_button_bg_color       = get_theme_mod( 'authica_button_bg_color', '#1e73be' );
 $authica_button_border         = absint( get_theme_mod( 'authica_button_outline', 0 ) );
 $authica_button_border_color   = get_theme_mod( 'authica_button_outline_color', '#002d72' );

@@ -340,7 +340,7 @@ wp_send_json_error(
                     'message' => $error_not_verified,
                     'code'    => $code,
                 ),
-                401
+                200
             );
         }
 
@@ -360,7 +360,7 @@ wp_send_json_error(
                 'message' => $message,
                 'code'    => $code,
             ),
-            401
+            200
         );
     }
 
