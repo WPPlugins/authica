@@ -69,6 +69,10 @@
         // If message is empty: fully hide and clear.
         // (Previous code attempted to bind a null transitionend handler.)
         if (!msg || msg.trim() === '') {
+            if (msgBar._authicaRepositionTimeout) {
+                clearTimeout(msgBar._authicaRepositionTimeout);
+                msgBar._authicaRepositionTimeout = null;
+            }
             msgBar.textContent = '';
             msgBar.style.display = 'none';
             return;
@@ -80,21 +84,48 @@
         if (isError) msgBar.classList.add('authica-message-error');
 
         // Add style and animation classes
-        const styleClass = 'authica-welcome-style-' + (opts.style || cfg.welcome_style || 'bubble');
+        const styleClass = 'authica-welcome-style-' + (opts.style || cfg.welcome_style || 'follow');
         msgBar.classList.add(styleClass);
 
         // Ensure edge-safe animation direction (top vs below).
         msgBar.classList.remove('authica-welcome-pos-top', 'authica-welcome-pos-below');
         msgBar.classList.add(position === 'below' ? 'authica-welcome-pos-below' : 'authica-welcome-pos-top');
 
-        // Position message/captcha bars immediately so entrance animation doesn't "jump" mid-flight.
-        // We also lock bar positioning briefly; a later resize/layout pass (mobile URL bar, late fonts, etc.)
-        // can otherwise re-run positionAuthicaUIBars() during the entrance animation and cause a visible snap.
-        try {
-            if (typeof positionAuthicaUIBars === 'function') {
-                positionAuthicaUIBars({ animate: doAnimate, force: true, reason: 'card-switch' });
-            }
-        } catch (e) {}
+        // Position message/captcha bars after the message content and style classes are present.
+        // This must run from authicaShowMessage() itself; card switches position before the
+        // new message text exists, so relying only on showAuthicaCard() can leave the bar
+        // anchored to the previous form height.
+        const doAnimate = !!opts.animate;
+        const syncMessageBars = function(reason) {
+            try {
+                if (typeof window.positionAuthicaUIBars === 'function') {
+                    window.positionAuthicaUIBars({ animate: doAnimate, force: true, reason: reason || 'message-show' });
+                } else if (typeof positionAuthicaUIBars === 'function') {
+                    positionAuthicaUIBars({ animate: doAnimate, force: true, reason: reason || 'message-show' });
+                }
+            } catch (e) {}
+        };
+
+        syncMessageBars('message-show');
+
+        // Recheck once layout has painted, and once more shortly after. This catches
+        // late form-height changes from Customizer live preview, font swaps, browser
+        // viewport changes, or validation/captcha UI appearing right as the message opens.
+        if (window.requestAnimationFrame) {
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    syncMessageBars('message-show-stable');
+                });
+            });
+        }
+
+        if (msgBar._authicaRepositionTimeout) {
+            clearTimeout(msgBar._authicaRepositionTimeout);
+        }
+        msgBar._authicaRepositionTimeout = setTimeout(function() {
+            syncMessageBars('message-show-late');
+            msgBar._authicaRepositionTimeout = null;
+        }, 220);
 
         // Use the SAME animation for welcome + errors,
         // unless a specific one is passed in opts.animation.
@@ -127,6 +158,10 @@
                     msgBar.classList.remove(animationClass);
                 }
                 try { msgBar._authicaLockUntil = 0; } catch (e) {}
+                if (msgBar._authicaRepositionTimeout) {
+                    clearTimeout(msgBar._authicaRepositionTimeout);
+                    msgBar._authicaRepositionTimeout = null;
+                }
                 msgBar.style.display = 'none';
             }, 1000);
         }, 6000);

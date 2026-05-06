@@ -38,6 +38,7 @@
     // opacities (stored 0–1 but we want to show %)
     'authica_form_overlay_opacity': '%',
     'authica_bg_overlay_opacity':   '%',
+    'authica_css_background_opacity': '%',
     'authica_footer_bg_opacity':    '%',
     'authica_form_text_shadow_opacity': '%',
     'authica_title_shadow_opacity': '%',
@@ -307,3 +308,93 @@ wp.customize.bind('widget-updated',   updateAuthicaRangeLabels);
     bootAuthicaCustomizerNoticeFix();
   }
 })();
+
+(function () {
+  const api = (window.wp && typeof wp.customize === 'function') ? wp.customize : null;
+  if (!api) return;
+
+  function getSettingValue(id, fallback) {
+    if (typeof api.has === 'function' && !api.has(id)) return fallback;
+    const setting = api(id);
+    if (!setting) return fallback;
+    if (typeof setting === 'function') return setting();
+    if (typeof setting.get === 'function') return setting.get();
+    return fallback;
+  }
+
+  function toggleControl(id, visible) {
+    const control = api.control(id);
+    if (!control || !control.container) return;
+    control.container.toggle(!!visible);
+  }
+
+  function getControlFields(id) {
+    const control = api.control(id);
+    if (!control || !control.container) return [];
+
+    return Array.prototype.slice.call(
+      control.container.find('input, textarea, select')
+    );
+  }
+
+  function setControlEnabled(id, enabled) {
+    getControlFields(id).forEach(function (field) {
+      field.disabled = !enabled;
+      field.setAttribute('aria-disabled', enabled ? 'false' : 'true');
+
+      if (enabled) {
+        field.removeAttribute('tabindex');
+      } else {
+        field.setAttribute('tabindex', '-1');
+      }
+    });
+  }
+
+  function syncSettingFromControl(id) {
+    if (typeof api.has === 'function' && !api.has(id)) return;
+
+    api(id, function (setting) {
+      getControlFields(id).forEach(function (field) {
+        if (field.dataset.authicaLiveInputBound === '1') return;
+
+        field.dataset.authicaLiveInputBound = '1';
+        field.addEventListener('input', function () {
+          setting.set(field.value);
+        });
+      });
+    });
+  }
+
+  function updateCssBackgroundControls() {
+    const selected = getSettingValue('authica_css_background_style', 'authica-default');
+    const isCustom = selected === 'custom';
+    const hasCssBackground = selected !== 'none';
+
+    toggleControl('authica_css_background_style', true);
+    toggleControl('authica_css_background_opacity', hasCssBackground);
+    setControlEnabled('authica_css_background_opacity', hasCssBackground);
+    toggleControl('authica_custom_css_background', isCustom);
+    setControlEnabled('authica_custom_css_background', isCustom);
+
+    if (typeof window.updateAuthicaRangeLabels === 'function') {
+      window.updateAuthicaRangeLabels();
+    }
+  }
+
+  function bindSetting(id) {
+    if (typeof api.has === 'function' && !api.has(id)) return;
+    api(id, function (setting) {
+      setting.bind(updateCssBackgroundControls);
+    });
+  }
+
+  api.bind('ready', function () {
+    bindSetting('authica_enable_bg_image');
+    bindSetting('authica_css_background_style');
+    syncSettingFromControl('authica_custom_css_background');
+    updateCssBackgroundControls();
+  });
+})();
+
+/* Authica Customizer: Additional CSS/JS editor sizing is handled by CSS so mouse resizing stays available. */
+

@@ -1677,15 +1677,16 @@ add_action(
 		update_option( 'authica_preview_page_id', (int) $preview_id );
 		update_post_meta( (int) $preview_id, '_wp_page_template', 'templates/authica-login-form.php' );
 
-		// Restore Authica branding (only if empty).
+		// Restore Authica branding and default CSS background.
 		if ( defined( 'AUTHICA_URL' ) ) {
-			$default_bg   = AUTHICA_URL . 'assets/images/authicabkg.jpg';
 			$default_logo = AUTHICA_URL . 'assets/images/authicavertical.png';
 			$default_icon = AUTHICA_URL . 'assets/images/authicashield.png';
+			set_theme_mod( 'authica_enable_bg_image', false );
+			set_theme_mod( 'authica_bg_image', '' );
+			set_theme_mod( 'authica_css_background_style', 'authica-default' );
+			set_theme_mod( 'authica_css_background_opacity', 100 );
+			set_theme_mod( 'authica_custom_css_background', '' );
 
-			if ( empty( get_theme_mod( 'authica_bg_image' ) ) ) {
-				set_theme_mod( 'authica_bg_image', $default_bg );
-			}
 			if ( empty( get_theme_mod( 'authica_logo_image' ) ) ) {
 				set_theme_mod( 'authica_logo_image', $default_logo );
 			}

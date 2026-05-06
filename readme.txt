@@ -1,15 +1,16 @@
 === Authica ===
 Contributors: emilsim, freemius
 Donate link: https://authica.net/
-Tags: login security, passkey login, turnstile, 2fa, hide login
+Tags: login-security, 2fa, brute-force, turnstile, hide-login
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Secure and customize WordPress login with Turnstile, 2FA, hide login, brute force protection, activity logs, and branding.
+Secure WordPress login with Turnstile, 2FA, hide login, brute force protection, passkeys, social login, logs and branding.
+
 
 == Contributors ==
 
@@ -169,8 +170,8 @@ Yes. **Authica Pro** unlocks:
 
 
 == Privacy ==
-This plugin uses an optional opt-in to collect **non-sensitive diagnostic data** and plugin usage information to help improve the product. The opt-in is presented on first use and can be changed at any time under **Authica → Account**.
 
+This plugin uses an optional opt-in to collect **non-sensitive diagnostic data** and plugin usage information to help improve the product. The opt-in is presented on first use and can be changed at any time under **Authica → Account**.
 Collected data may include: WordPress/site version, language, plugin/theme list and versions, admin email (for license/updates), and anonymized site URL. **No personal content or passwords are collected.**
 
 Data is processed by our licensing/telemetry provider and by us for support and update delivery.  
@@ -227,8 +228,12 @@ is handled by your hosting provider or any SMTP/email plugin you configure. If y
 a third-party email service (e.g., via an SMTP plugin), that service’s privacy terms apply.
 This plugin does not send verification data to any email vendor on its own.
 
-**Creator Program:** We invite WordPress creators to publish an honest Authica walkthrough on YouTube (no positive review required).
+
+== Creator Program ==
+
+We invite WordPress creators to publish an honest Authica walkthrough on YouTube (no positive review required).
 Find out more: [authica.net/creator-program](https://authica.net/creator-program/)
+
 
 == Trademark ==
 
@@ -238,6 +243,16 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.2.3 =
+Released: 2026-05-06
+* Fixed Google Fonts enable/disable behavior in the Customizer so all font family dropdowns update instantly without requiring a manual refresh.
+* Standardized Customizer font family dropdown sources so Form Inputs and Form Buttons now use the same font groups and labels as the rest of the login form font controls.
+* Improved Customizer Google Fonts UI rendering so long font lists and preview areas display correctly and use the available panel space.
+* Added a new CSS Background option in the login Customizer with 30 preset CSS background effects, custom CSS background support, live preview updates and opacity control.
+* Fixed Customizer/login message positioning so messages now consistently align with the live form height after layout, font, and field changes.
+* Added new Follow Form message style.
+* General improvements and bug fixes.
 
 = 3.2.2 =
 Released: 2026-04-29

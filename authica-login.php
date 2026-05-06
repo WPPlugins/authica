@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 3.2.2
+Version: 3.2.3
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -86,7 +86,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '3.2.2' );
+define( 'AUTHICA_VERSION', '3.2.3' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -787,6 +787,11 @@ add_action( 'customize_preview_init', function () {
         if ( function_exists( 'wp_set_script_translations' ) ) {
             wp_set_script_translations( $handle, 'authica', plugin_dir_path( __FILE__ ) . 'languages' );
         }
+        wp_localize_script( $handle, 'AuthicaFonts', array(
+            'options'      => authica_get_combined_font_labels_for_control(),
+            'google_fonts' => authica_get_google_fonts(),
+            'system_fonts' => authica_get_system_fonts(),
+        ) );
         wp_enqueue_script( $handle );
     }
 } );
@@ -850,7 +855,7 @@ add_action( 'wp_enqueue_scripts', function () {
         ] );
         wp_localize_script( 'authica-customizer', 'AuthicaMessages', [
             'welcome_enabled'            => (bool) get_theme_mod( 'authica_welcome_enable', true ),
-            'welcome_style'              => get_theme_mod( 'authica_welcome_style', 'card' ),
+            'welcome_style'              => get_theme_mod( 'authica_welcome_style', 'follow' ),
             'welcome_anim'               => get_theme_mod( 'authica_welcome_animation', 'bounce' ),
             'welcome_position'           => get_theme_mod( 'authica_welcome_position', 'top' ),
             'messages_gap'               => absint( get_theme_mod( 'authica_messages_gap', 40 ) ),
@@ -978,9 +983,6 @@ register_activation_hook( __FILE__, function () {
         if ( $page_id && !is_wp_error( $page_id ) ) {
             update_option( 'authica_preview_page_id', $page_id );
             update_post_meta( $page_id, '_wp_page_template', 'templates/authica-login-form.php' );
-            if ( empty( get_theme_mod( 'authica_bg_image' ) ) ) {
-                set_theme_mod( 'authica_bg_image', plugin_dir_url( __FILE__ ) . 'assets/images/authicabkg.jpg' );
-            }
             if ( empty( get_theme_mod( 'authica_logo_image' ) ) ) {
                 set_theme_mod( 'authica_logo_image', plugin_dir_url( __FILE__ ) . 'assets/images/authicavertical.png' );
             }
@@ -2081,7 +2083,7 @@ add_action( 'customize_controls_enqueue_scripts', function () {
         'authica-font-picker',
         plugins_url( 'assets/js/authica-font-picker.js', __FILE__ ),
         array('jquery', 'customize-controls'),
-        '1.0',
+        ( file_exists( plugin_dir_path( __FILE__ ) . 'assets/js/authica-font-picker.js' ) ? filemtime( plugin_dir_path( __FILE__ ) . 'assets/js/authica-font-picker.js' ) : (( defined( 'AUTHICA_VERSION' ) ? AUTHICA_VERSION : '1.0' )) ),
         true
     );
     wp_localize_script( 'authica-font-picker', 'AuthicaFonts', array(

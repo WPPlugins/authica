@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 3.2.2\n"
+"Project-Id-Version: Authica 3.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-30T02:38:52+00:00\n"
+"POT-Creation-Date: 2026-05-06T20:46:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
@@ -17,8 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: authica-login.php
 #: authica-login.php:582
-#: authica-login.php:2697
-#: includes/authica-customize-login.php:30
+#: authica-login.php:2705
+#: includes/authica-customize-login.php:203
 #: includes/authica-dashboard.php:2328
 msgid "Authica"
 msgstr ""
@@ -50,7 +50,7 @@ msgid "Password must be at least %d characters."
 msgstr ""
 
 #: authica-login.php:337
-#: includes/authica-customize-login.php:3139
+#: includes/authica-customize-login.php:3383
 msgid "Please choose a stronger password."
 msgstr ""
 
@@ -68,141 +68,141 @@ msgstr ""
 msgid "Login Security"
 msgstr ""
 
-#: authica-login.php:919
-#: includes/authica-login-form-vars.php:508
+#: authica-login.php:930
+#: includes/authica-login-form-vars.php:523
 msgid "Welcome"
 msgstr ""
 
-#: authica-login.php:920
-#: includes/authica-login-form-vars.php:509
+#: authica-login.php:931
+#: includes/authica-login-form-vars.php:524
 msgid "Register For This Site"
 msgstr ""
 
-#: authica-login.php:921
-#: includes/authica-login-form-vars.php:510
+#: authica-login.php:932
+#: includes/authica-login-form-vars.php:525
 msgid "Forgot password?"
 msgstr ""
 
-#: authica-login.php:922
-#: includes/authica-login-form-vars.php:511
+#: authica-login.php:933
+#: includes/authica-login-form-vars.php:526
 msgid "Logout"
 msgstr ""
 
-#: authica-login.php:923
+#: authica-login.php:934
 #: includes/authica-ajax-handlers.php:465
-#: includes/authica-customize-login.php:3002
-#: includes/authica-login-form-vars.php:512
+#: includes/authica-customize-login.php:3246
+#: includes/authica-login-form-vars.php:527
 msgid "Registration successful!"
 msgstr ""
 
-#: authica-login.php:924
+#: authica-login.php:935
 #: includes/authica-ajax-handlers.php:640
-#: includes/authica-login-form-vars.php:513
+#: includes/authica-login-form-vars.php:528
 msgid "Password reset link sent!"
 msgstr ""
 
-#: authica-login.php:925
-#: includes/authica-customize-login.php:3027
-#: includes/authica-login-form-vars.php:514
+#: authica-login.php:936
+#: includes/authica-customize-login.php:3271
+#: includes/authica-login-form-vars.php:529
 msgid "Please enter your new password"
 msgstr ""
 
-#: authica-login.php:926
+#: authica-login.php:937
 #: includes/authica-ajax-handlers.php:781
-#: includes/authica-customize-login.php:3040
-#: includes/authica-login-form-vars.php:515
+#: includes/authica-customize-login.php:3284
+#: includes/authica-login-form-vars.php:530
 msgid "Your password has been reset successfully!"
 msgstr ""
 
-#: authica-login.php:928
+#: authica-login.php:939
 #: includes/authica-ajax-handlers.php:224
-#: includes/authica-login-form-vars.php:519
+#: includes/authica-login-form-vars.php:534
 msgid "Incorrect username"
 msgstr ""
 
-#: authica-login.php:929
+#: authica-login.php:940
 #: includes/authica-ajax-handlers.php:223
-#: includes/authica-login-form-vars.php:520
+#: includes/authica-login-form-vars.php:535
 msgid "Incorrect password"
 msgstr ""
 
-#: authica-login.php:930
+#: authica-login.php:941
 #: includes/authica-ajax-handlers.php:221
 #: includes/authica-ajax-handlers.php:459
-#: includes/authica-login-form-vars.php:521
+#: includes/authica-login-form-vars.php:536
 msgid "Empty Username"
 msgstr ""
 
-#: authica-login.php:931
+#: authica-login.php:942
 #: includes/authica-ajax-handlers.php:222
 #: includes/authica-ajax-handlers.php:462
-#: includes/authica-login-form-vars.php:522
+#: includes/authica-login-form-vars.php:537
 msgid "Empty Password"
 msgstr ""
 
-#: authica-login.php:932
+#: authica-login.php:943
 #: includes/authica-ajax-handlers.php:461
 #: includes/authica-ajax-handlers.php:638
-#: includes/authica-login-form-vars.php:523
+#: includes/authica-login-form-vars.php:538
 msgid "Invalid Email"
 msgstr ""
 
-#: authica-login.php:933
+#: authica-login.php:944
 #: includes/authica-ajax-handlers.php:460
 #: includes/authica-ajax-handlers.php:637
-#: includes/authica-login-form-vars.php:524
+#: includes/authica-login-form-vars.php:539
 msgid "Empty Email"
 msgstr ""
 
-#: authica-login.php:934
-#: includes/authica-login-form-vars.php:525
+#: authica-login.php:945
+#: includes/authica-login-form-vars.php:540
 msgid "Username Already Exist"
 msgstr ""
 
-#: authica-login.php:935
-#: includes/authica-login-form-vars.php:526
+#: authica-login.php:946
+#: includes/authica-login-form-vars.php:541
 msgid "Email Already Exist"
 msgstr ""
 
-#: authica-login.php:936
-#: includes/authica-login-form-vars.php:527
+#: authica-login.php:947
+#: includes/authica-login-form-vars.php:542
 msgid "Forget Password"
 msgstr ""
 
-#: authica-login.php:937
-#: includes/authica-login-form-vars.php:528
+#: authica-login.php:948
+#: includes/authica-login-form-vars.php:543
 msgid "Login with Email"
 msgstr ""
 
-#: authica-login.php:938
-#: includes/authica-customize-login.php:3222
-#: includes/authica-login-form-vars.php:529
+#: authica-login.php:949
+#: includes/authica-customize-login.php:3466
+#: includes/authica-login-form-vars.php:544
 msgid "Passwords Don't Match"
 msgstr ""
 
-#: authica-login.php:939
+#: authica-login.php:950
 #: includes/authica-ajax-handlers.php:225
 #: includes/authica-ajax-handlers.php:466
-#: includes/authica-customize-login.php:3228
-#: includes/authica-login-form-vars.php:530
+#: includes/authica-customize-login.php:3472
+#: includes/authica-login-form-vars.php:545
 msgid "Please verify your email"
 msgstr ""
 
-#: authica-login.php:940
+#: authica-login.php:951
 #: includes/authica-ajax-handlers.php:639
-#: includes/authica-login-form-vars.php:531
+#: includes/authica-login-form-vars.php:546
 msgid "No user found with this email."
 msgstr ""
 
-#: authica-login.php:941
-#: includes/authica-customize-login.php:3252
-#: includes/authica-login-form-vars.php:532
+#: authica-login.php:952
+#: includes/authica-customize-login.php:3496
+#: includes/authica-login-form-vars.php:547
 #: includes/pro/authica-email-verification.php:837
 msgid "Verification link is invalid or already used."
 msgstr ""
 
-#: authica-login.php:1563
-#: authica-login.php:2767
+#: authica-login.php:1571
+#: authica-login.php:2775
 #: includes/demo/authica-logging.php:309
 #: includes/demo/authica-login-methods.php:316
 #: includes/demo/authica-redirect.php:120
@@ -212,89 +212,89 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: authica-login.php:1568
+#: authica-login.php:1576
 msgid "Preview page not found."
 msgstr ""
 
-#: authica-login.php:1652
-#: authica-login.php:1702
+#: authica-login.php:1660
+#: authica-login.php:1710
 msgid "Home Page"
 msgstr ""
 
-#: authica-login.php:1660
-#: authica-login.php:1745
+#: authica-login.php:1668
+#: authica-login.php:1753
 #: includes/demo/authica-hide-login.php:341
 #: includes/pro/authica-hide-login.php:1021
 msgid "Register"
 msgstr ""
 
-#: authica-login.php:1664
-#: authica-login.php:1739
+#: authica-login.php:1672
+#: authica-login.php:1747
 msgid "Lost your password?"
 msgstr ""
 
-#: authica-login.php:1674
-#: authica-login.php:1715
+#: authica-login.php:1682
+#: authica-login.php:1723
 msgid "Disabled in Customizer preview"
 msgstr ""
 
 #. translators: %s: Site name used in the "Go to %s" text when shown as disabled.
 #. translators: %s: Site name used in the "Go to %s" link text.
-#: authica-login.php:1678
-#: authica-login.php:1688
-#: authica-login.php:1718
-#: authica-login.php:1727
+#: authica-login.php:1686
+#: authica-login.php:1696
+#: authica-login.php:1726
+#: authica-login.php:1735
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: authica-login.php:2419
+#: authica-login.php:2427
 msgid "Thank you for purchasing Authica™ Pro!"
 msgstr ""
 
-#: authica-login.php:2420
+#: authica-login.php:2428
 msgid "You now have access to Email Verification and Bot Protection, with more on the way."
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2482
+#: authica-login.php:2490
 #, php-format
 msgid "Your email address was changed on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2499
+#: authica-login.php:2507
 #, php-format
 msgid "Welcome to %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2516
+#: authica-login.php:2524
 #, php-format
 msgid "New user registered on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2533
+#: authica-login.php:2541
 #, php-format
 msgid "A user’s password was changed on %1$s"
 msgstr ""
 
-#: authica-login.php:2700
+#: authica-login.php:2708
 msgid "Login Security Settings"
 msgstr ""
 
-#: authica-login.php:2701
+#: authica-login.php:2709
 msgid "Authica Settings"
 msgstr ""
 
-#: authica-login.php:2784
-#: authica-login.php:2785
+#: authica-login.php:2792
+#: authica-login.php:2793
 msgid "Start Pro Trial"
 msgstr ""
 
-#: authica-login.php:2850
-#: authica-login.php:2851
+#: authica-login.php:2858
+#: authica-login.php:2859
 #: includes/authica-dashboard.php:3030
 #: includes/pro/authica-widget.php:624
 msgid "Appearance"
@@ -610,743 +610,893 @@ msgstr ""
 msgid "Every 5 Minutes (Authica)"
 msgstr ""
 
-#: includes/authica-customize-login.php:31
-msgid "Customize the login form appearance."
+#: includes/authica-customize-login.php:58
+#: includes/authica-customize-login.php:635
+#: includes/authica-customize-login.php:2982
+msgid "None"
 msgstr ""
 
-#: includes/authica-customize-login.php:37
-msgid "Background"
+#: includes/authica-customize-login.php:59
+msgid "Authica Default"
 msgstr ""
 
-#: includes/authica-customize-login.php:50
-msgid "Enable Background Image"
+#: includes/authica-customize-login.php:60
+#: includes/authica-customize-login.php:321
+msgid "Custom CSS Background"
+msgstr ""
+
+#: includes/authica-customize-login.php:61
+msgid "Appearance Glow"
+msgstr ""
+
+#: includes/authica-customize-login.php:62
+msgid "Soft Aurora"
+msgstr ""
+
+#: includes/authica-customize-login.php:63
+msgid "Mesh Gradient"
 msgstr ""
 
 #: includes/authica-customize-login.php:64
-msgid "Background Image"
+msgid "Radial Spotlight"
 msgstr ""
 
-#: includes/authica-customize-login.php:97
-#: includes/authica-customize-login.php:229
-#: includes/authica-customize-login.php:415
-#: includes/authica-customize-login.php:556
-#: includes/authica-customize-login.php:620
-#: includes/authica-customize-login.php:855
-#: includes/authica-customize-login.php:1201
-#: includes/authica-customize-login.php:1305
-#: includes/authica-customize-login.php:1381
-#: includes/authica-customize-login.php:1704
-#: includes/authica-customize-login.php:2296
-msgid "Color"
+#: includes/authica-customize-login.php:65
+msgid "Diagonal Lines"
 msgstr ""
 
-#: includes/authica-customize-login.php:110
-msgid "Background Position"
+#: includes/authica-customize-login.php:66
+msgid "Dot Matrix"
 msgstr ""
 
-#: includes/authica-customize-login.php:125
-msgid "Repeat"
+#: includes/authica-customize-login.php:67
+msgid "Midnight Grid"
 msgstr ""
 
-#: includes/authica-customize-login.php:145
-#: includes/authica-customize-login.php:362
-msgid "Position"
+#: includes/authica-customize-login.php:68
+msgid "Glass Rings"
 msgstr ""
 
-#: includes/authica-customize-login.php:170
-msgid "Image Size"
+#: includes/authica-customize-login.php:69
+msgid "Sunset Blend"
 msgstr ""
 
-#: includes/authica-customize-login.php:188
-msgid "Background Overlay"
+#: includes/authica-customize-login.php:70
+msgid "Blueprint"
 msgstr ""
 
-#: includes/authica-customize-login.php:208
-#: includes/authica-customize-login.php:394
-msgid "Solid Color"
+#: includes/authica-customize-login.php:71
+msgid "Cyber Rift"
 msgstr ""
 
-#: includes/authica-customize-login.php:209
-#: includes/authica-customize-login.php:395
-msgid "Fade Left"
+#: includes/authica-customize-login.php:72
+msgid "Neon Vortex"
+msgstr ""
+
+#: includes/authica-customize-login.php:73
+msgid "Plasma Burst"
+msgstr ""
+
+#: includes/authica-customize-login.php:74
+msgid "Lava Mesh"
+msgstr ""
+
+#: includes/authica-customize-login.php:75
+msgid "Electric Grid"
+msgstr ""
+
+#: includes/authica-customize-login.php:76
+msgid "Prismatic Waves"
+msgstr ""
+
+#: includes/authica-customize-login.php:77
+msgid "Carbon Scanlines"
+msgstr ""
+
+#: includes/authica-customize-login.php:78
+msgid "Cosmic Rings"
+msgstr ""
+
+#: includes/authica-customize-login.php:79
+msgid "Laser Diagonal"
+msgstr ""
+
+#: includes/authica-customize-login.php:80
+msgid "Hologram Fog"
+msgstr ""
+
+#: includes/authica-customize-login.php:81
+msgid "Inferno Radial"
+msgstr ""
+
+#: includes/authica-customize-login.php:82
+msgid "Toxic Matrix"
+msgstr ""
+
+#: includes/authica-customize-login.php:83
+msgid "Violet Storm"
+msgstr ""
+
+#: includes/authica-customize-login.php:84
+msgid "Deep Space"
+msgstr ""
+
+#: includes/authica-customize-login.php:85
+msgid "Sharp Aurora"
+msgstr ""
+
+#: includes/authica-customize-login.php:86
+msgid "Chrome Sweep"
+msgstr ""
+
+#: includes/authica-customize-login.php:87
+msgid "Magma Cells"
+msgstr ""
+
+#: includes/authica-customize-login.php:88
+msgid "Polar Beams"
+msgstr ""
+
+#: includes/authica-customize-login.php:89
+msgid "Glitch Grid"
+msgstr ""
+
+#: includes/authica-customize-login.php:90
+msgid "Solar Flare"
+msgstr ""
+
+#: includes/authica-customize-login.php:204
+msgid "Customize the login form appearance."
 msgstr ""
 
 #: includes/authica-customize-login.php:210
-#: includes/authica-customize-login.php:396
+msgid "Background"
+msgstr ""
+
+#: includes/authica-customize-login.php:223
+msgid "Enable Background Image"
+msgstr ""
+
+#: includes/authica-customize-login.php:237
+msgid "Background Image"
+msgstr ""
+
+#: includes/authica-customize-login.php:270
+#: includes/authica-customize-login.php:457
+#: includes/authica-customize-login.php:657
+#: includes/authica-customize-login.php:798
+#: includes/authica-customize-login.php:862
+#: includes/authica-customize-login.php:1097
+#: includes/authica-customize-login.php:1443
+#: includes/authica-customize-login.php:1547
+#: includes/authica-customize-login.php:1623
+#: includes/authica-customize-login.php:1946
+#: includes/authica-customize-login.php:2538
+msgid "Color"
+msgstr ""
+
+#: includes/authica-customize-login.php:284
+msgid "CSS Background"
+msgstr ""
+
+#: includes/authica-customize-login.php:299
+msgid "CSS Background Opacity"
+msgstr ""
+
+#: includes/authica-customize-login.php:322
+msgid "Enter a CSS background value, for example a linear-gradient(), radial-gradient(), or multiple comma-separated background layers."
+msgstr ""
+
+#: includes/authica-customize-login.php:338
+msgid "Background Position"
+msgstr ""
+
+#: includes/authica-customize-login.php:353
+msgid "Repeat"
+msgstr ""
+
+#: includes/authica-customize-login.php:373
+#: includes/authica-customize-login.php:604
+msgid "Position"
+msgstr ""
+
+#: includes/authica-customize-login.php:398
+msgid "Image Size"
+msgstr ""
+
+#: includes/authica-customize-login.php:416
+msgid "Background Overlay"
+msgstr ""
+
+#: includes/authica-customize-login.php:436
+#: includes/authica-customize-login.php:636
+msgid "Solid Color"
+msgstr ""
+
+#: includes/authica-customize-login.php:437
+#: includes/authica-customize-login.php:637
+msgid "Fade Left"
+msgstr ""
+
+#: includes/authica-customize-login.php:438
+#: includes/authica-customize-login.php:638
 msgid "Fade Right"
 msgstr ""
 
-#: includes/authica-customize-login.php:211
-#: includes/authica-customize-login.php:397
+#: includes/authica-customize-login.php:439
+#: includes/authica-customize-login.php:639
 msgid "Fade Top"
 msgstr ""
 
-#: includes/authica-customize-login.php:212
-#: includes/authica-customize-login.php:398
+#: includes/authica-customize-login.php:440
+#: includes/authica-customize-login.php:640
 msgid "Fade Bottom"
 msgstr ""
 
-#: includes/authica-customize-login.php:213
-#: includes/authica-customize-login.php:399
+#: includes/authica-customize-login.php:441
+#: includes/authica-customize-login.php:641
 msgid "Fade Diagonal"
 msgstr ""
 
-#: includes/authica-customize-login.php:214
-#: includes/authica-customize-login.php:400
+#: includes/authica-customize-login.php:442
+#: includes/authica-customize-login.php:642
 msgid "Radial Focus"
 msgstr ""
 
-#: includes/authica-customize-login.php:246
-#: includes/authica-customize-login.php:430
-#: includes/authica-customize-login.php:588
-#: includes/authica-customize-login.php:652
-#: includes/authica-customize-login.php:838
-#: includes/authica-customize-login.php:1183
-#: includes/authica-customize-login.php:1364
-#: includes/authica-customize-login.php:2326
+#: includes/authica-customize-login.php:474
+#: includes/authica-customize-login.php:672
+#: includes/authica-customize-login.php:830
+#: includes/authica-customize-login.php:894
+#: includes/authica-customize-login.php:1080
+#: includes/authica-customize-login.php:1425
+#: includes/authica-customize-login.php:1606
+#: includes/authica-customize-login.php:2568
 #: includes/ui-core/authica-ui-elements-page.php:491
 #: includes/ui-core/authica-ui-library.php:767
 msgid "Opacity"
 msgstr ""
 
-#: includes/authica-customize-login.php:263
+#: includes/authica-customize-login.php:491
 msgid "Background Animations"
 msgstr ""
 
-#: includes/authica-customize-login.php:291
+#: includes/authica-customize-login.php:527
+msgid "Background Animation applies only to the background image, not to the CSS background."
+msgstr ""
+
+#: includes/authica-customize-login.php:533
 msgid "Form Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:304
+#: includes/authica-customize-login.php:546
 msgid "Form Size and Possition"
 msgstr ""
 
-#: includes/authica-customize-login.php:318
-#: includes/authica-customize-login.php:1882
+#: includes/authica-customize-login.php:560
+#: includes/authica-customize-login.php:2124
 msgid "Width"
 msgstr ""
 
-#: includes/authica-customize-login.php:336
-#: includes/authica-customize-login.php:785
-#: includes/authica-customize-login.php:1131
-#: includes/authica-customize-login.php:2168
+#: includes/authica-customize-login.php:578
+#: includes/authica-customize-login.php:1027
+#: includes/authica-customize-login.php:1373
+#: includes/authica-customize-login.php:2410
 msgid "Padding"
 msgstr ""
 
-#: includes/authica-customize-login.php:374
+#: includes/authica-customize-login.php:616
 msgid "Form Overlay"
 msgstr ""
 
-#: includes/authica-customize-login.php:388
+#: includes/authica-customize-login.php:630
 msgid "Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:393
-#: includes/authica-customize-login.php:2738
-msgid "None"
-msgstr ""
-
-#: includes/authica-customize-login.php:449
+#: includes/authica-customize-login.php:691
 msgid "Glass Effect"
 msgstr ""
 
-#: includes/authica-customize-login.php:475
-#: includes/authica-customize-login.php:1589
-#: includes/authica-customize-login.php:1920
+#: includes/authica-customize-login.php:717
+#: includes/authica-customize-login.php:1831
+#: includes/authica-customize-login.php:2162
 msgid "Corner Radius (Top Left)"
 msgstr ""
 
-#: includes/authica-customize-login.php:492
-#: includes/authica-customize-login.php:1605
-#: includes/authica-customize-login.php:1936
+#: includes/authica-customize-login.php:734
+#: includes/authica-customize-login.php:1847
+#: includes/authica-customize-login.php:2178
 msgid "Corner Radius (Top Right)"
 msgstr ""
 
-#: includes/authica-customize-login.php:509
-#: includes/authica-customize-login.php:1621
-#: includes/authica-customize-login.php:1952
+#: includes/authica-customize-login.php:751
+#: includes/authica-customize-login.php:1863
+#: includes/authica-customize-login.php:2194
 msgid "Corner Radius (Bottom Right)"
 msgstr ""
 
-#: includes/authica-customize-login.php:526
-#: includes/authica-customize-login.php:1637
-#: includes/authica-customize-login.php:1968
+#: includes/authica-customize-login.php:768
+#: includes/authica-customize-login.php:1879
+#: includes/authica-customize-login.php:2210
 msgid "Corner Radius (Bottom Left)"
 msgstr ""
 
-#: includes/authica-customize-login.php:542
+#: includes/authica-customize-login.php:784
 msgid "Overlay Shadows"
 msgstr ""
 
-#: includes/authica-customize-login.php:569
-#: includes/authica-customize-login.php:633
-#: includes/authica-customize-login.php:750
-#: includes/authica-customize-login.php:818
-#: includes/authica-customize-login.php:1063
-#: includes/authica-customize-login.php:1163
-#: includes/authica-customize-login.php:1316
-#: includes/authica-customize-login.php:1347
-#: includes/authica-customize-login.php:1684
-#: includes/authica-customize-login.php:1833
-#: includes/authica-customize-login.php:2309
+#: includes/authica-customize-login.php:811
+#: includes/authica-customize-login.php:875
+#: includes/authica-customize-login.php:992
+#: includes/authica-customize-login.php:1060
+#: includes/authica-customize-login.php:1305
+#: includes/authica-customize-login.php:1405
+#: includes/authica-customize-login.php:1558
+#: includes/authica-customize-login.php:1589
+#: includes/authica-customize-login.php:1926
+#: includes/authica-customize-login.php:2075
+#: includes/authica-customize-login.php:2551
 msgid "Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:606
+#: includes/authica-customize-login.php:848
 msgid "Overlay Border"
 msgstr ""
 
-#: includes/authica-customize-login.php:670
+#: includes/authica-customize-login.php:912
 msgid "Form Animations"
 msgstr ""
 
-#: includes/authica-customize-login.php:697
+#: includes/authica-customize-login.php:939
 msgid "Form Logo"
 msgstr ""
 
-#: includes/authica-customize-login.php:710
+#: includes/authica-customize-login.php:952
 msgid "Show Logo"
 msgstr ""
 
-#: includes/authica-customize-login.php:723
+#: includes/authica-customize-login.php:965
 msgid "Logo Image and size"
 msgstr ""
 
-#: includes/authica-customize-login.php:768
-#: includes/authica-customize-login.php:1113
-#: includes/authica-customize-login.php:1653
-#: includes/authica-customize-login.php:1985
-#: includes/authica-customize-login.php:2413
-#: includes/authica-customize-login.php:2469
-#: includes/authica-customize-login.php:2526
+#: includes/authica-customize-login.php:1010
+#: includes/authica-customize-login.php:1355
+#: includes/authica-customize-login.php:1895
+#: includes/authica-customize-login.php:2227
+#: includes/authica-customize-login.php:2655
+#: includes/authica-customize-login.php:2711
+#: includes/authica-customize-login.php:2768
 msgid "Margin"
 msgstr ""
 
-#: includes/authica-customize-login.php:803
+#: includes/authica-customize-login.php:1045
 msgid "Logo Shadows"
 msgstr ""
 
-#: includes/authica-customize-login.php:868
+#: includes/authica-customize-login.php:1110
 msgid "Favicon"
 msgstr ""
 
-#: includes/authica-customize-login.php:911
+#: includes/authica-customize-login.php:1153
 msgid "Use this favicon site-wide"
 msgstr ""
 
-#: includes/authica-customize-login.php:918
+#: includes/authica-customize-login.php:1160
 msgid "Form Title"
 msgstr ""
 
-#: includes/authica-customize-login.php:931
+#: includes/authica-customize-login.php:1173
 msgid "Show Title Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:944
+#: includes/authica-customize-login.php:1186
 msgid "Title Text and Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:985
-#: includes/authica-customize-login.php:1766
+#: includes/authica-customize-login.php:1227
+#: includes/authica-customize-login.php:2008
 msgid "Bold"
 msgstr ""
 
-#: includes/authica-customize-login.php:997
-#: includes/authica-customize-login.php:1778
+#: includes/authica-customize-login.php:1239
+#: includes/authica-customize-login.php:2020
 msgid "Italic"
 msgstr ""
 
-#: includes/authica-customize-login.php:1009
-#: includes/authica-customize-login.php:1790
+#: includes/authica-customize-login.php:1251
+#: includes/authica-customize-login.php:2032
 msgid "Underline"
 msgstr ""
 
-#: includes/authica-customize-login.php:1036
-#: includes/authica-customize-login.php:1292
-#: includes/authica-customize-login.php:1412
-#: includes/authica-customize-login.php:1738
-#: includes/authica-customize-login.php:2235
-#: includes/authica-customize-login.php:2808
+#: includes/authica-customize-login.php:1278
+#: includes/authica-customize-login.php:1534
+#: includes/authica-customize-login.php:1654
+#: includes/authica-customize-login.php:1980
+#: includes/authica-customize-login.php:2477
+#: includes/authica-customize-login.php:3052
 msgid "Font Family"
 msgstr ""
 
-#: includes/authica-customize-login.php:1050
-#: includes/authica-customize-login.php:1467
-#: includes/authica-customize-login.php:1819
-#: includes/authica-customize-login.php:2250
-#: includes/authica-customize-login.php:2822
+#: includes/authica-customize-login.php:1292
+#: includes/authica-customize-login.php:1709
+#: includes/authica-customize-login.php:2061
+#: includes/authica-customize-login.php:2492
+#: includes/authica-customize-login.php:3066
 msgid "Text Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:1094
+#: includes/authica-customize-login.php:1336
 msgid "Line Height"
 msgstr ""
 
-#: includes/authica-customize-login.php:1149
+#: includes/authica-customize-login.php:1391
 msgid "Title Shadows"
 msgstr ""
 
-#: includes/authica-customize-login.php:1214
+#: includes/authica-customize-login.php:1456
 msgid "Login Page Title"
 msgstr ""
 
-#: includes/authica-customize-login.php:1259
+#: includes/authica-customize-login.php:1501
 msgid "Adds your site name after the login page title. Example: \"Login – MySiteName\""
 msgstr ""
 
-#: includes/authica-customize-login.php:1266
+#: includes/authica-customize-login.php:1508
 msgid "Form Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:1279
+#: includes/authica-customize-login.php:1521
 msgid "Form Text and Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:1334
+#: includes/authica-customize-login.php:1576
 msgid "Text Shadows"
 msgstr ""
 
-#: includes/authica-customize-login.php:1387
+#: includes/authica-customize-login.php:1629
 msgid "Form Inputs"
 msgstr ""
 
-#: includes/authica-customize-login.php:1400
+#: includes/authica-customize-login.php:1642
 msgid "Input Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:1424
-#: includes/authica-customize-login.php:2835
+#: includes/authica-customize-login.php:1666
+#: includes/authica-customize-login.php:3079
 msgid "Font Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:1441
+#: includes/authica-customize-login.php:1683
 msgid "Font Offset"
 msgstr ""
 
-#: includes/authica-customize-login.php:1457
+#: includes/authica-customize-login.php:1699
 msgid "Placeholder Text Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:1477
-#: includes/authica-customize-login.php:2188
-#: includes/authica-customize-login.php:2867
+#: includes/authica-customize-login.php:1719
+#: includes/authica-customize-login.php:2430
+#: includes/authica-customize-login.php:3111
 msgid "Background Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:1490
+#: includes/authica-customize-login.php:1732
 msgid "Disable \"Remember Me\""
 msgstr ""
 
-#: includes/authica-customize-login.php:1502
+#: includes/authica-customize-login.php:1744
 msgid "Input Borders"
 msgstr ""
 
-#: includes/authica-customize-login.php:1514
+#: includes/authica-customize-login.php:1756
 msgid "Color (Empty)"
 msgstr ""
 
-#: includes/authica-customize-login.php:1524
+#: includes/authica-customize-login.php:1766
 msgid "Color (Filled)"
 msgstr ""
 
-#: includes/authica-customize-login.php:1536
+#: includes/authica-customize-login.php:1778
 msgid "Thickness"
 msgstr ""
 
-#: includes/authica-customize-login.php:1555
+#: includes/authica-customize-login.php:1797
 msgid "Input Dimensions"
 msgstr ""
 
-#: includes/authica-customize-login.php:1568
-#: includes/authica-customize-login.php:1899
+#: includes/authica-customize-login.php:1810
+#: includes/authica-customize-login.php:2141
 msgid "Height"
 msgstr ""
 
-#: includes/authica-customize-login.php:1671
+#: includes/authica-customize-login.php:1913
 msgid "Eye Icon"
 msgstr ""
 
-#: includes/authica-customize-login.php:1711
+#: includes/authica-customize-login.php:1953
 msgid "Form Buttons"
 msgstr ""
 
-#: includes/authica-customize-login.php:1724
+#: includes/authica-customize-login.php:1966
 msgid "Button Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:1852
+#: includes/authica-customize-login.php:2094
 msgid "Offset"
 msgstr ""
 
-#: includes/authica-customize-login.php:1869
+#: includes/authica-customize-login.php:2111
 msgid "Button Dimensions"
 msgstr ""
 
-#: includes/authica-customize-login.php:2003
+#: includes/authica-customize-login.php:2245
 msgid "Button Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:2019
+#: includes/authica-customize-login.php:2261
 msgid "Main Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:2036
+#: includes/authica-customize-login.php:2278
 msgid "Outline"
 msgstr ""
 
-#: includes/authica-customize-login.php:2056
+#: includes/authica-customize-login.php:2298
 msgid "Outline Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:2070
+#: includes/authica-customize-login.php:2312
 msgid "Gradient"
 msgstr ""
 
-#: includes/authica-customize-login.php:2093
+#: includes/authica-customize-login.php:2335
 msgid "Color 1"
 msgstr ""
 
-#: includes/authica-customize-login.php:2106
+#: includes/authica-customize-login.php:2348
 msgid "Color 2"
 msgstr ""
 
-#: includes/authica-customize-login.php:2112
+#: includes/authica-customize-login.php:2354
 msgid "Form Footer"
 msgstr ""
 
-#: includes/authica-customize-login.php:2142
+#: includes/authica-customize-login.php:2384
 msgid "Enable Form Footer"
 msgstr ""
 
-#: includes/authica-customize-login.php:2154
+#: includes/authica-customize-login.php:2396
 msgid "Footer Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:2205
+#: includes/authica-customize-login.php:2447
 msgid "Background Opacity"
 msgstr ""
 
-#: includes/authica-customize-login.php:2222
+#: includes/authica-customize-login.php:2464
 msgid "Footer Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:2263
+#: includes/authica-customize-login.php:2505
 msgid "Text Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:2280
+#: includes/authica-customize-login.php:2522
 msgid "Footer Shadows"
 msgstr ""
 
-#: includes/authica-customize-login.php:2337
+#: includes/authica-customize-login.php:2579
 msgid "Form Custom Text"
 msgstr ""
 
-#: includes/authica-customize-login.php:2355
+#: includes/authica-customize-login.php:2597
 msgid "Available Shortcodes"
 msgstr ""
 
-#: includes/authica-customize-login.php:2375
+#: includes/authica-customize-login.php:2617
 msgid "Custom Text 1"
 msgstr ""
 
-#: includes/authica-customize-login.php:2388
+#: includes/authica-customize-login.php:2630
 msgid "Enable Custom HTML 1"
 msgstr ""
 
-#: includes/authica-customize-login.php:2431
+#: includes/authica-customize-login.php:2673
 msgid "Custom Text 2"
 msgstr ""
 
-#: includes/authica-customize-login.php:2444
+#: includes/authica-customize-login.php:2686
 msgid "Enable Custom HTML 2"
 msgstr ""
 
-#: includes/authica-customize-login.php:2488
+#: includes/authica-customize-login.php:2730
 msgid "Custom Text 3"
 msgstr ""
 
-#: includes/authica-customize-login.php:2501
+#: includes/authica-customize-login.php:2743
 msgid "Enable Custom HTML 3"
 msgstr ""
 
-#: includes/authica-customize-login.php:2544
+#: includes/authica-customize-login.php:2786
 msgid "Custom Text 4"
 msgstr ""
 
-#: includes/authica-customize-login.php:2557
+#: includes/authica-customize-login.php:2799
 msgid "Enable Left Footer Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2580
+#: includes/authica-customize-login.php:2822
 msgid "Left Footer Alignment"
 msgstr ""
 
-#: includes/authica-customize-login.php:2583
-#: includes/authica-customize-login.php:2639
+#: includes/authica-customize-login.php:2825
+#: includes/authica-customize-login.php:2881
 msgid "Left"
 msgstr ""
 
-#: includes/authica-customize-login.php:2584
-#: includes/authica-customize-login.php:2640
+#: includes/authica-customize-login.php:2826
+#: includes/authica-customize-login.php:2882
 msgid "Center"
 msgstr ""
 
-#: includes/authica-customize-login.php:2585
-#: includes/authica-customize-login.php:2641
+#: includes/authica-customize-login.php:2827
+#: includes/authica-customize-login.php:2883
 msgid "Right"
 msgstr ""
 
-#: includes/authica-customize-login.php:2586
-#: includes/authica-customize-login.php:2642
+#: includes/authica-customize-login.php:2828
+#: includes/authica-customize-login.php:2884
 msgid "Justify"
 msgstr ""
 
-#: includes/authica-customize-login.php:2587
-#: includes/authica-customize-login.php:2643
+#: includes/authica-customize-login.php:2829
+#: includes/authica-customize-login.php:2885
 msgid "Start"
 msgstr ""
 
-#: includes/authica-customize-login.php:2588
-#: includes/authica-customize-login.php:2644
+#: includes/authica-customize-login.php:2830
+#: includes/authica-customize-login.php:2886
 msgid "End"
 msgstr ""
 
-#: includes/authica-customize-login.php:2600
+#: includes/authica-customize-login.php:2842
 msgid "Custom Text 5"
 msgstr ""
 
-#: includes/authica-customize-login.php:2613
+#: includes/authica-customize-login.php:2855
 msgid "Enable Right Footer Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:2636
+#: includes/authica-customize-login.php:2878
 msgid "Right Footer Alignment"
 msgstr ""
 
-#: includes/authica-customize-login.php:2650
+#: includes/authica-customize-login.php:2892
 msgid "Google Fonts"
 msgstr ""
 
-#: includes/authica-customize-login.php:2662
+#: includes/authica-customize-login.php:2904
 msgid "Enable Google Fonts"
 msgstr ""
 
-#: includes/authica-customize-login.php:2675
+#: includes/authica-customize-login.php:2917
 msgid "Custom Messages Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:2705
+#: includes/authica-customize-login.php:2947
 msgid "Messages Appearance"
 msgstr ""
 
-#: includes/authica-customize-login.php:2718
+#: includes/authica-customize-login.php:2961
 msgid "Messages Style"
 msgstr ""
 
-#: includes/authica-customize-login.php:2721
+#: includes/authica-customize-login.php:2964
+msgid "Follow Form"
+msgstr ""
+
+#: includes/authica-customize-login.php:2965
 msgid "Soft Bubble"
 msgstr ""
 
-#: includes/authica-customize-login.php:2722
+#: includes/authica-customize-login.php:2966
 msgid "Banner Stripe"
 msgstr ""
 
-#: includes/authica-customize-login.php:2723
+#: includes/authica-customize-login.php:2967
 msgid "Card Material"
 msgstr ""
 
-#: includes/authica-customize-login.php:2724
+#: includes/authica-customize-login.php:2968
 msgid "Minimal"
 msgstr ""
 
-#: includes/authica-customize-login.php:2735
+#: includes/authica-customize-login.php:2979
 msgid "Messages Animation"
 msgstr ""
 
-#: includes/authica-customize-login.php:2739
+#: includes/authica-customize-login.php:2983
 msgid "Fade In"
 msgstr ""
 
-#: includes/authica-customize-login.php:2740
+#: includes/authica-customize-login.php:2984
 msgid "Slide Down"
 msgstr ""
 
-#: includes/authica-customize-login.php:2741
+#: includes/authica-customize-login.php:2985
 msgid "Zoom In"
 msgstr ""
 
-#: includes/authica-customize-login.php:2742
+#: includes/authica-customize-login.php:2986
 msgid "Bounce"
 msgstr ""
 
-#: includes/authica-customize-login.php:2743
+#: includes/authica-customize-login.php:2987
 msgid "Pulse"
 msgstr ""
 
-#: includes/authica-customize-login.php:2754
+#: includes/authica-customize-login.php:2998
 msgid "Messages Position"
 msgstr ""
 
-#: includes/authica-customize-login.php:2757
+#: includes/authica-customize-login.php:3001
 msgid "Top of Form"
 msgstr ""
 
-#: includes/authica-customize-login.php:2758
+#: includes/authica-customize-login.php:3002
 msgid "Below Form"
 msgstr ""
 
-#: includes/authica-customize-login.php:2775
+#: includes/authica-customize-login.php:3019
 msgid "Messages Gap"
 msgstr ""
 
-#: includes/authica-customize-login.php:2794
+#: includes/authica-customize-login.php:3038
 msgid "Messages Font"
 msgstr ""
 
-#: includes/authica-customize-login.php:2853
+#: includes/authica-customize-login.php:3097
 msgid "Messages Background"
 msgstr ""
 
-#: includes/authica-customize-login.php:2868
+#: includes/authica-customize-login.php:3112
 msgid "Tip: In the “Minimal” style this controls the text shadow color (no background fill)."
 msgstr ""
 
-#: includes/authica-customize-login.php:2882
+#: includes/authica-customize-login.php:3126
 msgid "Border Color"
 msgstr ""
 
-#: includes/authica-customize-login.php:2895
+#: includes/authica-customize-login.php:3139
 msgid "Border Size"
 msgstr ""
 
-#: includes/authica-customize-login.php:2914
+#: includes/authica-customize-login.php:3158
 msgid "Border Opacity"
 msgstr ""
 
-#: includes/authica-customize-login.php:2926
-#: includes/authica-customize-login.php:2950
+#: includes/authica-customize-login.php:3170
+#: includes/authica-customize-login.php:3194
 msgid "Welcome Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:2938
+#: includes/authica-customize-login.php:3182
 msgid "Enable Welcome Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:2963
+#: includes/authica-customize-login.php:3207
 msgid "Welcome Message on Login Page"
 msgstr ""
 
-#: includes/authica-customize-login.php:2974
+#: includes/authica-customize-login.php:3218
 msgid "Welcome Message on Registration"
 msgstr ""
 
-#: includes/authica-customize-login.php:2985
+#: includes/authica-customize-login.php:3229
 msgid "Welcome Message on Lost Password"
 msgstr ""
 
-#: includes/authica-customize-login.php:2996
+#: includes/authica-customize-login.php:3240
 msgid "Logout Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3008
+#: includes/authica-customize-login.php:3252
 msgid "Registration Success Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3020
+#: includes/authica-customize-login.php:3264
 msgid "Lost Password Success Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3033
+#: includes/authica-customize-login.php:3277
 msgid "Reset Password Welcome Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3045
+#: includes/authica-customize-login.php:3289
 msgid "Password Reset Success Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3052
-#: includes/authica-customize-login.php:3076
+#: includes/authica-customize-login.php:3296
+#: includes/authica-customize-login.php:3320
 msgid "Error Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:3064
+#: includes/authica-customize-login.php:3308
 msgid "Enable Error Messages"
 msgstr ""
 
-#: includes/authica-customize-login.php:3089
+#: includes/authica-customize-login.php:3333
 msgid "Incorrect Username Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3100
+#: includes/authica-customize-login.php:3344
 msgid "Incorrect Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3111
+#: includes/authica-customize-login.php:3355
 msgid "Empty Username Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3122
+#: includes/authica-customize-login.php:3366
 msgid "Empty Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3128
+#: includes/authica-customize-login.php:3372
 msgid "Password must be at least 8 characters."
 msgstr ""
 
-#: includes/authica-customize-login.php:3133
+#: includes/authica-customize-login.php:3377
 msgid "Password Too Short Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3144
+#: includes/authica-customize-login.php:3388
 msgid "Weak Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3156
+#: includes/authica-customize-login.php:3400
 msgid "Invalid Email Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3167
+#: includes/authica-customize-login.php:3411
 msgid "Empty Email Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3178
+#: includes/authica-customize-login.php:3422
 msgid "Username Already Exist Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3189
+#: includes/authica-customize-login.php:3433
 msgid "Email Already Exist Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3200
+#: includes/authica-customize-login.php:3444
 msgid "Forget Password Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3211
+#: includes/authica-customize-login.php:3455
 msgid "Login with Email Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3233
+#: includes/authica-customize-login.php:3477
 msgid "Not Verified Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3240
+#: includes/authica-customize-login.php:3484
 msgid "No user found with this email"
 msgstr ""
 
-#: includes/authica-customize-login.php:3245
+#: includes/authica-customize-login.php:3489
 msgid "No user found"
 msgstr ""
 
-#: includes/authica-customize-login.php:3256
+#: includes/authica-customize-login.php:3500
 msgid "Verification Link Invalid Message"
 msgstr ""
 
-#: includes/authica-customize-login.php:3263
+#: includes/authica-customize-login.php:3507
 msgid "Additional CSS"
 msgstr ""
 
-#: includes/authica-customize-login.php:3299
+#: includes/authica-customize-login.php:3543
 msgid "Additional JS"
 msgstr ""
 
@@ -2739,16 +2889,16 @@ msgstr ""
 msgid "Authica™ is a trademark claimed by Emil Simunovic"
 msgstr ""
 
-#: includes/authica-login-form-vars.php:542
+#: includes/authica-login-form-vars.php:557
 msgid "Two-factor code"
 msgstr ""
 
 #. translators: Placeholder for 2FA input field on the Authica login form.
-#: includes/authica-login-form-vars.php:544
+#: includes/authica-login-form-vars.php:559
 msgid "2FA 6-digit code"
 msgstr ""
 
-#: includes/authica-login-form-vars.php:545
+#: includes/authica-login-form-vars.php:560
 msgid "Remember this device"
 msgstr ""
 
@@ -3312,7 +3462,7 @@ msgstr ""
 #: includes/pro/authica-logging.php:1402
 #: includes/pro/authica-logging.php:2817
 #: includes/pro/authica-logging.php:2908
-#: templates/authica-login-form.php:149
+#: templates/authica-login-form.php:152
 msgid "Username"
 msgstr ""
 
@@ -4102,7 +4252,7 @@ msgstr ""
 
 #: includes/demo/authica-hide-login.php:333
 #: includes/pro/authica-hide-login.php:1013
-#: templates/authica-login-form.php:377
+#: templates/authica-login-form.php:380
 msgid "Login"
 msgstr ""
 
@@ -4814,7 +4964,7 @@ msgstr ""
 
 #: includes/demo/authica-logging.php:689
 #: includes/pro/authica-logging.php:2934
-#: templates/authica-login-form.php:606
+#: templates/authica-login-form.php:609
 msgid "Reset"
 msgstr ""
 
@@ -7196,57 +7346,57 @@ msgstr ""
 msgid "The UI below is a preview and disabled in the Free version."
 msgstr ""
 
-#: templates/authica-login-form.php:118
-#: templates/authica-login-form.php:298
-#: templates/authica-login-form.php:404
-#: templates/authica-login-form.php:483
-#: templates/authica-login-form.php:539
+#: templates/authica-login-form.php:121
+#: templates/authica-login-form.php:301
+#: templates/authica-login-form.php:407
+#: templates/authica-login-form.php:486
+#: templates/authica-login-form.php:542
 msgid "Authica logo"
 msgstr ""
 
-#: templates/authica-login-form.php:160
+#: templates/authica-login-form.php:163
 msgid "Password"
 msgstr ""
 
-#: templates/authica-login-form.php:165
-#: templates/authica-login-form.php:166
-#: templates/authica-login-form.php:441
-#: templates/authica-login-form.php:442
+#: templates/authica-login-form.php:168
+#: templates/authica-login-form.php:169
+#: templates/authica-login-form.php:444
+#: templates/authica-login-form.php:445
 msgid "Show password"
 msgstr ""
 
-#: templates/authica-login-form.php:180
+#: templates/authica-login-form.php:183
 msgid "Remember Me"
 msgstr ""
 
-#: templates/authica-login-form.php:209
-#: templates/authica-login-form.php:210
-#: templates/authica-login-form.php:211
+#: templates/authica-login-form.php:212
+#: templates/authica-login-form.php:213
+#: templates/authica-login-form.php:214
 msgid "Continue with passkey"
 msgstr ""
 
-#: templates/authica-login-form.php:220
+#: templates/authica-login-form.php:223
 msgid "Social login"
 msgstr ""
 
 #. translators: %s: provider name (e.g., Google)
-#: templates/authica-login-form.php:248
+#: templates/authica-login-form.php:251
 #, php-format
 msgid "Login with %s"
 msgstr ""
 
-#: templates/authica-login-form.php:386
+#: templates/authica-login-form.php:389
 msgid "Back to login"
 msgstr ""
 
-#: templates/authica-login-form.php:574
+#: templates/authica-login-form.php:577
 msgid "New password"
 msgstr ""
 
-#: templates/authica-login-form.php:585
+#: templates/authica-login-form.php:588
 msgid "Confirm new password"
 msgstr ""
 
-#: templates/authica-login-form.php:592
+#: templates/authica-login-form.php:595
 msgid "Strength indicator"
 msgstr ""

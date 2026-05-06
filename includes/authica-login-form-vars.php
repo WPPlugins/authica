@@ -47,27 +47,42 @@ $authica_redir_raw  = is_string( $authica_redir_raw ) ? wp_unslash( $authica_red
 $authica_redir_safe = wp_validate_redirect( esc_url_raw( $authica_redir_raw ), '' ); // same-origin by default
 
 // Background
-$authica_enable_bg_image  = get_theme_mod( 'authica_enable_bg_image', true );
-$authica_bg_image_url     = function_exists( 'authica_force_https_url' ) ? authica_force_https_url( get_theme_mod( 'authica_bg_image' ) ) : get_theme_mod( 'authica_bg_image' );
-$authica_overlay_hex      = get_theme_mod( 'authica_bg_overlay_color', '#ffffff' );
-$authica_overlay_opacity  = floatval( get_theme_mod( 'authica_bg_overlay_opacity', 0.2 ) );
-$authica_bg_overlay_color = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_overlay_hex, $authica_overlay_opacity ) : $authica_overlay_hex;
-$authica_bg_color         = get_theme_mod( 'authica_bg_color', '#ffffff' );
+$authica_enable_bg_image       = get_theme_mod( 'authica_enable_bg_image', false );
+$authica_bg_image_url          = function_exists( 'authica_force_https_url' ) ? authica_force_https_url( get_theme_mod( 'authica_bg_image' ) ) : get_theme_mod( 'authica_bg_image' );
+$authica_overlay_hex           = get_theme_mod( 'authica_bg_overlay_color', '#ffffff' );
+$authica_overlay_opacity       = floatval( get_theme_mod( 'authica_bg_overlay_opacity', 0.2 ) );
+$authica_bg_overlay_color      = function_exists( 'authica_hex2rgba' ) ? authica_hex2rgba( $authica_overlay_hex, $authica_overlay_opacity ) : $authica_overlay_hex;
+$authica_bg_color              = get_theme_mod( 'authica_bg_color', '#ffffff' );
+$authica_css_background_style   = get_theme_mod( 'authica_css_background_style', 'authica-default' );
+$authica_custom_css_background  = get_theme_mod( 'authica_custom_css_background', '' );
+$authica_css_background_opacity = absint( get_theme_mod( 'authica_css_background_opacity', 100 ) );
+$authica_css_background_opacity = max( 1, min( 100, $authica_css_background_opacity ) );
+$authica_css_background_alpha   = $authica_css_background_opacity / 100;
+$authica_css_background         = '';
+
+if ( function_exists( 'authica_get_css_background_value' ) ) {
+	$authica_css_background = authica_get_css_background_value( $authica_css_background_style, $authica_custom_css_background );
+}
 
 if ( $authica_enable_bg_image && $authica_bg_image_url ) {
 	$authica_bg_repeat   = get_theme_mod( 'authica_bg_repeat', 'no-repeat' );
 	$authica_bg_position = get_theme_mod( 'authica_bg_position', 'center' );
 	$authica_bg_size     = get_theme_mod( 'authica_bg_size', 'cover' );
 	$authica_body_style  = sprintf(
-		"background-image: url('%s'); background-size: %s; background-position: %s; background-repeat: %s;",
+		"background-color: %s; background-image: url('%s'); background-size: %s; background-position: %s; background-repeat: %s;",
+		esc_attr( $authica_bg_color ),
 		esc_url( $authica_bg_image_url ),
 		esc_attr( $authica_bg_size ),
 		esc_attr( $authica_bg_position ),
 		esc_attr( $authica_bg_repeat )
 	);
 } else {
-	$authica_body_style = "background-color: " . esc_attr( $authica_bg_color ) . ";";
+	$authica_body_style = 'background-color: ' . esc_attr( $authica_bg_color ) . '; background-image: none;';
 }
+
+$authica_css_background_layer_style = $authica_css_background
+	? 'background: ' . esc_attr( $authica_css_background ) . '; opacity: ' . esc_attr( $authica_css_background_alpha ) . '; display: block;'
+	: 'display: none;';
 
 // Overlay/background CSS
 $authica_overlay_style    = get_theme_mod( 'authica_overlay_style', 'fade-bottom' );
@@ -369,10 +384,10 @@ $authica_button_width_percent  = get_theme_mod( 'authica_button_width_percent', 
 $authica_button_height_px      = get_theme_mod( 'authica_button_height_px', 32 );
 $authica_button_radius_legacy  = get_theme_mod( 'authica_button_radius', false );
 $authica_button_radius_has_legacy = false !== $authica_button_radius_legacy && '' !== $authica_button_radius_legacy && null !== $authica_button_radius_legacy;
-$authica_button_radius_tl      = absint( get_theme_mod( 'authica_button_radius_tl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
-$authica_button_radius_tr      = absint( get_theme_mod( 'authica_button_radius_tr', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
-$authica_button_radius_br      = absint( get_theme_mod( 'authica_button_radius_br', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
-$authica_button_radius_bl      = absint( get_theme_mod( 'authica_button_radius_bl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 20 ) );
+$authica_button_radius_tl      = absint( get_theme_mod( 'authica_button_radius_tl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 4 ) );
+$authica_button_radius_tr      = absint( get_theme_mod( 'authica_button_radius_tr', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 15 ) );
+$authica_button_radius_br      = absint( get_theme_mod( 'authica_button_radius_br', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 4 ) );
+$authica_button_radius_bl      = absint( get_theme_mod( 'authica_button_radius_bl', $authica_button_radius_has_legacy ? $authica_button_radius_legacy : 15 ) );
 $authica_button_border_radius_css = $authica_button_radius_tl . 'px ' . $authica_button_radius_tr . 'px ' . $authica_button_radius_br . 'px ' . $authica_button_radius_bl . 'px';
 $authica_button_bg_color       = get_theme_mod( 'authica_button_bg_color', '#1e73be' );
 $authica_button_border         = absint( get_theme_mod( 'authica_button_outline', 0 ) );
@@ -481,7 +496,7 @@ $authica_footer_box_shadow = "0 -2px {$authica_footer_shadow_sz}px {$authica_foo
 
 // Messages
 $authica_welcome_enabled  = get_theme_mod( 'authica_welcome_enable', true );
-$authica_welcome_style    = get_theme_mod( 'authica_welcome_style', 'card' );
+$authica_welcome_style    = get_theme_mod( 'authica_welcome_style', 'follow' );
 $authica_welcome_anim     = get_theme_mod( 'authica_welcome_animation', 'bounce' );
 $authica_welcome_position = get_theme_mod( 'authica_welcome_position', 'top' );
 

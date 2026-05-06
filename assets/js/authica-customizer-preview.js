@@ -237,6 +237,7 @@
   };
   const animationClasses = Object.values(animationMap).filter(Boolean);
   const styleMap = {
+    'follow':'authica-welcome-style-follow',
     'bubble':'authica-welcome-style-bubble','banner':'authica-welcome-style-banner',
     'card':'authica-welcome-style-card','minimal':'authica-welcome-style-minimal'
   };
@@ -291,7 +292,7 @@
 
   function getValsAndReplay(source) {
     const anim        = val('authica_welcome_animation', 'none');
-    const style       = val('authica_welcome_style', 'bubble');
+    const style       = val('authica_welcome_style', 'follow');
     const pos         = val('authica_welcome_position', 'top');
     const showWelcome = !!val('authica_welcome_enable', false);
     const showError   = !!val('authica_error_enable', false);
@@ -373,7 +374,7 @@
     if (isVisible(topBar) || isVisible(belowBar)) return;
 
     const anim  = val('authica_welcome_animation', 'none');
-    const style = val('authica_welcome_style', 'bubble');
+    const style = val('authica_welcome_style', 'follow');
     const pos   = val('authica_welcome_position', 'top');
 
     const barId = (pos === 'below') ? 'authica-message-bar-below' : 'authica-message-bar';
@@ -876,8 +877,11 @@ function updateAuthicaMessageBorder() {
     });
   }));
   function updateAuthicaButtonRadius() {
-    let legacy = parseInt(val('authica_button_radius', 20), 10);
-    if (!isFinite(legacy)) legacy = 20;
+    const legacyRaw = val('authica_button_radius', '');
+    let legacy = parseInt(legacyRaw, 10);
+    const hasLegacy = legacyRaw !== '' && legacyRaw !== null && isFinite(legacy);
+
+    if (!isFinite(legacy)) legacy = 4;
 
     function clamp(n, fallback) {
       n = parseInt(n, 10);
@@ -887,10 +891,10 @@ function updateAuthicaMessageBorder() {
       return n;
     }
 
-    const tl = clamp(val('authica_button_radius_tl', legacy), legacy);
-    const tr = clamp(val('authica_button_radius_tr', legacy), legacy);
-    const br = clamp(val('authica_button_radius_br', legacy), legacy);
-    const bl = clamp(val('authica_button_radius_bl', legacy), legacy);
+    const tl = clamp(val('authica_button_radius_tl', hasLegacy ? legacy : 4), hasLegacy ? legacy : 4);
+    const tr = clamp(val('authica_button_radius_tr', hasLegacy ? legacy : 15), hasLegacy ? legacy : 15);
+    const br = clamp(val('authica_button_radius_br', hasLegacy ? legacy : 4), hasLegacy ? legacy : 4);
+    const bl = clamp(val('authica_button_radius_bl', hasLegacy ? legacy : 15), hasLegacy ? legacy : 15);
     const css = tl + 'px ' + tr + 'px ' + br + 'px ' + bl + 'px';
 
     document.querySelectorAll('.authica-login-btn, .authica-social-btn').forEach(el => {
@@ -1062,6 +1066,67 @@ function updateAuthicaMessageBorder() {
   });
 
   // --- Background / overlay -----------------------------------------
+  function getCssBackgroundValue(style, customValue) {
+    const backgrounds = {
+            'authica-default': "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.040' stroke='white' stroke-opacity='.028' stroke-width='8'/%3E%3C/svg%3E\") 24% 47% / 50% 47% no-repeat,\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.034' stroke='white' stroke-opacity='.024' stroke-width='8'/%3E%3C/svg%3E\") 11% 52% / 19% 30% no-repeat,\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.032' stroke='white' stroke-opacity='.022' stroke-width='8'/%3E%3C/svg%3E\") 25% 72% / 26% 33% no-repeat,\n\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.038' stroke='white' stroke-opacity='.026' stroke-width='8'/%3E%3C/svg%3E\") 49% 23% / 29% 31% no-repeat,\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.032' stroke='white' stroke-opacity='.022' stroke-width='8'/%3E%3C/svg%3E\") 57% 57% / 23% 28% no-repeat,\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.028' stroke='white' stroke-opacity='.020' stroke-width='8'/%3E%3C/svg%3E\") 54% 76% / 22% 26% no-repeat,\n\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.040' stroke='white' stroke-opacity='.026' stroke-width='8'/%3E%3C/svg%3E\") 71% 18% / 29% 30% no-repeat,\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.036' stroke='white' stroke-opacity='.024' stroke-width='8'/%3E%3C/svg%3E\") 84% 16% / 34% 34% no-repeat,\nurl(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700'%3E%3Crect x='4' y='4' width='992' height='692' rx='54' fill='white' fill-opacity='.030' stroke='white' stroke-opacity='.020' stroke-width='8'/%3E%3C/svg%3E\") 76% 58% / 25% 30% no-repeat,\n\nlinear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,0)) 58% 0 / 1px 100% no-repeat,\nlinear-gradient(0deg, rgba(255,255,255,.035), rgba(255,255,255,0)) 0 56% / 100% 1px no-repeat,\n\nradial-gradient(circle at 0% 0%, rgba(5,38,108,.55) 0, rgba(5,38,108,.34) 18%, rgba(5,38,108,.14) 34%, rgba(5,38,108,0) 56%),\nradial-gradient(circle at 86% 12%, rgba(122,248,255,.24) 0, rgba(122,248,255,.11) 20%, rgba(122,248,255,0) 46%),\nradial-gradient(circle at 14% 88%, rgba(156,255,255,.15) 0, rgba(156,255,255,.07) 22%, rgba(156,255,255,0) 46%),\nradial-gradient(circle at 44% 56%, rgba(66,220,240,.13) 0, rgba(66,220,240,.05) 18%, rgba(66,220,240,0) 38%),\n\nlinear-gradient(90deg, #3f68a9 0%, #4675b2 18%, #4b87b8 38%, #48a0c0 60%, #51bfd0 80%, #87dde4 100%)",
+      'appearance-glow': 'repeating-linear-gradient(-18deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.18) 1px, transparent 1px, transparent 9px), radial-gradient(68% 42% at 8% 8%, rgba(14, 165, 233, 0.40) 0%, rgba(14, 165, 233, 0) 62%), radial-gradient(44% 40% at 30% 78%, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0) 62%), radial-gradient(55% 45% at 72% 50%, rgba(56, 189, 248, 0.24) 0%, rgba(56, 189, 248, 0) 66%), conic-gradient(from 215deg at 58% 55%, rgba(14, 165, 233, 0.20), rgba(99, 102, 241, 0.14), rgba(14, 165, 233, 0.26), rgba(14, 165, 233, 0.20))',
+      'aurora-soft': 'radial-gradient(70% 55% at 12% 12%, rgba(125, 211, 252, 0.34) 0%, rgba(125, 211, 252, 0) 62%), radial-gradient(60% 58% at 85% 20%, rgba(167, 139, 250, 0.30) 0%, rgba(167, 139, 250, 0) 68%), radial-gradient(64% 62% at 50% 92%, rgba(45, 212, 191, 0.24) 0%, rgba(45, 212, 191, 0) 70%)',
+      'mesh-gradient': 'radial-gradient(circle at 12% 24%, rgba(59, 130, 246, 0.30) 0%, transparent 28%), radial-gradient(circle at 78% 16%, rgba(236, 72, 153, 0.22) 0%, transparent 30%), radial-gradient(circle at 55% 82%, rgba(34, 197, 94, 0.18) 0%, transparent 32%), linear-gradient(135deg, rgba(15, 23, 42, 0.04), rgba(255, 255, 255, 0))',
+      'radial-spotlight': 'radial-gradient(circle at center, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.18) 34%, rgba(15, 23, 42, 0.22) 100%)',
+      'diagonal-lines': 'repeating-linear-gradient(-18deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 1px, transparent 1px, transparent 10px), linear-gradient(135deg, rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0))',
+      'dot-matrix': 'radial-gradient(circle, rgba(255, 255, 255, 0.28) 1.35px, transparent 1.45px) 0 0 / 13px 13px, linear-gradient(135deg, rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0))',
+      'midnight-grid': 'linear-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px) 0 0 / 42px 42px, linear-gradient(90deg, rgba(148, 163, 184, 0.16) 1px, transparent 1px) 0 0 / 42px 42px, radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.20), rgba(15, 23, 42, 0.36))',
+      'glass-rings': 'radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.30) 0 1px, transparent 2px 64px), radial-gradient(circle at 82% 74%, rgba(255, 255, 255, 0.24) 0 1px, transparent 2px 78px), linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(15, 23, 42, 0.08))',
+      'sunset-blend': 'radial-gradient(60% 60% at 20% 18%, rgba(251, 146, 60, 0.32) 0%, rgba(251, 146, 60, 0) 64%), radial-gradient(58% 62% at 82% 78%, rgba(244, 63, 94, 0.28) 0%, rgba(244, 63, 94, 0) 68%), linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(255, 255, 255, 0))',
+      'blueprint': 'linear-gradient(rgba(59, 130, 246, 0.14) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(90deg, rgba(59, 130, 246, 0.14) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(135deg, rgba(15, 23, 42, 0.10), rgba(255, 255, 255, 0))',
+      'cyber-rift': 'conic-gradient(from 250deg at 68% 40%, rgba(6, 182, 212, 0.46), rgba(168, 85, 247, 0.34), rgba(236, 72, 153, 0.32), rgba(6, 182, 212, 0.46)), radial-gradient(circle at 22% 32%, rgba(34, 211, 238, 0.36), transparent 32%), linear-gradient(135deg, rgba(2, 6, 23, 0.30), transparent)',
+      'neon-vortex': 'repeating-conic-gradient(from 18deg at 50% 50%, rgba(34, 211, 238, 0.28) 0deg 8deg, rgba(168, 85, 247, 0.22) 8deg 16deg, transparent 16deg 28deg), radial-gradient(circle at 50% 50%, transparent 0 26%, rgba(15, 23, 42, 0.34) 78%)',
+      'plasma-burst': 'radial-gradient(circle at 30% 28%, rgba(250, 204, 21, 0.36), transparent 24%), radial-gradient(circle at 72% 22%, rgba(249, 115, 22, 0.34), transparent 26%), radial-gradient(circle at 52% 78%, rgba(236, 72, 153, 0.30), transparent 34%), linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(14, 165, 233, 0.12))',
+      'lava-mesh': 'radial-gradient(circle at 16% 20%, rgba(239, 68, 68, 0.38), transparent 30%), radial-gradient(circle at 84% 82%, rgba(251, 146, 60, 0.36), transparent 36%), radial-gradient(circle at 52% 46%, rgba(250, 204, 21, 0.22), transparent 28%), linear-gradient(160deg, rgba(69, 10, 10, 0.34), rgba(15, 23, 42, 0.10))',
+      'electric-grid': 'linear-gradient(rgba(34, 211, 238, 0.24) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(90deg, rgba(34, 211, 238, 0.24) 1px, transparent 1px) 0 0 / 26px 26px, radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.24), rgba(15, 23, 42, 0.22))',
+      'prismatic-waves': 'repeating-radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 18px), linear-gradient(115deg, rgba(239, 68, 68, 0.22), rgba(234, 179, 8, 0.20), rgba(34, 197, 94, 0.18), rgba(59, 130, 246, 0.22), rgba(168, 85, 247, 0.24))',
+      'carbon-scanlines': 'repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 5px), repeating-linear-gradient(45deg, rgba(15, 23, 42, 0.18) 0 2px, transparent 2px 8px), linear-gradient(135deg, rgba(2, 6, 23, 0.24), rgba(255, 255, 255, 0.04))',
+      'cosmic-rings': 'repeating-radial-gradient(circle at 70% 36%, transparent 0 22px, rgba(129, 140, 248, 0.22) 23px 25px, transparent 26px 46px), radial-gradient(circle at 25% 72%, rgba(236, 72, 153, 0.26), transparent 36%), linear-gradient(135deg, rgba(15, 23, 42, 0.18), transparent)',
+      'laser-diagonal': 'repeating-linear-gradient(132deg, rgba(34, 211, 238, 0.34) 0 2px, transparent 2px 18px), repeating-linear-gradient(48deg, rgba(236, 72, 153, 0.26) 0 2px, transparent 2px 26px), linear-gradient(135deg, rgba(15, 23, 42, 0.28), transparent)',
+      'hologram-fog': 'radial-gradient(circle at 12% 22%, rgba(45, 212, 191, 0.32), transparent 34%), radial-gradient(circle at 82% 18%, rgba(125, 211, 252, 0.30), transparent 32%), radial-gradient(circle at 50% 84%, rgba(216, 180, 254, 0.28), transparent 38%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.10) 0 1px, transparent 1px 12px)',
+      'inferno-radial': 'repeating-radial-gradient(circle at 50% 50%, rgba(251, 146, 60, 0.28) 0 6px, rgba(239, 68, 68, 0.18) 7px 14px, transparent 15px 28px), radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.20), rgba(127, 29, 29, 0.26))',
+      'toxic-matrix': 'linear-gradient(rgba(132, 204, 22, 0.24) 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(90deg, rgba(132, 204, 22, 0.24) 1px, transparent 1px) 0 0 / 18px 18px, radial-gradient(circle at 78% 28%, rgba(34, 197, 94, 0.30), transparent 34%), linear-gradient(135deg, rgba(20, 83, 45, 0.20), transparent)',
+      'violet-storm': 'radial-gradient(circle at 18% 24%, rgba(192, 132, 252, 0.34), transparent 28%), radial-gradient(circle at 78% 70%, rgba(99, 102, 241, 0.34), transparent 36%), repeating-linear-gradient(-25deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 15px), linear-gradient(135deg, rgba(76, 29, 149, 0.24), transparent)',
+      'deep-space': 'radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.32) 0 1px, transparent 2px), radial-gradient(circle at 62% 18%, rgba(255, 255, 255, 0.26) 0 1px, transparent 2px), radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.22) 0 1px, transparent 2px), radial-gradient(circle at 42% 82%, rgba(59, 130, 246, 0.30), transparent 38%), linear-gradient(135deg, rgba(15, 23, 42, 0.34), rgba(2, 6, 23, 0.14))',
+      'sharp-aurora': 'linear-gradient(115deg, transparent 0 16%, rgba(34, 211, 238, 0.30) 17% 24%, transparent 25% 38%, rgba(168, 85, 247, 0.30) 39% 48%, transparent 49% 100%), radial-gradient(circle at 74% 22%, rgba(59, 130, 246, 0.24), transparent 32%)',
+      'chrome-sweep': 'linear-gradient(115deg, rgba(255, 255, 255, 0.34) 0%, rgba(148, 163, 184, 0.12) 18%, rgba(15, 23, 42, 0.22) 34%, rgba(255, 255, 255, 0.22) 52%, rgba(59, 130, 246, 0.16) 72%, rgba(255, 255, 255, 0.10) 100%), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 8px)',
+      'magma-cells': 'radial-gradient(circle at 20% 25%, rgba(239, 68, 68, 0.34) 0 10%, transparent 12%), radial-gradient(circle at 58% 38%, rgba(249, 115, 22, 0.30) 0 12%, transparent 14%), radial-gradient(circle at 82% 78%, rgba(250, 204, 21, 0.22) 0 10%, transparent 13%), repeating-linear-gradient(45deg, rgba(127, 29, 29, 0.14) 0 6px, transparent 6px 18px)',
+      'polar-beams': 'linear-gradient(25deg, transparent 0 24%, rgba(125, 211, 252, 0.30) 25% 32%, transparent 33% 42%, rgba(45, 212, 191, 0.24) 43% 50%, transparent 51% 100%), radial-gradient(circle at 20% 80%, rgba(186, 230, 253, 0.32), transparent 34%)',
+      'glitch-grid': 'linear-gradient(rgba(236, 72, 153, 0.22) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(34, 211, 238, 0.22) 1px, transparent 1px) 0 0 / 28px 28px, repeating-linear-gradient(0deg, transparent 0 12px, rgba(255, 255, 255, 0.10) 12px 13px, transparent 13px 22px), linear-gradient(135deg, rgba(15, 23, 42, 0.22), transparent)',
+      'solar-flare': 'radial-gradient(circle at 78% 24%, rgba(250, 204, 21, 0.46), transparent 30%), radial-gradient(circle at 68% 32%, rgba(249, 115, 22, 0.34), transparent 42%), conic-gradient(from 210deg at 75% 28%, rgba(239, 68, 68, 0.24), transparent, rgba(250, 204, 21, 0.26), transparent, rgba(239, 68, 68, 0.24))'
+    };
+
+    if (style === 'custom') {
+      return String(customValue || '').trim().replace(/^background(?:-image)?\s*:\s*/i, '').replace(/[{}<>]/g, '').replace(/;+$/g, '').trim();
+    }
+
+    return backgrounds[style] || '';
+  }
+
+  function updateCssBackgroundLayer() {
+    const layer = document.querySelector('.authica-css-bg-layer');
+    if (!layer) return;
+
+    const cssBackground = getCssBackgroundValue(val('authica_css_background_style', 'authica-default'), val('authica_custom_css_background', ''));
+    const opacityValue = parseInt(val('authica_css_background_opacity', 100), 10);
+    const normalizedOpacity = Math.max(1, Math.min(100, Number.isFinite(opacityValue) ? opacityValue : 100)) / 100;
+
+    layer.style.background = 'none';
+    layer.style.opacity = normalizedOpacity;
+
+    if (cssBackground) {
+      layer.style.display = 'block';
+      layer.style.background = cssBackground;
+    } else {
+      layer.style.display = 'none';
+    }
+  }
+
   function updateBackground() {
     const body = document.body;
     const enabled = !!val('authica_enable_bg_image', false);
@@ -1069,7 +1134,7 @@ function updateAuthicaMessageBorder() {
     const fallback= val('authica_bg_color', '#f0f0f0');
     if (enabled && bgUrl) {
       body.style.backgroundImage = "url('" + bgUrl + "')";
-      body.style.backgroundColor = 'transparent';
+      body.style.backgroundColor = fallback;
       updateBackgroundStyle();
     } else {
       body.style.backgroundImage = 'none';
@@ -1108,10 +1173,12 @@ function updateAuthicaMessageBorder() {
     overlay.style.background = cssValue;
   }
   ['authica_enable_bg_image','authica_bg_image','authica_bg_color','authica_bg_repeat','authica_bg_position','authica_bg_size']
-    .forEach(id => { api(id, s => s.bind(function(){ updateBackground(); updateBackgroundStyle(); })); });
+    .forEach(id => { api(id, s => s.bind(function(){ updateBackground(); updateBackgroundStyle(); updateCssBackgroundLayer(); })); });
+  ['authica_css_background_style','authica_custom_css_background','authica_css_background_opacity']
+    .forEach(id => { api(id, s => s.bind(updateCssBackgroundLayer)); });
   ['authica_overlay_style','authica_bg_overlay_color','authica_bg_overlay_opacity']
     .forEach(id => { api(id, s => s.bind(updateOverlayPreview)); });
-  api.bind('ready', function () { updateBackground(); updateBackgroundStyle(); updateOverlayPreview(); });
+  api.bind('ready', function () { updateBackground(); updateBackgroundStyle(); updateCssBackgroundLayer(); updateOverlayPreview(); });
 
   // --- Animations ----------------------------------------------------
   // BG -> body

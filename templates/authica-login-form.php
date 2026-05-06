@@ -89,6 +89,9 @@ if ( ! empty( $authica_google_fonts_url ) ) {
             <?php if ( ! empty( $authica_message_border_rgba ) ) : ?>--authica-message-border-color: <?php echo esc_attr( $authica_message_border_rgba ); ?>;<?php endif; ?>
          ">
 
+		<div class="authica-css-bg-layer"
+		     style="<?php echo esc_attr( $authica_css_background_layer_style ); ?>"></div>
+
 		<div class="authica-overlay-bg"
 		     style="<?php echo esc_attr( $authica_overlay_style === 'none' ? 'display: none;' : $authica_overlay_css ); ?>"></div>
 
