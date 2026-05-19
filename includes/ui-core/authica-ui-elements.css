@@ -4892,3 +4892,21 @@ body.authica-admin-ui-mode-light .wrap.authica-saas-admin.authica-ui-scope .auth
 	box-shadow: none;
 }
 
+
+/* b22 admin settings follow-up: selectbox arrow position lock.
+   Keep the selectbox trigger fully UI-Core-owned and prevent hover/focus state
+   changes from shifting the arrow horizontally on real pages. */
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-selectbox__arrow,
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-select-demo:hover .authica-ui-selectbox__arrow,
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-select-demo:focus-within .authica-ui-selectbox__arrow,
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-select-demo.authica-is-open .authica-ui-selectbox__arrow{
+	left: auto !important;
+	right: var(--authica-ui-affordance-right) !important;
+	margin: 0 !important;
+	transform-origin: 50% 50% !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-select-demo:not(.authica-is-open):hover .authica-ui-selectbox__arrow,
+.wrap.authica-saas-admin.authica-ui-scope .authica-ui-select-demo:not(.authica-is-open):focus-within .authica-ui-selectbox__arrow{
+	transform: translateY(-35%) !important;
+}

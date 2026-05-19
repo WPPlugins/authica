@@ -1,15 +1,15 @@
 === Authica ===
 Contributors: emilsim, freemius
 Donate link: https://authica.net/
-Tags: login-security, 2fa, brute-force, turnstile, hide-login
+Tags: login-security, 2fa, firewall, brute-force, turnstile
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.2.4
+Stable tag: 3.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Secure WordPress login with Turnstile, 2FA, hide login, brute force protection, passkeys, social login, logs and branding.
+Secure WordPress login with Turnstile, 2FA, hide login, WAF, brute force protection, passkeys, social login, activity logs and branding.
 
 
 == Contributors ==
@@ -41,6 +41,9 @@ Move the default WordPress login URL away from automated bot targets and reduce 
 
 = Brute Force Protection =
 Limit repeated failed login attempts and help protect accounts from password guessing and credential stuffing attacks.
+
+= Web Application Firewall =
+Inspect incoming requests for suspicious patterns such as SQL injection, cross-site scripting, path traversal, remote code execution, sensitive file probes, scanner traffic, and known malicious user-agents.
 
 = IP Restriction =
 Create allow, deny, and stealth access rules for login protection based on IP addresses or IP ranges.
@@ -79,6 +82,7 @@ Learn more: [https://authica.net](https://authica.net)
 = Login Security =
 - Cloudflare Turnstile bot protection
 - Brute force protection
+- Web Application Firewall
 - Two-factor authentication / TOTP
 - Hide or rename wp-login.php
 - IP restriction rules
@@ -167,6 +171,8 @@ Yes. **Authica Pro** unlocks:
 6. Brute force protection settings for limiting repeated failed login attempts.
 7. Logging, reports, and alerts showing login events, blocked activity, IPs, countries, and security summaries.
 8. IP restriction controls for allow, deny, and stealth login access rules.
+9. Web Application Firewall settings for SQL injection, XSS, path traversal, RCE, scanner probes, malicious user-agents, block responses, exclusions, and WAF statistics.
+10. Security Checkup showing the Login Protection Score, configured protections, access controls, threat detection, monitoring, alerts, and recovery tools.
 
 
 == Privacy ==
@@ -243,6 +249,12 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.3.0 =
+Released: 2026-05-21
+* Added Web Application Firewall (WAF) with configurable firewall rules, sensitivity/mode controls, exclusions, block responses, WAF statistics, Recent Activity / Security Reports integration, alert support, and optional IP Restriction deny-list escalation.
+* Added Security Checkup with a login protection score, setup progress, grouped security recommendations, status-based scoring, dashboard summary card, and guidance for improving Authica protection coverage.
+* General improvements and bug fixes.
 
 = 3.2.4 =
 Released: 2026-05-06

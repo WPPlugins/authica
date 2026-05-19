@@ -333,8 +333,44 @@
 
 			syncButtonState();
 		}
+		function initCustomizerExitFade(shell) {
+			var links = Array.prototype.slice.call(document.querySelectorAll('a[href*="page=authica-customizer"], a[href*="customize.php"][href*="authica=1"]'));
+			var isOpeningCustomizer = false;
+
+			links.forEach(function (link) {
+				link.addEventListener('click', function (event) {
+					var href = link.getAttribute('href') || '';
+
+					if (isOpeningCustomizer || !href || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+						return;
+					}
+
+					if (link.target && link.target !== '_self') {
+						return;
+					}
+
+					event.preventDefault();
+					isOpeningCustomizer = true;
+
+					if (document.body && document.body.classList) {
+						document.body.classList.add('authica-dashboard-exit-active');
+					}
+
+					if (shell && shell.classList) {
+						shell.classList.remove('authica-dashboard-preload');
+						shell.classList.add('authica-dashboard-ready', 'authica-dashboard-exit-to-customizer');
+					}
+
+					window.setTimeout(function () {
+						window.location.assign(href);
+					}, 35);
+				});
+			});
+		}
+
 		var fallbackShell = document.querySelector('.wrap.authica-saas-admin.authica-ui-scope.authica-dashboard-preload, .wrap.authica-saas-admin.authica-ui-scope.authica-dashboard-ready');
 		initWidgetOrderControls();
+		initCustomizerExitFade(fallbackShell);
 		var form = document.querySelector('[data-authica-notes-form="1"]');
 		if (!form) {
 			revealDashboardShell(fallbackShell);
@@ -374,6 +410,7 @@
 		};
 		var dashboardReadyFired = false;
 		var dashboardPreviewBridges = root ? Array.prototype.slice.call(root.querySelectorAll('[data-authica-dashboard-preview-bridge]')) : [];
+		var hasThemeControls = !!(modeSelect || presetSelect || autoThemeInput || form.querySelector('[data-authica-theme-color], [data-authica-theme-radius]'));
 
 		function initSecurityReportsLoadAnimation() {
 			var widget = root ? root.querySelector('#authica-security-reports-widget') : document.getElementById('authica-security-reports-widget');
@@ -1534,7 +1571,10 @@
 		form.addEventListener('submit', function (event) {
 			event.preventDefault();
 			syncCurrentEditor();
-			syncThemeStateFromControls(false);
+
+			if (hasThemeControls) {
+				syncThemeStateFromControls(false);
+			}
 
 			if (!saveButton || saveButton.disabled) {
 				return;
@@ -1567,10 +1607,13 @@
 
 				activeInput.setAttribute('data-initial-active', activeInput.value);
 				initialActive = activeInput.value;
-				initialTheme = normalizeTheme(themeState);
-				initializeThemeDrafts(initialTheme);
-				form.setAttribute('data-initial-theme', JSON.stringify(initialTheme));
-				writeThemeControls(initialTheme);
+				if (hasThemeControls) {
+					initialTheme = normalizeTheme(themeState);
+					initializeThemeDrafts(initialTheme);
+					form.setAttribute('data-initial-theme', JSON.stringify(initialTheme));
+					writeThemeControls(initialTheme);
+				}
+
 				saveButton.classList.remove('is-saving');
 				saveButton.classList.add('is-saved');
 				setSaveButtonText(savedButtonText);

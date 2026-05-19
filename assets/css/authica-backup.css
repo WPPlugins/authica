@@ -284,7 +284,7 @@ body.authica-admin-ui-mode-dark .wrap.authica-saas-admin.authica-ui-scope.authic
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 12px;
 		row-gap: 0;
-		margin-bottom: 18px;
+		margin-bottom: 24px;
 	}
 
 	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--backup .authica-backup-pagehead__actions{

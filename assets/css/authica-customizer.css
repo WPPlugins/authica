@@ -1,3 +1,69 @@
+
+/* Authica Customizer: page-level preload overlay while WordPress builds the controls and preview iframe. */
+
+body.authica-customizer.authica-customizer-preload #customize-controls,
+body.authica-customizer.authica-customizer-preload #customize-preview,
+body.authica-customizer.authica-customizer-preload #customize-footer-actions,
+body.authica-customizer.authica-customizer-preload .wp-full-overlay-sidebar,
+body.authica-customizer.authica-customizer-preload .wp-full-overlay-main {
+	opacity: 0 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+body.authica-customizer.authica-customizer-ready #customize-controls,
+body.authica-customizer.authica-customizer-ready #customize-preview,
+body.authica-customizer.authica-customizer-ready #customize-footer-actions,
+body.authica-customizer.authica-customizer-ready .wp-full-overlay-sidebar,
+body.authica-customizer.authica-customizer-ready .wp-full-overlay-main {
+	opacity: 1 !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+	transition: opacity .22s ease;
+}
+
+body.authica-customizer.authica-customizer-preload::before,
+body.authica-customizer.authica-customizer-preload::after {
+	content: "";
+	position: fixed;
+	z-index: 2147483647;
+	pointer-events: all;
+	transition: opacity .26s ease, visibility .26s ease;
+}
+
+body.authica-customizer.authica-customizer-preload::before {
+	inset: 0;
+	background: #f0f2f5;
+	opacity: 1;
+	visibility: visible;
+}
+
+body.authica-customizer.authica-customizer-preload::after {
+	inset: 50% auto auto 50%;
+	width: 46px;
+	height: 46px;
+	margin: -23px 0 0 -23px;
+	border: 3px solid rgba(34, 113, 177, .18);
+	border-top-color: #2271b1;
+	border-radius: 999px;
+	opacity: 1;
+	visibility: visible;
+	animation: authica-customizer-preload-spin .8s linear infinite;
+}
+
+body.authica-customizer.authica-customizer-ready::before,
+body.authica-customizer.authica-customizer-ready::after {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+@keyframes authica-customizer-preload-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
 /* Force B I U checkboxes to display inline */
 #customize-control-authica_title_bold,
 #customize-control-authica_title_italic,

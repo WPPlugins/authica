@@ -79,7 +79,7 @@ body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saa
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: start;
 	column-gap: 16px;
-	margin-bottom: 18px;
+	margin-bottom: 24px;
 }
 
 .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--logging .authica-logging-pagehead .authica-ui-page-title{

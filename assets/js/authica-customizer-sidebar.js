@@ -1,5 +1,108 @@
 (function ($) {
 
+(function bootAuthicaCustomizerPreload() {
+  const minVisibleMs = 260;
+  const maxVisibleMs = 3600;
+  const fadeMs = 280;
+  const startedAt = Date.now();
+  let finished = false;
+
+  function isAuthicaCustomizer() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('authica') === '1') {
+        return true;
+      }
+    } catch (e) {}
+
+    const body = document.body;
+    return !!(body && (
+      body.classList.contains('authica-customizer') ||
+      document.querySelector('#sub-accordion-panel-authica_panel')
+    ));
+  }
+
+  function finishPreload() {
+    if (finished || !document.body || !isAuthicaCustomizer()) {
+      return;
+    }
+
+    finished = true;
+    const remaining = Math.max(0, minVisibleMs - (Date.now() - startedAt));
+
+    window.setTimeout(function () {
+      document.body.classList.add('authica-customizer-ready');
+
+      window.setTimeout(function () {
+        document.body.classList.remove('authica-customizer-preload');
+      }, fadeMs);
+    }, remaining);
+  }
+
+  function bindPreviewIframe() {
+    const iframe = document.querySelector('#customize-preview iframe');
+    if (!iframe) {
+      return false;
+    }
+
+    iframe.addEventListener('load', function () {
+      window.setTimeout(finishPreload, 180);
+    }, { once: true });
+
+    try {
+      if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
+        window.setTimeout(finishPreload, 320);
+      }
+    } catch (e) {}
+
+    return true;
+  }
+
+  function watchPreviewIframe() {
+    if (bindPreviewIframe()) {
+      return;
+    }
+
+    const target = document.body || document.documentElement;
+    if (!target || typeof MutationObserver !== 'function') {
+      return;
+    }
+
+    const observer = new MutationObserver(function () {
+      if (bindPreviewIframe()) {
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(target, { childList: true, subtree: true });
+  }
+
+  function boot() {
+    if (!document.body || !isAuthicaCustomizer()) {
+      return;
+    }
+
+    document.body.classList.add('authica-customizer', 'authica-customizer-preload');
+    watchPreviewIframe();
+
+    if (window.wp && wp.customize && typeof wp.customize.bind === 'function') {
+      wp.customize.bind('ready', function () {
+        watchPreviewIframe();
+        window.setTimeout(finishPreload, 900);
+      });
+    }
+
+    window.setTimeout(finishPreload, maxVisibleMs);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+})();
+
+
 // --- Show range value (supports px, %, none; display scaling for opacity/glass) ---
 (function () {
   // Per-setting fallbacks (optional; data-* on control/input takes precedence)

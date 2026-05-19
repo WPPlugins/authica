@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 3.2.4
+Version: 3.3.0
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -86,7 +86,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '3.2.4' );
+define( 'AUTHICA_VERSION', '3.3.0' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -1036,6 +1036,96 @@ if ( !function_exists( 'authica_is_customizer_controls_request' ) ) {
     }
 
 }
+if ( !function_exists( 'authica_is_authica_customizer_controls_request' ) ) {
+    function authica_is_authica_customizer_controls_request() : bool {
+        if ( !authica_is_customizer_controls_request() ) {
+            return false;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $authica_flag = ( isset( $_GET['authica'] ) ? sanitize_text_field( wp_unslash( $_GET['authica'] ) ) : '' );
+        if ( '1' === $authica_flag ) {
+            return true;
+        }
+        $autofocus_panel = '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ( isset( $_GET['autofocus']['panel'] ) && !is_array( $_GET['autofocus']['panel'] ) ) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $autofocus_panel = sanitize_key( wp_unslash( $_GET['autofocus']['panel'] ) );
+        }
+        if ( 'authica_panel' === $autofocus_panel ) {
+            return true;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $preview_url = ( isset( $_GET['url'] ) ? esc_url_raw( wp_unslash( $_GET['url'] ) ) : '' );
+        return false !== strpos( $preview_url, 'authica-preview' ) || false !== strpos( $preview_url, 'authica-initial' );
+    }
+
+}
+add_filter( 'admin_body_class', function ( $classes ) {
+    if ( function_exists( 'authica_is_authica_customizer_controls_request' ) && authica_is_authica_customizer_controls_request() ) {
+        $classes .= ' authica-customizer authica-customizer-preload';
+    }
+    return $classes;
+} );
+add_action(
+    'customize_controls_enqueue_scripts',
+    function () {
+        if ( !function_exists( 'authica_is_authica_customizer_controls_request' ) || !authica_is_authica_customizer_controls_request() ) {
+            return;
+        }
+        $boot_css = '
+			body.authica-customizer.authica-customizer-preload #customize-controls,
+			body.authica-customizer.authica-customizer-preload #customize-preview,
+			body.authica-customizer.authica-customizer-preload #customize-footer-actions,
+			body.authica-customizer.authica-customizer-preload .wp-full-overlay-sidebar,
+			body.authica-customizer.authica-customizer-preload .wp-full-overlay-main {
+				opacity: 0 !important;
+				visibility: hidden !important;
+				pointer-events: none !important;
+			}
+
+			body.authica-customizer.authica-customizer-preload::before,
+			body.authica-customizer.authica-customizer-preload::after {
+				content: "";
+				position: fixed;
+				z-index: 2147483647;
+				pointer-events: all;
+			}
+
+			body.authica-customizer.authica-customizer-preload::before {
+				inset: 0;
+				background: #f0f2f5;
+			}
+
+			body.authica-customizer.authica-customizer-preload::after {
+				inset: 50% auto auto 50%;
+				width: 46px;
+				height: 46px;
+				margin: -23px 0 0 -23px;
+				border: 3px solid rgba(34, 113, 177, .18);
+				border-top-color: #2271b1;
+				border-radius: 999px;
+				animation: authica-customizer-preload-spin .8s linear infinite;
+			}
+
+			@keyframes authica-customizer-preload-spin {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+		';
+        wp_register_style(
+            'authica-customizer-preload-boot',
+            false,
+            array(),
+            '1.0.0'
+        );
+        wp_enqueue_style( 'authica-customizer-preload-boot' );
+        wp_add_inline_style( 'authica-customizer-preload-boot', $boot_css );
+    },
+    1,
+    0
+);
 if ( !function_exists( 'authica_prime_customizer_global_post' ) ) {
     function authica_prime_customizer_global_post() : void {
         if ( !authica_is_customizer_controls_request() ) {
@@ -2273,6 +2363,8 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
     $is_emergency_lockout_page = 'authica-emergency_lockout' === $page;
     $is_backup_page = 'authica-backup' === $page;
     $is_login_methods_page = 'authica-social-login' === $page;
+    $is_waf_page = 'authica-waf' === $page;
+    $is_admin_settings_page = 'authica-admin-settings' === $page;
     $shared_css_rel = 'includes/ui-core/authica-ui-elements.css';
     $shared_css_url = plugins_url( $shared_css_rel, __FILE__ );
     $shared_css_file = plugin_dir_path( __FILE__ ) . $shared_css_rel;
@@ -2632,9 +2724,11 @@ add_action( 'admin_menu', function () {
     );
     remove_submenu_page( 'authica', 'authica' );
 } );
-// Load Dashboard
+// Load Dashboard and shared Authica admin pages.
 if ( is_admin() ) {
+    require_once plugin_dir_path( __FILE__ ) . 'includes/authica-security-checkup.php';
     require_once plugin_dir_path( __FILE__ ) . 'includes/authica-dashboard.php';
+    require_once plugin_dir_path( __FILE__ ) . 'includes/authica-admin-settings.php';
 }
 if ( !function_exists( 'authica_should_show_start_trial_menu' ) ) {
     function authica_should_show_start_trial_menu() : bool {
@@ -2776,6 +2870,7 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/pro/authica-ip-restriction.php';
         require_once $base . 'includes/pro/authica-user-ip-lock.php';
         require_once $base . 'includes/pro/authica-brute.php';
+        require_once $base . 'includes/pro/authica-waf.php';
         require_once $base . 'includes/pro/authica-2fa.php';
         require_once $base . 'includes/pro/authica-logging.php';
         require_once $base . 'includes/pro/authica-emergency-lockout.php';
@@ -2791,6 +2886,7 @@ add_action( 'plugins_loaded', function () {
         require_once $base . 'includes/demo/authica-redirect.php';
         require_once $base . 'includes/demo/authica-ip-restriction.php';
         require_once $base . 'includes/demo/authica-brute.php';
+        require_once $base . 'includes/demo/authica-waf.php';
         require_once $base . 'includes/demo/authica-2fa.php';
         require_once $base . 'includes/demo/authica-logging.php';
         require_once $base . 'includes/demo/authica-emergency-lockout.php';

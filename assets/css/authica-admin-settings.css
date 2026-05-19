@@ -1,0 +1,302 @@
+/* =========================================================
+	Authica Admin Settings
+	Page layout only. Shared control visuals come from UI Core.
+   ========================================================= */
+
+body.authica-admin-ui-page,
+body.authica-admin-ui-page #wpcontent,
+body.authica-admin-ui-page #wpbody,
+body.authica-admin-ui-page #wpbody-content,
+body.authica-admin-ui-page #wpfooter{
+	background: var(--authica-admin-page-bg) !important;
+}
+
+body.authica-admin-ui-page #wpbody-content{
+	padding-bottom: 24px;
+}
+
+body.authica-admin-ui-page #wpfooter,
+body.authica-admin-ui-page #wpfooter p,
+body.authica-admin-ui-page #wpfooter a,
+body.authica-admin-ui-page #wpfooter #footer-left,
+body.authica-admin-ui-page #wpfooter #footer-upgrade{
+	font-size: var(--authica-ui-type-body-size, 13px);
+	line-height: var(--authica-ui-type-body-line, 1.45);
+	font-weight: var(--authica-ui-type-body-weight, 400);
+	color: var(--authica-admin-muted) !important;
+}
+
+body.authica-admin-ui-page #wpfooter a{
+	color: var(--authica-admin-accent) !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings *{
+	box-sizing: border-box;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings{
+	margin: 0;
+	padding: 40px 40px 30px 20px;
+	background: transparent !important;
+	color: var(--authica-admin-muted);
+	--authica-content-max: 1100px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-form{
+	width: min(var(--authica-content-max, 1100px), calc(100% - 80px));
+	max-width: var(--authica-content-max, 1100px);
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	column-gap: 16px;
+	margin-bottom: 24px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead .authica-ui-page-title{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead__subtitle{
+	max-width: none;
+	margin: 6px 0 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead__actions{
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin-top: 15px;
+	white-space: nowrap;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-back-button{
+	flex: 0 0 30px;
+	width: 30px !important;
+	min-width: 30px !important;
+	max-width: 30px !important;
+	height: 30px !important;
+	min-height: 30px !important;
+	max-height: 30px !important;
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-form{
+	display: grid;
+	gap: 8px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-card .authica-ui-card__body{
+	display: grid;
+	gap: 18px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-card__head .authica-ui-card__title{
+	margin: 0 0 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-card__intro{
+	max-width: 820px;
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-stack{
+	display: grid;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row{
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	align-items: start;
+	gap: 16px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row__label-wrap{
+	padding-top: 5px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row__label{
+	margin: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row__control{
+	min-width: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row--toggle .authica-admin-settings-row__control{
+	display: flex;
+	align-items: center;
+	min-height: 30px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-toggle .authica-ui-check-control__text{
+	line-height: 1.4;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-select{
+	width: 200px !important;
+	min-width: 200px !important;
+	max-width: 200px !important;
+	flex: 0 0 200px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-numberbox{
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+	flex: 0 0 80px !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-card,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-card .authica-ui-card__body,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-form,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row__control{
+	overflow: visible !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-ui-popup-root{
+	z-index: 2147483000;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-select.authica-is-open{
+	z-index: 10050 !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatches{
+	display: grid;
+	grid-template-columns: repeat(3, 120px);
+	gap: 16px;
+	justify-content: start;
+	max-width: none;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatchfield{
+	display: grid;
+	gap: 8px;
+	width: 120px;
+	min-width: 120px;
+	max-width: 120px;
+	justify-items: center;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatchshell{
+	position: relative;
+	display: block;
+	width: 120px;
+	min-width: 120px;
+	max-width: 120px;
+	height: 52px;
+	border: 1px solid color-mix(in srgb, var(--authica-admin-border-strong) 70%, var(--authica-admin-accent) 30%);
+	border-radius: var(--authica-admin-radius-tl) var(--authica-admin-radius-tr) var(--authica-admin-radius-br) var(--authica-admin-radius-bl);
+	background: var(--authica-admin-settings-swatch-color, transparent);
+	background-clip: padding-box;
+	box-shadow: none;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatchshell input[type="color"]{
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	-webkit-appearance: none;
+	appearance: none;
+	box-shadow: none;
+	outline: none;
+	cursor: pointer;
+	opacity: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatchfield code{
+	display: block;
+	width: 100%;
+	padding: 0;
+	font-family: inherit;
+	text-align: center;
+	background: transparent !important;
+	border: 0;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-subsection{
+	padding-top: 6px;
+	margin-top: 2px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-subsection__title{
+	margin: 0 0 6px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-actions{
+	display: flex;
+	justify-content: flex-start;
+	margin-top: 2px;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-save-button[data-authica-ui-submit-feedback-button]{
+	flex: 0 0 110px;
+	width: 110px !important;
+	min-width: 110px !important;
+	max-width: 110px !important;
+}
+
+@media (max-width: 900px){
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings{
+		padding: 20px 10px 0 10px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-form{
+		width: 100%;
+		max-width: none;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead{
+		grid-template-columns: 1fr;
+		row-gap: 12px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-pagehead__actions{
+		justify-content: flex-start;
+		margin-top: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row{
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-row__label-wrap{
+		padding-top: 0;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-select,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatchfield,
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatchshell{
+		width: 100% !important;
+		min-width: 0 !important;
+		max-width: none !important;
+		flex-basis: auto !important;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--admin-settings .authica-admin-settings-swatches{
+		grid-template-columns: 1fr;
+		width: 100%;
+	}
+}

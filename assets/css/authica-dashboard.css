@@ -44,7 +44,7 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 	background: var(--authica-admin-page-bg) !important;
 	--authica-card-w: 260px;
 	--authica-card-h: 118px;
-	--authica-side-panel-h: 453px;
+	--authica-side-panel-h: 578px;
 	--authica-gap: 7px;
 	--authica-radius: var(--authica-admin-control-radius, 16px);
 	--authica-content-max: 1100px;
@@ -62,6 +62,26 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 	visibility: visible;
 	pointer-events: auto;
 	transition: opacity .14s ease;
+}
+
+body.authica-admin-ui-page.authica-dashboard-exit-active::before{
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	background: #f0f2f5;
+	pointer-events: all;
+}
+
+body.authica-admin-ui-page.authica-dashboard-exit-active .wrap.authica-saas-admin{
+	position: relative;
+	z-index: 2;
+}
+
+.wrap.authica-saas-admin.authica-dashboard-ready.authica-dashboard-exit-to-customizer{
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .22s ease;
 }
 
 .wrap.authica-saas-admin.authica-dashboard-has-attribution{
@@ -358,6 +378,25 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 	color: var(--authica-admin-accent) !important;
 }
 
+
+/* Dashboard card order: 5 feature rows plus right-side notes/info panel. */
+.wrap.authica-saas-admin .authica-dashboard-card--email{order:1;}
+.wrap.authica-saas-admin .authica-dashboard-card--turnstile{order:2;}
+.wrap.authica-saas-admin .authica-dashboard-card--hide-login{order:3;}
+.wrap.authica-saas-admin .authica-dashboard-card--redirect{order:4;}
+.wrap.authica-saas-admin .authica-dashboard-card--twofa{order:5;}
+.wrap.authica-saas-admin .authica-dashboard-card--login-methods{order:6;}
+.wrap.authica-saas-admin .authica-dashboard-card--ip-restriction{order:7;}
+.wrap.authica-saas-admin .authica-dashboard-card--brute{order:8;}
+.wrap.authica-saas-admin .authica-dashboard-card--waf{order:9;}
+.wrap.authica-saas-admin .authica-dashboard-card--emergency{order:10;}
+.wrap.authica-saas-admin .authica-dashboard-card--logging{order:11;}
+.wrap.authica-saas-admin .authica-dashboard-card--security-checkup{order:12;}
+.wrap.authica-saas-admin .authica-dashboard-card--appearance{order:13;}
+.wrap.authica-saas-admin .authica-dashboard-card--admin-settings{order:14;}
+.wrap.authica-saas-admin .authica-dashboard-card--backup{order:15;}
+.wrap.authica-saas-admin .authica-saas-side{order:16;}
+
 .wrap.authica-saas-admin .authica-dashboard-card-link{
 	position: relative;
 	top: -15px;
@@ -384,7 +423,7 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 
 .wrap.authica-saas-admin .authica-saas-side{
 	grid-column: 4;
-	grid-row: 1 / span 4;
+	grid-row: 1 / span 5;
 	width: auto;
 	padding: 0 0 0 10px;
 	background: transparent;
