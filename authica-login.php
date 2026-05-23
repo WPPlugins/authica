@@ -4,7 +4,7 @@
 Plugin Name: Authica
 Plugin URI: https://authica.net
 Description: Customizable, secure, branded login for WordPress with Turnstile, TOTP 2FA, lockouts, and login redirects.
-Version: 3.3.0
+Version: 3.3.1
 Author: Emil Simunovic
 Author URI: https://www.authica.net
 Text Domain: authica
@@ -86,7 +86,7 @@ if ( !function_exists( 'authica_fs_uninstall_cleanup' ) ) {
     }
 
 }
-define( 'AUTHICA_VERSION', '3.3.0' );
+define( 'AUTHICA_VERSION', '3.3.1' );
 define( 'AUTHICA_FILE', __FILE__ );
 define( 'AUTHICA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AUTHICA_URL', plugin_dir_url( __FILE__ ) );
@@ -1067,18 +1067,124 @@ add_filter( 'admin_body_class', function ( $classes ) {
     }
     return $classes;
 } );
+if ( !function_exists( 'authica_customizer_boot_lock_css' ) ) {
+    function authica_customizer_boot_lock_css() : string {
+        return 'html.authica-customizer-boot-lock,html.authica-customizer-boot-lock body{background:#f0f2f5!important;}html.authica-customizer-boot-lock body{overflow:hidden!important;}html.authica-customizer-boot-lock #customize-controls,html.authica-customizer-boot-lock #customize-preview,html.authica-customizer-boot-lock #customize-footer-actions,html.authica-customizer-boot-lock .wp-full-overlay-sidebar,html.authica-customizer-boot-lock .wp-full-overlay-main{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}html.authica-customizer-boot-lock::before,html.authica-customizer-boot-lock::after{content:"";position:fixed;z-index:2147483647;pointer-events:all;}html.authica-customizer-boot-lock::before{inset:0;background:#f0f2f5;}html.authica-customizer-boot-lock::after{inset:50% auto auto 50%;width:46px;height:46px;margin:-23px 0 0 -23px;border:3px solid rgba(34,113,177,.18);border-top-color:#2271b1;border-radius:999px;animation:authica-customizer-preload-spin .8s linear infinite;}@keyframes authica-customizer-preload-spin{to{transform:rotate(360deg);}}';
+    }
+
+}
+if ( !function_exists( 'authica_add_customizer_html_boot_lock_class' ) ) {
+    function authica_add_customizer_html_boot_lock_class(  string $output  ) : string {
+        if ( !function_exists( 'authica_is_authica_customizer_controls_request' ) || !authica_is_authica_customizer_controls_request() ) {
+            return $output;
+        }
+        if ( false !== strpos( $output, 'authica-customizer-boot-lock' ) ) {
+            return $output;
+        }
+        if ( preg_match( '/class=(["\'])(.*?)\\1/', $output ) ) {
+            return preg_replace(
+                '/class=(["\'])(.*?)\\1/',
+                'class=$1$2 authica-customizer-boot-lock$1',
+                $output,
+                1
+            );
+        }
+        return trim( $output . ' class="authica-customizer-boot-lock"' );
+    }
+
+}
+add_filter(
+    'language_attributes',
+    'authica_add_customizer_html_boot_lock_class',
+    20,
+    1
+);
+if ( !function_exists( 'authica_inject_customizer_prepaint_lock' ) ) {
+    function authica_inject_customizer_prepaint_lock(  string $html  ) : string {
+        if ( false === stripos( $html, '<html' ) || false === stripos( $html, '<head' ) ) {
+            return $html;
+        }
+        if ( false === strpos( $html, 'authica-customizer-boot-lock' ) ) {
+            $html = preg_replace_callback(
+                '/<html\\b([^>]*)>/i',
+                static function ( array $matches ) : string {
+                    $attributes = $matches[1];
+                    if ( preg_match( '/class=(["\'])(.*?)\\1/i', $attributes ) ) {
+                        $attributes = preg_replace(
+                            '/class=(["\'])(.*?)\\1/i',
+                            'class=$1$2 authica-customizer-boot-lock$1',
+                            $attributes,
+                            1
+                        );
+                    } else {
+                        $attributes .= ' class="authica-customizer-boot-lock"';
+                    }
+                    return '<html' . $attributes . '>';
+                },
+                $html,
+                1
+            );
+        }
+        if ( false !== strpos( $html, 'id="authica-customizer-prepaint-style"' ) ) {
+            return $html;
+        }
+        $boot_lock_css = wp_kses( authica_customizer_boot_lock_css(), array() );
+        $payload = '<style id="authica-customizer-prepaint-style">' . $boot_lock_css . '</style>' . "\n";
+        $payload .= '<script id="authica-customizer-prepaint-script">document.documentElement.classList.add("authica-customizer-boot-lock");</script>' . "\n";
+        return preg_replace(
+            '/<head([^>]*)>/i',
+            '<head$1>' . "\n" . $payload,
+            $html,
+            1
+        );
+    }
+
+}
+if ( !function_exists( 'authica_start_customizer_prepaint_buffer' ) ) {
+    function authica_start_customizer_prepaint_buffer() : void {
+        if ( !function_exists( 'authica_is_authica_customizer_controls_request' ) || !authica_is_authica_customizer_controls_request() ) {
+            return;
+        }
+        ob_start( 'authica_inject_customizer_prepaint_lock' );
+    }
+
+}
+add_action(
+    'load-customize.php',
+    'authica_start_customizer_prepaint_buffer',
+    0,
+    0
+);
+if ( !function_exists( 'authica_print_customizer_boot_lock_head' ) ) {
+    function authica_print_customizer_boot_lock_head() : void {
+        if ( !function_exists( 'authica_is_authica_customizer_controls_request' ) || !authica_is_authica_customizer_controls_request() ) {
+            return;
+        }
+        echo '<style id="authica-customizer-boot-lock-style">';
+        echo wp_kses( authica_customizer_boot_lock_css(), array() );
+        echo '</style>' . "\n";
+        echo '<script id="authica-customizer-boot-lock-script">document.documentElement.classList.add("authica-customizer-boot-lock");</script>' . "\n";
+    }
+
+}
+add_action(
+    'admin_head-customize.php',
+    'authica_print_customizer_boot_lock_head',
+    0,
+    0
+);
 add_action(
     'customize_controls_enqueue_scripts',
     function () {
         if ( !function_exists( 'authica_is_authica_customizer_controls_request' ) || !authica_is_authica_customizer_controls_request() ) {
             return;
         }
-        $boot_css = '
-			body.authica-customizer.authica-customizer-preload #customize-controls,
-			body.authica-customizer.authica-customizer-preload #customize-preview,
-			body.authica-customizer.authica-customizer-preload #customize-footer-actions,
-			body.authica-customizer.authica-customizer-preload .wp-full-overlay-sidebar,
-			body.authica-customizer.authica-customizer-preload .wp-full-overlay-main {
+        $boot_css = authica_customizer_boot_lock_css() . '
+			body.authica-customizer:not(.authica-customizer-ready) #customize-controls,
+			body.authica-customizer:not(.authica-customizer-ready) #customize-preview,
+			body.authica-customizer:not(.authica-customizer-ready) #customize-footer-actions,
+			body.authica-customizer:not(.authica-customizer-ready) .wp-full-overlay-sidebar,
+			body.authica-customizer:not(.authica-customizer-ready) .wp-full-overlay-main {
 				opacity: 0 !important;
 				visibility: hidden !important;
 				pointer-events: none !important;
@@ -1108,10 +1214,12 @@ add_action(
 				animation: authica-customizer-preload-spin .8s linear infinite;
 			}
 
-			@keyframes authica-customizer-preload-spin {
-				to {
-					transform: rotate(360deg);
-				}
+			body.authica-customizer.authica-customizer-ready.authica-customizer-preload::before,
+			body.authica-customizer.authica-customizer-ready.authica-customizer-preload::after {
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+				transition: opacity .13s ease, visibility .13s ease;
 			}
 		';
         wp_register_style(
@@ -1762,7 +1870,7 @@ add_shortcode( 'authica_links', function () {
             </a>
         </div>
 
-        <div style="margin-top:6px; margin-bottom:-2px;">
+        <div style="margin-top:8px;">
           <?php 
     if ( $is_preview ) {
         ?>
@@ -1773,7 +1881,7 @@ add_shortcode( 'authica_links', function () {
                     title="<?php 
         echo esc_attr__( 'Disabled in Customizer preview', 'authica' );
         ?>"
-                    style="margin-top:2px;">
+                    style="margin-top:0px;">
                   &larr; <?php 
         /* translators: %s: Site name used in the "Go to %s" text when shown as disabled. */
         printf( esc_html__( 'Go to %s', 'authica' ), esc_html( $site_name ) );
@@ -1787,7 +1895,7 @@ add_shortcode( 'authica_links', function () {
                  href="<?php 
         echo esc_url( home_url( '/' ) );
         ?>"
-                 style="margin-top:2px;">
+                 style="margin-top:0px;">
                   &larr; <?php 
         /* translators: %s: Site name used in the "Go to %s" link text. */
         printf( esc_html__( 'Go to %s', 'authica' ), esc_html( $site_name ) );

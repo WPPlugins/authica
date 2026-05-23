@@ -1,43 +1,47 @@
 
-/* Authica Customizer: page-level preload overlay while WordPress builds the controls and preview iframe. */
+/* Authica Customizer: first-paint lock while WordPress builds the controls. */
 
-body.authica-customizer.authica-customizer-preload #customize-controls,
-body.authica-customizer.authica-customizer-preload #customize-preview,
-body.authica-customizer.authica-customizer-preload #customize-footer-actions,
-body.authica-customizer.authica-customizer-preload .wp-full-overlay-sidebar,
-body.authica-customizer.authica-customizer-preload .wp-full-overlay-main {
+html.authica-customizer-boot-lock,
+html.authica-customizer-boot-lock body {
+	background: #f0f2f5 !important;
+}
+
+html.authica-customizer-boot-lock body {
+	overflow: hidden !important;
+}
+
+html.authica-customizer-boot-lock #customize-controls,
+html.authica-customizer-boot-lock #customize-preview,
+html.authica-customizer-boot-lock #customize-footer-actions,
+html.authica-customizer-boot-lock .wp-full-overlay-sidebar,
+html.authica-customizer-boot-lock .wp-full-overlay-main,
+body.authica-customizer:not(.authica-customizer-ready) #customize-controls,
+body.authica-customizer:not(.authica-customizer-ready) #customize-preview,
+body.authica-customizer:not(.authica-customizer-ready) #customize-footer-actions,
+body.authica-customizer:not(.authica-customizer-ready) .wp-full-overlay-sidebar,
+body.authica-customizer:not(.authica-customizer-ready) .wp-full-overlay-main {
 	opacity: 0 !important;
 	visibility: hidden !important;
 	pointer-events: none !important;
 }
 
-body.authica-customizer.authica-customizer-ready #customize-controls,
-body.authica-customizer.authica-customizer-ready #customize-preview,
-body.authica-customizer.authica-customizer-ready #customize-footer-actions,
-body.authica-customizer.authica-customizer-ready .wp-full-overlay-sidebar,
-body.authica-customizer.authica-customizer-ready .wp-full-overlay-main {
-	opacity: 1 !important;
-	visibility: visible !important;
-	pointer-events: auto !important;
-	transition: opacity .22s ease;
-}
-
+html.authica-customizer-boot-lock::before,
+html.authica-customizer-boot-lock::after,
 body.authica-customizer.authica-customizer-preload::before,
 body.authica-customizer.authica-customizer-preload::after {
 	content: "";
 	position: fixed;
 	z-index: 2147483647;
 	pointer-events: all;
-	transition: opacity .26s ease, visibility .26s ease;
 }
 
+html.authica-customizer-boot-lock::before,
 body.authica-customizer.authica-customizer-preload::before {
 	inset: 0;
 	background: #f0f2f5;
-	opacity: 1;
-	visibility: visible;
 }
 
+html.authica-customizer-boot-lock::after,
 body.authica-customizer.authica-customizer-preload::after {
 	inset: 50% auto auto 50%;
 	width: 46px;
@@ -46,16 +50,43 @@ body.authica-customizer.authica-customizer-preload::after {
 	border: 3px solid rgba(34, 113, 177, .18);
 	border-top-color: #2271b1;
 	border-radius: 999px;
-	opacity: 1;
-	visibility: visible;
 	animation: authica-customizer-preload-spin .8s linear infinite;
 }
 
-body.authica-customizer.authica-customizer-ready::before,
-body.authica-customizer.authica-customizer-ready::after {
+body.authica-customizer #customize-controls,
+body.authica-customizer #customize-preview,
+body.authica-customizer #customize-footer-actions,
+body.authica-customizer .wp-full-overlay-sidebar,
+body.authica-customizer .wp-full-overlay-main {
+	transition: opacity .14s ease !important;
+}
+
+body.authica-customizer.authica-customizer-ready:not(.authica-customizer-visible) #customize-controls,
+body.authica-customizer.authica-customizer-ready:not(.authica-customizer-visible) #customize-preview,
+body.authica-customizer.authica-customizer-ready:not(.authica-customizer-visible) #customize-footer-actions,
+body.authica-customizer.authica-customizer-ready:not(.authica-customizer-visible) .wp-full-overlay-sidebar,
+body.authica-customizer.authica-customizer-ready:not(.authica-customizer-visible) .wp-full-overlay-main {
+	opacity: 0 !important;
+	visibility: visible !important;
+	pointer-events: none !important;
+}
+
+body.authica-customizer.authica-customizer-ready.authica-customizer-visible #customize-controls,
+body.authica-customizer.authica-customizer-ready.authica-customizer-visible #customize-preview,
+body.authica-customizer.authica-customizer-ready.authica-customizer-visible #customize-footer-actions,
+body.authica-customizer.authica-customizer-ready.authica-customizer-visible .wp-full-overlay-sidebar,
+body.authica-customizer.authica-customizer-ready.authica-customizer-visible .wp-full-overlay-main {
+	opacity: 1 !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+}
+
+body.authica-customizer.authica-customizer-ready.authica-customizer-preload::before,
+body.authica-customizer.authica-customizer-ready.authica-customizer-preload::after {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
+	transition: opacity .14s ease, visibility .14s ease;
 }
 
 @keyframes authica-customizer-preload-spin {

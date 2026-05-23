@@ -64,6 +64,16 @@ body.authica-admin-ui-page .notice:not(.authica-saas-notice):not(.authica-ts-not
 	transition: opacity .14s ease;
 }
 
+body.authica-admin-ui-page #adminmenuback,
+body.authica-admin-ui-page #adminmenuwrap,
+body.authica-admin-ui-page #wpadminbar{
+	transition: opacity .16s ease, visibility .16s ease;
+}
+
+body.authica-admin-ui-page.authica-dashboard-exit-active{
+	background: #f0f2f5;
+}
+
 body.authica-admin-ui-page.authica-dashboard-exit-active::before{
 	content: "";
 	position: fixed;
@@ -71,6 +81,14 @@ body.authica-admin-ui-page.authica-dashboard-exit-active::before{
 	z-index: 1;
 	background: #f0f2f5;
 	pointer-events: all;
+}
+
+body.authica-admin-ui-page.authica-dashboard-exit-active #adminmenuback,
+body.authica-admin-ui-page.authica-dashboard-exit-active #adminmenuwrap,
+body.authica-admin-ui-page.authica-dashboard-exit-active #wpadminbar{
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
 }
 
 body.authica-admin-ui-page.authica-dashboard-exit-active .wrap.authica-saas-admin{
@@ -81,7 +99,7 @@ body.authica-admin-ui-page.authica-dashboard-exit-active .wrap.authica-saas-admi
 .wrap.authica-saas-admin.authica-dashboard-ready.authica-dashboard-exit-to-customizer{
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity .22s ease;
+	transition: opacity .16s ease;
 }
 
 .wrap.authica-saas-admin.authica-dashboard-has-attribution{

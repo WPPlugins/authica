@@ -1,11 +1,13 @@
 (function ($) {
 
 (function bootAuthicaCustomizerPreload() {
-  const minVisibleMs = 260;
-  const maxVisibleMs = 3600;
-  const fadeMs = 280;
+  const minVisibleMs = 0;
+  const hardFallbackMs = 900;
+  const fadeMs = 150;
   const startedAt = Date.now();
   let finished = false;
+  let observer = null;
+  let retryTimer = null;
 
   function isAuthicaCustomizer() {
     try {
@@ -18,63 +20,124 @@
     const body = document.body;
     return !!(body && (
       body.classList.contains('authica-customizer') ||
+      document.querySelector('#accordion-panel-authica_panel') ||
       document.querySelector('#sub-accordion-panel-authica_panel')
     ));
   }
 
-  function finishPreload() {
+  function hasUsefulText(node) {
+    return !!(node && (node.textContent || '').replace(/\s+/g, ' ').trim().length > 1);
+  }
+
+  function hasBuiltAuthicaControls() {
+    const controls = document.querySelector('#customize-controls');
+    const themeControls = document.querySelector('#customize-theme-controls');
+    const authicaPanel = document.querySelector('#accordion-panel-authica_panel');
+    const authicaSubPanel = document.querySelector('#sub-accordion-panel-authica_panel');
+
+    if (!controls || !themeControls || !authicaPanel) {
+      return false;
+    }
+
+    const hasPanelTitle = hasUsefulText(authicaPanel.querySelector('.accordion-section-title'));
+    const sectionCount = authicaSubPanel ? authicaSubPanel.querySelectorAll('[id^="accordion-section-authica_"], .control-section[id^="accordion-section-authica_"]').length : 0;
+    const controlCount = authicaSubPanel ? authicaSubPanel.querySelectorAll('[id^="customize-control-authica_"]').length : 0;
+
+    return hasPanelTitle && (sectionCount >= 1 || controlCount >= 1);
+  }
+
+  function scheduleFinish(delay) {
+    if (retryTimer) {
+      window.clearTimeout(retryTimer);
+    }
+
+    retryTimer = window.setTimeout(function () {
+      finishPreload(false);
+    }, delay || 18);
+  }
+
+  function signalPreviewVisible() {
+    const frame = document.querySelector('#customize-preview iframe');
+
+    if (frame && frame.contentWindow) {
+      try {
+        frame.contentWindow.postMessage({ type: 'authicaCustomizerVisible' }, window.location.origin);
+      } catch (e) {}
+    }
+
+    try {
+      if (window.wp && wp.customize && wp.customize.previewer && typeof wp.customize.previewer.send === 'function') {
+        wp.customize.previewer.send('authicaCustomizerVisible');
+      }
+    } catch (e) {}
+  }
+
+  function finishPreload(force) {
     if (finished || !document.body || !isAuthicaCustomizer()) {
       return;
     }
 
+    if (!force && !hasBuiltAuthicaControls()) {
+      scheduleFinish(18);
+      return;
+    }
+
     finished = true;
+
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+
+    if (retryTimer) {
+      window.clearTimeout(retryTimer);
+      retryTimer = null;
+    }
+
     const remaining = Math.max(0, minVisibleMs - (Date.now() - startedAt));
 
     window.setTimeout(function () {
       document.body.classList.add('authica-customizer-ready');
 
-      window.setTimeout(function () {
-        document.body.classList.remove('authica-customizer-preload');
-      }, fadeMs);
+      window.requestAnimationFrame(function () {
+        document.documentElement.classList.remove('authica-customizer-boot-lock');
+
+        window.requestAnimationFrame(function () {
+          document.body.classList.add('authica-customizer-visible');
+          signalPreviewVisible();
+
+          window.setTimeout(function () {
+            document.body.classList.remove('authica-customizer-preload');
+          }, fadeMs + 40);
+        });
+      });
     }, remaining);
   }
 
-  function bindPreviewIframe() {
-    const iframe = document.querySelector('#customize-preview iframe');
-    if (!iframe) {
-      return false;
-    }
-
-    iframe.addEventListener('load', function () {
-      window.setTimeout(finishPreload, 180);
-    }, { once: true });
-
-    try {
-      if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
-        window.setTimeout(finishPreload, 320);
-      }
-    } catch (e) {}
-
-    return true;
-  }
-
-  function watchPreviewIframe() {
-    if (bindPreviewIframe()) {
-      return;
-    }
-
+  function watchCustomizerBuild() {
     const target = document.body || document.documentElement;
+
     if (!target || typeof MutationObserver !== 'function') {
+      scheduleFinish(30);
       return;
     }
 
-    const observer = new MutationObserver(function () {
-      if (bindPreviewIframe()) {
-        observer.disconnect();
-      }
+    if (observer) {
+      observer.disconnect();
+    }
+
+    observer = new MutationObserver(function () {
+      scheduleFinish(18);
     });
 
-    observer.observe(target, { childList: true, subtree: true });
+    observer.observe(target, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class']
+    });
+
+    scheduleFinish(25);
   }
 
   function boot() {
@@ -82,17 +145,17 @@
       return;
     }
 
+    document.documentElement.classList.add('authica-customizer-boot-lock');
     document.body.classList.add('authica-customizer', 'authica-customizer-preload');
-    watchPreviewIframe();
+    watchCustomizerBuild();
 
     if (window.wp && wp.customize && typeof wp.customize.bind === 'function') {
       wp.customize.bind('ready', function () {
-        watchPreviewIframe();
-        window.setTimeout(finishPreload, 900);
+        scheduleFinish(18);
       });
     }
 
-    window.setTimeout(finishPreload, maxVisibleMs);
+    window.setTimeout(function () { finishPreload(true); }, hardFallbackMs);
   }
 
   if (document.readyState === 'loading') {

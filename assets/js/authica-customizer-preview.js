@@ -287,8 +287,70 @@
       welcome.classList.add('authica-hide');
     }, 4000);
   }
-  // Track which source last drove the preview: 'welcome' or 'error'
+  // Track which source last drove the preview: 'welcome' or 'error'.
   let authicaLastMessagePreviewSource = null;
+  let authicaVisibleReplayTimer = null;
+  let authicaVisibleReplayScheduled = false;
+  let authicaVisibleReplayDone = false;
+
+  function getAuthicaPreviewMessageText(mode) {
+    if (mode === 'error') {
+      return (
+        val('authica_error_incorrect_username', '') ||
+        val('authica_error_incorrect_password', '') ||
+        'Incorrect username'
+      );
+    }
+
+    return (
+      val('authica_welcome_login', '') ||
+      val('authica_welcome_register', '') ||
+      'Welcome'
+    );
+  }
+
+  function replayMessageAfterCustomizerVisible() {
+    if (authicaVisibleReplayDone || authicaVisibleReplayScheduled) {
+      return;
+    }
+
+    authicaVisibleReplayScheduled = true;
+
+    if (authicaVisibleReplayTimer) {
+      window.clearTimeout(authicaVisibleReplayTimer);
+    }
+
+    authicaVisibleReplayTimer = window.setTimeout(function () {
+      authicaVisibleReplayTimer = null;
+      authicaVisibleReplayScheduled = false;
+      authicaVisibleReplayDone = true;
+
+      try {
+        getValsAndReplay(authicaLastMessagePreviewSource || 'welcome');
+      } catch (e) {}
+    }, 70);
+  }
+
+  window.addEventListener('message', function (event) {
+    var data = event && event.data ? event.data : null;
+    var isVisibleSignal = data === 'authicaCustomizerVisible' || (data && data.type === 'authicaCustomizerVisible');
+
+    if (!isVisibleSignal) {
+      return;
+    }
+
+    if (event.origin && event.origin !== window.location.origin) {
+      return;
+    }
+
+    replayMessageAfterCustomizerVisible();
+  });
+
+  try {
+    if (api.preview && typeof api.preview.bind === 'function') {
+      api.preview.bind('authicaCustomizerVisible', replayMessageAfterCustomizerVisible);
+    }
+  } catch (e) {}
 
   function getValsAndReplay(source) {
     const anim        = val('authica_welcome_animation', 'none');
@@ -334,8 +396,8 @@
 
     activeBar.style.display = '';
 
-    // Base preview text – same for both
-    activeBar.textContent = 'Message is enabled';
+    // Base preview text — use the actual configured message.
+    activeBar.textContent = getAuthicaPreviewMessageText(mode);
 
     // Ensure bars are positioned immediately when switching position (top/below)
     // so the current GAP applies without requiring another control change.
@@ -381,9 +443,9 @@
     const bar   = document.getElementById(barId);
     if (!bar) return;
 
-    // Minimal preview: show the message and run the usual animation/auto-hide.
+    // Minimal preview: show the actual configured welcome message and run the usual animation/auto-hide.
     bar.style.display = '';
-    bar.textContent = 'Message is enabled';
+    bar.textContent = getAuthicaPreviewMessageText('welcome');
     try { window.positionAuthicaUIBars && window.positionAuthicaUIBars({ animate: false, force: true }); } catch (e) {}
     replayWelcomeMessage(anim, style, pos);
   }
@@ -466,6 +528,26 @@ api('authica_welcome_enable', function (s) {
       scheduleWelcomePreview('error');
     });
   });
+
+  ['authica_welcome_login','authica_welcome_register','authica_welcome_lostpass','authica_welcome_logout','authica_welcome_lost_password_sent','authica_welcome_resetpass']
+    .forEach(function (id) {
+      api(id, function (s) {
+        s.bind(function () {
+          authicaLastMessagePreviewSource = 'welcome';
+          scheduleWelcomePreview('welcome');
+        });
+      });
+    });
+
+  ['authica_error_incorrect_username','authica_error_incorrect_password','authica_error_empty_username','authica_error_empty_password']
+    .forEach(function (id) {
+      api(id, function (s) {
+        s.bind(function () {
+          authicaLastMessagePreviewSource = 'error';
+          scheduleWelcomePreview('error');
+        });
+      });
+    });
 
   // Error/Welcome checkboxes (show/hide block)
   api('authica_error_enable', s => s.bind(enabled => {
@@ -1292,18 +1374,33 @@ function updateAuthicaMessageBorder() {
   function updateFormTextStyles() {
     const color    = val('authica_form_text_color', '#444444');
     const font     = val('authica_form_text_font', 'Arial');
-    const size     = parseInt(val('authica_form_text_size', 12), 10);
-    const shSize   = parseInt(val('authica_form_text_shadow_size', 0), 10);
+    const sizeRaw  = parseInt(val('authica_form_text_size', 12), 10);
+    const size     = isNaN(sizeRaw) ? 12 : sizeRaw;
+    const shSizeRaw = parseInt(val('authica_form_text_shadow_size', 0), 10);
+    const shSize   = isNaN(shSizeRaw) ? 0 : shSizeRaw;
     const shColor  = val('authica_form_text_shadow_color', '#000000');
     const shOp     = parseFloat(val('authica_form_text_shadow_opacity', 0.2));
-    const rgba     = hexToRgba(shColor, shOp);
-    document.querySelectorAll('.authica-form-text, .authica-form-text a, .authica-remember-me, .authica-remember-me label')
+    const rgba     = hexToRgba(shColor, isNaN(shOp) ? 0.2 : shOp);
+    const fontStack = "'" + font + "', sans-serif";
+
+    const vp = document.querySelector('.authica-viewport');
+    if (vp) {
+      vp.style.setProperty('--authica-form-text-color', color);
+      vp.style.setProperty('--authica-form-text-font', fontStack);
+      vp.style.setProperty('--authica-form-text-size', size + 'px');
+      vp.style.setProperty('--authica-form-text-shadow-size', shSize + 'px');
+      vp.style.setProperty('--authica-form-text-shadow-color', rgba);
+    }
+
+    document.querySelectorAll('.authica-form-text, .authica-form-text a, .authica-form-links, .authica-form-links a, .authica-remember-me, .authica-remember-me label, .authica-passkey-login-link')
       .forEach(el => {
         el.style.color = color;
-        el.style.borderColor = color;
-        el.style.fontFamily = "'" + font + "', sans-serif";
+        el.style.fontFamily = fontStack;
         el.style.fontSize = size + 'px';
         el.style.textShadow = '0 0 ' + shSize + 'px ' + rgba;
+        el.style.removeProperty('border-color');
+        el.style.border = '0';
+        el.style.boxShadow = 'none';
       });
   }
   ['authica_form_text_color','authica_form_text_font','authica_form_text_size','authica_form_text_shadow_size','authica_form_text_shadow_opacity','authica_form_text_shadow_color']

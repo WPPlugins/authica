@@ -1106,3 +1106,40 @@ body.authica-admin-ui-page .wrap.authica-saas-admin.authica-ui-scope.authica-saa
 .wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction .authica-ipr-table td.authica-ipr-col-check{
 	cursor: not-allowed !important;
 }
+
+/* WP 7 admin input baseline guard for IP Restriction tables.
+   Country prefixes and borderless IP textboxes are shown as one text line here,
+   so remove the newer admin input min-height from these inline table values. */
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-ipfield.has-country,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-ipfield.has-country,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-ipfield.has-country{
+	align-items: center !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-ipfield.has-country .authica-ipr-table-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-ipfield.has-country .authica-ipr-table-textbox-shell,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-ipfield.has-country .authica-ipr-table-textbox-shell{
+	display: inline-flex !important;
+	align-items: center !important;
+	height: auto !important;
+	min-height: 0 !important;
+	line-height: var(--authica-ui-type-body-line, 1.45) !important;
+	vertical-align: middle !important;
+}
+
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-ipfield.has-country .authica-ipr-country-prefix,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-ipfield.has-country .authica-ipr-country-prefix,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-ipfield.has-country .authica-ipr-country-prefix,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-allow-meta-table .authica-ipr-ipfield.has-country .authica-ipr-table-textbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-deny-meta-table .authica-ipr-ipfield.has-country .authica-ipr-table-textbox,
+.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--ip-restriction #authica-stealth-table .authica-ipr-ipfield.has-country .authica-ipr-table-textbox{
+	display: block !important;
+	height: auto !important;
+	min-height: 0 !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	line-height: var(--authica-ui-type-body-line, 1.45) !important;
+	vertical-align: middle !important;
+}

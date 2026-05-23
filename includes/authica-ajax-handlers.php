@@ -4,6 +4,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+
+if ( ! function_exists( 'authica_ajax_refresh_login_nonces' ) ) {
+	function authica_ajax_refresh_login_nonces() {
+		$payload = array(
+			'login'    => array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'action'  => 'authica_ajax_login',
+				'nonce'   => wp_create_nonce( 'authica_ajax_login' ),
+			),
+			'register' => array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'action'  => 'authica_register',
+				'nonce'   => wp_create_nonce( 'authica_register' ),
+			),
+			'lost'     => array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'action'  => 'authica_lostpass',
+				'nonce'   => wp_create_nonce( 'authica_lostpass' ),
+			),
+			'reset'    => array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'action'  => 'authica_reset_password_ajax',
+				'nonce'   => wp_create_nonce( 'authica_reset_password_ajax' ),
+			),
+		);
+
+		nocache_headers();
+		wp_send_json_success( $payload );
+	}
+}
+add_action( 'wp_ajax_nopriv_authica_refresh_login_nonces', 'authica_ajax_refresh_login_nonces' );
+add_action( 'wp_ajax_authica_refresh_login_nonces', 'authica_ajax_refresh_login_nonces' );
+
 // AJAX Login
 function authica_ajax_login() {
     // Ensure POST request
@@ -403,7 +436,13 @@ function authica_handle_register() {
 
     // Nonce (MUST match your localized nonce + param name "nonce")
     if ( ! check_ajax_referer( 'authica_register', 'nonce', false ) ) {
-        wp_send_json_error( array( 'message' => __( 'Invalid nonce.', 'authica' ) ), 403 );
+        wp_send_json_error(
+            array(
+                'message' => __( 'Invalid nonce.', 'authica' ),
+                'code'    => 'authica_bad_nonce',
+            ),
+            403
+        );
     }
 
     // Ensure POST (sanitized)
@@ -416,7 +455,13 @@ function authica_handle_register() {
 
     // Nonce
     if ( ! check_ajax_referer( 'authica_register', 'nonce', false ) ) {
-        wp_send_json_error( array( 'message' => __( 'Invalid nonce.', 'authica' ) ), 403 );
+        wp_send_json_error(
+            array(
+                'message' => __( 'Invalid nonce.', 'authica' ),
+                'code'    => 'authica_bad_nonce',
+            ),
+            403
+        );
     }
 
     // === IP RESTRICTION (Pro) =====================================

@@ -269,13 +269,28 @@ p.authica-remember-me label,
 .authica-form-text a:hover,
 .authica-form-links a:hover{
 	color: var(--authica-form-text-color, #113266);
-	border-color: var(--authica-form-text-color, #113266);
 
 	font-size: var(--authica-form-text-size);
 	text-shadow: 0 0 var(--authica-form-text-shadow-size, 0px) var(--authica-form-text-shadow-color, transparent);
 
 	text-decoration: none;
 	font-weight: normal;
+}
+
+/* Keep Authica form text as text only.
+   Some WordPress/theme/global styles can add border widths to generic blocks,
+   and the Customizer live font update was previously exposing those borders. */
+.authica-form-text,
+.authica-form-links,
+.authica-form-text a,
+.authica-form-links a,
+.authica-passkey-link-row,
+.authica-passkey-login-link,
+p.authica-remember-me,
+p.authica-remember-me.centered,
+p.authica-remember-me label{
+	border: 0 !important;
+	box-shadow: none !important;
 }
 
 

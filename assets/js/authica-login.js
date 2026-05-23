@@ -381,19 +381,22 @@
 			}
             // If from verification link, show verification success/error
             else if (urlParams.has('authica_verify_result')) {
-                if (
-                    urlParams.get('authica_verify_result') === 'verified' &&
-                    AuthicaMessages.success_registration
-                ) {
-                    authicaShowMessage(AuthicaMessages.success_registration, 'success');
+                const verificationResult = urlParams.get('authica_verify_result');
+                const verificationMessage = urlParams.get('msg') || '';
+
+                if (verificationResult === 'verified') {
+                    authicaShowMessage(
+                        AuthicaMessages.success_registration || '',
+                        { error: false }
+                    );
                 } else if (
-                    urlParams.get('authica_verify_result') === 'invalid' &&
+                    verificationResult === 'invalid' &&
                     AuthicaMessages.error_verify_invalid
                 ) {
                     authicaShowMessage(AuthicaMessages.error_verify_invalid, 'error');
-                } else if (urlParams.get('msg')) {
+                } else if (verificationMessage) {
                     // Show fallback error/special messages (e.g. invalid/expired links)
-                    authicaShowMessage(urlParams.get('msg'), 'error');
+                    authicaShowMessage(verificationMessage, 'error');
                 }
             }
             // Password reset: optional custom message

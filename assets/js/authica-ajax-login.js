@@ -489,6 +489,54 @@ document.addEventListener('DOMContentLoaded', function () {
     return /.+@.+\..+/.test(s);
   }
 
+  function authicaRegisterAjaxUrl() {
+    return (window.AuthicaRegister && AuthicaRegister.ajaxUrl) || '/wp-admin/admin-ajax.php';
+  }
+
+  function authicaIsBadNonceResponse(res) {
+    var code = res && res.data && typeof res.data.code === 'string' ? res.data.code : '';
+    var msg  = res && res.data && typeof res.data.message === 'string' ? res.data.message : '';
+
+    return code === 'authica_bad_nonce' || msg === 'Invalid nonce.';
+  }
+
+  function authicaApplyFreshNonces(data) {
+    if (!data) return;
+
+    if (data.login) {
+      window.AuthicaLogin = Object.assign(window.AuthicaLogin || {}, data.login);
+    }
+    if (data.register) {
+      window.AuthicaRegister = Object.assign(window.AuthicaRegister || {}, data.register);
+    }
+    if (data.lost) {
+      window.AuthicaLost = Object.assign(window.AuthicaLost || {}, data.lost);
+    }
+    if (data.reset) {
+      window.AuthicaReset = Object.assign(window.AuthicaReset || {}, data.reset);
+    }
+  }
+
+  function authicaRefreshLoginNonces() {
+    var refreshData = new FormData();
+    refreshData.append('action', 'authica_refresh_login_nonces');
+
+    return fetch(authicaRegisterAjaxUrl(), {
+      method: 'POST',
+      body: refreshData,
+      credentials: 'same-origin'
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || !res.success || !res.data) {
+        throw new Error('Unable to refresh Authica nonces.');
+      }
+
+      authicaApplyFreshNonces(res.data);
+      return res.data;
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     authicaShowMessage(''); // Clear previous
@@ -529,59 +577,73 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.AuthicaRegister && AuthicaRegister.nonce) fd.append('nonce', AuthicaRegister.nonce);
     if (captchaEnabled()) fd.append('turnstile_token', window.authicaCaptchaToken || '');
 
-    fetch((window.AuthicaRegister && AuthicaRegister.ajaxUrl) || '/wp-admin/admin-ajax.php', {
-      method: 'POST',
-      body: fd,
-      credentials: 'same-origin'
-    })
-    .then(function (r) { return r.json(); })
-    .then(function (res) {
-      if (res && res.success) {
-        // Success → swap to login, show success
-        if (typeof showAuthicaCard === 'function') showAuthicaCard('login');
-        var okMsg =
-          (res.data && res.data.message) ||
-          (window.AuthicaMessages && AuthicaMessages.success_registration) ||
-          'Registration successful!';
-        authicaShowMessage(okMsg, { error: false });
-        form.reset();
+    function sendRegisterRequest(retryNonce) {
+      return fetch(authicaRegisterAjaxUrl(), {
+        method: 'POST',
+        body: fd,
+        credentials: 'same-origin'
+      })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (authicaIsBadNonceResponse(res) && !retryNonce) {
+          return authicaRefreshLoginNonces().then(function () {
+            if (window.AuthicaRegister && AuthicaRegister.nonce) {
+              fd.set('nonce', AuthicaRegister.nonce);
+            }
 
-        // Stage a fresh token for the next action; keep disabled until callback
-        if (typeof setCaptchaBarVisible === 'function') setCaptchaBarVisible(true, { reset: true, disable: true });
-        else if (!captchaEnabled()) setSubmitDisabled(form, false);
+            return sendRegisterRequest(true);
+          });
+        }
 
-        // If captcha is OFF, re-enable now
-        if (!captchaEnabled()) setSubmitDisabled(form, false);
-        return;
-      }
+        if (res && res.success) {
+          // Success → swap to login, show success
+          if (typeof showAuthicaCard === 'function') showAuthicaCard('login');
+          var okMsg =
+            (res.data && res.data.message) ||
+            (window.AuthicaMessages && AuthicaMessages.success_registration) ||
+            'Registration successful!';
+          authicaShowMessage(okMsg, { error: false });
+          form.reset();
 
-      // Error (shake + message)
-      form.classList.remove('authica-shake'); void form.offsetWidth; form.classList.add('authica-shake');
-      setTimeout(function () { form.classList.remove('authica-shake'); }, 500);
+          // Stage a fresh token for the next action; keep disabled until callback
+          if (typeof setCaptchaBarVisible === 'function') setCaptchaBarVisible(true, { reset: true, disable: true });
+          else if (!captchaEnabled()) setSubmitDisabled(form, false);
 
-      var msg = (res && res.data && typeof res.data.message === 'string')
-        ? res.data.message
-        : (window.AuthicaMessages && AuthicaMessages.error_username_exists) || 'Username already exists';
-      if (msg) authicaShowMessage(msg, { error: true });
+          // If captcha is OFF, re-enable now
+          if (!captchaEnabled()) setSubmitDisabled(form, false);
+          return;
+        }
 
-      if (captchaEnabled()) {
-        // Token was used → demand a fresh one and keep disabled
-        if (typeof setCaptchaBarVisible === 'function') setCaptchaBarVisible(true, { reset: true, disable: true });
-      } else {
-        setSubmitDisabled(form, false); // captcha OFF → retry immediately
-      }
-    })
-    .catch(function () {
-      authicaShowMessage(
-        (window.AuthicaMessages && AuthicaMessages.error_generic) || 'Something went wrong. Please try again.',
-        { error: true }
-      );
-      if (captchaEnabled()) {
-        if (typeof setCaptchaBarVisible === 'function') setCaptchaBarVisible(true, { reset: true, disable: true });
-      } else {
-        setSubmitDisabled(form, false);
-      }
-    });
+        // Error (shake + message)
+        form.classList.remove('authica-shake'); void form.offsetWidth; form.classList.add('authica-shake');
+        setTimeout(function () { form.classList.remove('authica-shake'); }, 500);
+
+        var msg = (res && res.data && typeof res.data.message === 'string')
+          ? res.data.message
+          : (window.AuthicaMessages && AuthicaMessages.error_username_exists) || 'Username already exists';
+        if (msg) authicaShowMessage(msg, { error: true });
+
+        if (captchaEnabled()) {
+          // Token was used → demand a fresh one and keep disabled
+          if (typeof setCaptchaBarVisible === 'function') setCaptchaBarVisible(true, { reset: true, disable: true });
+        } else {
+          setSubmitDisabled(form, false); // captcha OFF → retry immediately
+        }
+      })
+      .catch(function () {
+        authicaShowMessage(
+          (window.AuthicaMessages && AuthicaMessages.error_generic) || 'Something went wrong. Please try again.',
+          { error: true }
+        );
+        if (captchaEnabled()) {
+          if (typeof setCaptchaBarVisible === 'function') setCaptchaBarVisible(true, { reset: true, disable: true });
+        } else {
+          setSubmitDisabled(form, false);
+        }
+      });
+    }
+
+    sendRegisterRequest(false);
   });
 });
 

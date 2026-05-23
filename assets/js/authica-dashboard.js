@@ -336,6 +336,7 @@
 		function initCustomizerExitFade(shell) {
 			var links = Array.prototype.slice.call(document.querySelectorAll('a[href*="page=authica-customizer"], a[href*="customize.php"][href*="authica=1"]'));
 			var isOpeningCustomizer = false;
+			var exitDelayMs = 145;
 
 			links.forEach(function (link) {
 				link.addEventListener('click', function (event) {
@@ -363,7 +364,7 @@
 
 					window.setTimeout(function () {
 						window.location.assign(href);
-					}, 35);
+					}, exitDelayMs);
 				});
 			});
 		}

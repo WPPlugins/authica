@@ -3,9 +3,9 @@ Contributors: emilsim, freemius
 Donate link: https://authica.net/
 Tags: login-security, 2fa, firewall, brute-force, turnstile
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,8 @@ Learn more: [https://authica.net](https://authica.net)
 - Logout redirects
 - Role-based redirect support
 - Magic link controls
+- Passkey
+- Social Login
 - AJAX-powered login form
 
 = Agency and Professional Features =
@@ -249,6 +251,13 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.3.1 =
+Released: 2026-05-23
+* Improved Appearance Customizer transition by preventing empty sidebar flashes and synchronizing Authica, WordPress admin sidebar, and top bar fade animations.
+* Fixed unwanted white outline boxes appearing around login form text elements in the Customizer live preview when changing Form Text font settings.
+* Fixed IP Restriction table alignment so country codes and IP/CIDR values stay vertically aligned in Allow, Deny, and Stealth 404 lists under newer WordPress admin styles.
+* General improvements and bug fixes.
 
 = 3.3.0 =
 Released: 2026-05-21

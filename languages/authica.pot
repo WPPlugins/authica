@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 3.3.0\n"
+"Project-Id-Version: Authica 3.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-19T19:24:26+00:00\n"
+"POT-Creation-Date: 2026-05-23T06:22:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: authica-login.php
 #: authica-login.php:582
-#: authica-login.php:2960
+#: authica-login.php:3049
 #: includes/authica-customize-login.php:203
 #: includes/authica-dashboard.php:2345
 msgid "Authica"
@@ -55,7 +55,7 @@ msgid "Please choose a stronger password."
 msgstr ""
 
 #: authica-login.php:344
-#: includes/authica-ajax-handlers.php:813
+#: includes/authica-ajax-handlers.php:858
 msgid "New password must be different from your current password."
 msgstr ""
 
@@ -89,14 +89,14 @@ msgid "Logout"
 msgstr ""
 
 #: authica-login.php:934
-#: includes/authica-ajax-handlers.php:465
+#: includes/authica-ajax-handlers.php:510
 #: includes/authica-customize-login.php:3246
 #: includes/authica-login-form-vars.php:529
 msgid "Registration successful!"
 msgstr ""
 
 #: authica-login.php:935
-#: includes/authica-ajax-handlers.php:640
+#: includes/authica-ajax-handlers.php:685
 #: includes/authica-login-form-vars.php:530
 msgid "Password reset link sent!"
 msgstr ""
@@ -108,48 +108,48 @@ msgid "Please enter your new password"
 msgstr ""
 
 #: authica-login.php:937
-#: includes/authica-ajax-handlers.php:781
+#: includes/authica-ajax-handlers.php:826
 #: includes/authica-customize-login.php:3284
 #: includes/authica-login-form-vars.php:532
 msgid "Your password has been reset successfully!"
 msgstr ""
 
 #: authica-login.php:939
-#: includes/authica-ajax-handlers.php:224
+#: includes/authica-ajax-handlers.php:257
 #: includes/authica-login-form-vars.php:536
 msgid "Incorrect username"
 msgstr ""
 
 #: authica-login.php:940
-#: includes/authica-ajax-handlers.php:223
+#: includes/authica-ajax-handlers.php:256
 #: includes/authica-login-form-vars.php:537
 msgid "Incorrect password"
 msgstr ""
 
 #: authica-login.php:941
-#: includes/authica-ajax-handlers.php:221
-#: includes/authica-ajax-handlers.php:459
+#: includes/authica-ajax-handlers.php:254
+#: includes/authica-ajax-handlers.php:504
 #: includes/authica-login-form-vars.php:538
 msgid "Empty Username"
 msgstr ""
 
 #: authica-login.php:942
-#: includes/authica-ajax-handlers.php:222
-#: includes/authica-ajax-handlers.php:462
+#: includes/authica-ajax-handlers.php:255
+#: includes/authica-ajax-handlers.php:507
 #: includes/authica-login-form-vars.php:539
 msgid "Empty Password"
 msgstr ""
 
 #: authica-login.php:943
-#: includes/authica-ajax-handlers.php:461
-#: includes/authica-ajax-handlers.php:638
+#: includes/authica-ajax-handlers.php:506
+#: includes/authica-ajax-handlers.php:683
 #: includes/authica-login-form-vars.php:540
 msgid "Invalid Email"
 msgstr ""
 
 #: authica-login.php:944
-#: includes/authica-ajax-handlers.php:460
-#: includes/authica-ajax-handlers.php:637
+#: includes/authica-ajax-handlers.php:505
+#: includes/authica-ajax-handlers.php:682
 #: includes/authica-login-form-vars.php:541
 msgid "Empty Email"
 msgstr ""
@@ -181,15 +181,15 @@ msgid "Passwords Don't Match"
 msgstr ""
 
 #: authica-login.php:950
-#: includes/authica-ajax-handlers.php:225
-#: includes/authica-ajax-handlers.php:466
+#: includes/authica-ajax-handlers.php:258
+#: includes/authica-ajax-handlers.php:511
 #: includes/authica-customize-login.php:3472
 #: includes/authica-login-form-vars.php:547
 msgid "Please verify your email"
 msgstr ""
 
 #: authica-login.php:951
-#: includes/authica-ajax-handlers.php:639
+#: includes/authica-ajax-handlers.php:684
 #: includes/authica-login-form-vars.php:548
 msgid "No user found with this email."
 msgstr ""
@@ -201,8 +201,8 @@ msgstr ""
 msgid "Verification link is invalid or already used."
 msgstr ""
 
-#: authica-login.php:1824
-#: authica-login.php:3032
+#: authica-login.php:1913
+#: authica-login.php:3121
 #: includes/authica-admin-settings.php:131
 #: includes/authica-security-checkup.php:471
 #: includes/demo/authica-logging.php:309
@@ -216,89 +216,89 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: authica-login.php:1829
+#: authica-login.php:1918
 msgid "Preview page not found."
 msgstr ""
 
-#: authica-login.php:1913
-#: authica-login.php:1963
+#: authica-login.php:2002
+#: authica-login.php:2052
 msgid "Home Page"
 msgstr ""
 
-#: authica-login.php:1921
-#: authica-login.php:2006
+#: authica-login.php:2010
+#: authica-login.php:2095
 #: includes/demo/authica-hide-login.php:341
 #: includes/pro/authica-hide-login.php:1021
 msgid "Register"
 msgstr ""
 
-#: authica-login.php:1925
-#: authica-login.php:2000
+#: authica-login.php:2014
+#: authica-login.php:2089
 msgid "Lost your password?"
 msgstr ""
 
-#: authica-login.php:1935
-#: authica-login.php:1976
+#: authica-login.php:2024
+#: authica-login.php:2065
 msgid "Disabled in Customizer preview"
 msgstr ""
 
 #. translators: %s: Site name used in the "Go to %s" text when shown as disabled.
 #. translators: %s: Site name used in the "Go to %s" link text.
-#: authica-login.php:1939
-#: authica-login.php:1949
-#: authica-login.php:1979
-#: authica-login.php:1988
+#: authica-login.php:2028
+#: authica-login.php:2038
+#: authica-login.php:2068
+#: authica-login.php:2077
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: authica-login.php:2682
+#: authica-login.php:2771
 msgid "Thank you for purchasing Authica™ Pro!"
 msgstr ""
 
-#: authica-login.php:2683
+#: authica-login.php:2772
 msgid "You now have access to Email Verification and Bot Protection, with more on the way."
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2745
+#: authica-login.php:2834
 #, php-format
 msgid "Your email address was changed on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2762
+#: authica-login.php:2851
 #, php-format
 msgid "Welcome to %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2779
+#: authica-login.php:2868
 #, php-format
 msgid "New user registered on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2796
+#: authica-login.php:2885
 #, php-format
 msgid "A user’s password was changed on %1$s"
 msgstr ""
 
-#: authica-login.php:2963
+#: authica-login.php:3052
 msgid "Login Security Settings"
 msgstr ""
 
-#: authica-login.php:2964
+#: authica-login.php:3053
 msgid "Authica Settings"
 msgstr ""
 
-#: authica-login.php:3049
-#: authica-login.php:3050
+#: authica-login.php:3138
+#: authica-login.php:3139
 msgid "Start Pro Trial"
 msgstr ""
 
-#: authica-login.php:3115
-#: authica-login.php:3116
+#: authica-login.php:3204
+#: authica-login.php:3205
 #: includes/authica-dashboard.php:3095
 #: includes/pro/authica-widget.php:624
 msgid "Appearance"
@@ -666,88 +666,88 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:16
-#: includes/authica-ajax-handlers.php:401
-#: includes/authica-ajax-handlers.php:414
-#: includes/authica-ajax-handlers.php:579
-#: includes/authica-ajax-handlers.php:592
-#: includes/authica-ajax-handlers.php:716
-#: includes/authica-ajax-handlers.php:729
+#: includes/authica-ajax-handlers.php:49
+#: includes/authica-ajax-handlers.php:434
+#: includes/authica-ajax-handlers.php:453
+#: includes/authica-ajax-handlers.php:624
+#: includes/authica-ajax-handlers.php:637
+#: includes/authica-ajax-handlers.php:761
+#: includes/authica-ajax-handlers.php:774
 msgid "Invalid request method."
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:24
-#: includes/authica-ajax-handlers.php:406
-#: includes/authica-ajax-handlers.php:419
-#: includes/authica-ajax-handlers.php:584
-#: includes/authica-ajax-handlers.php:597
-#: includes/authica-ajax-handlers.php:721
-#: includes/authica-ajax-handlers.php:734
+#: includes/authica-ajax-handlers.php:57
+#: includes/authica-ajax-handlers.php:441
+#: includes/authica-ajax-handlers.php:460
+#: includes/authica-ajax-handlers.php:629
+#: includes/authica-ajax-handlers.php:642
+#: includes/authica-ajax-handlers.php:766
+#: includes/authica-ajax-handlers.php:779
 msgid "Invalid nonce."
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:55
-#: includes/authica-ajax-handlers.php:141
+#: includes/authica-ajax-handlers.php:88
+#: includes/authica-ajax-handlers.php:174
 #: includes/pro/authica-brute.php:1806
 #: includes/pro/authica-ip-restriction.php:2738
 msgid "Not found."
 msgstr ""
 
 #. translators: 1: username, 2: IP, 3: duration hours
-#: includes/authica-ajax-handlers.php:127
+#: includes/authica-ajax-handlers.php:160
 #, php-format
 msgid "Protected username \"%1$s\" was used while the IP was restricted. IP %2$s entered Stealth 404 mode."
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:202
-#: includes/authica-ajax-handlers.php:448
-#: includes/authica-ajax-handlers.php:626
-#: includes/authica-ajax-handlers.php:850
+#: includes/authica-ajax-handlers.php:235
+#: includes/authica-ajax-handlers.php:493
+#: includes/authica-ajax-handlers.php:671
+#: includes/authica-ajax-handlers.php:895
 #: includes/pro/authica-login-methods.php:3897
 #: includes/pro/authica-login-methods.php:4174
 msgid "Please complete the captcha challenge."
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:212
-#: includes/authica-ajax-handlers.php:451
-#: includes/authica-ajax-handlers.php:629
-#: includes/authica-ajax-handlers.php:853
+#: includes/authica-ajax-handlers.php:245
+#: includes/authica-ajax-handlers.php:496
+#: includes/authica-ajax-handlers.php:674
+#: includes/authica-ajax-handlers.php:898
 #: includes/pro/authica-login-methods.php:4178
 msgid "Captcha verification failed."
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:463
+#: includes/authica-ajax-handlers.php:508
 msgid "Username Already Exists"
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:464
+#: includes/authica-ajax-handlers.php:509
 msgid "Email Already Exists"
 msgstr ""
 
 #. translators: 1: Site name.
-#: includes/authica-ajax-handlers.php:679
+#: includes/authica-ajax-handlers.php:724
 #, php-format
 msgid "Reset your password for %1$s"
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:777
+#: includes/authica-ajax-handlers.php:822
 msgid "Username required"
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:778
+#: includes/authica-ajax-handlers.php:823
 msgid "Password required"
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:779
+#: includes/authica-ajax-handlers.php:824
 msgid "Passwords do not match"
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:780
+#: includes/authica-ajax-handlers.php:825
 msgid "Invalid or expired reset link"
 msgstr ""
 
 #. translators: 1: Site name.
-#: includes/authica-ajax-handlers.php:867
+#: includes/authica-ajax-handlers.php:912
 #, php-format
 msgid "Your password was changed on %1$s"
 msgstr ""
@@ -6459,10 +6459,6 @@ msgstr ""
 
 #: includes/pro/authica-email-verification.php:681
 msgid "Verification link has expired. Please request a new one."
-msgstr ""
-
-#: includes/pro/authica-email-verification.php:687
-msgid "Your email has been verified! You may now log in."
 msgstr ""
 
 #: includes/pro/authica-emergency-lockout.php:126
