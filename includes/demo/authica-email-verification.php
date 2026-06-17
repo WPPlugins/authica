@@ -52,6 +52,25 @@ if ( ! function_exists( 'authica_email_verification_render_numberbox' ) ) {
 	}
 }
 
+
+if ( ! function_exists( 'authica_email_verification_render_table_checkbox' ) ) {
+	/**
+	 * Render a disabled UI Core checkbox for the demo unverified users table.
+	 *
+	 * @param array<string, mixed> $args Checkbox args.
+	 */
+	function authica_email_verification_render_table_checkbox( array $args ): void {
+		$label         = isset( $args['label'] ) ? (string) $args['label'] : '';
+		$input_classes = isset( $args['input_classes'] ) && is_array( $args['input_classes'] ) ? $args['input_classes'] : array();
+		?>
+		<label class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-checkbox-30-unchecked-disabled', array( 'authica-email-verification-table-check', 'authica-is-disabled' ) ) ); ?>" data-authica-ui-token="authica-ui-checkbox-30-unchecked-disabled">
+			<input type="checkbox" class="<?php echo esc_attr( implode( ' ', array_filter( array_map( 'trim', $input_classes ) ) ) ); ?>" disabled="disabled" aria-disabled="true" aria-label="<?php echo esc_attr( $label ); ?>" />
+			<span class="authica-ui-check-control__switch" aria-hidden="true"><span class="authica-ui-check-control__thumb"></span></span>
+			<span class="authica-ui-check-control__text screen-reader-text"><?php echo esc_html( $label ); ?></span>
+		</label>
+		<?php
+	}
+}
 // Register Email Verification under Authica (keeps it accessible by direct URL).
 add_action( 'admin_menu', function () {
 	add_submenu_page(
@@ -276,10 +295,29 @@ function authica_email_verification_placeholder_render() {
 					<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Unverified Users', 'authica' ); ?></h2>
 				</div>
 				<div class="authica-ui-card__body">
+					<div class="authica-email-verification-toolbar authica-email-verification-toolbar--top authica-ui-elements-button-scope authica-is-disabled" data-table="authica-unverified-users-table-demo" aria-disabled="true">
+						<div class="authica-email-verification-toolbar__left">
+							<button type="button" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-button-secondary-30-disabled', array( 'authica-ipr-btn', 'authica-ipr-delrows', 'authica-email-verification-delete-selected' ) ) ); ?>" aria-label="<?php esc_attr_e( 'Delete selected', 'authica' ); ?>" disabled aria-disabled="true">
+								<span class="authica-ui-btn__icon" aria-hidden="true"><span class="dashicons dashicons-trash"></span></span>
+								<span class="authica-ui-btn__label"><?php esc_html_e( 'Delete', 'authica' ); ?></span>
+							</button>
+						</div>
+					</div>
+
 					<div class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-table-default-disabled', array( 'authica-email-verification-table-shell' ) ) ); ?> authica-is-disabled">
 						<table id="authica-unverified-users-table-demo" class="authica-ui-table" aria-label="<?php esc_attr_e( 'Unverified Users', 'authica' ); ?>">
 							<thead>
 								<tr>
+									<th class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-table-heading', array( 'authica-email-verification-table__check-col' ) ) ); ?>">
+										<?php
+										authica_email_verification_render_table_checkbox(
+											array(
+												'label'         => __( 'Select all', 'authica' ),
+												'input_classes' => array( 'authica-email-verification-headcheck' ),
+											)
+										);
+										?>
+									</th>
 									<th class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Username', 'authica' ); ?></th>
 									<th class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Email', 'authica' ); ?></th>
 									<th class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-table-heading' ) ); ?>"><?php esc_html_e( 'Registered', 'authica' ); ?></th>
@@ -292,7 +330,21 @@ function authica_email_verification_placeholder_render() {
 									$registered = date_i18n( 'Y-m-d H:i', strtotime( (string) $user['user_registered'] ) );
 									$menu_id    = 'authica-email-verification-demo-menu-' . (int) $user['ID'];
 									?>
-									<tr>
+									<tr data-user-id="<?php echo esc_attr( (int) $user['ID'] ); ?>">
+										<td class="authica-email-verification-table__check-cell">
+											<?php
+											authica_email_verification_render_table_checkbox(
+												array(
+													'label'         => sprintf(
+														/* translators: %s: user login. */
+														__( 'Select %s', 'authica' ),
+														(string) $user['user_login']
+													),
+													'input_classes' => array( 'authica-email-verification-check' ),
+												)
+											);
+											?>
+										</td>
 										<td><?php echo esc_html( (string) $user['user_login'] ); ?></td>
 										<td><?php echo esc_html( (string) $user['user_email'] ); ?></td>
 										<td><span class="authica-email-verification-registered-value"><?php echo esc_html( $registered ); ?></span></td>

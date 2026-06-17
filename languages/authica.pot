@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Authica 3.3.1\n"
+"Project-Id-Version: Authica 3.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/authica\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-23T06:22:41+00:00\n"
+"POT-Creation-Date: 2026-06-16T03:50:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: authica\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: authica-login.php
 #: authica-login.php:582
-#: authica-login.php:3049
+#: authica-login.php:3046
 #: includes/authica-customize-login.php:203
 #: includes/authica-dashboard.php:2345
 msgid "Authica"
@@ -89,14 +89,14 @@ msgid "Logout"
 msgstr ""
 
 #: authica-login.php:934
-#: includes/authica-ajax-handlers.php:510
+#: includes/authica-ajax-handlers.php:493
 #: includes/authica-customize-login.php:3246
 #: includes/authica-login-form-vars.php:529
 msgid "Registration successful!"
 msgstr ""
 
 #: authica-login.php:935
-#: includes/authica-ajax-handlers.php:685
+#: includes/authica-ajax-handlers.php:663
 #: includes/authica-login-form-vars.php:530
 msgid "Password reset link sent!"
 msgstr ""
@@ -128,28 +128,28 @@ msgstr ""
 
 #: authica-login.php:941
 #: includes/authica-ajax-handlers.php:254
-#: includes/authica-ajax-handlers.php:504
+#: includes/authica-ajax-handlers.php:487
 #: includes/authica-login-form-vars.php:538
 msgid "Empty Username"
 msgstr ""
 
 #: authica-login.php:942
 #: includes/authica-ajax-handlers.php:255
-#: includes/authica-ajax-handlers.php:507
+#: includes/authica-ajax-handlers.php:490
 #: includes/authica-login-form-vars.php:539
 msgid "Empty Password"
 msgstr ""
 
 #: authica-login.php:943
-#: includes/authica-ajax-handlers.php:506
-#: includes/authica-ajax-handlers.php:683
+#: includes/authica-ajax-handlers.php:489
+#: includes/authica-ajax-handlers.php:661
 #: includes/authica-login-form-vars.php:540
 msgid "Invalid Email"
 msgstr ""
 
 #: authica-login.php:944
-#: includes/authica-ajax-handlers.php:505
-#: includes/authica-ajax-handlers.php:682
+#: includes/authica-ajax-handlers.php:488
+#: includes/authica-ajax-handlers.php:660
 #: includes/authica-login-form-vars.php:541
 msgid "Empty Email"
 msgstr ""
@@ -182,14 +182,14 @@ msgstr ""
 
 #: authica-login.php:950
 #: includes/authica-ajax-handlers.php:258
-#: includes/authica-ajax-handlers.php:511
+#: includes/authica-ajax-handlers.php:494
 #: includes/authica-customize-login.php:3472
 #: includes/authica-login-form-vars.php:547
 msgid "Please verify your email"
 msgstr ""
 
 #: authica-login.php:951
-#: includes/authica-ajax-handlers.php:684
+#: includes/authica-ajax-handlers.php:662
 #: includes/authica-login-form-vars.php:548
 msgid "No user found with this email."
 msgstr ""
@@ -197,12 +197,12 @@ msgstr ""
 #: authica-login.php:952
 #: includes/authica-customize-login.php:3496
 #: includes/authica-login-form-vars.php:549
-#: includes/pro/authica-email-verification.php:837
+#: includes/pro/authica-email-verification.php:932
 msgid "Verification link is invalid or already used."
 msgstr ""
 
-#: authica-login.php:1913
-#: authica-login.php:3121
+#: authica-login.php:1910
+#: authica-login.php:3118
 #: includes/authica-admin-settings.php:131
 #: includes/authica-security-checkup.php:471
 #: includes/demo/authica-logging.php:309
@@ -216,89 +216,89 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: authica-login.php:1918
+#: authica-login.php:1915
 msgid "Preview page not found."
 msgstr ""
 
-#: authica-login.php:2002
-#: authica-login.php:2052
+#: authica-login.php:1999
+#: authica-login.php:2049
 msgid "Home Page"
 msgstr ""
 
-#: authica-login.php:2010
-#: authica-login.php:2095
+#: authica-login.php:2007
+#: authica-login.php:2092
 #: includes/demo/authica-hide-login.php:341
 #: includes/pro/authica-hide-login.php:1021
 msgid "Register"
 msgstr ""
 
-#: authica-login.php:2014
-#: authica-login.php:2089
+#: authica-login.php:2011
+#: authica-login.php:2086
 msgid "Lost your password?"
 msgstr ""
 
-#: authica-login.php:2024
-#: authica-login.php:2065
+#: authica-login.php:2021
+#: authica-login.php:2062
 msgid "Disabled in Customizer preview"
 msgstr ""
 
 #. translators: %s: Site name used in the "Go to %s" text when shown as disabled.
 #. translators: %s: Site name used in the "Go to %s" link text.
-#: authica-login.php:2028
-#: authica-login.php:2038
-#: authica-login.php:2068
-#: authica-login.php:2077
+#: authica-login.php:2025
+#: authica-login.php:2035
+#: authica-login.php:2065
+#: authica-login.php:2074
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
-#: authica-login.php:2771
+#: authica-login.php:2768
 msgid "Thank you for purchasing Authica™ Pro!"
 msgstr ""
 
-#: authica-login.php:2772
+#: authica-login.php:2769
 msgid "You now have access to Email Verification and Bot Protection, with more on the way."
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2834
+#: authica-login.php:2831
 #, php-format
 msgid "Your email address was changed on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2851
+#: authica-login.php:2848
 #, php-format
 msgid "Welcome to %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2868
+#: authica-login.php:2865
 #, php-format
 msgid "New user registered on %1$s"
 msgstr ""
 
 #. translators: 1: Site name.
-#: authica-login.php:2885
+#: authica-login.php:2882
 #, php-format
 msgid "A user’s password was changed on %1$s"
 msgstr ""
 
-#: authica-login.php:3052
+#: authica-login.php:3049
 msgid "Login Security Settings"
 msgstr ""
 
-#: authica-login.php:3053
+#: authica-login.php:3050
 msgid "Authica Settings"
 msgstr ""
 
-#: authica-login.php:3138
-#: authica-login.php:3139
+#: authica-login.php:3135
+#: authica-login.php:3136
 msgid "Start Pro Trial"
 msgstr ""
 
-#: authica-login.php:3204
-#: authica-login.php:3205
+#: authica-login.php:3201
+#: authica-login.php:3202
 #: includes/authica-dashboard.php:3095
 #: includes/pro/authica-widget.php:624
 msgid "Appearance"
@@ -415,9 +415,9 @@ msgstr ""
 #: includes/demo/authica-brute.php:233
 #: includes/demo/authica-brute.php:234
 #: includes/demo/authica-brute.php:239
-#: includes/demo/authica-email-verification.php:155
-#: includes/demo/authica-email-verification.php:156
-#: includes/demo/authica-email-verification.php:161
+#: includes/demo/authica-email-verification.php:174
+#: includes/demo/authica-email-verification.php:175
+#: includes/demo/authica-email-verification.php:180
 #: includes/demo/authica-emergency-lockout.php:305
 #: includes/demo/authica-emergency-lockout.php:306
 #: includes/demo/authica-emergency-lockout.php:311
@@ -444,9 +444,9 @@ msgstr ""
 #: includes/pro/authica-brute.php:594
 #: includes/pro/authica-brute.php:595
 #: includes/pro/authica-brute.php:600
-#: includes/pro/authica-email-verification.php:195
-#: includes/pro/authica-email-verification.php:196
-#: includes/pro/authica-email-verification.php:201
+#: includes/pro/authica-email-verification.php:250
+#: includes/pro/authica-email-verification.php:251
+#: includes/pro/authica-email-verification.php:256
 #: includes/pro/authica-emergency-lockout.php:750
 #: includes/pro/authica-emergency-lockout.php:751
 #: includes/pro/authica-emergency-lockout.php:756
@@ -476,8 +476,8 @@ msgstr ""
 #: includes/demo/authica-2fa.php:167
 #: includes/demo/authica-bot-protection.php:343
 #: includes/demo/authica-brute.php:243
-#: includes/demo/authica-email-verification.php:167
-#: includes/demo/authica-email-verification.php:168
+#: includes/demo/authica-email-verification.php:186
+#: includes/demo/authica-email-verification.php:187
 #: includes/demo/authica-emergency-lockout.php:314
 #: includes/demo/authica-hide-login.php:214
 #: includes/demo/authica-hide-login.php:215
@@ -492,8 +492,8 @@ msgstr ""
 #: includes/pro/authica-bot-protection.php:621
 #: includes/pro/authica-brute.php:607
 #: includes/pro/authica-brute.php:608
-#: includes/pro/authica-email-verification.php:207
-#: includes/pro/authica-email-verification.php:208
+#: includes/pro/authica-email-verification.php:262
+#: includes/pro/authica-email-verification.php:263
 #: includes/pro/authica-emergency-lockout.php:759
 #: includes/pro/authica-hide-login.php:888
 #: includes/pro/authica-hide-login.php:889
@@ -585,8 +585,8 @@ msgstr ""
 #: includes/pro/authica-brute.php:909
 #: includes/pro/authica-brute.php:1046
 #: includes/pro/authica-brute.php:1047
-#: includes/pro/authica-email-verification.php:327
-#: includes/pro/authica-email-verification.php:331
+#: includes/pro/authica-email-verification.php:382
+#: includes/pro/authica-email-verification.php:386
 #: includes/pro/authica-emergency-lockout.php:897
 #: includes/pro/authica-emergency-lockout.php:967
 #: includes/pro/authica-hide-login.php:1036
@@ -618,7 +618,7 @@ msgstr ""
 #: includes/pro/authica-brute.php:789
 #: includes/pro/authica-brute.php:908
 #: includes/pro/authica-brute.php:1046
-#: includes/pro/authica-email-verification.php:328
+#: includes/pro/authica-email-verification.php:383
 #: includes/pro/authica-emergency-lockout.php:897
 #: includes/pro/authica-emergency-lockout.php:967
 #: includes/pro/authica-hide-login.php:1037
@@ -647,7 +647,7 @@ msgstr ""
 #: includes/pro/authica-brute.php:789
 #: includes/pro/authica-brute.php:908
 #: includes/pro/authica-brute.php:1046
-#: includes/pro/authica-email-verification.php:329
+#: includes/pro/authica-email-verification.php:384
 #: includes/pro/authica-emergency-lockout.php:897
 #: includes/pro/authica-emergency-lockout.php:967
 #: includes/pro/authica-hide-login.php:1038
@@ -668,21 +668,14 @@ msgstr ""
 
 #: includes/authica-ajax-handlers.php:49
 #: includes/authica-ajax-handlers.php:434
-#: includes/authica-ajax-handlers.php:453
-#: includes/authica-ajax-handlers.php:624
-#: includes/authica-ajax-handlers.php:637
-#: includes/authica-ajax-handlers.php:761
-#: includes/authica-ajax-handlers.php:774
+#: includes/authica-ajax-handlers.php:607
 msgid "Invalid request method."
 msgstr ""
 
 #: includes/authica-ajax-handlers.php:57
 #: includes/authica-ajax-handlers.php:441
-#: includes/authica-ajax-handlers.php:460
-#: includes/authica-ajax-handlers.php:629
-#: includes/authica-ajax-handlers.php:642
-#: includes/authica-ajax-handlers.php:766
-#: includes/authica-ajax-handlers.php:779
+#: includes/authica-ajax-handlers.php:614
+#: includes/authica-ajax-handlers.php:775
 msgid "Invalid nonce."
 msgstr ""
 
@@ -700,8 +693,8 @@ msgid "Protected username \"%1$s\" was used while the IP was restricted. IP %2$s
 msgstr ""
 
 #: includes/authica-ajax-handlers.php:235
-#: includes/authica-ajax-handlers.php:493
-#: includes/authica-ajax-handlers.php:671
+#: includes/authica-ajax-handlers.php:476
+#: includes/authica-ajax-handlers.php:649
 #: includes/authica-ajax-handlers.php:895
 #: includes/pro/authica-login-methods.php:3897
 #: includes/pro/authica-login-methods.php:4174
@@ -709,25 +702,29 @@ msgid "Please complete the captcha challenge."
 msgstr ""
 
 #: includes/authica-ajax-handlers.php:245
-#: includes/authica-ajax-handlers.php:496
-#: includes/authica-ajax-handlers.php:674
+#: includes/authica-ajax-handlers.php:479
+#: includes/authica-ajax-handlers.php:652
 #: includes/authica-ajax-handlers.php:898
 #: includes/pro/authica-login-methods.php:4178
 msgid "Captcha verification failed."
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:508
+#: includes/authica-ajax-handlers.php:491
 msgid "Username Already Exists"
 msgstr ""
 
-#: includes/authica-ajax-handlers.php:509
+#: includes/authica-ajax-handlers.php:492
 msgid "Email Already Exists"
 msgstr ""
 
 #. translators: 1: Site name.
-#: includes/authica-ajax-handlers.php:724
+#: includes/authica-ajax-handlers.php:696
 #, php-format
 msgid "Reset your password for %1$s"
+msgstr ""
+
+#: includes/authica-ajax-handlers.php:754
+msgid "Password reset email was not generated. Another plugin or theme may have disabled password reset emails."
 msgstr ""
 
 #: includes/authica-ajax-handlers.php:822
@@ -2157,12 +2154,12 @@ msgstr ""
 
 #: includes/authica-dashboard.php:2463
 #: includes/authica-security-checkup.php:266
-#: includes/demo/authica-email-verification.php:59
-#: includes/demo/authica-email-verification.php:60
-#: includes/demo/authica-email-verification.php:147
-#: includes/pro/authica-email-verification.php:56
-#: includes/pro/authica-email-verification.php:57
-#: includes/pro/authica-email-verification.php:188
+#: includes/demo/authica-email-verification.php:78
+#: includes/demo/authica-email-verification.php:79
+#: includes/demo/authica-email-verification.php:166
+#: includes/pro/authica-email-verification.php:83
+#: includes/pro/authica-email-verification.php:84
+#: includes/pro/authica-email-verification.php:243
 msgid "Email Verification"
 msgstr ""
 
@@ -3036,14 +3033,14 @@ msgid "Details"
 msgstr ""
 
 #: includes/authica-dashboard.php:3773
-#: includes/demo/authica-email-verification.php:286
-#: includes/demo/authica-email-verification.php:304
-#: includes/demo/authica-email-verification.php:305
+#: includes/demo/authica-email-verification.php:324
+#: includes/demo/authica-email-verification.php:356
+#: includes/demo/authica-email-verification.php:357
 #: includes/demo/authica-logging.php:704
 #: includes/demo/authica-login-methods.php:503
-#: includes/pro/authica-email-verification.php:350
-#: includes/pro/authica-email-verification.php:369
-#: includes/pro/authica-email-verification.php:370
+#: includes/pro/authica-email-verification.php:429
+#: includes/pro/authica-email-verification.php:464
+#: includes/pro/authica-email-verification.php:465
 #: includes/pro/authica-logging.php:3044
 #: includes/pro/authica-login-methods.php:1899
 #: includes/pro/authica-login-methods.php:1952
@@ -3745,12 +3742,12 @@ msgstr ""
 
 #: includes/demo/authica-bot-protection.php:661
 #: includes/demo/authica-brute.php:294
-#: includes/demo/authica-email-verification.php:266
+#: includes/demo/authica-email-verification.php:285
 #: includes/demo/authica-emergency-lockout.php:380
 #: includes/demo/authica-emergency-lockout.php:418
 #: includes/pro/authica-bot-protection.php:1047
 #: includes/pro/authica-brute.php:681
-#: includes/pro/authica-email-verification.php:316
+#: includes/pro/authica-email-verification.php:371
 #: includes/pro/authica-emergency-lockout.php:839
 #: includes/pro/authica-emergency-lockout.php:877
 msgid "minutes"
@@ -3767,7 +3764,7 @@ msgid "Brute Force"
 msgstr ""
 
 #: includes/demo/authica-brute.php:137
-#: includes/demo/authica-email-verification.php:60
+#: includes/demo/authica-email-verification.php:79
 #: includes/demo/authica-hide-login.php:114
 #: includes/demo/authica-login-methods.php:190
 #: includes/demo/authica-redirect.php:60
@@ -3807,13 +3804,13 @@ msgstr ""
 #: includes/demo/authica-brute.php:254
 #: includes/demo/authica-brute.php:509
 #: includes/demo/authica-brute.php:516
-#: includes/demo/authica-email-verification.php:283
+#: includes/demo/authica-email-verification.php:321
 #: includes/demo/authica-logging.php:683
 #: includes/demo/authica-logging.php:825
 #: includes/pro/authica-brute.php:631
 #: includes/pro/authica-brute.php:981
 #: includes/pro/authica-brute.php:989
-#: includes/pro/authica-email-verification.php:347
+#: includes/pro/authica-email-verification.php:426
 #: includes/pro/authica-logging.php:1430
 #: includes/pro/authica-logging.php:2879
 #: includes/pro/authica-logging.php:2970
@@ -3865,10 +3862,10 @@ msgstr ""
 
 #: includes/demo/authica-brute.php:307
 #: includes/demo/authica-brute.php:373
-#: includes/demo/authica-email-verification.php:232
+#: includes/demo/authica-email-verification.php:251
 #: includes/pro/authica-brute.php:694
 #: includes/pro/authica-brute.php:782
-#: includes/pro/authica-email-verification.php:279
+#: includes/pro/authica-email-verification.php:334
 msgid "hours"
 msgstr ""
 
@@ -4086,12 +4083,14 @@ msgid "Add"
 msgstr ""
 
 #: includes/demo/authica-brute.php:501
+#: includes/demo/authica-email-verification.php:302
 #: includes/demo/authica-emergency-lockout.php:457
 #: includes/demo/authica-ip-restriction.php:773
 #: includes/demo/authica-ip-restriction.php:791
 #: includes/demo/authica-ip-restriction.php:803
 #: includes/demo/authica-login-methods.php:502
 #: includes/pro/authica-brute.php:972
+#: includes/pro/authica-email-verification.php:407
 #: includes/pro/authica-emergency-lockout.php:923
 #: includes/pro/authica-ip-restriction.php:1607
 #: includes/pro/authica-ip-restriction.php:1659
@@ -4102,12 +4101,14 @@ msgid "Delete"
 msgstr ""
 
 #: includes/demo/authica-brute.php:508
+#: includes/demo/authica-email-verification.php:315
 #: includes/demo/authica-emergency-lockout.php:464
 #: includes/demo/authica-ip-restriction.php:777
 #: includes/demo/authica-ip-restriction.php:792
 #: includes/demo/authica-ip-restriction.php:804
 #: includes/demo/authica-login-methods.php:503
 #: includes/pro/authica-brute.php:980
+#: includes/pro/authica-email-verification.php:420
 #: includes/pro/authica-emergency-lockout.php:932
 #: includes/pro/authica-emergency-lockout.php:934
 #: includes/pro/authica-ip-restriction.php:1614
@@ -4137,7 +4138,7 @@ msgid "Select row"
 msgstr ""
 
 #: includes/demo/authica-brute.php:532
-#: includes/demo/authica-email-verification.php:332
+#: includes/demo/authica-email-verification.php:384
 #: includes/demo/authica-emergency-lockout.php:477
 #: includes/demo/authica-ip-restriction.php:781
 #: includes/demo/authica-ip-restriction.php:793
@@ -4145,7 +4146,7 @@ msgstr ""
 #: includes/demo/authica-logging.php:724
 #: includes/demo/authica-login-methods.php:504
 #: includes/pro/authica-brute.php:1011
-#: includes/pro/authica-email-verification.php:412
+#: includes/pro/authica-email-verification.php:507
 #: includes/pro/authica-emergency-lockout.php:953
 #: includes/pro/authica-ip-restriction.php:1630
 #: includes/pro/authica-ip-restriction.php:1711
@@ -4156,7 +4157,7 @@ msgid "Show"
 msgstr ""
 
 #: includes/demo/authica-brute.php:536
-#: includes/demo/authica-email-verification.php:346
+#: includes/demo/authica-email-verification.php:398
 #: includes/demo/authica-emergency-lockout.php:481
 #: includes/demo/authica-ip-restriction.php:781
 #: includes/demo/authica-ip-restriction.php:793
@@ -4164,7 +4165,7 @@ msgstr ""
 #: includes/demo/authica-logging.php:728
 #: includes/demo/authica-login-methods.php:504
 #: includes/pro/authica-brute.php:1015
-#: includes/pro/authica-email-verification.php:425
+#: includes/pro/authica-email-verification.php:520
 #: includes/pro/authica-emergency-lockout.php:957
 #: includes/pro/authica-ip-restriction.php:1634
 #: includes/pro/authica-ip-restriction.php:1715
@@ -4176,7 +4177,7 @@ msgid "Previous"
 msgstr ""
 
 #: includes/demo/authica-brute.php:538
-#: includes/demo/authica-email-verification.php:348
+#: includes/demo/authica-email-verification.php:400
 #: includes/demo/authica-emergency-lockout.php:483
 #: includes/demo/authica-ip-restriction.php:781
 #: includes/demo/authica-ip-restriction.php:793
@@ -4184,7 +4185,7 @@ msgstr ""
 #: includes/demo/authica-logging.php:728
 #: includes/demo/authica-login-methods.php:504
 #: includes/pro/authica-brute.php:1017
-#: includes/pro/authica-email-verification.php:427
+#: includes/pro/authica-email-verification.php:522
 #: includes/pro/authica-emergency-lockout.php:959
 #: includes/pro/authica-ip-restriction.php:1636
 #: includes/pro/authica-ip-restriction.php:1717
@@ -4220,87 +4221,105 @@ msgstr ""
 msgid "Block /?author= enumeration and prevent author archive pages from revealing user slugs."
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:148
-#: includes/pro/authica-email-verification.php:189
+#: includes/demo/authica-email-verification.php:167
+#: includes/pro/authica-email-verification.php:244
 msgid "Email Verification helps protect your site by requiring users to confirm their email address before they can log in. When enabled, new users receive a unique verification link via email after registering. Their account will remain inactive until they verify their address. This prevents fake registrations, increases security, and ensures you always have a working email on file."
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:182
-#: includes/demo/authica-email-verification.php:188
-#: includes/pro/authica-email-verification.php:225
-#: includes/pro/authica-email-verification.php:231
+#: includes/demo/authica-email-verification.php:201
+#: includes/demo/authica-email-verification.php:207
+#: includes/pro/authica-email-verification.php:280
+#: includes/pro/authica-email-verification.php:286
 msgid "Enable Email Verification"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:195
-#: includes/pro/authica-email-verification.php:238
+#: includes/demo/authica-email-verification.php:214
+#: includes/pro/authica-email-verification.php:293
 msgid "Verification Email Subject"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:199
+#: includes/demo/authica-email-verification.php:218
 msgid "Verify your email address"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:206
-#: includes/pro/authica-email-verification.php:249
+#: includes/demo/authica-email-verification.php:225
+#: includes/pro/authica-email-verification.php:304
 msgid "Verification Email Message"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:210
+#: includes/demo/authica-email-verification.php:229
 msgid "Hi {user_login}, please click the link below to verify your email: {verification_link}"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:212
-#: includes/pro/authica-email-verification.php:256
+#: includes/demo/authica-email-verification.php:231
+#: includes/pro/authica-email-verification.php:311
 msgid "Available tags: {site_name}, {user_login}, {verification_link}"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:218
-#: includes/pro/authica-email-verification.php:262
+#: includes/demo/authica-email-verification.php:237
+#: includes/pro/authica-email-verification.php:317
 msgid "Verification Link Expiry"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:239
-#: includes/demo/authica-email-verification.php:245
-#: includes/pro/authica-email-verification.php:286
-#: includes/pro/authica-email-verification.php:292
+#: includes/demo/authica-email-verification.php:258
+#: includes/demo/authica-email-verification.php:264
+#: includes/pro/authica-email-verification.php:341
+#: includes/pro/authica-email-verification.php:347
 msgid "Allow Resend Verification Email"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:252
-#: includes/pro/authica-email-verification.php:299
+#: includes/demo/authica-email-verification.php:271
+#: includes/pro/authica-email-verification.php:354
 msgid "Resend Cooldown"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:276
-#: includes/demo/authica-email-verification.php:280
-#: includes/pro/authica-email-verification.php:340
-#: includes/pro/authica-email-verification.php:344
+#: includes/demo/authica-email-verification.php:295
+#: includes/demo/authica-email-verification.php:308
+#: includes/pro/authica-email-verification.php:395
+#: includes/pro/authica-email-verification.php:413
 msgid "Unverified Users"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:284
-#: includes/pro/authica-email-verification.php:348
+#: includes/demo/authica-email-verification.php:300
+#: includes/pro/authica-brute.php:970
+#: includes/pro/authica-email-verification.php:405
+#: includes/pro/authica-emergency-lockout.php:923
+#: includes/pro/authica-ip-restriction.php:1607
+#: includes/pro/authica-ip-restriction.php:1659
+#: includes/pro/authica-ip-restriction.php:1740
+#: includes/pro/authica-login-methods.php:1884
+msgid "Delete selected"
+msgstr ""
+
+#: includes/demo/authica-email-verification.php:322
+#: includes/pro/authica-email-verification.php:427
 msgid "Email"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:285
-#: includes/pro/authica-email-verification.php:349
+#: includes/demo/authica-email-verification.php:323
+#: includes/pro/authica-email-verification.php:428
 msgid "Registered"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:317
-#: includes/pro/authica-email-verification.php:383
+#. translators: %s: user login.
+#: includes/demo/authica-email-verification.php:340
+#: includes/pro/authica-email-verification.php:448
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: includes/demo/authica-email-verification.php:369
+#: includes/pro/authica-email-verification.php:478
 msgid "Resend Email"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:318
-#: includes/pro/authica-email-verification.php:388
+#: includes/demo/authica-email-verification.php:370
+#: includes/pro/authica-email-verification.php:483
 msgid "Manually Verify User"
 msgstr ""
 
-#: includes/demo/authica-email-verification.php:319
-#: includes/pro/authica-email-verification.php:393
+#: includes/demo/authica-email-verification.php:371
+#: includes/pro/authica-email-verification.php:488
 msgid "Delete User"
 msgstr ""
 
@@ -6069,93 +6088,97 @@ msgstr ""
 msgid "Two-factor authentication (TOTP)"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1150
+#: includes/pro/authica-2fa.php:1151
 msgid "Status"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1154
+#: includes/pro/authica-2fa.php:1155
 msgid "Globally disabled"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1156
+#: includes/pro/authica-2fa.php:1157
 msgid "2FA is currently turned off in Authica settings. You can still prepare a secret, but it will not be required at login until an administrator enables it."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1161
+#: includes/pro/authica-2fa.php:1162
 msgid "Enabled for this account"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1163
+#: includes/pro/authica-2fa.php:1164
 msgid "Not yet enabled for this account"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1175
+#: includes/pro/authica-2fa.php:1176
 msgid "Enable 2FA for this user"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1186
+#: includes/pro/authica-2fa.php:1187
 msgid "When checked, the code below will be required at login (unless a device is trusted)."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1189
+#: includes/pro/authica-2fa.php:1190
 msgid "To enable 2FA, scan the QR code below with your authenticator app and enter a 6-digit code before saving."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1195
+#: includes/pro/authica-2fa.php:1196
 msgid "Scan this QR code"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1197
+#: includes/pro/authica-2fa.php:1198
 msgid "TOTP QR code for this user"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1199
+#: includes/pro/authica-2fa.php:1200
 msgid "If you cannot scan the QR code, type the secret key manually into your authenticator app."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1205
+#: includes/pro/authica-2fa.php:1206
 msgid "Secret key"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1215
+#: includes/pro/authica-2fa.php:1216
 msgid "Keep this key private. Anyone with this key can generate valid 2FA codes for your account."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1223
+#: includes/pro/authica-2fa.php:1224
 msgid "Test code"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1232
+#: includes/pro/authica-2fa.php:1233
 msgid "Enter the 6-digit code from your app"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1235
+#: includes/pro/authica-2fa.php:1236
 msgid "To enable or change 2FA, enter a valid code from your authenticator app before saving your profile."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1244
+#: includes/pro/authica-2fa.php:1245
 msgid "Disable 2FA"
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1254
+#: includes/pro/authica-2fa.php:1255
 msgid "Check this box and save to turn off 2FA for this user and remove trusted devices."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1262
+#: includes/pro/authica-2fa.php:1263
 msgid "Trusted devices"
 msgstr ""
 
 #. translators: 1: number of days.
-#: includes/pro/authica-2fa.php:1268
+#: includes/pro/authica-2fa.php:1269
 #, php-format
 msgid "When “Remember this device” is checked on login, this browser will be trusted for approximately %1$d day(s)."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1351
+#: includes/pro/authica-2fa.php:1314
+msgid "Invalid 2FA profile request."
+msgstr ""
+
+#: includes/pro/authica-2fa.php:1369
 msgid "To enable 2FA, please keep the generated secret and enter a valid 6-digit code from your authenticator app."
 msgstr ""
 
-#: includes/pro/authica-2fa.php:1357
+#: includes/pro/authica-2fa.php:1375
 msgid "The code you entered does not match the generated secret. Please try again."
 msgstr ""
 
@@ -6393,15 +6416,6 @@ msgstr ""
 msgid "Best practice: keep your public author slug and display name different from your login username."
 msgstr ""
 
-#: includes/pro/authica-brute.php:970
-#: includes/pro/authica-emergency-lockout.php:923
-#: includes/pro/authica-ip-restriction.php:1607
-#: includes/pro/authica-ip-restriction.php:1659
-#: includes/pro/authica-ip-restriction.php:1740
-#: includes/pro/authica-login-methods.php:1884
-msgid "Delete selected"
-msgstr ""
-
 #: includes/pro/authica-brute.php:1001
 msgid "No protected usernames yet. Click + to add one."
 msgstr ""
@@ -6440,24 +6454,24 @@ msgstr ""
 msgid "XML-RPC services are disabled on this site."
 msgstr ""
 
-#: includes/pro/authica-email-verification.php:402
+#: includes/pro/authica-email-verification.php:497
 msgid "No unverified users found."
 msgstr ""
 
-#: includes/pro/authica-email-verification.php:448
+#: includes/pro/authica-email-verification.php:543
 msgid "Verify your email"
 msgstr ""
 
-#: includes/pro/authica-email-verification.php:454
+#: includes/pro/authica-email-verification.php:549
 msgid "Click the link to verify your address: {verify_link}"
 msgstr ""
 
-#: includes/pro/authica-email-verification.php:647
+#: includes/pro/authica-email-verification.php:742
 #: includes/pro/authica-login-methods.php:3675
 msgid "Please verify your email."
 msgstr ""
 
-#: includes/pro/authica-email-verification.php:681
+#: includes/pro/authica-email-verification.php:776
 msgid "Verification link has expired. Please request a new one."
 msgstr ""
 
@@ -7330,7 +7344,7 @@ msgstr ""
 #: includes/pro/authica-login-methods.php:3989
 #: includes/pro/authica-login-methods.php:4102
 #: includes/pro/authica-login-methods.php:4158
-#: includes/pro/authica-login-methods.php:4229
+#: includes/pro/authica-login-methods.php:4212
 msgid "Invalid passkey request."
 msgstr ""
 
@@ -7406,50 +7420,50 @@ msgstr ""
 msgid "Passkey removed."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4235
+#: includes/pro/authica-login-methods.php:4218
 msgid "This passkey sign-in request has expired. Please try again."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4253
+#: includes/pro/authica-login-methods.php:4236
 msgid "The passkey assertion was incomplete."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4256
+#: includes/pro/authica-login-methods.php:4239
 msgid "This passkey assertion was created for a different site."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4259
+#: includes/pro/authica-login-methods.php:4242
 msgid "The passkey response did not confirm user presence."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4264
+#: includes/pro/authica-login-methods.php:4247
 msgid "That passkey is not linked to an Authica account."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4269
+#: includes/pro/authica-login-methods.php:4252
 msgid "The account for this passkey could not be found."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4281
+#: includes/pro/authica-login-methods.php:4264
 msgid "The stored passkey is incomplete."
 msgstr ""
 
 #. translators: 1: username, 2: passkey label
-#: includes/pro/authica-login-methods.php:4292
+#: includes/pro/authica-login-methods.php:4275
 #, php-format
 msgid "Passkey sign-in failed for %1$s using %2$s."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4299
+#: includes/pro/authica-login-methods.php:4282
 msgid "That passkey response could not be verified."
 msgstr ""
 
-#: includes/pro/authica-login-methods.php:4305
+#: includes/pro/authica-login-methods.php:4288
 msgid "This passkey response looks out of date and was blocked."
 msgstr ""
 
 #. translators: 1: username, 2: passkey label
-#: includes/pro/authica-login-methods.php:4326
+#: includes/pro/authica-login-methods.php:4309
 #, php-format
 msgid "Passkey sign-in succeeded for %1$s using %2$s."
 msgstr ""

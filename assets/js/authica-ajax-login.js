@@ -1,4 +1,64 @@
 // LOGIN HANDLER (login + 2FA steps)
+(function () {
+  function authicaAjaxUrl() {
+    return (window.AuthicaLogin && AuthicaLogin.ajaxUrl)
+      || (window.AuthicaRegister && AuthicaRegister.ajaxUrl)
+      || (window.AuthicaLost && AuthicaLost.ajaxUrl)
+      || (window.AuthicaReset && AuthicaReset.ajaxUrl)
+      || '/wp-admin/admin-ajax.php';
+  }
+
+  if (typeof window.authicaIsBadNonceResponse !== 'function') {
+    window.authicaIsBadNonceResponse = function (res) {
+      var code = res && res.data && typeof res.data.code === 'string' ? res.data.code : '';
+      var msg  = res && res.data && typeof res.data.message === 'string' ? res.data.message : '';
+
+      return code === 'authica_bad_nonce' || msg === 'Invalid nonce.';
+    };
+  }
+
+  if (typeof window.authicaApplyFreshNonces !== 'function') {
+    window.authicaApplyFreshNonces = function (data) {
+      if (!data) return;
+
+      if (data.login) {
+        window.AuthicaLogin = Object.assign(window.AuthicaLogin || {}, data.login);
+      }
+      if (data.register) {
+        window.AuthicaRegister = Object.assign(window.AuthicaRegister || {}, data.register);
+      }
+      if (data.lost) {
+        window.AuthicaLost = Object.assign(window.AuthicaLost || {}, data.lost);
+      }
+      if (data.reset) {
+        window.AuthicaReset = Object.assign(window.AuthicaReset || {}, data.reset);
+      }
+    };
+  }
+
+  if (typeof window.authicaRefreshLoginNonces !== 'function') {
+    window.authicaRefreshLoginNonces = function () {
+      var refreshData = new FormData();
+      refreshData.append('action', 'authica_refresh_login_nonces');
+
+      return fetch(authicaAjaxUrl(), {
+        method: 'POST',
+        body: refreshData,
+        credentials: 'same-origin'
+      })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.success || !res.data) {
+          throw new Error('Unable to refresh Authica nonces.');
+        }
+
+        window.authicaApplyFreshNonces(res.data);
+        return res.data;
+      });
+    };
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
     var loginForm = document.getElementById('loginform');
     var twofaForm = document.getElementById('authica-2fa-form');
@@ -727,13 +787,24 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.AuthicaLost && AuthicaLost.nonce) fd.append('nonce', AuthicaLost.nonce);
     if (captchaEnabled()) fd.append('turnstile_token', window.authicaCaptchaToken || '');
 
-    fetch((window.AuthicaLost && AuthicaLost.ajaxUrl) || '/wp-admin/admin-ajax.php', {
+    function sendLostPasswordRequest(retryNonce) {
+      return fetch((window.AuthicaLost && AuthicaLost.ajaxUrl) || '/wp-admin/admin-ajax.php', {
       method: 'POST',
       body: fd,
       credentials: 'same-origin'
     })
     .then(function (r) { return r.json(); })
     .then(function (res) {
+      if (window.authicaIsBadNonceResponse(res) && !retryNonce && typeof window.authicaRefreshLoginNonces === 'function') {
+        return window.authicaRefreshLoginNonces().then(function () {
+          if (window.AuthicaLost && AuthicaLost.nonce) {
+            fd.set('nonce', AuthicaLost.nonce);
+          }
+
+          return sendLostPasswordRequest(true);
+        });
+      }
+
       if (res && res.success) {
         // Success → switch to login, show success, reset form
         if (res.data && res.data.message) authicaShowMessage(res.data.message, { error: false });
@@ -777,6 +848,9 @@ document.addEventListener('DOMContentLoaded', function () {
         setSubmitDisabled(form, false);
       }
     });
+    }
+
+    sendLostPasswordRequest(false);
   });
 });
 
@@ -884,13 +958,24 @@ document.addEventListener('DOMContentLoaded', function () {
       fd.append('turnstile_token', window.authicaCaptchaToken || '');
     }
 
-    fetch((window.AuthicaReset && AuthicaReset.ajaxUrl) || '/wp-admin/admin-ajax.php', {
+    function sendResetPasswordRequest(retryNonce) {
+      return fetch((window.AuthicaReset && AuthicaReset.ajaxUrl) || '/wp-admin/admin-ajax.php', {
       method: 'POST',
       body: fd,
       credentials: 'same-origin'
     })
     .then(function (r) { return r.json(); })
     .then(function (res) {
+      if (window.authicaIsBadNonceResponse(res) && !retryNonce && typeof window.authicaRefreshLoginNonces === 'function') {
+        return window.authicaRefreshLoginNonces().then(function () {
+          if (window.AuthicaReset && AuthicaReset.nonce) {
+            fd.set('nonce', AuthicaReset.nonce);
+          }
+
+          return sendResetPasswordRequest(true);
+        });
+      }
+
       if (res && res.success) {
         // Success → message + switch to login
         var okMsg =
@@ -942,6 +1027,9 @@ document.addEventListener('DOMContentLoaded', function () {
         setSubmitDisabled(resetForm, false);
       }
     });
+    }
+
+    sendResetPasswordRequest(false);
 
     return false;
   });

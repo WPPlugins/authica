@@ -445,24 +445,7 @@ function authica_handle_register() {
         );
     }
 
-    // Ensure POST (sanitized)
-    $method = isset( $_SERVER['REQUEST_METHOD'] )
-        ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) )
-        : '';
-    if ( 'POST' !== $method ) {
-        wp_send_json_error( array( 'message' => __( 'Invalid request method.', 'authica' ) ) );
-    }
 
-    // Nonce
-    if ( ! check_ajax_referer( 'authica_register', 'nonce', false ) ) {
-        wp_send_json_error(
-            array(
-                'message' => __( 'Invalid nonce.', 'authica' ),
-                'code'    => 'authica_bad_nonce',
-            ),
-            403
-        );
-    }
 
     // === IP RESTRICTION (Pro) =====================================
     if ( function_exists( 'authica_ip_decision' ) ) {
@@ -626,21 +609,16 @@ function authica_ajax_lostpass() {
 
     // Nonce — must match what your JS sends for Lost Password
     if ( ! check_ajax_referer( 'authica_lostpass', 'nonce', false ) ) {
-        wp_send_json_error( array( 'message' => __( 'Invalid nonce.', 'authica' ) ), 403 );
+        wp_send_json_error(
+            array(
+                'message' => __( 'Invalid nonce.', 'authica' ),
+                'code'    => 'authica_bad_nonce',
+            ),
+            403
+        );
     }
 
-    // Ensure POST (sanitized)
-    $method = isset( $_SERVER['REQUEST_METHOD'] )
-        ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) )
-        : '';
-    if ( 'POST' !== $method ) {
-        wp_send_json_error( array( 'message' => __( 'Invalid request method.', 'authica' ) ) );
-    }
 
-    // Nonce
-    if ( ! check_ajax_referer( 'authica_lostpass', 'nonce', false ) ) {
-        wp_send_json_error( array( 'message' => __( 'Invalid nonce.', 'authica' ) ), 403 );
-    }
 
     // === IP RESTRICTION (Pro) =====================================
     if ( function_exists( 'authica_ip_decision' ) ) {
@@ -703,18 +681,12 @@ function authica_ajax_lostpass() {
         wp_send_json_error( array( 'message' => ( $show_errors ? $error_email_not_found : '' ) ) );
     }
 
-    // Send reset email (use username to be extra compatible)
-    // Temporarily set From: "Site Name <no-reply@yourdomain>"
-    $site_name  = wp_specialchars_decode( get_bloginfo('name'), ENT_QUOTES );
-    $host       = preg_replace('/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ));
-    $from_email = 'no-reply@' . $host;
+    // Send reset email (use username to be extra compatible).
+    // Let WordPress/SMTP decide the From address so configured mailers are not overridden.
+    $site_name      = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+    $mail_error     = null;
+    $email_prepared = false;
 
-    $filter_from_name = function( $name ) use ( $site_name ) {
-        return $site_name ?: $name;
-    };
-    $filter_from_addr = function( $email ) use ( $from_email ) {
-        return is_email( $from_email ) ? $from_email : $email;
-    };
     $filter_subject = function ( $title /*, $user_login = '', $user_data = null */ ) use ( $site_name ) {
         // Ensure site name is safe for email subjects if not already sanitized upstream:
         $site = wp_specialchars_decode( (string) $site_name, ENT_QUOTES );
@@ -726,21 +698,63 @@ function authica_ajax_lostpass() {
         );
     };
 
-    add_filter( 'wp_mail_from_name',      $filter_from_name, 99 );
-    add_filter( 'wp_mail_from',           $filter_from_addr, 99 );
-    add_filter( 'retrieve_password_title', $filter_subject,   99, 1 );
+    $filter_notification_email = function ( $notification_email ) use ( $user, &$email_prepared ) {
+        $email_prepared = true;
 
-    // Call core sender (it will pick up our temporary filters)
+        if ( ! is_array( $notification_email ) ) {
+            $notification_email = array();
+        }
+
+        $notification_email['to'] = $user->user_email;
+
+        return $notification_email;
+    };
+
+    $capture_mail_failure = function ( $error ) use ( &$mail_error ) {
+        $mail_error = $error;
+    };
+
+    add_filter( 'retrieve_password_title',              $filter_subject,            99, 1 );
+    add_filter( 'retrieve_password_notification_email', $filter_notification_email, 99, 1 );
+    add_action( 'wp_mail_failed',                       $capture_mail_failure,      10, 1 );
+
+    // Keep core and third-party password email filters compatible with a normal wp-login.php lost password POST.
+    $_POST['user_login'] = $user->user_login;
+
+    // Call core sender (it will pick up our temporary filters).
     $reset = retrieve_password( $user->user_login );
 
     // Clean up so other emails aren’t affected
-    remove_filter( 'wp_mail_from_name',      $filter_from_name, 99 );
-    remove_filter( 'wp_mail_from',           $filter_from_addr, 99 );
-    remove_filter( 'retrieve_password_title', $filter_subject,   99 );
+    remove_filter( 'retrieve_password_title',              $filter_subject,            99 );
+    remove_filter( 'retrieve_password_notification_email', $filter_notification_email, 99 );
+    remove_action( 'wp_mail_failed',                       $capture_mail_failure,      10 );
 
-    // Handle result
+    // Handle result.
     if ( is_wp_error( $reset ) ) {
-        wp_send_json_error( array( 'message' => ( $show_errors ? $reset->get_error_message() : '' ) ) );
+        wp_send_json_error(
+            array(
+                'message' => ( $show_errors ? $reset->get_error_message() : '' ),
+                'code'    => $reset->get_error_code(),
+            )
+        );
+    }
+
+    if ( is_wp_error( $mail_error ) ) {
+        wp_send_json_error(
+            array(
+                'message' => ( $show_errors ? $mail_error->get_error_message() : '' ),
+                'code'    => $mail_error->get_error_code(),
+            )
+        );
+    }
+
+    if ( ! $email_prepared ) {
+        wp_send_json_error(
+            array(
+                'message' => ( $show_errors ? __( 'Password reset email was not generated. Another plugin or theme may have disabled password reset emails.', 'authica' ) : '' ),
+                'code'    => 'authica_reset_email_not_generated',
+            )
+        );
     }
 
     // Success
@@ -753,31 +767,19 @@ add_action( 'wp_ajax_authica_lostpass', 'authica_ajax_lostpass' );
 
 // Reset Password
 function authica_handle_reset_password_ajax() {
-    // Must be POST
-    $method = isset($_SERVER['REQUEST_METHOD'])
-        ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) )
-        : '';
-    if ($method !== 'POST') {
-        wp_send_json_error(['code' => 'bad_method', 'message' => __('Invalid request method.', 'authica')]);
-    }
 
     // Nonce
-    if ( ! check_ajax_referer('authica_reset_password_ajax', 'nonce', false) ) {
-        wp_send_json_error(['code' => 'bad_nonce', 'message' => __('Invalid nonce.', 'authica')], 403);
+    if ( ! check_ajax_referer( 'authica_reset_password_ajax', 'nonce', false ) ) {
+        wp_send_json_error(
+            array(
+                'message' => __( 'Invalid nonce.', 'authica' ),
+                'code'    => 'authica_bad_nonce',
+            ),
+            403
+        );
     }
 
-    // Must be POST
-    $method = isset($_SERVER['REQUEST_METHOD'])
-        ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) )
-        : '';
-    if ($method !== 'POST') {
-        wp_send_json_error(['code' => 'bad_method', 'message' => __('Invalid request method.', 'authica')]);
-    }
 
-    // Nonce
-    if ( ! check_ajax_referer('authica_reset_password_ajax', 'nonce', false) ) {
-        wp_send_json_error(['code' => 'bad_nonce', 'message' => __('Invalid nonce.', 'authica')], 403);
-    }
 
     // === IP RESTRICTION (Pro) =====================================
     if ( function_exists( 'authica_ip_decision' ) ) {
@@ -800,18 +802,16 @@ function authica_handle_reset_password_ajax() {
 
     // -------- Read POST (per-key, unslash once), sanitize identifiers only --------
 
-    /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Passwords must not be sanitized; nonce verified above */
+    /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Passwords must not be sanitized; nonce verified above */
     $pass1 = isset( $_POST['pass1'] ) ? (string) wp_unslash( $_POST['pass1'] ) : '';
 
-    /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- Passwords must not be sanitized; nonce verified above */
+    /* phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Passwords must not be sanitized; nonce verified above */
     $pass2 = isset( $_POST['pass2'] ) ? (string) wp_unslash( $_POST['pass2'] ) : '';
 
-    /* phpcs:ignore WordPress.Security.NonceVerification.Missing */
     $login = isset( $_POST['login'] )
         ? sanitize_user( (string) wp_unslash( $_POST['login'] ), true )
         : '';
 
-    /* phpcs:ignore WordPress.Security.NonceVerification.Missing */
     $key = isset( $_POST['key'] )
         ? sanitize_text_field( (string) wp_unslash( $_POST['key'] ) )
         : '';

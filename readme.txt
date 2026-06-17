@@ -5,7 +5,7 @@ Tags: login-security, 2fa, firewall, brute-force, turnstile
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 3.3.1
+Stable tag: 3.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -251,6 +251,16 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.3.2 =
+Released: 2026-06-16
+* Updated the bundled Freemius WordPress SDK to version 2.13.2.
+* Improved lost password and reset password AJAX recovery by refreshing stale Authica nonces, respecting the configured WordPress/SMTP sender, and reporting disabled or failed reset-email generation instead of showing a false success.
+* Added a bulk Delete control and select-all checkboxes to the Email Verification unverified users table, with matching disabled controls on demo pages.
+* Cleaned up duplicate AJAX request validation in Authica login, registration, lost password, and reset password handlers.
+* Added an Authica-specific nonce check for 2FA profile enrollment and disable actions.
+* Simplified logged-in preview redirect validation by removing duplicate redirect_to sanitization.
+* Improved passkey sign-in privacy by avoiding username-specific credential lists during passkey authentication start.
 
 = 3.3.1 =
 Released: 2026-05-23
