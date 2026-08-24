@@ -3,9 +3,9 @@ Contributors: emilsim, freemius
 Donate link: https://authica.net/
 Tags: login-security, 2fa, firewall, brute-force, turnstile
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.3.2
+Stable tag: 3.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -206,6 +206,9 @@ This plugin can integrate with Cloudflare Turnstile to protect login, registrati
       https://challenges.cloudflare.com/turnstile/v0/siteverify
     The server-to-server verification includes the user’s response token and your secret key. 
 	When a valid client IP is available, the optional remoteip value may also be sent to Cloudflare to improve verification accuracy.
+  - If you enable the optional Turnstile Analytics feature, the site sends an authenticated request to
+    https://api.cloudflare.com/client/v4/graphql to retrieve aggregate Turnstile event counts.
+    The request includes the configured Cloudflare account ID, date range, and account API token.
 
 • Where can I learn more?
   - Cloudflare Turnstile: https://www.cloudflare.com/products/turnstile/
@@ -214,21 +217,8 @@ This plugin can integrate with Cloudflare Turnstile to protect login, registrati
   - Cloudflare Terms of Service: https://www.cloudflare.com/terms/
 
 • How do I disable it?
-  Turnstile integrations can be disabled at **Authica → Turnstile & Edge Security**, which stops the
-  widget from loading and the verification endpoint from being called.
-
-= jsDelivr (Chart.js fallback, admin-only) =
-For the admin “Captcha Statistics” chart, this plugin prefers a local copy of Chart.js
-(bundled in `assets/vendor/chart.js/`). If the local file is not present, it falls back to
-loading Chart.js from:
-  https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js
-
-• What data is sent?
-  Only the administrator’s browser requests the static script file from the CDN.
-  No user content or personal data is transmitted by this plugin as part of that request.
-
-• How do I avoid the CDN?
-  Keep the local file at `assets/vendor/chart.js/chart.umd.min.js` so the fallback is not used.
+  Turnstile integrations and optional analytics can be disabled at **Authica → Turnstile & Edge Security**, which stops the
+  widget from loading and the related service endpoints from being called.
 
 = Email delivery =
 This plugin uses WordPress `wp_mail()` to send email verification messages. Mail delivery
@@ -251,6 +241,13 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.3.3 =
+Released: 2026-08-24
+* Updated the bundled Freemius WordPress SDK to version 2.13.4.
+* Tested compatibility with WordPress 7.1.
+* Improved Plugin Check compatibility by removing nonessential external Cloudflare links from Bot Protection pages while retaining the documented, administrator-enabled Turnstile service integration.
+* Removed unused Turnstile loader code and clarified that Chart.js is bundled locally.
 
 = 3.3.2 =
 Released: 2026-06-16

@@ -363,9 +363,6 @@ function authica_captcha_page() {
 								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Cloudflare Turnstile', 'authica' ); ?></h2>
 								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-bot-protection-card__intro' ) ) ); ?>"><?php esc_html_e( 'Enter your Turnstile site key and secret, then select appearance.', 'authica' ); ?></p>
 							</div>
-							<div class="authica-bot-protection-card__utility">
-								<?php authica_bot_protection_render_pill_button( array( 'tag' => 'a', 'variant' => 'secondary', 'label' => __( 'Cloudflare Docs', 'authica' ), 'href' => 'https://www.cloudflare.com/products/turnstile/', 'target' => '_blank', 'rel' => 'noopener noreferrer', 'extra_classes' => array( 'authica-bot-protection-pill-button--link' ) ) ); ?>
-							</div>
 						</div>
 
 						<div class="authica-bot-protection-form">
@@ -501,9 +498,6 @@ function authica_captcha_page() {
 								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Geo Access Control', 'authica' ); ?></h2>
 								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-bot-protection-card__intro' ) ) ); ?>"><?php esc_html_e( 'Limit access by visitor country (ISO codes like US, CA, GB). Works only when your site is behind Cloudflare proxy (orange cloud).', 'authica' ); ?></p>
 							</div>
-							<div class="authica-bot-protection-card__utility">
-								<?php authica_bot_protection_render_pill_button( array( 'tag' => 'a', 'variant' => 'secondary', 'label' => __( 'Open Cloudflare Custom Rules', 'authica' ), 'href' => 'https://dash.cloudflare.com/?to=/%3Aaccount/%3Azone/security/security-rules', 'target' => '_blank', 'rel' => 'noopener noreferrer', 'extra_classes' => array( 'authica-bot-protection-pill-button--link' ) ) ); ?>
-							</div>
 						</div>
 
 						<div class="authica-bot-protection-form">
@@ -544,14 +538,7 @@ function authica_captcha_page() {
 										<textarea id="authica_geo_access_countries_text" rows="3" class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-textarea-70-disabled', array( 'authica-is-disabled' ) ) ); ?>" data-authica-ui-token="authica-ui-textarea-70-disabled" disabled aria-disabled="true"><?php echo esc_textarea( $demo_geo_codes ); ?></textarea>
 									</div>
 									<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-muted', array( 'authica-bot-protection-field__help' ) ) ); ?>">
-										<?php
-										printf(
-											/* translators: 1: opening link tag, 2: closing link tag */
-											esc_html__( 'Use %1$sISO 3166-1 alpha-2 country codes%2$s, comma/space separated.', 'authica' ),
-											'<a href="https://developers.cloudflare.com/fundamentals/reference/http-request-headers/#cf-ipcountry" target="_blank" rel="noopener noreferrer">',
-											'</a>'
-										);
-										?>
+										<?php esc_html_e( 'Use ISO 3166-1 alpha-2 country codes, comma/space separated.', 'authica' ); ?>
 									</p>
 								</div>
 							</div>
@@ -604,9 +591,6 @@ function authica_captcha_page() {
 							<div>
 								<h2 class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-card-title', array( 'authica-ui-card__title' ) ) ); ?>"><?php esc_html_e( 'Turnstile Analytics', 'authica' ); ?></h2>
 								<p class="<?php echo esc_attr( authica_ui_token_class( 'authica-ui-body', array( 'authica-bot-protection-card__intro' ) ) ); ?>"><?php esc_html_e( 'Enable real Turnstile analytics pulled from Cloudflare (GraphQL). This uses an Account API token created in your Cloudflare user profile.', 'authica' ); ?></p>
-							</div>
-							<div class="authica-bot-protection-card__utility">
-								<?php authica_bot_protection_render_pill_button( array( 'tag' => 'a', 'variant' => 'secondary', 'label' => __( 'API Tokens', 'authica' ), 'href' => 'https://dash.cloudflare.com/profile/api-tokens', 'target' => '_blank', 'rel' => 'noopener noreferrer', 'extra_classes' => array( 'authica-bot-protection-pill-button--link' ) ) ); ?>
 							</div>
 						</div>
 

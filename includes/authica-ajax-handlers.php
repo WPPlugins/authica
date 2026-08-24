@@ -1064,6 +1064,7 @@ function authica_verify_turnstile_token( $token, $secret_key ) {
     }
 
     $response = wp_remote_post(
+        // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Required, user-enabled Cloudflare Turnstile verification API; disclosed in readme.txt.
         'https://challenges.cloudflare.com/turnstile/v0/siteverify',
         array(
             'body'    => $body,
