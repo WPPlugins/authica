@@ -1652,15 +1652,6 @@ body.authica-admin-ui-page .authica-login-methods-actions-menu .authica-ui-menu-
 	}
 }
 
-/* Login Methods: mobile back button align with title row */
-@media (max-width: 782px){
-	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-pagehead__actions{
-		align-self: start;
-		justify-content: flex-end;
-		margin-top: 14px !important;
-	}
-}
-
 /* Login Methods: stacked Magic Links rows use full-row zebra backgrounds on mobile/tablet */
 @media (max-width: 1400px){
 	.wrap.authica-saas-admin.authica-ui-scope.authica-saas-page--login-methods .authica-login-methods-table-shell{

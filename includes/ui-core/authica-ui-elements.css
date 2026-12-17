@@ -652,6 +652,17 @@ body.authica-admin-ui-mode-light .wrap.authica-saas-admin.authica-ui-scope .auth
 }
 
 @media (max-width: 782px){
+	.wrap.authica-saas-admin.authica-ui-scope div:has(> .authica-saas-pagehead__text + .authica-ui-elements-button-scope){
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 12px;
+	}
+
+	.wrap.authica-saas-admin.authica-ui-scope div:has(> .authica-saas-pagehead__text + .authica-ui-elements-button-scope) > .authica-ui-elements-button-scope{
+		grid-row: 1;
+		justify-content: flex-end;
+		margin-top: 0;
+	}
+
 	.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > .authica-ui-btn,
 	.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > a.authica-ui-btn,
 	.wrap.authica-saas-admin.authica-ui-scope .authica-ui-cta-pair > button.authica-ui-btn{

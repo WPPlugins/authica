@@ -5,7 +5,7 @@ Tags: login-security, 2fa, firewall, brute-force, turnstile
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.3.3
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -241,6 +241,11 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.4.0 =
+* Updated the bundled Freemius WordPress SDK to 2.13.5.
+* Moved the Documentation and Back buttons above page headings and descriptions on mobile in Demo and Pro, giving the text the full available width.
+* Fixed a fatal error when activating Authica Premium while Authica Free is active.
 
 = 3.3.3 =
 Released: 2026-08-24
