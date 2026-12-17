@@ -3,9 +3,9 @@ Contributors: emilsim, freemius
 Donate link: https://authica.net/
 Tags: login-security, 2fa, firewall, brute-force, turnstile
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.0
+Stable tag: 3.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -241,6 +241,9 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.4.1 =
+* Updated the WordPress compatibility declaration to 7.2.
 
 = 3.4.0 =
 * Updated the bundled Freemius WordPress SDK to 2.13.5.
