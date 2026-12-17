@@ -5,7 +5,7 @@ Tags: login-security, 2fa, firewall, brute-force, turnstile
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.1
+Stable tag: 3.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -241,6 +241,9 @@ WordPress is a registered trademark of the WordPress Foundation, used under lice
 ---
 
 == Changelog ==
+
+= 3.4.2 =
+* Added the standard WordPress direct-access guard to the Authica bootstrap for Plugin Check compatibility.
 
 = 3.4.1 =
 * Updated the WordPress compatibility declaration to 7.2.
